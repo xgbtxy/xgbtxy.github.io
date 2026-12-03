@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support xgbtxy/ap — USDC Tips | Yan Chen</title>
+  <meta name="description" content="Optional USDC tip page for xgbtxy/ap (MIT pure-Rust coding-agent toolkit). Send USDC only on the exact listed network.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" data-i18n="nav_home">Overview</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a href="https://github.com/xgbtxy/ap-harness-lite" target="_blank" rel="noopener noreferrer">Lite Kit</a>
+          <a href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://x.com/yan179539549809" target="_blank" rel="noopener noreferrer">X</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tip-hero">
+      <div class="container">
+        <span class="section-kicker" data-i18n="tip_kicker">Optional Open-Source Support</span>
+        <h1 data-i18n="tip_title">Support xgbtxy/ap (USDC Tips)</h1>
+        <div class="voice-card" data-i18n="tip_voice">
+          Everything I build here is open source and stays free. If ap saved you some time or tokens and you feel like buying me a coffee, you can use one of the USDC networks below. Zero pressure—starring the repo or saying hi in a GitHub Issue makes my day just as much, hhh.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="warning-banner" role="alert">
+          <span class="warning-icon" aria-hidden="true">!</span>
+          <div>
+            <strong data-i18n="tip_warn_title">Send USDC ONLY on the exact listed network; wrong-network transfers cannot be recovered.</strong>
+            <p data-i18n="tip_warn_desc">
+              Confirm both asset (USDC) and network in your wallet before sending. Solana uses a non-EVM address format—never reuse an EVM address on Solana or vice versa.
+            </p>
+          </div>
+        </div>
+
+        <div class="network-grid">
+          <article class="network-card">
+            <div>
+              <div class="network-top">
+                <h2 class="network-name">Base (USDC)</h2>
+                <span class="badge emerald">ERC-20</span>
+              </div>
+              <p class="network-note" style="margin-top: 8px;" data-i18n="tip_net_base_note">Send USDC on Base network only.</p>
+            </div>
+            <div class="address-well" data-i18n="tip_addr_pending">Verified deposit address publishing shortly — live test in progress.</div>
+          </article>
+
+          <article class="network-card">
+            <div>
+              <div class="network-top">
+                <h2 class="network-name">Arbitrum One (USDC)</h2>
+                <span class="badge emerald">ERC-20</span>
+              </div>
+              <p class="network-note" style="margin-top: 8px;" data-i18n="tip_net_arb_note">Send USDC on Arbitrum One network only.</p>
+            </div>
+            <div class="address-well" data-i18n="tip_addr_pending">Verified deposit address publishing shortly — live test in progress.</div>
+          </article>
+
+          <article class="network-card">
+            <div>
+              <div class="network-top">
+                <h2 class="network-name">Solana (USDC)</h2>
+                <span class="badge amber">SPL</span>
+              </div>
+              <p class="network-note" style="margin-top: 8px;" data-i18n="tip_net_sol_note">Send USDC on Solana network only (SPL USDC).</p>
+            </div>
+            <div class="address-well" data-i18n="tip_addr_pending">Verified deposit address publishing shortly — live test in progress.</div>
+          </article>
+        </div>
+
+        <div class="alt-support">
+          <h2 data-i18n="tip_alt_title">No-Cost Ways to Help &amp; Consulting</h2>
+          <p data-i18n="tip_alt_desc">
+            Star github.com/xgbtxy/ap, share a real ap bench result from your codebase, or open an issue with an edge case. Open to small contract work on deterministic agent tooling &amp; Rust CLI harnesses — open a GitHub Issue or DM on X.
+          </p>
+          <div class="link-pills" style="margin-bottom: 0;">
+            <a class="pill-link primary" href="index.html" data-i18n="tip_back">&lt;- Back to Yan's Overview &amp; Estimator</a>
+            <a class="pill-link" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">github.com/xgbtxy/ap</a>
+            <a class="pill-link" href="https://github.com/xgbtxy/ap-harness-lite" target="_blank" rel="noopener noreferrer">ap-harness-lite (MIT)</a>
+            <a class="pill-link" href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer">Open a GitHub Issue</a>
+            <a class="pill-link" href="https://x.com/yan179539549809" target="_blank" rel="noopener noreferrer">X (@yan179539549809)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy)</span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

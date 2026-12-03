@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling</title>
+  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap (MIT), 70 merged upstream open-source PRs, and 3 Verified IETF RFC errata.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#estimator" data-i18n="nav_estimator">Estimator</a>
+          <a href="#record" data-i18n="nav_record">Track Record</a>
+          <a href="#demos" data-i18n="nav_demos">Demos</a>
+          <a href="#kit" data-i18n="nav_kit">Lite Kit</a>
+          <a class="nav-tip" href="tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="hero_status">MIT · Pure Rust · ap v2.93.0 · Zero External Dependencies</span>
+        </div>
+
+        <h1 data-i18n="hero_title">Yan Chen (xgbtxy)</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Independent Rust &amp; AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.
+        </p>
+
+        <blockquote class="philosophy-quote" data-i18n="hero_quote">
+          "I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh."
+        </blockquote>
+
+        <div class="link-pills">
+          <a class="pill-link primary" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>github.com/xgbtxy/ap</span>
+          </a>
+          <a class="pill-link" href="https://github.com/xgbtxy" target="_blank" rel="noopener noreferrer">
+            <span>GitHub · @xgbtxy</span>
+          </a>
+          <a class="pill-link" href="https://x.com/yan179539549809" target="_blank" rel="noopener noreferrer">
+            <span>X · @yan179539549809</span>
+          </a>
+          <a class="pill-link" href="https://www.youtube.com/channel/UC-el0QRdyy26ry3O0nSyzyw" target="_blank" rel="noopener noreferrer">
+            <span>YouTube · 5 Demos</span>
+          </a>
+          <a class="pill-link" href="https://orcid.org/0009-0003-3963-6428" target="_blank" rel="noopener noreferrer">
+            <span class="mono">ORCID 0009-0003-3963-6428</span>
+          </a>
+        </div>
+
+        <div class="proof-strip">
+          <div class="proof-cell">
+            <div class="proof-value emerald tabular">v2.93.0</div>
+            <div class="proof-label" data-i18n="proof_1_label">xgbtxy/ap · 7 crates · MIT</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-value tabular">70 PRs</div>
+            <div class="proof-label" data-i18n="proof_2_label">Officially merged upstream PRs</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-value tabular">3 Verified</div>
+            <div class="proof-label" data-i18n="proof_3_label">Official IETF RFC errata · 0 rejected</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-value tabular">5 Demos</div>
+            <div class="proof-label" data-i18n="proof_4_label">1080p isolated terminal runs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="estimator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="est_kicker">Interactive Benchmark Calculator</span>
+            <h2 data-i18n="est_title">ap Context-Waste &amp; Token-Savings Estimator</h2>
+            <p class="section-desc" data-i18n="est_desc">
+              Model monthly input-token overhead avoided by symbol-scoped AST reads, SQLite FTS5 log sieving, and Hashline edits.
+            </p>
+          </div>
+        </div>
+
+        <div class="estimator-grid">
+          <div class="panel">
+            <h3 class="panel-title" data-i18n="est_controls_title">Workload Parameters</h3>
+
+            <div class="preset-group" role="group" aria-label="Workload Presets">
+              <button type="button" class="preset-btn" data-preset="light" aria-pressed="false">
+                <span class="preset-name" data-i18n="preset_light_name">Light Refactor</span>
+                <span class="preset-meta tabular">-36.7% · ~1.52x</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="balanced" aria-pressed="true">
+                <span class="preset-name" data-i18n="preset_balanced_name">Balanced Mixed</span>
+                <span class="preset-meta tabular">-58.0% · ~1.88x</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="heavy" aria-pressed="false">
+                <span class="preset-name" data-i18n="preset_heavy_name">Heavy CI Logs</span>
+                <span class="preset-meta tabular">-83.3% · ~2.36x</span>
+              </button>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row">
+                <label class="control-label" for="turns-slider" data-i18n="lbl_turns">Daily Agent Turns</label>
+                <span class="control-val tabular" id="turns-value">120 turns/day</span>
+              </div>
+              <input id="turns-slider" type="range" min="20" max="500" step="10" value="120">
+              <div class="range-bounds tabular">
+                <span>20</span>
+                <span>250</span>
+                <span>500</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row">
+                <label class="control-label" for="context-slider" data-i18n="lbl_context">Avg Context / Log Read per Turn</label>
+                <span class="control-val tabular" id="context-value">18K tokens</span>
+              </div>
+              <input id="context-slider" type="range" min="4" max="60" step="2" value="18">
+              <div class="range-bounds tabular">
+                <span>4K</span>
+                <span>32K</span>
+                <span>60K</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row">
+                <label class="control-label" for="price-slider" data-i18n="lbl_price">Model Input Price (per 1M tokens)</label>
+                <span class="control-val tabular" id="price-value">$3.00 / 1M</span>
+              </div>
+              <input id="price-slider" type="range" min="1" max="15" step="0.5" value="3">
+              <div class="range-bounds tabular">
+                <span>$1.00</span>
+                <span>$8.00</span>
+                <span>$15.00</span>
+              </div>
+            </div>
+
+            <p class="formula-note tabular" id="formula-readout">
+              120 x 18K x 30d = 64.8M baseline -> 58.0% = 37.6M saved @ $3.00/1M
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title" data-i18n="est_output_title">Projected Monthly Impact (30-Day Window)</h3>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpi_tokens_lbl">Est. Monthly Tokens Saved</div>
+                <div class="kpi-value emerald tabular" id="out-tokens">37.6M</div>
+                <div class="kpi-sub tabular" id="out-tokens-sub">-58.0% (Balanced Mixed)</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpi_cost_lbl">Est. Monthly Cost Saved</div>
+                <div class="kpi-value amber tabular" id="out-cost">$112.75</div>
+                <div class="kpi-sub tabular" id="out-cost-sub">~$1,353.02 / yr</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpi_speed_lbl">Projected Speedup Range</div>
+                <div class="kpi-value tabular" id="out-speed">1.52x–2.36x</div>
+                <div class="kpi-sub tabular" id="out-speed-est">Selected profile ~1.88x</div>
+              </div>
+            </div>
+
+            <div class="bar-wrap">
+              <div class="bar-legend tabular">
+                <span><span data-i18n="bar_baseline_lbl">Monthly baseline input</span>: <strong id="bar-baseline-val">64.8M</strong></span>
+                <span><span data-i18n="bar_saved_lbl">Estimated reduction</span>: <strong id="bar-saved-val">58.0%</strong></span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-retained" id="bar-retained" style="width: 42%"></div>
+                <div class="bar-saved" id="bar-saved" style="width: 58%"></div>
+              </div>
+            </div>
+
+            <div class="disclaimer-box" data-i18n="est_disclaimer">
+              Honest benchmark note: Estimates use empirical trace bounds (101,108 tool-call traces on xgbtxy/ap v2.93.0, 36.7%–83.3% token-waste reduction, 1.52x–2.36x speedup). Actual savings depend on repo size and task mix; run ap bench locally—including its negative controls—to measure your own repo.
+            </div>
+
+            <div class="code-card">
+              <div class="code-head">
+                <span class="code-title" data-i18n="code_qs_title">ap v2.93.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)</span>
+                <button type="button" class="copy-btn" data-copy-target="quickstart-code" data-orig-i18n="btn_copy" data-i18n="btn_copy">Copy</button>
+              </div>
+              <pre class="code-body" id="quickstart-code"><span class="c-comment"># 1. Map workspace symbols via Tree-sitter in milliseconds</span>
+<span class="c-cmd">ap map</span> --depth 2
+
+<span class="c-comment"># 2. Read content-hashed line anchors (fail-closed edits)</span>
+<span class="c-cmd">ap splice view</span> src/lib.rs --hashline
+
+<span class="c-comment"># 3. Compress noisy test output into SQLite FTS5 digest</span>
+<span class="c-cmd">ap sieve run</span> -- cargo test
+
+<span class="c-comment"># 4. Measure locally on your own repo (includes negative controls)</span>
+<span class="c-cmd">ap bench</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="record">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="rec_kicker">Verified Public Artifacts</span>
+            <h2 data-i18n="rec_title">Engineering Track Record</h2>
+            <p class="section-desc" data-i18n="rec_desc">
+              Every item below maps to a public repository, merged upstream pull request, or authoritative standards record.
+            </p>
+          </div>
+        </div>
+
+        <article class="flagship-card">
+          <div class="flagship-top">
+            <div>
+              <h3 class="flagship-title">xgbtxy/ap <span class="mono">v2.93.0</span></h3>
+              <div class="badge-row">
+                <span class="badge emerald">MIT License</span>
+                <span class="badge">Pure Rust · 7 Crates</span>
+                <span class="badge">6 Tree-sitter Grammars</span>
+                <span class="badge">SQLite FTS5</span>
+                <span class="badge">5-Platform Binaries</span>
+              </div>
+            </div>
+            <div class="action-links">
+              <a class="action-pill" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">Repository -&gt;</a>
+              <a class="action-pill" href="https://github.com/xgbtxy/ap/releases/tag/v2.93.0" target="_blank" rel="noopener noreferrer">v2.93.0 Release -&gt;</a>
+              <a class="action-pill" href="https://github.com/xgbtxy/ap/pull/2" target="_blank" rel="noopener noreferrer">Community PR #2 -&gt;</a>
+            </div>
+          </div>
+
+          <p class="section-desc" style="max-width: none; margin-top: 0;" data-i18n="flagship_desc">
+            Single pure-Rust binary uniting 7 crates (atlas, splice, probe, sieve, guard, recall, baton), 6 compiled Tree-sitter grammars (Py/TS/JS/Go/Rust/C), embedded SQLite FTS5, 37 MCP tools, and 5-platform prebuilt binaries + SHA256SUMS.
+          </p>
+
+          <div class="metric-chips">
+            <div class="metric-chip">
+              <strong class="tabular">24.1x</strong>
+              <span data-i18n="chip_audit">cached ap audit (10.03s -> 416ms)</span>
+            </div>
+            <div class="metric-chip">
+              <strong class="tabular">62.3x</strong>
+              <span data-i18n="chip_recall">10k-rule FTS5 ap recall (20.57ms -> 0.33ms)</span>
+            </div>
+            <div class="metric-chip">
+              <strong class="tabular">62.5% -> 100%</strong>
+              <span data-i18n="chip_mut">mutation-kill improvement</span>
+            </div>
+            <div class="metric-chip">
+              <strong>Hashline + Lease</strong>
+              <span data-i18n="chip_shield">content-hashed anchors + TTL file leases</span>
+            </div>
+          </div>
+        </article>
+
+        <h3 class="subsection-title">
+          <span data-i18n="sub_prs">70 Officially Merged Mainline Upstream PRs</span>
+        </h3>
+
+        <div class="eco-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3 data-i18n="eco_apache_title">Apache Software Foundation</h3>
+              <span class="badge">Data · Storage · Query</span>
+            </div>
+            <div class="repo-tags">
+              <a class="repo-tag" href="https://github.com/apache/arrow-go" target="_blank" rel="noopener noreferrer">arrow-go</a>
+              <a class="repo-tag" href="https://github.com/apache/datafusion-sqlparser-rs" target="_blank" rel="noopener noreferrer">datafusion-sqlparser-rs</a>
+              <a class="repo-tag" href="https://github.com/apache/opendal" target="_blank" rel="noopener noreferrer">opendal</a>
+              <a class="repo-tag" href="https://github.com/apache/iceberg-python" target="_blank" rel="noopener noreferrer">iceberg-python</a>
+              <a class="repo-tag" href="https://github.com/apache/spark" target="_blank" rel="noopener noreferrer">spark</a>
+              <a class="repo-tag" href="https://github.com/apache/beam" target="_blank" rel="noopener noreferrer">beam</a>
+              <a class="repo-tag" href="https://github.com/apache/calcite" target="_blank" rel="noopener noreferrer">calcite</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 data-i18n="eco_cncf_title">CNCF &amp; Cloud-Native</h3>
+              <span class="badge">Telemetry · Mesh · Security</span>
+            </div>
+            <div class="repo-tags">
+              <a class="repo-tag" href="https://github.com/open-telemetry/opentelemetry-python" target="_blank" rel="noopener noreferrer">opentelemetry-python</a>
+              <a class="repo-tag" href="https://github.com/prometheus/client_golang" target="_blank" rel="noopener noreferrer">prometheus/client_golang</a>
+              <a class="repo-tag" href="https://github.com/coredns/coredns" target="_blank" rel="noopener noreferrer">coredns</a>
+              <a class="repo-tag" href="https://github.com/theupdateframework/go-tuf" target="_blank" rel="noopener noreferrer">go-tuf</a>
+              <a class="repo-tag" href="https://github.com/nats-io/nats.go" target="_blank" rel="noopener noreferrer">nats.go</a>
+              <a class="repo-tag" href="https://github.com/open-feature/go-sdk" target="_blank" rel="noopener noreferrer">open-feature/go-sdk</a>
+              <a class="repo-tag" href="https://github.com/connectrpc/connect-go" target="_blank" rel="noopener noreferrer">connect-go</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 data-i18n="eco_ai_title">AI Runtimes, Agent SDKs &amp; Data</h3>
+              <span class="badge">Inference · MCP · A2A</span>
+            </div>
+            <div class="repo-tags">
+              <a class="repo-tag" href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener noreferrer">microsoft/onnxruntime</a>
+              <a class="repo-tag" href="https://github.com/huggingface/transformers" target="_blank" rel="noopener noreferrer">huggingface/transformers</a>
+              <a class="repo-tag" href="https://github.com/modelcontextprotocol/rust-sdk" target="_blank" rel="noopener noreferrer">modelcontextprotocol/rust-sdk</a>
+              <a class="repo-tag" href="https://github.com/a2aproject/a2a-go" target="_blank" rel="noopener noreferrer">a2a-go</a>
+              <a class="repo-tag" href="https://github.com/a2aproject/a2a-python" target="_blank" rel="noopener noreferrer">a2a-python</a>
+              <a class="repo-tag" href="https://github.com/lancedb/lancedb" target="_blank" rel="noopener noreferrer">lancedb</a>
+              <a class="repo-tag" href="https://github.com/docling-project/docling" target="_blank" rel="noopener noreferrer">docling</a>
+              <a class="repo-tag" href="https://github.com/tobymao/sqlglot" target="_blank" rel="noopener noreferrer">sqlglot</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 data-i18n="eco_core_title">Core Runtimes, HTTP, Codecs &amp; Specs</h3>
+              <span class="badge">HTTP · Parsers · Standards</span>
+            </div>
+            <div class="repo-tags">
+              <a class="repo-tag" href="https://github.com/valyala/fasthttp" target="_blank" rel="noopener noreferrer">valyala/fasthttp</a>
+              <a class="repo-tag" href="https://github.com/gofiber/fiber" target="_blank" rel="noopener noreferrer">gofiber/fiber</a>
+              <a class="repo-tag" href="https://github.com/RDFLib/rdflib" target="_blank" rel="noopener noreferrer">RDFLib/rdflib</a>
+              <a class="repo-tag" href="https://github.com/dotnet/runtime" target="_blank" rel="noopener noreferrer">dotnet/runtime</a>
+              <a class="repo-tag" href="https://github.com/psf/black" target="_blank" rel="noopener noreferrer">psf/black</a>
+              <a class="repo-tag" href="https://github.com/biomejs/biome" target="_blank" rel="noopener noreferrer">biome</a>
+              <a class="repo-tag" href="https://github.com/klauspost/compress" target="_blank" rel="noopener noreferrer">klauspost/compress</a>
+              <a class="repo-tag" href="https://github.com/redis-rs/redis-rs" target="_blank" rel="noopener noreferrer">redis-rs</a>
+              <a class="repo-tag" href="https://github.com/redis/go-redis" target="_blank" rel="noopener noreferrer">go-redis</a>
+              <a class="repo-tag" href="https://github.com/jackc/pgx" target="_blank" rel="noopener noreferrer">pgx</a>
+              <a class="repo-tag" href="https://github.com/CycloneDX/specification" target="_blank" rel="noopener noreferrer">CycloneDX</a>
+              <a class="repo-tag" href="https://github.com/matrix-org/matrix-spec" target="_blank" rel="noopener noreferrer">matrix-spec</a>
+              <a class="repo-tag" href="https://github.com/standard-webhooks/standard-webhooks" target="_blank" rel="noopener noreferrer">standard-webhooks</a>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">
+          <span data-i18n="sub_rfc">3 Officially Verified IETF RFC Technical Errata (0 Held · 0 Rejected)</span>
+        </h3>
+
+        <div class="errata-grid">
+          <a class="errata-card" href="https://www.rfc-editor.org/errata/eid9311" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="errata-rfc">RFC 9983 §4.2</div>
+              <div class="errata-eid">EID 9311 · Status: Verified</div>
+            </div>
+            <p class="errata-note" data-i18n="rfc_1_note">Verified technical erratum on RFC 9983 Section 4.2.</p>
+            <span class="demo-cta">rfc-editor.org/errata/eid9311 -></span>
+          </a>
+
+          <a class="errata-card" href="https://www.rfc-editor.org/errata/eid9330" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="errata-rfc">RFC 10041 §4.2.5</div>
+              <div class="errata-eid">EID 9330 · Status: Verified</div>
+            </div>
+            <p class="errata-note" data-i18n="rfc_2_note">Verified technical erratum on RFC 10041 Section 4.2.5.</p>
+            <span class="demo-cta">rfc-editor.org/errata/eid9330 -></span>
+          </a>
+
+          <a class="errata-card" href="https://www.rfc-editor.org/errata/eid9352" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="errata-rfc">RFC 8995 §5.7</div>
+              <div class="errata-eid">EID 9352 · Status: Verified</div>
+            </div>
+            <p class="errata-note" data-i18n="rfc_3_note">Verified CDDL syntax erratum on RFC 8995 Section 5.7 (OPS Area).</p>
+            <span class="demo-cta">rfc-editor.org/errata/eid9352 -></span>
+          </a>
+        </div>
+
+        <p class="research-note" data-i18n="research_note">
+          Additional independent systems manuscripts are currently under peer review — public identity indexed via ORCID 0009-0003-3963-6428.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="demos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="demos_kicker">YouTube · Isolated 1080p Terminal Captures</span>
+            <h2 data-i18n="demos_title">5 Public Technical Demos</h2>
+            <p class="section-desc" data-i18n="demos_desc">
+              Short, narrated terminal walkthroughs recorded strictly on public repositories with reproducible CLI output.
+            </p>
+          </div>
+        </div>
+
+        <div class="demos-grid">
+          <a class="demo-card" href="https://www.youtube.com/watch?v=Hp-pmbqBHZ4" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="demo-meta">
+                <span class="demo-ep">EP 01</span>
+                <span class="tabular">101s · 1080p</span>
+              </div>
+              <h3 data-i18n="ep1_title">xgbtxy/ap Pure-Rust Agent Primitives Overview</h3>
+              <p data-i18n="ep1_desc">End-to-end bilingual demo cutting agent context bloat with single-binary AST &amp; FTS5 primitives.</p>
+            </div>
+            <span class="demo-cta" data-i18n="demo_watch">Watch on YouTube -></span>
+          </a>
+
+          <a class="demo-card" href="https://www.youtube.com/watch?v=Sax9i5ll4O8" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="demo-meta">
+                <span class="demo-ep">EP 02</span>
+                <span class="tabular">98s · 1080p</span>
+              </div>
+              <h3 data-i18n="ep2_title">RFC 8995 EID 9352 &amp; Upstream OSS Merges</h3>
+              <p data-i18n="ep2_desc">Zero-false-positive verification discipline applied to IETF specifications and mainline OSS PRs.</p>
+            </div>
+            <span class="demo-cta" data-i18n="demo_watch">Watch on YouTube -></span>
+          </a>
+
+          <a class="demo-card" href="https://www.youtube.com/watch?v=aOlWouYOrjU" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="demo-meta">
+                <span class="demo-ep">EP 03</span>
+                <span class="tabular">108s · 1080p</span>
+              </div>
+              <h3 data-i18n="ep3_title">4 Deterministic Rust Harness Primitives</h3>
+              <p data-i18n="ep3_desc">Why deterministic local tools beat prompt-heavy orchestration wrappers across multi-turn coding loops.</p>
+            </div>
+            <span class="demo-cta" data-i18n="demo_watch">Watch on YouTube -></span>
+          </a>
+
+          <a class="demo-card" href="https://www.youtube.com/watch?v=6-McvfAbmyo" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="demo-meta">
+                <span class="demo-ep">EP 04</span>
+                <span class="tabular">103s · 1080p</span>
+              </div>
+              <h3 data-i18n="ep4_title">ap v2.93.0 Speedups &amp; File-Lease Shield</h3>
+              <p data-i18n="ep4_desc">Walkthrough of 24.1x cached audit, 62.3x recall, and cooperative multi-agent file leases.</p>
+            </div>
+            <span class="demo-cta" data-i18n="demo_watch">Watch on YouTube -></span>
+          </a>
+
+          <a class="demo-card" href="https://www.youtube.com/watch?v=is67AvDaPtA" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="demo-meta">
+                <span class="demo-ep">EP 05</span>
+                <span class="tabular">106s · 1080p</span>
+              </div>
+              <h3 data-i18n="ep5_title">4 Pure-Rust Multi-Agent Architecture Patterns</h3>
+              <p data-i18n="ep5_desc">Sanitized live CLI traces of ap baton claim, Hashline anchors, and bounded handoff capsules.</p>
+            </div>
+            <span class="demo-cta" data-i18n="demo_watch">Watch on YouTube -></span>
+          </a>
+
+          <a class="demo-card demo-channel" href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="demo-meta">
+                <span class="demo-ep">PLAYLIST · 5/5</span>
+                <span>1080p · Public</span>
+              </div>
+              <h3 data-i18n="ep_all_title">Full 5-Episode 1080p Demo Playlist</h3>
+              <p data-i18n="ep_all_desc">Watch all 5 episodes in order or follow the channel for upcoming pure-Rust benchmark runs and harness notes.</p>
+            </div>
+            <span class="demo-cta" data-i18n="ep_all_cta">Open YouTube Playlist -></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kit">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="kit_kicker">Free MIT Companion Bundle</span>
+            <h2 data-i18n="kit_title">Deterministic Multi-Agent Harness Lite Kit</h2>
+            <p class="section-desc" data-i18n="kit_desc">
+              Open-source recipes and validation schemas designed to save the first two days of wiring reliable coding-agent workflows around ap.
+            </p>
+          </div>
+          <a class="pill-link primary" href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" data-i18n="kit_cta">
+            Download Lite Kit v1.0.0 (MIT) ->
+          </a>
+        </div>
+
+        <div class="kit-grid">
+          <div class="kit-card">
+            <div class="kit-num">MODULE 01 · SIEVE</div>
+            <h3 data-i18n="kit_1_title">FTS5 Sieve Recipes</h3>
+            <p data-i18n="kit_1_desc">Digest patterns for noisy CI logs, JSONL streams, and CSV tables with verifiable before/after token counts.</p>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-num">MODULE 02 · TASK-DAG</div>
+            <h3 data-i18n="kit_2_title">Task-DAG JSON Schema + Validator</h3>
+            <p data-i18n="kit_2_desc">Disjoint-scope task dependency schema plus example refactor, test-fix, and doc-sync DAG definitions.</p>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-num">MODULE 03 · ANCHORS &amp; LEASES</div>
+            <h3 data-i18n="kit_3_title">Hashline &amp; File-Lease Templates</h3>
+            <p data-i18n="kit_3_desc">Drop-in patterns for content-hashed line anchors (L:HH|...) and cooperative TTL leases across parallel agents.</p>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-num">MODULE 04 · BENCHMARK</div>
+            <h3 data-i18n="kit_4_title">Reproducible ap bench Guide</h3>
+            <p data-i18n="kit_4_desc">Self-contained instructions to measure speedup and token delta locally, including negative controls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-card">
+          <h3 data-i18n="footer_support_title">Support Open-Source Tooling</h3>
+          <p data-i18n="footer_support_desc">
+            xgbtxy/ap is MIT-licensed and free forever. If it saved your team time or tokens, optional support &amp; consulting details live here—starring the repo helps just as much.
+          </p>
+          <a class="pill-link primary" href="tip.html" data-i18n="footer_support_cta">Open Support &amp; Consulting -&gt;</a>
+        </div>
+
+        <div class="footer-card">
+          <h3 data-i18n="footer_consult_title">Small Contract Work &amp; Tooling Reviews</h3>
+          <p data-i18n="footer_consult_desc">
+            Open to small contract work on deterministic agent tooling &amp; Rust CLI harnesses — open a GitHub Issue or DM on X.
+          </p>
+          <div class="action-links">
+            <a href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer">GitHub Issues -></a>
+            <a href="https://x.com/yan179539549809" target="_blank" rel="noopener noreferrer">X (@yan179539549809) -></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy)</span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
