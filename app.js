@@ -22,9 +22,231 @@
     }
   };
 
+  function buildCargoPresetLog() {
+    var crates = [
+      "proc-macro2 v1.0.93", "unicode-ident v1.0.14", "quote v1.0.38", "syn v2.0.96",
+      "serde v1.0.217", "serde_json v1.0.138", "memchr v2.7.4", "regex-syntax v0.8.5",
+      "aho-corasick v1.1.3", "regex-automata v0.4.9", "regex v1.11.1", "tree-sitter v0.24.7",
+      "rusqlite v0.32.1", "libsqlite3-sys v0.30.1", "walkdir v2.5.0", "ignore v0.4.23",
+      "clap_lex v0.7.4", "clap_builder v4.5.27", "clap v4.5.27", "ap-atlas v2.93.0",
+      "ap-splice v2.93.0", "ap-sieve v2.93.0", "ap-recall v2.93.0", "ap-baton v2.93.0"
+    ];
+    var testsA = [
+      "atlas::tests::maps_rust_functions", "atlas::tests::maps_go_methods", "atlas::tests::maps_python_classes",
+      "atlas::tests::skips_ignored_target_dir", "atlas::tests::handles_empty_module", "atlas::tests::stable_symbol_order",
+      "splice::tests::computes_line_hash", "splice::tests::validates_single_hunk", "splice::tests::rejects_stale_anchor",
+      "splice::tests::preserves_crlf_endings", "splice::tests::preserves_lf_endings", "splice::tests::atomic_tempfile_rename",
+      "splice::tests::rollback_restores_original", "splice::tests::multi_file_edit_order", "splice::tests::parses_rust_enum_span",
+      "splice::tests::parses_ts_interface_span", "splice::tests::parses_c_struct_span", "splice::tests::handles_unicode_comments",
+      "recall::tests::bm25_exact_path_boost", "recall::tests::bm25_command_prefix_match", "recall::tests::respects_token_budget",
+      "recall::tests::empty_store_returns_zero", "recall::tests::deduplicates_rule_ids", "recall::tests::handles_punctuation_query",
+      "baton::tests::claims_disjoint_lease", "baton::tests::rejects_overlapping_owner", "baton::tests::expires_stale_ttl_lease",
+      "baton::tests::renews_active_owner_lease", "baton::tests::capsule_under_500_tokens", "baton::tests::worktree_shared_lockfile"
+    ];
+    var testsB = [
+      "sieve::tests::indexes_utf8_stream", "sieve::tests::search_finds_exact_token", "sieve::tests::peek_returns_line_range",
+      "sieve::tests::strips_ansi_escape_codes", "sieve::tests::deduplicates_warning_burst", "sieve::tests::preserves_exit_code_nonzero",
+      "sieve::tests::negative_control_small_stdout", "sieve::tests::handles_jsonl_array_rows", "sieve::tests::handles_csv_header_digest",
+      "sieve::tests::bounds_digest_bytes", "guard::tests::detects_vacuous_assert_true", "guard::tests::checks_contract_schema",
+      "guard::tests::flags_unbounded_loop", "guard::tests::clean_pass_zero_warnings", "probe::tests::smoke_cli_exit_zero",
+      "probe::tests::slices_failing_frame", "probe::tests::mutation_operator_swap", "probe::tests::restores_mutated_source",
+      "cli::tests::help_flag_fast_path", "cli::tests::version_prints_semver", "cli::tests::json_output_valid",
+      "cli::tests::raw_mode_passthrough", "cli::tests::handles_missing_file_code_2", "cli::tests::handles_invalid_arg_code_2"
+    ];
+
+    var lines = [];
+    for (var i = 0; i < crates.length; i++) {
+      lines.push("   Compiling " + crates[i]);
+    }
+    lines.push("    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.82s");
+    lines.push("     Running unittests src/lib.rs (target/debug/deps/ap_core-91d4a7b2e0)");
+    lines.push("");
+    lines.push("running 56 tests");
+    for (var a = 0; a < testsA.length; a++) {
+      lines.push("test " + testsA[a] + " ... ok");
+    }
+    lines.push("test splice::tests::hash_anchor_drift ... FAILED");
+    for (var b = 0; b < testsB.length; b++) {
+      lines.push("test " + testsB[b] + " ... ok");
+    }
+    lines.push("test sieve::tests::fts5_truncation_boundary ... FAILED");
+    lines.push("");
+    lines.push("failures:");
+    lines.push("");
+    lines.push("---- splice::tests::hash_anchor_drift stdout ----");
+    lines.push("thread 'splice::tests::hash_anchor_drift' panicked at crates/ap-splice/src/anchor.rs:148:9:");
+    lines.push("assertion `left == right` failed: shifted anchor must fail closed");
+    lines.push("  left: Ok(Applied { edits: 1 })");
+    lines.push(" right: Err(AnchorMismatch { line: 42, expected: \"a3\", actual: \"7c\" })");
+    lines.push("note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace");
+    lines.push("");
+    lines.push("---- sieve::tests::fts5_truncation_boundary stdout ----");
+    lines.push("thread 'sieve::tests::fts5_truncation_boundary' panicked at crates/ap-sieve/src/digest.rs:219:5:");
+    lines.push("assertion failed: digest.contains(\"error[E0308]\") — buried compiler error dropped near chunk boundary");
+    lines.push("");
+    lines.push("failures:");
+    lines.push("    sieve::tests::fts5_truncation_boundary");
+    lines.push("    splice::tests::hash_anchor_drift");
+    lines.push("");
+    lines.push("test result: FAILED. 54 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s");
+    lines.push("error: test failed, to rerun pass `--lib`");
+    return lines.join("\n");
+  }
+
+  function buildPytestPresetLog() {
+    var suites = [
+      "tests/test_dag_schema.py::test_valid_disjoint_graph",
+      "tests/test_dag_schema.py::test_rejects_cycle_edge",
+      "tests/test_dag_schema.py::test_rejects_overlapping_globs",
+      "tests/test_dag_schema.py::test_requires_explicit_owner",
+      "tests/test_dag_schema.py::test_validates_timeout_bounds",
+      "tests/test_dag_schema.py::test_rejects_unknown_extra_field",
+      "tests/test_dag_schema.py::test_serializes_canonical_json",
+      "tests/test_dag_schema.py::test_empty_tasks_list_rejected",
+      "tests/test_sieve_recipes.py::test_cargo_recipe_keeps_panics",
+      "tests/test_sieve_recipes.py::test_pytest_recipe_keeps_assertions",
+      "tests/test_sieve_recipes.py::test_jsonl_recipe_counts_records",
+      "tests/test_sieve_recipes.py::test_csv_recipe_keeps_header",
+      "tests/test_sieve_recipes.py::test_handles_empty_stdin",
+      "tests/test_sieve_recipes.py::test_negative_control_threshold",
+      "tests/test_sieve_recipes.py::test_preserves_unicode_symbols",
+      "tests/test_sieve_recipes.py::test_deterministic_digest_hash",
+      "tests/test_hashline.py::test_parses_anchor_prefix",
+      "tests/test_hashline.py::test_verifies_two_hex_digest",
+      "tests/test_hashline.py::test_rejects_modified_target_line",
+      "tests/test_hashline.py::test_preserves_trailing_newline",
+      "tests/test_hashline.py::test_handles_crlf_windows_files",
+      "tests/test_hashline.py::test_multi_hunk_non_overlapping",
+      "tests/test_leases.py::test_acquire_new_lease",
+      "tests/test_leases.py::test_block_conflicting_owner",
+      "tests/test_leases.py::test_release_clears_lock_record",
+      "tests/test_leases.py::test_ttl_expiry_reclaims_lock",
+      "tests/test_leases.py::test_concurrent_worktree_isolation",
+      "tests/test_bench_runner.py::test_parses_trace_jsonl",
+      "tests/test_bench_runner.py::test_computes_median_p95",
+      "tests/test_bench_runner.py::test_emits_markdown_summary",
+      "tests/test_bench_runner.py::test_skips_missing_optional_tool",
+      "tests/test_bench_runner.py::test_reports_raw_vs_sieved_bytes",
+      "tests/test_async_stream.py::test_stream_yields_ordered_chunks",
+      "tests/test_async_stream.py::test_stream_handles_backpressure",
+      "tests/test_async_stream.py::test_stream_cancels_on_timeout",
+      "tests/test_async_stream.py::test_stream_closes_transport_cleanly",
+      "tests/test_async_stream.py::test_client_retry_exponential_backoff",
+      "tests/test_async_stream.py::test_client_headers_case_insensitive",
+      "tests/test_async_stream.py::test_decoder_ignores_keepalive_comments",
+      "tests/test_async_stream.py::test_decoder_splits_multibyte_utf8"
+    ];
+
+    var lines = [
+      "============================= test session starts =============================",
+      "platform linux -- Python 3.12.7, pytest-8.3.4, pluggy-1.5.0 -- /usr/bin/python3",
+      "cachedir: .pytest_cache",
+      "rootdir: /workspace/ap-harness-lite",
+      "plugins: asyncio-0.25.0, anyio-4.7.0",
+      "collected 42 items",
+      ""
+    ];
+    for (var i = 0; i < suites.length; i++) {
+      var pct = Math.round(((i + 1) / 42) * 100);
+      lines.push(suites[i] + " PASSED [" + (pct < 10 ? " " : "") + pct + "%]");
+      if (i === 18) {
+        lines.push("tests/test_async_stream.py::test_async_gen_aclose_on_break FAILED [ 47%]");
+      }
+      if (i === 33) {
+        lines.push("tests/test_dag_schema.py::test_path_overlap_windows_sep FAILED [ 83%]");
+      }
+    }
+    lines.push("");
+    lines.push("================================== FAILURES ===================================");
+    lines.push("_____________________ test_async_gen_aclose_on_break __________________________");
+    lines.push("tests/test_async_stream.py:114: in test_async_gen_aclose_on_break");
+    lines.push("    assert transport.open_streams == 0");
+    lines.push("E   AssertionError: expected async generator aclose() to release stream handle");
+    lines.push("E   assert 1 == 0");
+    lines.push("E    +  where 1 = <MockTransport open_streams=1>.open_streams");
+    lines.push("______________________ test_path_overlap_windows_sep __________________________");
+    lines.push("tests/test_dag_schema.py:89: in test_path_overlap_windows_sep");
+    lines.push("    validate_disjoint_paths([\"src/lib.rs\"], [\"src\\\\lib.rs\"])");
+    lines.push("harness/dag_validator.py:63: in validate_disjoint_paths");
+    lines.push("    raise ValueError(f\"duplicate path scope: {norm}\")");
+    lines.push("E   AssertionError: Failed to normalize backslash path separator before disjoint check");
+    lines.push("=========================== short test summary info ===========================");
+    lines.push("FAILED tests/test_async_stream.py::test_async_gen_aclose_on_break - AssertionError: assert 1 == 0");
+    lines.push("FAILED tests/test_dag_schema.py::test_path_overlap_windows_sep - AssertionError: Failed to normalize backslash path separator");
+    lines.push("========================= 2 failed, 40 passed in 1.94s ========================");
+    return lines.join("\n");
+  }
+
+  function buildGoPresetLog() {
+    var goTests = [
+      "TestBucketPutGet", "TestBucketDeleteKey", "TestBucketCursorSeek", "TestBucketCursorPrevNext",
+      "TestBucketNestedCreate", "TestBucketForEachOrder", "TestTxRollbackLeavesClean", "TestTxCommitDurableSync",
+      "TestPageAllocFreeList", "TestPageCoalesceAdjacent", "TestMetaChecksumVerify", "TestMetaAlternateWrite",
+      "TestCodecWriteHeaderStackless", "TestCodecWriteBodyChunked", "TestCodecReuseBufferPool", "TestCodecZeroAllocPath",
+      "TestSchemaValidateMountOpts", "TestSchemaValidateLinuxResources", "TestSchemaValidateSeccompSyscalls", "TestSchemaRejectUnknownCap",
+      "TestLeaseAcquireDisjoint", "TestLeaseRenewActiveTTL", "TestLeaseReleaseIdempotent", "TestLeaseContentionReturnsErr",
+      "TestRingBufferWrapAround", "TestRingBufferEmptyDrain", "TestChecksumCRC32Table", "TestSnapshotCopyConsistent"
+    ];
+
+    var lines = [
+      "go: downloading github.com/stretchr/testify v1.10.0",
+      "go: downloading golang.org/x/sys v0.29.0",
+      "# github.com/example/storage-harness/pkg/store",
+      "=== RUN   TestSuiteInit",
+      "--- PASS: TestSuiteInit (0.00s)"
+    ];
+    for (var i = 0; i < goTests.length; i++) {
+      lines.push("=== RUN   " + goTests[i]);
+      lines.push("--- PASS: " + goTests[i] + " (0.01s)");
+      if (i === 14) {
+        lines.push("=== RUN   TestLeaseExpiryConcurrent");
+        lines.push("==================");
+        lines.push("WARNING: DATA RACE");
+        lines.push("Write at 0x00c00018a098 by goroutine 42:");
+        lines.push("  github.com/example/storage-harness/pkg/lease.(*Table).Sweep()");
+        lines.push("      /workspace/pkg/lease/table.go:118 +0x8c");
+        lines.push("Previous read at 0x00c00018a098 by goroutine 39:");
+        lines.push("  github.com/example/storage-harness/pkg/lease.(*Table).Claim()");
+        lines.push("      /workspace/pkg/lease/table.go:74 +0x54");
+        lines.push("==================");
+        lines.push("    table_test.go:92: race detector tripped during concurrent TTL sweep");
+        lines.push("--- FAIL: TestLeaseExpiryConcurrent (0.04s)");
+      }
+      if (i === 23) {
+        lines.push("=== RUN   TestOverflowPageBoundsCheck");
+        lines.push("    freelist_test.go:205: expected ErrCorruptOverflowPage for count=65535, got nil");
+        lines.push("--- FAIL: TestOverflowPageBoundsCheck (0.02s)");
+      }
+    }
+    lines.push("FAIL");
+    lines.push("FAIL\tgithub.com/example/storage-harness/pkg/lease\t0.382s");
+    lines.push("ok  \tgithub.com/example/storage-harness/pkg/codec\t0.114s");
+    lines.push("ok  \tgithub.com/example/storage-harness/pkg/schema\t0.091s");
+    lines.push("FAIL");
+    lines.push("exit status 1");
+    return lines.join("\n");
+  }
+
+  var SIEVE_PRESETS = {
+    cargo: {
+      cmd: "cargo test",
+      log: buildCargoPresetLog()
+    },
+    pytest: {
+      cmd: "pytest -vv",
+      log: buildPytestPresetLog()
+    },
+    go: {
+      cmd: "go test -race -v ./...",
+      log: buildGoPresetLog()
+    }
+  };
+
   var I18N = {
     en: {
       nav_estimator: "Estimator",
+      nav_sieve: "Sieve Demo",
+      nav_essays: "Essays",
       nav_record: "Track Record",
       nav_demos: "Demos",
       nav_kit: "Lite Kit",
@@ -36,6 +258,7 @@
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
+      hero_pill_essay: "Flagship Essay",
       proof_1_label: "xgbtxy/ap · 7 crates · MIT",
       proof_2_label: "Officially merged upstream PRs",
       proof_3_label: "Official IETF RFC errata · 0 rejected",
@@ -64,6 +287,43 @@
       btn_copy: "Copy",
       btn_copied: "Copied",
       btn_copy_addr: "Copy Address",
+      sieve_kicker: "Interactive Client-Side Playground · 100% Local JS",
+      sieve_title: "Try ap sieve Log Compression",
+      sieve_desc:
+        "Test how deterministic log sieving strips repetitive passing/build noise while preserving failure frames, tracebacks, and data-race stacks. Runs 100% locally in your browser—zero network calls.",
+      sieve_in_title: "Raw Terminal / CI Log Input",
+      sieve_preset_cargo: "Cargo Test Failure",
+      sieve_preset_cargo_meta: "Rust · 2 failures",
+      sieve_preset_pytest: "Pytest Traceback Flood",
+      sieve_preset_pytest_meta: "Python · 2 tracebacks",
+      sieve_preset_go: "Go Test Race + Build Log",
+      sieve_preset_go_meta: "Go · DATA RACE",
+      sieve_input_lbl: "Edit preset or paste any raw log:",
+      sieve_placeholder: "Paste raw cargo test, pytest, go test, or CI log output here...",
+      sieve_reset: "Reset Preset",
+      sieve_out_title: "Deterministic Sieved Digest Preview",
+      sieve_kpi_raw: "Raw Size / Est. Tokens",
+      sieve_kpi_digest: "Sieved Digest / Tokens",
+      sieve_kpi_saved: "Context Saved",
+      sieve_bar_retained: "Digest retained",
+      sieve_bar_saved: "Noise collapsed to FTS5",
+      sieve_digest_title: "Sieved Digest Output (Verbatim Indexed in FTS5)",
+      sieve_cli_title: "Run Locally With ap v2.93.0",
+      essays_kicker: "Engineering Notes · Long-Form",
+      essays_title: "Featured Essay",
+      essays_desc:
+        "Deep-dive writeups on deterministic coding-agent substrates, empirical tool-call benchmarks, and honest negative controls.",
+      essay1_title:
+        "Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead",
+      essay1_sub:
+        "Lessons from auditing 101,108 coding-agent tool calls, shipping 74 merged upstream PRs across Go/Rust/Python, and building a zero-dependency Rust harness (xgbtxy/ap + ap-harness-lite).",
+      essay_hl_1: "tool-call traces audited",
+      essay_hl_2: "cargo test log cut (32.3 KB -> 1.3 KB)",
+      essay_hl_3: "verified upstream PRs & 3 IETF errata",
+      essay_hl_4: "includes when NOT to use ap",
+      essay_read_cta: "Read Full Essay ->",
+      essay_all_cta: "All Essays ->",
+      essay_rss_cta: "RSS Feed (feed.xml)",
       rec_kicker: "Verified Public Artifacts",
       rec_title: "Engineering Track Record",
       rec_desc:
@@ -74,9 +334,14 @@
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
       chip_shield: "content-hashed anchors + TTL file leases",
-      sub_prs: "70 Officially Merged Mainline Upstream PRs",
+      sub_prs: "74 Officially Merged Mainline Upstream PRs",
+      recent_prs_label: "Fresh Verified Merges · 2026-12-03",
+      pr_bbolt_desc: "CNCF storage engine overflow-page corruption check",
+      pr_oci_desc: "OCI container runtime schema fix",
+      pr_a2a_desc: "A2A SDK async generator cleanup",
+      pr_fasthttp_desc: "Stackless codec writes optimization",
       eco_apache_title: "Apache Software Foundation",
-      eco_cncf_title: "CNCF & Cloud-Native",
+      eco_cncf_title: "CNCF, OCI & Cloud-Native",
       eco_ai_title: "AI Runtimes, Agent SDKs & Data",
       eco_core_title: "Core Runtimes, HTTP, Codecs & Specs",
       sub_rfc: "3 Officially Verified IETF RFC Technical Errata (0 Held · 0 Rejected)",
@@ -118,31 +383,48 @@
       kit_cta: "Download Lite Kit v1.0.0 (MIT) ->",
       footer_support_title: "Support Open-Source Tooling",
       footer_support_desc:
-        "xgbtxy/ap is MIT-licensed and free forever. If it saved your team time or tokens, optional support & consulting details live here—starring the repo helps just as much.",
-      footer_support_cta: "Open Support & Consulting ->",
+        "xgbtxy/ap is MIT-licensed and free forever. If it saved your team time or tokens, live USDC / USDT (BNB Smart Chain · BEP20) coffee support is available here—starring the repo helps just as much.",
+      footer_support_cta: "Support · USDC / USDT (BEP20) ->",
       footer_consult_title: "Small Contract Work & Tooling Reviews",
       footer_consult_desc:
         "Open to small contract work on deterministic agent tooling & Rust CLI harnesses — open a GitHub Issue or DM on X.",
       footer_meta: "MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS",
-      tip_kicker: "Optional Open-Source Support",
-      tip_title: "Support xgbtxy/ap (USDC Tips)",
+      tip_kicker: "Optional Open-Source Support · Live",
+      tip_title: "Support xgbtxy/ap — USDC / USDT (BEP20)",
       tip_voice:
-        "Everything I build here is open source and stays free. If ap saved you some time or tokens and you feel like buying me a coffee, verified USDC addresses are being added below. Zero pressure—starring the repo or saying hi in a GitHub Issue makes my day just as much, hhh.",
-      tip_warn_title: "Send USDC ONLY on the exact listed network; wrong-network transfers cannot be recovered.",
+        "These tools are MIT and always free. If they saved you tokens or hours, a coffee via USDC/USDT (BEP20) is appreciated — a GitHub star or opening an issue makes my day just as much, hhh.",
+      tip_warn_title: "Send on BNB Smart Chain (BEP20) ONLY. Do not send via other networks.",
       tip_warn_desc:
-        "Confirm both asset (USDC) and network in your wallet before sending. Solana uses a non-EVM address format—never reuse an EVM address on Solana or vice versa.",
-      tip_net_base_note: "Send USDC on Base network only.",
-      tip_net_arb_note: "Send USDC on Arbitrum One network only.",
-      tip_net_sol_note: "Send USDC on Solana network only (SPL USDC).",
-      tip_addr_pending: "Verified deposit address publishing shortly — live test in progress.",
+        "Confirm both asset (USDC or USDT) and network (BNB Smart Chain / BEP20) in your wallet before sending. Transfers sent via other networks cannot be recovered.",
+      tip_bep20_title: "Live — BNB Smart Chain (BEP20)",
+      tip_bep20_note: "Supported assets: USDC / USDT on BNB Smart Chain (BEP20) only.",
+      tip_badge_live: "LIVE · VERIFIED",
+      tip_addr_label: "Deposit Address (BNB Smart Chain / BEP20)",
+      tip_bep20_check: "42 chars · Verify 0xdd81...e6c9 before sending",
+      tip_bep20_memo: "No memo / tag required",
       tip_alt_title: "No-Cost Ways to Help & Consulting",
       tip_alt_desc:
         "Star github.com/xgbtxy/ap, share a real ap bench result from your codebase, or open an issue with an edge case. Open to small contract work on deterministic agent tooling & Rust CLI harnesses — open a GitHub Issue or DM on X.",
       tip_back: "<- Back to Yan's Overview & Estimator",
+      essays_archive_kicker: "Engineering Notes & Benchmarks",
+      essays_archive_title: "Essays by Yan Chen (xgbtxy)",
+      essays_archive_desc:
+        "Static, zero-tracker technical notes grounded in public repositories, reproducible benchmarks, and verified upstream patches.",
+      article_bc_home: "Overview",
+      article_bc_essays: "Essays",
+      article_lang_note:
+        "Canonical English edition · Toggle 中文 above for a concise Chinese executive summary and localized navigation. Every command and benchmark table below is reproducible locally on public repos.",
+      article_footer_title: "Explore the Open-Source Artifacts",
+      article_footer_desc:
+        "Try the interactive token estimator and ap sieve log-compression playground on the home hub, inspect the MIT binaries, or support ongoing maintenance.",
+      article_back_home: "<- Overview & Playgrounds",
+      article_support_cta: "Support / Tip ->",
       toast_copied: "Copied to clipboard"
     },
     zh: {
       nav_estimator: "Token 估算器",
+      nav_sieve: "日志压缩体验",
+      nav_essays: "工程笔记",
       nav_record: "公开履历",
       nav_demos: "视频演示",
       nav_kit: "开源套件",
@@ -154,6 +436,7 @@
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
+      hero_pill_essay: "精选工程长文",
       proof_1_label: "xgbtxy/ap · 7 个 crate · MIT",
       proof_2_label: "主流开源社区官方主线合并",
       proof_3_label: "IETF 官方 Verified 勘误 · 0 驳回",
@@ -182,6 +465,43 @@
       btn_copy: "复制",
       btn_copied: "已复制",
       btn_copy_addr: "复制地址",
+      sieve_kicker: "交互式本地体验 · 100% 浏览器端计算",
+      sieve_title: "在线体验 ap sieve 日志压缩",
+      sieve_desc:
+        "实测确定性日志压薄如何在完整保留报错帧、异常堆栈与竞态栈的前提下，折叠重复的编译与通过日志。100% 在本地浏览器计算，零网络上传。",
+      sieve_in_title: "原始终端 / CI 日志输入",
+      sieve_preset_cargo: "Cargo 测试失败",
+      sieve_preset_cargo_meta: "Rust · 2 处断言失败",
+      sieve_preset_pytest: "Pytest 异常洪流",
+      sieve_preset_pytest_meta: "Python · 2 处异常回溯",
+      sieve_preset_go: "Go 竞态 + 构建日志",
+      sieve_preset_go_meta: "Go · DATA RACE 竞态",
+      sieve_input_lbl: "编辑示例或直接粘贴任意原始日志：",
+      sieve_placeholder: "在此粘贴任意 cargo test、pytest、go test 或 CI 日志...",
+      sieve_reset: "重置示例",
+      sieve_out_title: "确定性压缩摘要预览",
+      sieve_kpi_raw: "原始体积 / 预估 Token",
+      sieve_kpi_digest: "压薄摘要 / 预估 Token",
+      sieve_kpi_saved: "上下文节省比例",
+      sieve_bar_retained: "摘要保留占比",
+      sieve_bar_saved: "噪声已折入 FTS5",
+      sieve_digest_title: "压薄后摘要输出（原文全量索引至 FTS5）",
+      sieve_cli_title: "使用 ap v2.93.0 本地运行",
+      essays_kicker: "深度工程笔记",
+      essays_title: "精选长文",
+      essays_desc:
+        "关于确定性编程代理底座、真实工具调用基准测试与诚实负对照实验的深度复盘。",
+      essay1_title:
+        "别再过度编排 Agent “怎么想”——把底层工具做成确定性原语",
+      essay1_sub:
+        "审计 101,108 条编程代理工具调用轨迹、向主流开源社区合入 74 个上游 PR，并打造零依赖纯 Rust 底座（xgbtxy/ap + ap-harness-lite）后的工程复盘。",
+      essay_hl_1: "条真实调用轨迹审计",
+      essay_hl_2: "测试日志压薄（32.3 KB -> 1.3 KB）",
+      essay_hl_3: "个主线合并 PR + 3 条 IETF 勘误",
+      essay_hl_4: "附诚实负对照：何时不该用 ap",
+      essay_read_cta: "阅读全文 ->",
+      essay_all_cta: "全部文章 ->",
+      essay_rss_cta: "RSS 订阅 (feed.xml)",
       rec_kicker: "可核验公开记录",
       rec_title: "公开工程履历",
       rec_desc:
@@ -192,9 +512,14 @@
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
       chip_shield: "内容哈希锚点 + TTL 文件租约",
-      sub_prs: "70 个主流开源社区官方主线合并 PR",
+      sub_prs: "74 个主流开源社区官方主线合并 PR",
+      recent_prs_label: "最新核验合并 · 2026-12-03",
+      pr_bbolt_desc: "CNCF 存储引擎溢出页损坏校验修复",
+      pr_oci_desc: "OCI 容器运行时规范 Schema 修复",
+      pr_a2a_desc: "A2A Python SDK 异步生成器清理修复",
+      pr_fasthttp_desc: "无栈编解码写入逻辑修复",
       eco_apache_title: "Apache 基金会生态",
-      eco_cncf_title: "CNCF 与云原生生态",
+      eco_cncf_title: "CNCF、OCI 与云原生生态",
       eco_ai_title: "AI 运行时、Agent SDK 与数据引擎",
       eco_core_title: "基础运行时、HTTP、编解码与规范",
       sub_rfc: "3 条 IETF 官方 Verified 技术勘误（0 Held · 0 Rejected）",
@@ -236,27 +561,42 @@
       kit_cta: "下载 Lite Kit v1.0.0（MIT）->",
       footer_support_title: "支持开源工具维护",
       footer_support_desc:
-        "xgbtxy/ap 采用 MIT 协议且一直免费。如果它刚好帮你省了时间或 Token，这里有自愿支持与小型合作入口；点个 Star 同样很开心。",
-      footer_support_cta: "查看支持与合作方式 ->",
+        "xgbtxy/ap 采用 MIT 协议且一直免费。如果它刚好帮你省了时间或 Token，可通过下方 BNB Smart Chain (BEP20) 的 USDC / USDT 请喝咖啡；点个 Star 同样很开心。",
+      footer_support_cta: "支持 · USDC / USDT (BEP20) ->",
       footer_consult_title: "小型工程外包与工具定制",
       footer_consult_desc:
         "承接确定性 Agent 工具链与 Rust CLI Harness 相关小型合作——欢迎在 GitHub 提 Issue 或在 X 私信联系。",
       footer_meta: "MIT 开源 · 零追踪脚本 · 零外部 CDN · 纯静态 HTML/CSS/JS",
-      tip_kicker: "自愿开源支持",
-      tip_title: "支持 xgbtxy/ap（USDC 打赏）",
+      tip_kicker: "自愿开源支持 · 已上线",
+      tip_title: "支持 xgbtxy/ap — USDC / USDT (BEP20)",
       tip_voice:
-        "这些是我自己折腾的开源工具，一直免费。如果它刚好帮你省了点时间或 token，想请我喝杯咖啡，核验后的 USDC 收款地址即将上线；不打赏完全没关系，给仓库点个 star 或来 issue 里聊两句同样很开心，hhh",
-      tip_warn_title: "请仅通过下方明确列出的对应网络转入 USDC；选错网络将导致资产永久丢失且无法找回。",
+        "这些工具全部采用 MIT 协议且一直免费。如果它刚好帮你省下了一些 Token 或时间，欢迎通过下方 BNB Smart Chain (BEP20) 的 USDC / USDT 请我喝杯咖啡；点个 GitHub Star 或在 Issue 里聊两句同样让我开心，hhh",
+      tip_warn_title: "仅限通过 BNB Smart Chain (BEP20) 网络转入。请勿使用其他网络。",
       tip_warn_desc:
-        "转账前请再次核对币种（USDC）与链网络。Solana 地址格式与 EVM 网络（Base / Arbitrum One）不同，切勿混用。",
-      tip_net_base_note: "仅限 Base 网络转入 USDC。",
-      tip_net_arb_note: "仅限 Arbitrum One 网络转入 USDC。",
-      tip_net_sol_note: "仅限 Solana 网络转入 USDC（SPL 格式）。",
-      tip_addr_pending: "已核验的收款地址即将上线（小额实测中）。",
+        "转账前请务必核对币种（USDC 或 USDT）与网络（BNB Smart Chain / BEP20）。通过其他网络转入将导致资产永久丢失且无法找回。",
+      tip_bep20_title: "已上线 — BNB Smart Chain (BEP20)",
+      tip_bep20_note: "仅支持 BNB Smart Chain (BEP20) 网络上的 USDC / USDT。",
+      tip_badge_live: "已上线 · 已核验",
+      tip_addr_label: "收款地址（BNB Smart Chain / BEP20）",
+      tip_bep20_check: "共 42 位 · 转账前请核对首尾 0xdd81...e6c9",
+      tip_bep20_memo: "无需填写 Memo / Tag",
       tip_alt_title: "零成本支持方式与技术合作",
       tip_alt_desc:
         "给 github.com/xgbtxy/ap 点个 Star、分享你的本地 ap bench 实测结果或提一个边界 Case Issue 都是莫大鼓励。同时开放确定性 Agent 工具与 Rust CLI Harness 小型合作——欢迎提 GitHub Issue 或 X 私信。",
       tip_back: "<- 返回阿言主页与 Token 估算器",
+      essays_archive_kicker: "工程笔记与基准复盘",
+      essays_archive_title: "阿言（xgbtxy）工程文章归档",
+      essays_archive_desc:
+        "纯静态零追踪技术长文，所有数据与链接均对应公开仓库、可复现基准与上游合并记录。",
+      article_bc_home: "主页",
+      article_bc_essays: "工程笔记",
+      article_lang_note:
+        "中文导读（正文为英文原版）：审计 101,108 条编程代理调用轨迹并合入 74 个主流开源 PR 后发现，过度编排模型“怎么想”往往适得其反；把 AST 行哈希锚点（ap splice）、SQLite FTS5 日志压薄（ap sieve）、BM25 微规则召回（ap recall）与 TTL 文件租约（ap baton）沉淀成零依赖纯 Rust 底座，才带来可复现的 36.7%–83.3% 上下文降本。文末附诚实负对照（何时不该用 ap）。",
+      article_footer_title: "探索相关开源项目与工具",
+      article_footer_desc:
+        "返回主页体验交互式 Token 估算器与 ap sieve 日志压缩演练场，查看 MIT 预编译二进制，或通过支持页面请喝咖啡。",
+      article_back_home: "<- 返回主页与演练场",
+      article_support_cta: "支持 / 打赏 ->",
       toast_copied: "已复制到剪贴板"
     }
   };
@@ -266,7 +606,9 @@
     preset: "balanced",
     turns: 120,
     contextK: 18,
-    price: 3.0
+    price: 3.0,
+    sievePreset: "cargo",
+    sieveCustom: false
   };
 
   var toastTimer = null;
@@ -291,6 +633,23 @@
     }
   }
 
+  function utf8ByteLen(str) {
+    if (typeof TextEncoder !== "undefined") {
+      return new TextEncoder().encode(str).length;
+    }
+    return window.unescape(encodeURIComponent(str)).length;
+  }
+
+  function formatBytes(bytes) {
+    if (bytes >= 1024 * 1024) {
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+    if (bytes >= 1024) {
+      return (bytes / 1024).toFixed(1) + " KB";
+    }
+    return bytes + " B";
+  }
+
   function formatTokens(n) {
     if (n >= 1e9) {
       return (n / 1e9).toFixed(2) + "B";
@@ -298,7 +657,10 @@
     if (n >= 1e6) {
       return (n / 1e6).toFixed(1) + "M";
     }
-    return Math.round(n / 1e3) + "K";
+    if (n >= 1e3) {
+      return Math.round(n / 1e3) + "K";
+    }
+    return String(Math.round(n));
   }
 
   function formatUsd(n) {
@@ -364,6 +726,284 @@
       showToast(text);
     }
     document.body.removeChild(ta);
+  }
+
+  /* Deterministic client-side ap sieve simulator */
+  var ERR_RE =
+    /\b(FAILED|FAIL|ERROR|AssertionError|TypeError|ValueError|RuntimeError|DATA RACE|panicked at|Traceback|Exception|exit status [1-9])\b|^\s*(E\s+|error(\[E\d+\])?:|--- FAIL:|assertion\b|left:|right:|expected\b|Previous read at|Write at)/i;
+  var SUMMARY_RE =
+    /^(test result:|===+ .* ===+|failures:|---- .* stdout ----|FAIL\t|FAIL$|short test summary|exit status|WARNING: DATA RACE)/i;
+  var NOISE_RE =
+    /^\s*(Compiling |Downloading |Checking |Finished `|Running unittests|test .+ \.\.\. ok$|.+ PASSED \[\s*\d+%\]$|=== RUN\s+|--- PASS:|ok\s+\t|go: downloading |platform |cachedir:|rootdir:|plugins:|collected \d+ items|# )/i;
+
+  function sieveLogDeterministic(rawText) {
+    var normalized = (rawText || "").replace(/\r\n/g, "\n");
+    var lines = normalized.length ? normalized.split("\n") : [];
+    var totalLines = lines.length;
+    var rawBytes = utf8ByteLen(normalized);
+    var rawTokens = rawBytes > 0 ? Math.ceil(rawBytes / 4) : 0;
+
+    if (totalLines === 0) {
+      return {
+        rawBytes: 0,
+        rawTokens: 0,
+        rawLines: 0,
+        digestBytes: 0,
+        digestTokens: 0,
+        digestLines: 0,
+        signalCount: 0,
+        savedPct: 0,
+        isSmallNegativeControl: false,
+        entries: []
+      };
+    }
+
+    var keep = new Array(totalLines);
+    var kinds = new Array(totalLines);
+    var signalCount = 0;
+
+    for (var i = 0; i < totalLines; i++) {
+      keep[i] = false;
+      kinds[i] = "ctx";
+      var line = lines[i];
+      if (!line.trim()) {
+        continue;
+      }
+      if (ERR_RE.test(line)) {
+        keep[i] = true;
+        kinds[i] = "err";
+        signalCount++;
+        if (i + 1 < totalLines && lines[i + 1].trim() && !NOISE_RE.test(lines[i + 1])) {
+          keep[i + 1] = true;
+        }
+        if (i + 2 < totalLines && /^\s+(at |\/workspace\/|crates\/|tests\/|harness\/|left:|right:|expected|\+)/.test(lines[i + 2])) {
+          keep[i + 2] = true;
+        }
+      } else if (SUMMARY_RE.test(line)) {
+        keep[i] = true;
+        kinds[i] = /^FAIL|DATA RACE/i.test(line) ? "err" : "ctx";
+      }
+    }
+
+    /* Always preserve at least a short head & tail anchor if a log has zero explicit failures */
+    if (signalCount === 0) {
+      for (var h = 0; h < Math.min(3, totalLines); h++) {
+        if (lines[h].trim()) keep[h] = true;
+      }
+      for (var t = Math.max(0, totalLines - 3); t < totalLines; t++) {
+        if (lines[t].trim()) keep[t] = true;
+      }
+    } else {
+      for (var tail = Math.max(0, totalLines - 2); tail < totalLines; tail++) {
+        if (lines[tail].trim() && !NOISE_RE.test(lines[tail])) {
+          keep[tail] = true;
+        }
+      }
+    }
+
+    var entries = [];
+    var idx = 0;
+    while (idx < totalLines) {
+      if (keep[idx]) {
+        entries.push({ kind: kinds[idx], text: lines[idx] });
+        idx++;
+      } else {
+        var start = idx;
+        while (idx < totalLines && !keep[idx]) {
+          idx++;
+        }
+        var skipped = idx - start;
+        if (skipped >= 3) {
+          entries.push({
+            kind: "skip",
+            text:
+              "[... " +
+              skipped +
+              " lines collapsed & indexed in FTS5 -> ap sieve peek --lines " +
+              (start + 1) +
+              "-" +
+              idx +
+              " ...]"
+          });
+        } else {
+          for (var s = start; s < idx; s++) {
+            if (lines[s].trim() && !NOISE_RE.test(lines[s])) {
+              entries.push({ kind: "ctx", text: lines[s] });
+            }
+          }
+        }
+      }
+    }
+
+    var digestText = entries
+      .map(function (e) {
+        return e.text;
+      })
+      .join("\n");
+    var digestBytes = utf8ByteLen(digestText);
+    var digestTokens = digestBytes > 0 ? Math.ceil(digestBytes / 4) : 0;
+    var isSmall = rawBytes > 0 && rawBytes < 1200;
+    var savedPct = rawBytes > 0 ? ((rawBytes - digestBytes) / rawBytes) * 100 : 0;
+
+    return {
+      rawBytes: rawBytes,
+      rawTokens: rawTokens,
+      rawLines: totalLines,
+      digestBytes: digestBytes,
+      digestTokens: digestTokens,
+      digestLines: entries.length,
+      signalCount: signalCount,
+      savedPct: savedPct,
+      isSmallNegativeControl: isSmall,
+      entries: entries
+    };
+  }
+
+  function updateSievePlayground() {
+    var inputEl = document.getElementById("sieve-input");
+    if (!inputEl) {
+      return;
+    }
+
+    var res = sieveLogDeterministic(inputEl.value);
+    var isZh = state.lang === "zh";
+
+    var inMeta = document.getElementById("sieve-input-meta");
+    var sigMeta = document.getElementById("sieve-signal-meta");
+    var rawBytesEl = document.getElementById("sieve-raw-bytes");
+    var rawTokensEl = document.getElementById("sieve-raw-tokens");
+    var digBytesEl = document.getElementById("sieve-digest-bytes");
+    var digTokensEl = document.getElementById("sieve-digest-tokens");
+    var savedPctEl = document.getElementById("sieve-saved-pct");
+    var savedLinesEl = document.getElementById("sieve-saved-lines");
+    var barRetVal = document.getElementById("sieve-bar-retained-val");
+    var barSavVal = document.getElementById("sieve-bar-saved-val");
+    var barRetEl = document.getElementById("sieve-bar-retained");
+    var barSavEl = document.getElementById("sieve-bar-saved");
+    var negNotice = document.getElementById("sieve-neg-notice");
+    var digestOut = document.getElementById("sieve-digest-output");
+    var cliOut = document.getElementById("sieve-cli-code");
+
+    if (inMeta) {
+      inMeta.textContent = isZh
+        ? res.rawLines + " 行 · " + formatBytes(res.rawBytes) + "（约 " + res.rawTokens.toLocaleString("en-US") + " tokens）"
+        : res.rawLines + " lines · " + formatBytes(res.rawBytes) + " (~" + res.rawTokens.toLocaleString("en-US") + " tokens)";
+    }
+    if (sigMeta) {
+      sigMeta.textContent = isZh
+        ? "已保留 " + res.signalCount + " 条错误 / 断言信号行"
+        : res.signalCount + " failure/signal lines preserved";
+    }
+    if (rawBytesEl) rawBytesEl.textContent = formatBytes(res.rawBytes);
+    if (rawTokensEl) {
+      rawTokensEl.textContent = (isZh ? "约 " : "~") + res.rawTokens.toLocaleString("en-US") + " tokens";
+    }
+    if (digBytesEl) digBytesEl.textContent = formatBytes(res.digestBytes);
+    if (digTokensEl) {
+      digTokensEl.textContent = (isZh ? "约 " : "~") + res.digestTokens.toLocaleString("en-US") + " tokens";
+    }
+
+    var clampedSaved = Math.max(0, Math.min(100, res.savedPct));
+    var retainedPct = Math.max(0, 100 - clampedSaved);
+
+    if (savedPctEl) {
+      savedPctEl.textContent =
+        res.rawBytes === 0
+          ? "0.0%"
+          : (res.savedPct >= 0 ? "-" : "+") + Math.abs(res.savedPct).toFixed(1) + "%";
+    }
+    if (savedLinesEl) {
+      savedLinesEl.textContent =
+        res.rawLines + " -> " + res.digestLines + (isZh ? " 行" : " lines");
+    }
+    if (barRetVal) barRetVal.textContent = retainedPct.toFixed(1) + "%";
+    if (barSavVal) barSavVal.textContent = clampedSaved.toFixed(1) + "%";
+    if (barRetEl) barRetEl.style.width = retainedPct.toFixed(1) + "%";
+    if (barSavEl) barSavEl.style.width = clampedSaved.toFixed(1) + "%";
+
+    if (negNotice) {
+      if (res.isSmallNegativeControl) {
+        negNotice.hidden = false;
+        negNotice.textContent = isZh
+          ? "诚实负对照提示：当前日志小于 1.2 KB。对于短小命令输出，ap 建议直接运行原命令或使用 ap exec --raw，避免额外封装开销。"
+          : "Honest negative control: input is under 1.2 KB. For tiny command outputs, run the command raw or pass ap exec --raw—wrapper metadata outweighs compression.";
+      } else {
+        negNotice.hidden = true;
+      }
+    }
+
+    if (digestOut) {
+      while (digestOut.firstChild) {
+        digestOut.removeChild(digestOut.firstChild);
+      }
+      if (res.entries.length === 0) {
+        var emptySpan = document.createElement("span");
+        emptySpan.className = "sieve-line sieve-line-skip";
+        emptySpan.textContent = isZh
+          ? "(粘贴原始日志后实时生成压缩摘要)"
+          : "(Paste raw log text on the left to preview deterministic sieving)";
+        digestOut.appendChild(emptySpan);
+      } else {
+        for (var i = 0; i < res.entries.length; i++) {
+          var entry = res.entries[i];
+          var lineEl = document.createElement("span");
+          lineEl.className =
+            "sieve-line " +
+            (entry.kind === "err"
+              ? "sieve-line-err"
+              : entry.kind === "skip"
+              ? "sieve-line-skip"
+              : "sieve-line-ctx");
+          lineEl.textContent = entry.text + (i < res.entries.length - 1 ? "\n" : "");
+          digestOut.appendChild(lineEl);
+        }
+      }
+    }
+
+    if (cliOut) {
+      var cmd = state.sieveCustom
+        ? "<your-command>"
+        : (SIEVE_PRESETS[state.sievePreset] || SIEVE_PRESETS.cargo).cmd;
+      while (cliOut.firstChild) {
+        cliOut.removeChild(cliOut.firstChild);
+      }
+      var cmdSpan = document.createElement("span");
+      cmdSpan.className = "c-cmd";
+      cmdSpan.textContent = "ap sieve run";
+      cliOut.appendChild(cmdSpan);
+      cliOut.appendChild(document.createTextNode(" -- " + cmd + "\n"));
+      var commentSpan = document.createElement("span");
+      commentSpan.className = "c-comment";
+      commentSpan.textContent = isZh
+        ? "# 原文 100% 存入 SQLite FTS5，按需无损反查："
+        : "# Verbatim output stays indexed in SQLite FTS5 for lossless drill-down:";
+      cliOut.appendChild(commentSpan);
+      cliOut.appendChild(document.createTextNode("\n"));
+      var searchSpan = document.createElement("span");
+      searchSpan.className = "c-cmd";
+      searchSpan.textContent = "ap sieve search";
+      cliOut.appendChild(searchSpan);
+      cliOut.appendChild(document.createTextNode(" \"FAILED\"   # or: ap sieve peek --lines 1-40"));
+    }
+  }
+
+  function loadSievePreset(key) {
+    var preset = SIEVE_PRESETS[key];
+    var inputEl = document.getElementById("sieve-input");
+    if (!preset || !inputEl) {
+      return;
+    }
+    state.sievePreset = key;
+    state.sieveCustom = false;
+    inputEl.value = preset.log;
+    var btns = document.querySelectorAll(".sieve-preset-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute(
+        "aria-pressed",
+        btns[i].getAttribute("data-sieve-preset") === key ? "true" : "false"
+      );
+    }
+    updateSievePlayground();
   }
 
   function updateEstimator() {
@@ -456,6 +1096,14 @@
       }
     }
 
+    var phNodes = document.querySelectorAll("[data-i18n-placeholder]");
+    for (var p = 0; p < phNodes.length; p++) {
+      var phKey = phNodes[p].getAttribute("data-i18n-placeholder");
+      if (phKey && Object.prototype.hasOwnProperty.call(dict, phKey)) {
+        phNodes[p].setAttribute("placeholder", dict[phKey]);
+      }
+    }
+
     var langBtns = document.querySelectorAll(".lang-btn");
     for (var j = 0; j < langBtns.length; j++) {
       var bLang = langBtns[j].getAttribute("data-lang");
@@ -463,6 +1111,7 @@
     }
 
     updateEstimator();
+    updateSievePlayground();
   }
 
   function bindControls() {
@@ -473,7 +1122,7 @@
       });
     }
 
-    var presetBtns = document.querySelectorAll(".preset-btn");
+    var presetBtns = document.querySelectorAll(".preset-btn[data-preset]");
     for (var j = 0; j < presetBtns.length; j++) {
       presetBtns[j].addEventListener("click", function () {
         var key = this.getAttribute("data-preset");
@@ -483,6 +1132,28 @@
           presetBtns[k].setAttribute("aria-pressed", presetBtns[k] === this ? "true" : "false");
         }
         updateEstimator();
+      });
+    }
+
+    var sieveBtns = document.querySelectorAll(".sieve-preset-btn[data-sieve-preset]");
+    for (var s = 0; s < sieveBtns.length; s++) {
+      sieveBtns[s].addEventListener("click", function () {
+        loadSievePreset(this.getAttribute("data-sieve-preset"));
+      });
+    }
+
+    var sieveInput = document.getElementById("sieve-input");
+    if (sieveInput) {
+      sieveInput.addEventListener("input", function () {
+        state.sieveCustom = true;
+        updateSievePlayground();
+      });
+    }
+
+    var sieveReset = document.getElementById("sieve-reset-btn");
+    if (sieveReset) {
+      sieveReset.addEventListener("click", function () {
+        loadSievePreset(state.sievePreset || "cargo");
       });
     }
 
@@ -528,6 +1199,9 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     bindControls();
+    if (document.getElementById("sieve-input")) {
+      loadSievePreset("cargo");
+    }
     applyLang(loadSavedLang());
   });
 })();

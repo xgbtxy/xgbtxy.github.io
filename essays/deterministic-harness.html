@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Lessons from auditing 101,108 coding-agent tool calls, shipping 74 merged upstream PRs across Go/Rust/Python, and building a zero-dependency Rust harness (xgbtxy/ap + ap-harness-lite).">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/deterministic-harness.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead">
+  <meta property="og:description" content="Auditing 101,108 coding-agent tool calls, merging 74 upstream OSS PRs (Apache, CNCF, OCI, AI SDKs), and building a pure-Rust deterministic harness with honest negative controls.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/deterministic-harness.html">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead">
+  <meta name="twitter:description" content="101,108 tool-call traces, 74 merged upstream PRs, 3 Verified IETF RFC errata, and pure-Rust deterministic coding-agent primitives (xgbtxy/ap).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html" data-i18n="article_bc_home">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html" data-i18n="article_bc_essays">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>deterministic-harness</span>
+          </nav>
+
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-03</span>
+            <span class="badge">~6 min read</span>
+            <span class="badge">Rust · Agent Harness · Benchmarks</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+
+          <h1>Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead</h1>
+          <p class="article-subtitle">
+            Lessons from auditing 101,108 coding-agent tool calls, shipping 74 merged upstream PRs across Go/Rust/Python, and building a zero-dependency Rust harness (<code>xgbtxy/ap</code> + <code>ap-harness-lite</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <div class="zh-tldr-box" data-i18n="article_lang_note">
+            Canonical English edition · Toggle 中文 above for a concise Chinese executive summary and localized navigation. Every command and benchmark table below is reproducible locally on public repos.
+          </div>
+
+          <p>
+            There is a funny pattern you notice once you run coding agents every day for months across real repositories: every time a smarter model drops, teams rush to write even <em>more</em> orchestration glue around it. State machines telling the model when to think, rigid planner prompts, custom retry supervisors, and 3,000-token system instructions warning it not to break files.
+          </p>
+
+          <p>
+            And yet, across model upgrades, the agent still burns half its context budget on the exact same mundane failures:
+          </p>
+
+          <ol>
+            <li>Reading an entire 1,800-line source file to locate one 25-line function.</li>
+            <li>Dumping 35 KB of noisy <code>cargo test</code> or <code>pytest</code> logs straight into the conversation window, evicting the actual design context.</li>
+            <li>Patching code by bare line number after an earlier edit shifted the file—corrupting an adjacent block and burning four more turns fixing a syntax error it created itself.</li>
+            <li>Running two parallel agents in the same repo and watching them silently overwrite each other's changes, or timing out a test suite on Windows while orphaned child processes keep file locks open.</li>
+          </ol>
+
+          <p>
+            When I audited <strong>101,108 real coding-agent tool-call traces</strong>, the takeaway was blunt: <strong>over-controlling <em>how</em> frontier models reason usually hurts, while leaving the <em>tool substrate</em> fuzzy guarantees wasted tokens and flaky edits.</strong>
+          </p>
+
+          <p>
+            I like to keep my own building philosophy simple: technology has fewer real walls than ever right now—when useful tools and open specifications are this accessible, the main craft is picking clean local building blocks and shipping the right fix at the right time.
+          </p>
+
+          <p>
+            So instead of building another heavy Python prompt-orchestration framework, I inverted the stack: give the model maximum room to reason, and move five mechanical invariants into a <strong>single statically linked pure-Rust binary</strong> (<a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a>, MIT, <code>v2.93.0</code>) with zero runtime dependencies.
+          </p>
+
+          <h2>1. Read Enclosing AST Symbols, Edit by Content Hash (<code>ap splice --hashline</code>)</h2>
+
+          <p>
+            Line numbers are terrible edit coordinates for LLMs; search-and-replace breaks on repeated indentation. Compiling six Tree-sitter grammars (Rust, Go, Python, TypeScript, JavaScript, C) directly into <code>ap</code> lets any agent read only the enclosing symbol, tagged with short content hashes (<code>42:a3|...</code>).
+          </p>
+
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-title">AST Symbol Read + Fail-Closed Hashline Patch</span>
+              <button type="button" class="copy-btn" data-copy-target="essay-code-1" data-orig-i18n="btn_copy" data-i18n="btn_copy">Copy</button>
+            </div>
+            <pre class="code-body" id="essay-code-1"><span class="c-comment"># Read only the target symbol with content-hashed line anchors</span>
+<span class="c-cmd">ap splice view</span> src/parser.rs --symbol parse_header --hashline
+
+<span class="c-comment"># Verify anchors, parse Tree-sitter AST, run tests, rollback cleanly on failure</span>
+<span class="c-cmd">ap splice apply</span> --hashline --stdin --test --rollback-on-test-fail</pre>
+          </div>
+
+          <p>
+            When the agent submits a patch via <code>ap splice apply --hashline --stdin --test --rollback-on-test-fail</code>, <code>ap</code> verifies every anchor hash before touching disk, checks Tree-sitter syntax, runs the test gate, and rolls back cleanly if tests fail. In empirical runs, pairing AST-bounded edits with automated checks lifted mutation-kill coverage from <strong>62.5% to 100.0%</strong>.
+          </p>
+
+          <h2>2. Lossless SQLite FTS5 Log Compression (<code>ap sieve</code>)</h2>
+
+          <p>
+            Piping noisy test logs through <code>head</code> or <code>tail</code> throws away the middle error frame permanently. <code>ap sieve run</code> emits a compact digest for the model while indexing 100% of the verbatim output into an embedded SQLite FTS5 store (<code>ap sieve search</code> / <code>ap sieve peek --lines</code>).
+          </p>
+
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-title">Lossless FTS5 Log Sieving &amp; Drill-Down</span>
+              <button type="button" class="copy-btn" data-copy-target="essay-code-2" data-orig-i18n="btn_copy" data-i18n="btn_copy">Copy</button>
+            </div>
+            <pre class="code-body" id="essay-code-2"><span class="c-comment"># Compress noisy test output while indexing 100% verbatim stdout/stderr</span>
+<span class="c-cmd">ap sieve run</span> -- cargo test
+
+<span class="c-comment"># Query the indexed run in sub-milliseconds without re-running tests</span>
+<span class="c-cmd">ap sieve search</span> "assertion failed"
+<span class="c-cmd">ap sieve peek</span> --lines 410-465</pre>
+          </div>
+
+          <p>
+            On the synthetic 597-line <code>cargo test</code> failure log bundled in our companion MIT Lite Kit (<a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap-harness-lite</code></a>), <code>ap sieve</code> shrinks <strong>32,258 B (~8,065 tokens) down to 1,307 B (~327 tokens) — a 95.9% cut</strong> while keeping both buried assertion failures directly readable. You can test the deterministic compaction logic locally in your browser on the <a href="../index.html#sieve">interactive <code>ap sieve</code> playground</a>.
+          </p>
+
+          <h2>3. Budgeted Micro-Rule Retrieval (<code>ap recall</code>)</h2>
+
+          <p>
+            Instead of paying for a monolithic instruction file on every turn, <code>ap recall</code> queries an embedded FTS5/BM25 store and injects only the 1–3 matching rules under a strict token budget. In <code>v2.93.0</code>, 10,000-rule lookup latency dropped from <strong>20.57ms to 0.33ms (62.3x)</strong>, and warm-cache <code>ap audit</code> dropped from <strong>10.03s to 416ms (24.1x)</strong>.
+          </p>
+
+          <h2>4. Cooperative File Leases &amp; OS Process Containment (<code>ap baton</code> + <code>ap-winjob</code>)</h2>
+
+          <p>
+            Parallel agents shouldn't rely on polite prompt instructions to avoid stepping on each other. <code>ap baton claim --owner &lt;id&gt; --ttl &lt;sec&gt;</code> provides atomic TTL-backed cooperative file leases across linked Git worktrees (<code>exit 2</code> on contention) plus <code>&lt;500</code>-token <code>ap baton resume</code> handoff capsules. On Windows, <code>ap exec</code> binds child process trees inside a Win32 Job Object (<code>ap-winjob</code>) so timeouts terminate the entire process tree cleanly with zero orphaned runners.
+          </p>
+
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-title">Disjoint Multi-Agent File Lease &amp; Handoff Capsule</span>
+              <button type="button" class="copy-btn" data-copy-target="essay-code-3" data-orig-i18n="btn_copy" data-i18n="btn_copy">Copy</button>
+            </div>
+            <pre class="code-body" id="essay-code-3"><span class="c-comment"># Acquire an atomic TTL file lease (exits 2 on contention across worktrees)</span>
+<span class="c-cmd">ap baton claim</span> --owner worker-1 --ttl 300 --paths src/parser.rs
+
+<span class="c-comment"># Emit a compaction-proof &lt;500-token handoff capsule</span>
+<span class="c-cmd">ap baton resume</span></pre>
+          </div>
+
+          <h2>Empirical Benchmark Summary (<code>xgbtxy/ap v2.93.0</code>)</h2>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Benchmark / Workload</th>
+                  <th>Baseline</th>
+                  <th>With <code>ap</code></th>
+                  <th>Verified Delta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>101,108 coding-agent tool-call traces</td>
+                  <td class="tabular">Full-file reads + raw logs</td>
+                  <td class="tabular">AST splice + FTS5 sieve</td>
+                  <td class="delta-good">-36.7% to -83.3% tokens · 1.52x–2.36x</td>
+                </tr>
+                <tr>
+                  <td>597-line <code>cargo test</code> failure log (Lite Kit)</td>
+                  <td class="tabular">32,258 B (~8,065 tok)</td>
+                  <td class="tabular">1,307 B (~327 tok)</td>
+                  <td class="delta-good">-95.9% (2/2 failures kept)</td>
+                </tr>
+                <tr>
+                  <td>Warm-cache workspace <code>ap audit</code></td>
+                  <td class="tabular">10.03 s</td>
+                  <td class="tabular">416 ms</td>
+                  <td class="delta-good">24.1x faster</td>
+                </tr>
+                <tr>
+                  <td>10,000-rule FTS5/BM25 <code>ap recall</code></td>
+                  <td class="tabular">20.57 ms</td>
+                  <td class="tabular">0.33 ms</td>
+                  <td class="delta-good">62.3x faster</td>
+                </tr>
+                <tr>
+                  <td>AST Hashline edits + automated test gate</td>
+                  <td class="tabular">62.5% mutation kill</td>
+                  <td class="tabular">100.0% mutation kill</td>
+                  <td class="delta-good">+37.5 pts</td>
+                </tr>
+                <tr>
+                  <td>Negative control: tiny stdout (<code>git status -s</code>)</td>
+                  <td class="tabular">70 B raw</td>
+                  <td class="tabular">118 B wrapped</td>
+                  <td class="delta-warn">+48 B overhead (use raw)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>5. The Same Discipline Scales Beyond Agents: 74 Upstream PRs &amp; 3 Verified IETF Errata</h2>
+
+          <p>
+            The unexpected side effect of building zero-false-positive local checks is how cleanly the habit transfers to open-source maintenance and formal standards work. Across <strong>74 officially merged upstream PRs</strong>—spanning Apache (<code>arrow-go</code>, <code>datafusion-sqlparser-rs</code>, <code>opendal</code>, <code>spark</code>), CNCF &amp; OCI (<a href="https://github.com/etcd-io/bbolt/pull/1372" target="_blank" rel="noopener noreferrer"><code>etcd-io/bbolt#1372</code></a>, <a href="https://github.com/opencontainers/runtime-spec/pull/1337" target="_blank" rel="noopener noreferrer"><code>opencontainers/runtime-spec#1337</code></a>, <code>opentelemetry-python</code>, <code>prometheus/client_golang</code>, <code>coredns</code>, <code>go-tuf</code>, <code>nats.go</code>), HTTP engines (<a href="https://github.com/valyala/fasthttp/pull/2613" target="_blank" rel="noopener noreferrer"><code>valyala/fasthttp#2613</code></a>, <code>gofiber/fiber</code>), AI SDKs (<code>onnxruntime</code>, <code>transformers</code>, <code>modelcontextprotocol/rust-sdk</code>, <code>a2a-go</code>, <a href="https://github.com/a2aproject/a2a-python/pull/1526" target="_blank" rel="noopener noreferrer"><code>a2aproject/a2a-python#1526</code></a>), and W3C/standards repos (<code>RDFLib/rdflib</code>, <code>CycloneDX</code>)—plus <strong>3 officially Verified IETF RFC errata</strong> (<a href="https://www.rfc-editor.org/errata/eid9311" target="_blank" rel="noopener noreferrer"><code>EID 9311</code></a>, <a href="https://www.rfc-editor.org/errata/eid9330" target="_blank" rel="noopener noreferrer"><code>EID 9330</code></a>, <a href="https://www.rfc-editor.org/errata/eid9352" target="_blank" rel="noopener noreferrer"><code>EID 9352</code></a>, 0 Held, 0 Rejected), busy maintainers merge small, test-backed fixes quickly when the noise floor is zero.
+          </p>
+
+          <h2>Honest Negative Controls (When NOT to Use <code>ap</code>)</h2>
+
+          <div class="callout-box">
+            <strong>Every tool has break-even thresholds, and hiding them wastes everyone's time:</strong>
+            <ul>
+              <li><strong>Tiny commands (<code>&lt;1.2 KB</code> stdout)</strong>: <code>ap bench</code> ships with a built-in negative control showing that wrapping a <code>70 B</code> output adds <code>+48 B</code> of wrapper metadata (<code>118 B</code>). Run <code>git status -s</code> directly or pass <code>ap exec --raw</code>.</li>
+              <li><strong>Small files (<code>&lt;80</code> lines)</strong>: Just read the file straight through.</li>
+              <li><strong>Direct CLI beats eager MCP when you have a shell</strong>: <code>ap mcp</code> exposes 37 stdio tools for MCP-only hosts, but loading 37 JSON schemas eagerly into every turn defeats token savings. If your agent has shell access, call <code>ap</code> directly.</li>
+            </ul>
+          </div>
+
+          <h2>Try It Yourself (100% MIT, Zero Trackers)</h2>
+
+          <ul>
+            <li>Interactive Token-Savings Estimator, Sieve Playground &amp; Track Record: <a href="../index.html"><code>xgbtxy.github.io</code></a></li>
+            <li>Pure-Rust Single Binary (<code>v2.93.0</code>, 5 platforms): <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a></li>
+            <li>Free MIT Companion Lite Kit (<code>v1.0.0</code>, FTS5 recipes + 14/14 CI-tested Task-DAG validator): <a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap-harness-lite/releases/tag/v1.0.0</code></a></li>
+            <li>5 Short <code>1080p</code> Terminal Walkthroughs (~100s each): <a href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer"><code>youtube.com/playlist?list=PLBVbhUxEeai4</code></a></li>
+          </ul>
+
+          <p>
+            What deterministic local guardrails have saved you the most agent turns lately? Feel free to open a GitHub Issue or say hi on <a href="https://x.com/yan179539549809" target="_blank" rel="noopener noreferrer">X (@yan179539549809)</a>.
+          </p>
+
+          <div class="article-footer-box">
+            <h3 data-i18n="article_footer_title">Explore the Open-Source Artifacts</h3>
+            <p data-i18n="article_footer_desc">
+              Try the interactive token estimator and ap sieve log-compression playground on the home hub, inspect the MIT binaries, or support ongoing maintenance.
+            </p>
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html" data-i18n="article_back_home">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="../tip.html" data-i18n="article_support_cta">Support / Tip -&gt;</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">github.com/xgbtxy/ap</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Lite Kit v1.0.0 (MIT)</a>
+              <a class="pill-link" href="../feed.xml">RSS Feed</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

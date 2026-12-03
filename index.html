@@ -4,7 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling</title>
-  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap (MIT), 70 merged upstream open-source PRs, and 3 Verified IETF RFC errata.">
+  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap (MIT), 74 merged upstream open-source PRs, and 3 Verified IETF RFC errata.">
+  <link rel="canonical" href="https://xgbtxy.github.io/">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
+  <meta property="og:description" content="Maintainer of xgbtxy/ap (MIT pure-Rust), 74 merged upstream PRs (Apache, CNCF, OCI, AI SDKs), 3 Verified IETF RFC errata, interactive Token Estimator &amp; ap sieve Playground.">
+  <meta property="og:url" content="https://xgbtxy.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
+  <meta name="twitter:description" content="xgbtxy/ap v2.93.0 (MIT), 74 merged upstream PRs, 3 Verified IETF RFC errata, interactive Token Estimator &amp; ap sieve log-compression playground.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -26,6 +37,8 @@
       <div class="nav-wrap">
         <nav class="site-nav" aria-label="Primary">
           <a href="#estimator" data-i18n="nav_estimator">Estimator</a>
+          <a href="#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="essays/index.html" data-i18n="nav_essays">Essays</a>
           <a href="#record" data-i18n="nav_record">Track Record</a>
           <a href="#demos" data-i18n="nav_demos">Demos</a>
           <a href="#kit" data-i18n="nav_kit">Lite Kit</a>
@@ -61,13 +74,16 @@
             <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
             <span>github.com/xgbtxy/ap</span>
           </a>
+          <a class="pill-link" href="essays/deterministic-harness.html">
+            <span data-i18n="hero_pill_essay">Flagship Essay</span>
+          </a>
           <a class="pill-link" href="https://github.com/xgbtxy" target="_blank" rel="noopener noreferrer">
             <span>GitHub · @xgbtxy</span>
           </a>
           <a class="pill-link" href="https://x.com/yan179539549809" target="_blank" rel="noopener noreferrer">
             <span>X · @yan179539549809</span>
           </a>
-          <a class="pill-link" href="https://www.youtube.com/channel/UC-el0QRdyy26ry3O0nSyzyw" target="_blank" rel="noopener noreferrer">
+          <a class="pill-link" href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer">
             <span>YouTube · 5 Demos</span>
           </a>
           <a class="pill-link" href="https://orcid.org/0009-0003-3963-6428" target="_blank" rel="noopener noreferrer">
@@ -81,7 +97,7 @@
             <div class="proof-label" data-i18n="proof_1_label">xgbtxy/ap · 7 crates · MIT</div>
           </div>
           <div class="proof-cell">
-            <div class="proof-value tabular">70 PRs</div>
+            <div class="proof-value tabular">74 PRs</div>
             <div class="proof-label" data-i18n="proof_2_label">Officially merged upstream PRs</div>
           </div>
           <div class="proof-cell">
@@ -229,6 +245,164 @@
       </div>
     </section>
 
+    <section class="section" id="sieve">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="sieve_kicker">Interactive Client-Side Playground · 100% Local JS</span>
+            <h2 data-i18n="sieve_title">Try ap sieve Log Compression</h2>
+            <p class="section-desc" data-i18n="sieve_desc">
+              Test how deterministic log sieving strips repetitive passing/build noise while preserving failure frames, tracebacks, and data-race stacks. Runs 100% locally in your browser—zero network calls.
+            </p>
+          </div>
+        </div>
+
+        <div class="sieve-grid">
+          <div class="panel">
+            <h3 class="panel-title" data-i18n="sieve_in_title">Raw Terminal / CI Log Input</h3>
+
+            <div class="preset-group" role="group" aria-label="Log Presets">
+              <button type="button" class="preset-btn sieve-preset-btn" data-sieve-preset="cargo" aria-pressed="true">
+                <span class="preset-name" data-i18n="sieve_preset_cargo">Cargo Test Failure</span>
+                <span class="preset-meta tabular" data-i18n="sieve_preset_cargo_meta">Rust · 2 failures</span>
+              </button>
+              <button type="button" class="preset-btn sieve-preset-btn" data-sieve-preset="pytest" aria-pressed="false">
+                <span class="preset-name" data-i18n="sieve_preset_pytest">Pytest Traceback Flood</span>
+                <span class="preset-meta tabular" data-i18n="sieve_preset_pytest_meta">Python · 2 tracebacks</span>
+              </button>
+              <button type="button" class="preset-btn sieve-preset-btn" data-sieve-preset="go" aria-pressed="false">
+                <span class="preset-name" data-i18n="sieve_preset_go">Go Test Race + Build Log</span>
+                <span class="preset-meta tabular" data-i18n="sieve_preset_go_meta">Go · DATA RACE</span>
+              </button>
+            </div>
+
+            <div class="control-row" style="margin-bottom: 8px;">
+              <label class="control-label" for="sieve-input" data-i18n="sieve_input_lbl">Edit preset or paste any raw log:</label>
+              <button type="button" class="sieve-reset-btn" id="sieve-reset-btn" data-i18n="sieve_reset">Reset Preset</button>
+            </div>
+
+            <textarea id="sieve-input" class="sieve-textarea" spellcheck="false" data-i18n-placeholder="sieve_placeholder" placeholder="Paste raw cargo test, pytest, go test, or CI log output here..."></textarea>
+
+            <div class="sieve-meta-row tabular">
+              <span id="sieve-input-meta">0 lines · 0 B (~0 tokens)</span>
+              <span id="sieve-signal-meta">0 failure/signal lines preserved</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title" data-i18n="sieve_out_title">Deterministic Sieved Digest Preview</h3>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="sieve_kpi_raw">Raw Size / Est. Tokens</div>
+                <div class="kpi-value tabular" id="sieve-raw-bytes">0 B</div>
+                <div class="kpi-sub tabular" id="sieve-raw-tokens">~0 tokens</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="sieve_kpi_digest">Sieved Digest / Tokens</div>
+                <div class="kpi-value emerald tabular" id="sieve-digest-bytes">0 B</div>
+                <div class="kpi-sub tabular" id="sieve-digest-tokens">~0 tokens</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="sieve_kpi_saved">Context Saved</div>
+                <div class="kpi-value amber tabular" id="sieve-saved-pct">0.0%</div>
+                <div class="kpi-sub tabular" id="sieve-saved-lines">0 -> 0 lines</div>
+              </div>
+            </div>
+
+            <div class="bar-wrap">
+              <div class="bar-legend tabular">
+                <span><span data-i18n="sieve_bar_retained">Digest retained</span>: <strong id="sieve-bar-retained-val">15.0%</strong></span>
+                <span><span data-i18n="sieve_bar_saved">Noise collapsed to FTS5</span>: <strong id="sieve-bar-saved-val">85.0%</strong></span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-retained" id="sieve-bar-retained" style="width: 15%"></div>
+                <div class="bar-saved" id="sieve-bar-saved" style="width: 85%"></div>
+              </div>
+            </div>
+
+            <div class="sieve-notice" id="sieve-neg-notice" hidden></div>
+
+            <div class="code-card">
+              <div class="code-head">
+                <span class="code-title" data-i18n="sieve_digest_title">Sieved Digest Output (Verbatim Indexed in FTS5)</span>
+                <button type="button" class="copy-btn" data-copy-target="sieve-digest-output" data-orig-i18n="btn_copy" data-i18n="btn_copy">Copy</button>
+              </div>
+              <pre class="sieve-digest" id="sieve-digest-output"></pre>
+            </div>
+
+            <div class="code-card sieve-cli-card">
+              <div class="code-head">
+                <span class="code-title" data-i18n="sieve_cli_title">Run Locally With ap v2.93.0</span>
+                <button type="button" class="copy-btn" data-copy-target="sieve-cli-code" data-orig-i18n="btn_copy" data-i18n="btn_copy">Copy</button>
+              </div>
+              <pre class="code-body" id="sieve-cli-code"><span class="c-cmd">ap sieve run</span> -- cargo test</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="essays">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="essays_kicker">Engineering Notes · Long-Form</span>
+            <h2 data-i18n="essays_title">Featured Essay</h2>
+            <p class="section-desc" data-i18n="essays_desc">
+              Deep-dive writeups on deterministic coding-agent substrates, empirical tool-call benchmarks, and honest negative controls.
+            </p>
+          </div>
+          <a class="rss-badge" href="feed.xml" data-i18n="essay_rss_cta">RSS Feed (feed.xml)</a>
+        </div>
+
+        <article class="essay-feature-card">
+          <div class="essay-meta">
+            <span class="badge emerald">2026-12-03</span>
+            <span class="badge">~6 min read</span>
+            <span class="badge">Rust · Agent Harness · Benchmarks</span>
+          </div>
+
+          <h3 class="essay-feature-title">
+            <a href="essays/deterministic-harness.html" data-i18n="essay1_title">
+              Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead
+            </a>
+          </h3>
+
+          <p class="essay-feature-sub" data-i18n="essay1_sub">
+            Lessons from auditing 101,108 coding-agent tool calls, shipping 74 merged upstream PRs across Go/Rust/Python, and building a zero-dependency Rust harness (xgbtxy/ap + ap-harness-lite).
+          </p>
+
+          <div class="essay-highlights">
+            <div class="metric-chip">
+              <strong class="tabular">101,108</strong>
+              <span data-i18n="essay_hl_1">tool-call traces audited</span>
+            </div>
+            <div class="metric-chip">
+              <strong class="tabular">-95.9%</strong>
+              <span data-i18n="essay_hl_2">cargo test log cut (32.3 KB -> 1.3 KB)</span>
+            </div>
+            <div class="metric-chip">
+              <strong class="tabular">74 PRs</strong>
+              <span data-i18n="essay_hl_3">verified upstream PRs &amp; 3 IETF errata</span>
+            </div>
+            <div class="metric-chip">
+              <strong>Negative Controls</strong>
+              <span data-i18n="essay_hl_4">includes when NOT to use ap</span>
+            </div>
+          </div>
+
+          <div class="essay-actions">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="essays/deterministic-harness.html" data-i18n="essay_read_cta">Read Full Essay -&gt;</a>
+              <a class="pill-link" href="essays/index.html" data-i18n="essay_all_cta">All Essays -&gt;</a>
+              <a class="pill-link" href="feed.xml" data-i18n="essay_rss_cta">RSS Feed (feed.xml)</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="section" id="record">
       <div class="container">
         <div class="section-head">
@@ -285,8 +459,59 @@
         </article>
 
         <h3 class="subsection-title">
-          <span data-i18n="sub_prs">70 Officially Merged Mainline Upstream PRs</span>
+          <span data-i18n="sub_prs">74 Officially Merged Mainline Upstream PRs</span>
+          <span class="badge emerald" data-i18n="recent_prs_label">Fresh Verified Merges · 2026-12-03</span>
         </h3>
+
+        <div class="recent-pr-grid">
+          <a class="recent-pr-card" href="https://github.com/etcd-io/bbolt/pull/1372" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="recent-pr-top">
+                <span>CNCF · MERGED</span>
+                <span class="tabular">2026-12-03</span>
+              </div>
+              <div class="recent-pr-id">etcd-io/bbolt#1372</div>
+              <p class="recent-pr-desc" data-i18n="pr_bbolt_desc">CNCF storage engine overflow-page corruption check</p>
+            </div>
+            <span class="demo-cta">github.com/etcd-io/bbolt/pull/1372 -&gt;</span>
+          </a>
+
+          <a class="recent-pr-card" href="https://github.com/opencontainers/runtime-spec/pull/1337" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="recent-pr-top">
+                <span>OCI · MERGED</span>
+                <span class="tabular">2026-12-03</span>
+              </div>
+              <div class="recent-pr-id">opencontainers/runtime-spec#1337</div>
+              <p class="recent-pr-desc" data-i18n="pr_oci_desc">OCI container runtime schema fix</p>
+            </div>
+            <span class="demo-cta">github.com/opencontainers/runtime-spec/pull/1337 -&gt;</span>
+          </a>
+
+          <a class="recent-pr-card" href="https://github.com/a2aproject/a2a-python/pull/1526" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="recent-pr-top">
+                <span>A2A · MERGED</span>
+                <span class="tabular">2026-12-03</span>
+              </div>
+              <div class="recent-pr-id">a2aproject/a2a-python#1526</div>
+              <p class="recent-pr-desc" data-i18n="pr_a2a_desc">A2A SDK async generator cleanup</p>
+            </div>
+            <span class="demo-cta">github.com/a2aproject/a2a-python/pull/1526 -&gt;</span>
+          </a>
+
+          <a class="recent-pr-card" href="https://github.com/valyala/fasthttp/pull/2613" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="recent-pr-top">
+                <span>HTTP · MERGED</span>
+                <span class="tabular">2026-12-03</span>
+              </div>
+              <div class="recent-pr-id">valyala/fasthttp#2613</div>
+              <p class="recent-pr-desc" data-i18n="pr_fasthttp_desc">Stackless codec writes optimization</p>
+            </div>
+            <span class="demo-cta">github.com/valyala/fasthttp/pull/2613 -&gt;</span>
+          </a>
+        </div>
 
         <div class="eco-grid">
           <div class="card">
@@ -307,10 +532,12 @@
 
           <div class="card">
             <div class="card-head">
-              <h3 data-i18n="eco_cncf_title">CNCF &amp; Cloud-Native</h3>
-              <span class="badge">Telemetry · Mesh · Security</span>
+              <h3 data-i18n="eco_cncf_title">CNCF, OCI &amp; Cloud-Native</h3>
+              <span class="badge">Storage · Runtime · Mesh</span>
             </div>
             <div class="repo-tags">
+              <a class="repo-tag" href="https://github.com/etcd-io/bbolt" target="_blank" rel="noopener noreferrer">etcd-io/bbolt</a>
+              <a class="repo-tag" href="https://github.com/opencontainers/runtime-spec" target="_blank" rel="noopener noreferrer">opencontainers/runtime-spec</a>
               <a class="repo-tag" href="https://github.com/open-telemetry/opentelemetry-python" target="_blank" rel="noopener noreferrer">opentelemetry-python</a>
               <a class="repo-tag" href="https://github.com/prometheus/client_golang" target="_blank" rel="noopener noreferrer">prometheus/client_golang</a>
               <a class="repo-tag" href="https://github.com/coredns/coredns" target="_blank" rel="noopener noreferrer">coredns</a>
@@ -538,9 +765,9 @@
         <div class="footer-card">
           <h3 data-i18n="footer_support_title">Support Open-Source Tooling</h3>
           <p data-i18n="footer_support_desc">
-            xgbtxy/ap is MIT-licensed and free forever. If it saved your team time or tokens, optional support &amp; consulting details live here—starring the repo helps just as much.
+            xgbtxy/ap is MIT-licensed and free forever. If it saved your team time or tokens, live USDC / USDT (BNB Smart Chain · BEP20) coffee support is available here—starring the repo helps just as much.
           </p>
-          <a class="pill-link primary" href="tip.html" data-i18n="footer_support_cta">Open Support &amp; Consulting -&gt;</a>
+          <a class="pill-link primary" href="tip.html" data-i18n="footer_support_cta">Support · USDC / USDT (BEP20) -&gt;</a>
         </div>
 
         <div class="footer-card">
@@ -549,8 +776,10 @@
             Open to small contract work on deterministic agent tooling &amp; Rust CLI harnesses — open a GitHub Issue or DM on X.
           </p>
           <div class="action-links">
-            <a href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer">GitHub Issues -></a>
-            <a href="https://x.com/yan179539549809" target="_blank" rel="noopener noreferrer">X (@yan179539549809) -></a>
+            <a href="essays/index.html" data-i18n="nav_essays">Essays</a>
+            <a href="feed.xml">RSS Feed</a>
+            <a href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer">GitHub Issues -&gt;</a>
+            <a href="https://x.com/yan179539549809" target="_blank" rel="noopener noreferrer">X (@yan179539549809) -&gt;</a>
           </div>
         </div>
       </div>
