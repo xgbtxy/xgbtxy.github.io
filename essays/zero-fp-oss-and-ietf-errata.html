@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>74 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="How zero-false-positive local verification earned 74 merged upstream PRs across Apache, CNCF, OCI, HTTP, and AI SDK repos plus 3 officially Verified IETF RFC errata (0 Held, 0 Rejected).">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/zero-fp-oss-and-ietf-errata.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="74 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust">
+  <meta property="og:description" content="Concrete lessons from 74 merged upstream PRs (Apache, CNCF, etcd-io/bbolt, opencontainers/runtime-spec, valyala/fasthttp, AI SDKs) and 3 Verified IETF RFC errata (EID 9311, 9330, 9352).">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/zero-fp-oss-and-ietf-errata.html">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="74 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust">
+  <meta name="twitter:description" content="Why small, test-backed diffs and deterministic grammar checks beat noisy PR spam across Apache, CNCF, OCI, AI SDKs, and IETF RFC errata.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "74 Merged Upstream PRs & 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust",
+    "description": "How zero-false-positive local verification earned 74 merged upstream PRs across Apache, CNCF, OCI, HTTP, and AI SDK repos plus 3 officially Verified IETF RFC errata (0 Held, 0 Rejected).",
+    "url": "https://xgbtxy.github.io/essays/zero-fp-oss-and-ietf-errata.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/zero-fp-oss-and-ietf-errata.html",
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": [
+      "open source",
+      "upstream pull requests",
+      "IETF RFC errata",
+      "CDDL",
+      "deterministic verification",
+      "Rust",
+      "Go",
+      "Python"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html" data-i18n="article_bc_home">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html" data-i18n="article_bc_essays">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>zero-fp-oss-and-ietf-errata</span>
+          </nav>
+
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-04</span>
+            <span class="badge">~6 min read</span>
+            <span class="badge">Open Source · IETF RFC · Verification</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+
+          <h1>74 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust</h1>
+          <p class="article-subtitle">
+            Why busy maintainers close speculative, noisy pull requests on sight—and how small, test-backed diffs and deterministic grammar checks earned 74 upstream merges across Apache, CNCF, OCI, HTTP, and AI SDK repos plus 3 officially Verified IETF errata (0 Held, 0 Rejected).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <div class="zh-tldr-box" data-i18n="article2_lang_note">
+            Canonical English edition · Toggle 中文 above for a concise Chinese executive summary and localized navigation. Every repository, pull request, and IETF erratum cited below is publicly verifiable.
+          </div>
+
+          <p>
+            Open-source maintainers are drowning in low-signal pull requests right now. Spend ten minutes browsing the open PR queue of any well-known Go, Rust, or Python repository and you will see the same pattern: 400-line speculative rewrites, auto-generated summaries claiming to "improve robustness," drive-by formatting edits, and patches whose author clearly never ran the repo's own test suite.
+          </p>
+
+          <p>
+            From the maintainer's side of the screen, reviewing one noisy PR costs far more cognitive energy than closing ten good ones. Every false positive—a linter warning that isn't reachable, a race report built on a misread lock invariant, a "fix" that quietly breaks a documented edge case—burns down trust faster than any contributor realizes.
+          </p>
+
+          <p>
+            Over the past stretch of contributing upstream, I forced myself onto one strict habit: <strong>treat maintainer review bandwidth as the scarcest resource in the room, and refuse to open a PR or standards erratum unless a deterministic local check proves the defect first.</strong>
+          </p>
+
+          <p>
+            My own view of software craft is pretty relaxed: technology has fewer real walls than ever today—specs, compilers, and test suites are wide open—so the whole game is using clean local checks to do the right small thing at the right time. That habit carried across <strong>74 officially merged mainline upstream PRs</strong> and <strong>3 officially Verified IETF RFC technical errata</strong> (0 Held, 0 Rejected).
+          </p>
+
+          <h2>1. What Actually Gets Merged Across Busy Upstream Ecosystems</h2>
+
+          <p>
+            Different ecosystems have completely different review cultures, yet they reward the exact same signal: a minimal diff anchored to an indisputable failure mode, a focused regression test, and zero unrelated churn.
+          </p>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Ecosystem</th>
+                  <th>Verified Upstream Repositories / PRs</th>
+                  <th>What Made Review Fast</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Apache Software Foundation</strong></td>
+                  <td><code>apache/arrow-go</code>, <code>apache/datafusion-sqlparser-rs</code>, <code>apache/opendal</code>, <code>apache/spark</code></td>
+                  <td>Tight boundary checks, parser/dialect fidelity tests, zero unrelated file edits</td>
+                </tr>
+                <tr>
+                  <td><strong>CNCF &amp; Cloud-Native</strong></td>
+                  <td><code>prometheus/client_golang</code>, <code>coredns/coredns</code>, <code>theupdateframework/go-tuf</code>, <code>nats-io/nats.go</code>, <code>open-telemetry/opentelemetry-python</code></td>
+                  <td>Deterministic unit tests isolating exact error/state paths under repo linters</td>
+                </tr>
+                <tr>
+                  <td><strong>Runtime, Storage &amp; HTTP</strong></td>
+                  <td><a href="https://github.com/etcd-io/bbolt/pull/1372" target="_blank" rel="noopener noreferrer"><code>etcd-io/bbolt#1372</code></a>, <a href="https://github.com/opencontainers/runtime-spec/pull/1337" target="_blank" rel="noopener noreferrer"><code>opencontainers/runtime-spec#1337</code></a>, <a href="https://github.com/valyala/fasthttp/pull/2613" target="_blank" rel="noopener noreferrer"><code>valyala/fasthttp#2613</code></a></td>
+                  <td>Reproduced exact storage/schema/codec edge case before touching production code</td>
+                </tr>
+                <tr>
+                  <td><strong>AI Runtimes &amp; Agent SDKs</strong></td>
+                  <td><code>microsoft/onnxruntime</code>, <code>huggingface/transformers</code>, <code>modelcontextprotocol/rust-sdk</code>, <a href="https://github.com/a2aproject/a2a-python/pull/1526" target="_blank" rel="noopener noreferrer"><code>a2aproject/a2a-python#1526</code></a></td>
+                  <td>Clean lifecycle/resource cleanup &amp; SDK contract fixes backed by async/unit tests</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Look closely at four recent merges that illustrate the pattern:
+          </p>
+
+          <ul>
+            <li><strong>Storage integrity (<a href="https://github.com/etcd-io/bbolt/pull/1372" target="_blank" rel="noopener noreferrer"><code>etcd-io/bbolt#1372</code></a>)</strong>: Adding an explicit overflow-page corruption guard in a widely deployed CNCF embedded key-value store. No redesign of freelist internals—just a crisp bounds invariant and a test proving corrupted page metadata is caught cleanly.</li>
+            <li><strong>Container specification schema (<a href="https://github.com/opencontainers/runtime-spec/pull/1337" target="_blank" rel="noopener noreferrer"><code>opencontainers/runtime-spec#1337</code></a>)</strong>: Fixing a concrete OCI runtime JSON Schema defect verified directly against the repo's schema validation suite so downstream runtime validators do not diverge from the prose spec.</li>
+            <li><strong>Async lifecycle hygiene (<a href="https://github.com/a2aproject/a2a-python/pull/1526" target="_blank" rel="noopener noreferrer"><code>a2aproject/a2a-python#1526</code></a>)</strong>: Properly cleaning up async generators on early exit instead of leaking handles—trivial to reason about once a targeted unit test reproduces the leak deterministically.</li>
+            <li><strong>Hot-path codec behavior (<a href="https://github.com/valyala/fasthttp/pull/2613" target="_blank" rel="noopener noreferrer"><code>valyala/fasthttp#2613</code></a>)</strong>: Optimizing stackless codec writes with verifiable benchmarks and zero behavioral surprises for existing callers.</li>
+          </ul>
+
+          <p>
+            In every one of these repos—whether it is <code>apache/datafusion-sqlparser-rs</code> in Rust, <code>prometheus/client_golang</code> or <code>nats-io/nats.go</code> in Go, or <code>open-telemetry/opentelemetry-python</code> and <code>huggingface/transformers</code> in Python—maintainers can verify a focused patch in two minutes when the test fails before the patch and passes cleanly after it.
+          </p>
+
+          <h2>2. Applying the Same Discipline to Formal Internet Standards: 3 Verified IETF RFC Errata</h2>
+
+          <p>
+            Formal RFC specifications look intimidating from the outside, yet they contain machine-checkable islands: ABNF grammars, CDDL definitions (RFC 8610), JSON/CBOR examples, and cross-referenced wire field tables. Human reviewers read prose carefully, while small syntax breaks inside formal blocks can slip past publication and trip up every implementer who tries to feed the spec directly into a parser.
+          </p>
+
+          <p>
+            A concrete example is <a href="https://www.rfc-editor.org/errata/eid9352" target="_blank" rel="noopener noreferrer"><strong>RFC 8995 §5.7 (<code>EID 9352</code>, OPS Area)</strong></a>. While validating the CDDL grammar block in Section 5.7 programmatically instead of eyeballing it, a deterministic CDDL parser tripped immediately on an unclosed brace in the published specification. Because the parse error was mechanical, unambiguous, and cross-checked directly against the canonical RFC text and the surrounding CDDL definitions, the Area Director verified it cleanly.
+          </p>
+
+          <p>
+            Running the same strict, zero-speculation check across published technical sections produced three officially Verified entries on the RFC Editor registry—with <strong>0 Held for Document Update and 0 Rejected</strong>:
+          </p>
+
+          <ul>
+            <li><a href="https://www.rfc-editor.org/errata/eid9311" target="_blank" rel="noopener noreferrer"><strong><code>EID 9311</code> — RFC 9983 §4.2</strong></a> (Status: <strong>Verified</strong>)</li>
+            <li><a href="https://www.rfc-editor.org/errata/eid9330" target="_blank" rel="noopener noreferrer"><strong><code>EID 9330</code> — RFC 10041 §4.2.5</strong></a> (Status: <strong>Verified</strong>)</li>
+            <li><a href="https://www.rfc-editor.org/errata/eid9352" target="_blank" rel="noopener noreferrer"><strong><code>EID 9352</code> — RFC 8995 §5.7</strong></a> (Status: <strong>Verified</strong> · CDDL unclosed brace, OPS Area)</li>
+          </ul>
+
+          <p>
+            The lesson is identical to upstream GitHub PRs: an Area Director or working-group author should never have to guess whether your report is a real defect or a personal wording preference. If a parser or spec invariant proves the mismatch on the first read, verification takes minutes instead of months.
+          </p>
+
+          <h2>3. A Practical 4-Rule Local Pre-Flight Checklist</h2>
+
+          <p>
+            You do not need a complex platform to keep your upstream false-positive rate at zero. Before opening any PR (whether written by hand or assisted by a coding agent), run these four deterministic checks locally:
+          </p>
+
+          <ol>
+            <li><strong>Prove the defect with a failing minimal reproducer first.</strong> Write the unit test, schema check, or grammar parse before touching implementation code. Watch it fail for the exact reason you expect. If you cannot make it fail locally, stop—you do not have a verified bug yet.</li>
+            <li><strong>Keep the diff single-purpose and line-tight.</strong> Resist fixing adjacent typos, reformatting untouched functions, or refactoring helper names. Tools like <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>ap splice --hashline</code></a> help keep agent edits surgically scoped to the exact AST symbol rather than rewriting whole files.</li>
+            <li><strong>Run the repo's real test + lint gate locally and read every warning.</strong> Noisy logs make it easy to miss a buried failure or compiler warning; compressing verbose runs with <code>ap sieve run</code> (or auditing offline with <a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"><code>ap-harness-lite v1.1.0</code></a>) keeps every failure frame visible without flooding your terminal or context window.</li>
+            <li><strong>Write a 5-line PR description with zero filler prose.</strong> State: (a) the concrete defect and file/line, (b) the minimal reproduction command, (c) why the fix is minimal and safe, and (d) exact local test output. Skip generic essays about "code quality" or "enhancing maintainability."</li>
+          </ol>
+
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-title">Minimal Local Pre-Flight Loop Before Opening an Upstream PR</span>
+              <button type="button" class="copy-btn" data-copy-target="essay2-code-1" data-orig-i18n="btn_copy" data-i18n="btn_copy">Copy</button>
+            </div>
+            <pre class="code-body" id="essay2-code-1"><span class="c-comment"># 1. Confirm the new regression test fails BEFORE the fix</span>
+<span class="c-cmd">ap sieve run</span> -- cargo test target_edge_case
+
+<span class="c-comment"># 2. Apply a scoped symbol edit &amp; verify AST + tests atomically</span>
+<span class="c-cmd">ap splice apply</span> --hashline --stdin --test --rollback-on-test-fail
+
+<span class="c-comment"># 3. Inspect diff hygiene: zero drive-by formatting or unrelated files</span>
+<span class="c-cmd">git diff</span> --stat &amp;&amp; <span class="c-cmd">git status</span> -s</pre>
+          </div>
+
+          <h2>4. Honest Trade-Offs: When NOT to Open a Micro-PR</h2>
+
+          <div class="callout-box">
+            <strong>Zero-false-positive discipline means closing your own branch before hitting "Create Pull Request" whenever a change costs more review energy than it returns:</strong>
+            <ul>
+              <li><strong>Pure style or cosmetic nitpicks</strong>: Renaming local variables, tweaking comment punctuation, or reordering imports in a repo that did not ask for cleanup creates pure maintainer friction.</li>
+              <li><strong>Unverified static-analyzer or LLM dumps</strong>: Never forward a warning you haven't proven reachable on real inputs. "Could theoretically panic if caller passes impossible internal state" is almost always noise.</li>
+              <li><strong>Active deprecation or major rewrite paths</strong>: Check recent commits and open PRs first. Patching a module scheduled for removal next week wastes everyone's afternoon.</li>
+              <li><strong>Speculative abstractions in someone else's codebase</strong>: Even if a helper looks repetitive, wait until the maintainer asks for a refactor or an issue explicitly tracks it.</li>
+            </ul>
+          </div>
+
+          <h2>Explore the Tools &amp; Public Records</h2>
+
+          <ul>
+            <li>Core Pure-Rust Deterministic CLI (<code>v2.93.0</code>, MIT): <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a></li>
+            <li>Companion Lite Kit (<code>v1.1.0</code>, MIT — includes zero-install Module 05 offline token auditor &amp; 24 CI tests): <a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0</code></a></li>
+            <li>Essay #1 (Deterministic Coding-Agent Tool Substrates): <a href="deterministic-harness.html"><code>/essays/deterministic-harness.html</code></a></li>
+            <li>5 Short <code>1080p</code> Terminal Walkthroughs (including Ep 02 on RFC 8995 <code>EID 9352</code> &amp; upstream PR discipline): <a href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer"><code>youtube.com/playlist?list=PLBVbhUxEeai4</code></a></li>
+            <li>Public Researcher Record: <a href="https://orcid.org/0009-0003-3963-6428" target="_blank" rel="noopener noreferrer"><code>orcid.org/0009-0003-3963-6428</code></a></li>
+          </ul>
+
+          <div class="article-footer-box">
+            <h3 data-i18n="article_footer_title">Explore the Open-Source Artifacts</h3>
+            <p data-i18n="article_footer_desc">
+              Try the interactive token estimator and ap sieve log-compression playground on the home hub, inspect the MIT binaries, or support ongoing maintenance.
+            </p>
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html" data-i18n="article_back_home">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="deterministic-harness.html" data-i18n="essay1_short_link">Essay #1: Deterministic Harness</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">github.com/xgbtxy/ap</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Lite Kit v1.1.0 (MIT)</a>
+              <a class="pill-link" href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer">YouTube · 5 Demos</a>
+              <a class="pill-link" href="../tip.html" data-i18n="article_support_cta">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

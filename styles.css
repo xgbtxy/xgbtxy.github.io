@@ -1042,6 +1042,10 @@ input[type="range"]::-moz-range-thumb {
   margin-bottom: 18px;
 }
 
+.kit-card-wide {
+  grid-column: 1 / -1;
+}
+
 .kit-card {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -1468,6 +1472,12 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* Featured Essay Section */
+.essay-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 .essay-feature-card {
   border: 1px solid var(--accent-emerald-border);
   border-radius: var(--radius-lg);

@@ -310,13 +310,23 @@
       sieve_digest_title: "Sieved Digest Output (Verbatim Indexed in FTS5)",
       sieve_cli_title: "Run Locally With ap v2.93.0",
       essays_kicker: "Engineering Notes · Long-Form",
-      essays_title: "Featured Essay",
+      essays_title: "Featured Essays",
       essays_desc:
-        "Deep-dive writeups on deterministic coding-agent substrates, empirical tool-call benchmarks, and honest negative controls.",
+        "Deep-dive writeups on deterministic coding-agent substrates, zero-false-positive upstream OSS verification, IETF RFC errata, and honest negative controls.",
       essay1_title:
         "Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead",
       essay1_sub:
         "Lessons from auditing 101,108 coding-agent tool calls, shipping 74 merged upstream PRs across Go/Rust/Python, and building a zero-dependency Rust harness (xgbtxy/ap + ap-harness-lite).",
+      essay2_title:
+        "74 Merged Upstream PRs & 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust",
+      essay2_sub:
+        "Why busy maintainers merge small, test-backed diffs across Apache, CNCF, OCI, HTTP, and AI SDK repos—plus spotting an unclosed CDDL brace in RFC 8995 §5.7 (EID 9352) and a 4-rule local pre-flight checklist.",
+      essay2_hl_1: "merged across Apache, CNCF, OCI & AI SDKs",
+      essay2_hl_2: "IETF RFC errata · 0 Held · 0 Rejected",
+      essay2_hl_3: "local pre-flight checklist before PR",
+      essay2_hl_4: "when NOT to open a micro-PR",
+      essay1_short_link: "Essay #1: Deterministic Harness",
+      essay2_short_link: "Essay #2: 74 PRs & IETF Errata",
       essay_hl_1: "tool-call traces audited",
       essay_hl_2: "cargo test log cut (32.3 KB -> 1.3 KB)",
       essay_hl_3: "verified upstream PRs & 3 IETF errata",
@@ -380,7 +390,9 @@
       kit_3_desc: "Drop-in patterns for content-hashed line anchors (L:HH|...) and cooperative TTL leases across parallel agents.",
       kit_4_title: "Reproducible ap bench Guide",
       kit_4_desc: "Self-contained instructions to measure speedup and token delta locally, including negative controls.",
-      kit_cta: "Download Lite Kit v1.0.0 (MIT) ->",
+      kit_5_title: "Zero-Install Offline Token-Waste Auditor (Python 3 Stdlib)",
+      kit_5_desc: "Run in under 0.1s with zero dependencies and no ap binary required: audits raw CI logs, JSONL streams, and a 70 B negative control with --json output and 24/24 CI-verified unit tests.",
+      kit_cta: "Download Lite Kit v1.1.0 (MIT) ->",
       footer_support_title: "Support Open-Source Tooling",
       footer_support_desc:
         "xgbtxy/ap is MIT-licensed and free forever. If it saved your team time or tokens, live USDC / USDT (BNB Smart Chain · BEP20) coffee support is available here—starring the repo helps just as much.",
@@ -414,6 +426,8 @@
       article_bc_essays: "Essays",
       article_lang_note:
         "Canonical English edition · Toggle 中文 above for a concise Chinese executive summary and localized navigation. Every command and benchmark table below is reproducible locally on public repos.",
+      article2_lang_note:
+        "Canonical English edition · Toggle 中文 above for a concise Chinese executive summary and localized navigation. Every repository, pull request, and IETF erratum cited below is publicly verifiable.",
       article_footer_title: "Explore the Open-Source Artifacts",
       article_footer_desc:
         "Try the interactive token estimator and ap sieve log-compression playground on the home hub, inspect the MIT binaries, or support ongoing maintenance.",
@@ -488,13 +502,23 @@
       sieve_digest_title: "压薄后摘要输出（原文全量索引至 FTS5）",
       sieve_cli_title: "使用 ap v2.93.0 本地运行",
       essays_kicker: "深度工程笔记",
-      essays_title: "精选长文",
+      essays_title: "精选工程长文",
       essays_desc:
-        "关于确定性编程代理底座、真实工具调用基准测试与诚实负对照实验的深度复盘。",
+        "关于确定性编程代理底座、零误报开源上游验证、IETF 标准勘误与诚实负对照实验的深度复盘。",
       essay1_title:
         "别再过度编排 Agent “怎么想”——把底层工具做成确定性原语",
       essay1_sub:
         "审计 101,108 条编程代理工具调用轨迹、向主流开源社区合入 74 个上游 PR，并打造零依赖纯 Rust 底座（xgbtxy/ap + ap-harness-lite）后的工程复盘。",
+      essay2_title:
+        "74 个主流开源合并 PR 与 3 条 IETF Verified 勘误：零误报本地检查如何赢得维护者信任",
+      essay2_sub:
+        "复盘如何在 Apache、CNCF、OCI、HTTP 与 AI SDK 仓库靠小而实的测试驱动补丁获得合并，分享发现 RFC 8995 §5.7 CDDL 未闭合花括号（EID 9352）的过程与提交前 4 条检查清单。",
+      essay2_hl_1: "个合并 PR（Apache/CNCF/OCI/AI SDK）",
+      essay2_hl_2: "条 IETF 官方勘误 · 0 挂起 · 0 驳回",
+      essay2_hl_3: "条提交前本地零误报检查清单",
+      essay2_hl_4: "附反向约束：何时不要提微 PR",
+      essay1_short_link: "长文 #1：确定性工具底座",
+      essay2_short_link: "长文 #2：74 PR 与 IETF 勘误",
       essay_hl_1: "条真实调用轨迹审计",
       essay_hl_2: "测试日志压薄（32.3 KB -> 1.3 KB）",
       essay_hl_3: "个主线合并 PR + 3 条 IETF 勘误",
@@ -558,7 +582,9 @@
       kit_3_desc: "开箱即用的内容哈希行锚点（L:HH|...）与并行代理 TTL 租约配置。",
       kit_4_title: "可复现 ap bench 指南",
       kit_4_desc: "在公开仓库本地复现提速与 Token 节省数据，包含负对照测试说明。",
-      kit_cta: "下载 Lite Kit v1.0.0（MIT）->",
+      kit_5_title: "零安装离线 Token 浪费审计器（Python 3 标准库）",
+      kit_5_desc: "无需预装 ap、0.1 秒内完成运行：自动审计 CI 文本日志、JSONL 流与 70 B 负对照样本，输出 --json 与 24/24 CI 验证单测。",
+      kit_cta: "下载 Lite Kit v1.1.0（MIT）->",
       footer_support_title: "支持开源工具维护",
       footer_support_desc:
         "xgbtxy/ap 采用 MIT 协议且一直免费。如果它刚好帮你省了时间或 Token，可通过下方 BNB Smart Chain (BEP20) 的 USDC / USDT 请喝咖啡；点个 Star 同样很开心。",
@@ -592,6 +618,8 @@
       article_bc_essays: "工程笔记",
       article_lang_note:
         "中文导读（正文为英文原版）：审计 101,108 条编程代理调用轨迹并合入 74 个主流开源 PR 后发现，过度编排模型“怎么想”往往适得其反；把 AST 行哈希锚点（ap splice）、SQLite FTS5 日志压薄（ap sieve）、BM25 微规则召回（ap recall）与 TTL 文件租约（ap baton）沉淀成零依赖纯 Rust 底座，才带来可复现的 36.7%–83.3% 上下文降本。文末附诚实负对照（何时不该用 ap）。",
+      article2_lang_note:
+        "中文导读（正文为英文原版）：主流开源维护者每天都在关闭大量低信噪比、未经测试的 PR。坚持“先用确定性本地检查证明缺陷、只改单一根因、补齐失败复现单测”的零误报习惯，已在 Apache、CNCF、OCI、HTTP 与 AI SDK 等社区合入 74 个主线 PR，并凭借自动化 CDDL 语法校验发现 RFC 8995 §5.7 未闭合花括号（EID 9352），累计获得 3 条 IETF 官方 Verified 勘误（0 挂起、0 驳回）。文末附提交前 4 条检查清单及何时不该提微 PR 的边界建议。",
       article_footer_title: "探索相关开源项目与工具",
       article_footer_desc:
         "返回主页体验交互式 Token 估算器与 ap sieve 日志压缩演练场，查看 MIT 预编译二进制，或通过支持页面请喝咖啡。",

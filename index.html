@@ -18,6 +18,49 @@
   <meta name="twitter:description" content="xgbtxy/ap v2.93.0 (MIT), 74 merged upstream PRs, 3 Verified IETF RFC errata, interactive Token Estimator &amp; ap sieve log-compression playground.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://xgbtxy.github.io/#person",
+        "name": "Yan Chen",
+        "alternateName": "xgbtxy",
+        "url": "https://xgbtxy.github.io/",
+        "description": "Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap (MIT), 74 merged upstream open-source PRs, and 3 officially Verified IETF RFC errata.",
+        "sameAs": [
+          "https://github.com/xgbtxy",
+          "https://x.com/yan179539549809",
+          "https://orcid.org/0009-0003-3963-6428",
+          "https://www.youtube.com/playlist?list=PLBVbhUxEeai4"
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://xgbtxy.github.io/#ap",
+        "name": "xgbtxy/ap",
+        "codeRepository": "https://github.com/xgbtxy/ap",
+        "programmingLanguage": "Rust",
+        "license": "https://opensource.org/licenses/MIT",
+        "version": "2.93.0",
+        "description": "Single pure-Rust deterministic coding-agent CLI uniting 7 crates, 6 Tree-sitter grammars, embedded SQLite FTS5 log sieving, Hashline edits, and TTL file leases.",
+        "author": { "@id": "https://xgbtxy.github.io/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://xgbtxy.github.io/#ap-harness-lite",
+        "name": "xgbtxy/ap-harness-lite",
+        "codeRepository": "https://github.com/xgbtxy/ap-harness-lite",
+        "programmingLanguage": "Python",
+        "license": "https://opensource.org/licenses/MIT",
+        "version": "1.1.0",
+        "description": "MIT companion harness bundle with FTS5 sieve recipes, Task-DAG validator, Hashline & file-lease templates, reproducible bench scripts, and a zero-install offline token-waste auditor.",
+        "author": { "@id": "https://xgbtxy.github.io/#person" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -348,58 +391,107 @@
         <div class="section-head">
           <div>
             <span class="section-kicker" data-i18n="essays_kicker">Engineering Notes · Long-Form</span>
-            <h2 data-i18n="essays_title">Featured Essay</h2>
+            <h2 data-i18n="essays_title">Featured Essays</h2>
             <p class="section-desc" data-i18n="essays_desc">
-              Deep-dive writeups on deterministic coding-agent substrates, empirical tool-call benchmarks, and honest negative controls.
+              Deep-dive writeups on deterministic coding-agent substrates, zero-false-positive upstream OSS verification, IETF RFC errata, and honest negative controls.
             </p>
           </div>
           <a class="rss-badge" href="feed.xml" data-i18n="essay_rss_cta">RSS Feed (feed.xml)</a>
         </div>
 
-        <article class="essay-feature-card">
-          <div class="essay-meta">
-            <span class="badge emerald">2026-12-03</span>
-            <span class="badge">~6 min read</span>
-            <span class="badge">Rust · Agent Harness · Benchmarks</span>
-          </div>
+        <div class="essay-stack">
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-04</span>
+              <span class="badge">~6 min read</span>
+              <span class="badge">Essay #2 · New</span>
+              <span class="badge">Open Source · IETF RFC · Verification</span>
+            </div>
 
-          <h3 class="essay-feature-title">
-            <a href="essays/deterministic-harness.html" data-i18n="essay1_title">
-              Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead
-            </a>
-          </h3>
+            <h3 class="essay-feature-title">
+              <a href="essays/zero-fp-oss-and-ietf-errata.html" data-i18n="essay2_title">
+                74 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust
+              </a>
+            </h3>
 
-          <p class="essay-feature-sub" data-i18n="essay1_sub">
-            Lessons from auditing 101,108 coding-agent tool calls, shipping 74 merged upstream PRs across Go/Rust/Python, and building a zero-dependency Rust harness (xgbtxy/ap + ap-harness-lite).
-          </p>
+            <p class="essay-feature-sub" data-i18n="essay2_sub">
+              Why busy maintainers merge small, test-backed diffs across Apache, CNCF, OCI, HTTP, and AI SDK repos—plus spotting an unclosed CDDL brace in RFC 8995 §5.7 (EID 9352) and a 4-rule local pre-flight checklist.
+            </p>
 
-          <div class="essay-highlights">
-            <div class="metric-chip">
-              <strong class="tabular">101,108</strong>
-              <span data-i18n="essay_hl_1">tool-call traces audited</span>
+            <div class="essay-highlights">
+              <div class="metric-chip">
+                <strong class="tabular">74 PRs</strong>
+                <span data-i18n="essay2_hl_1">merged across Apache, CNCF, OCI &amp; AI SDKs</span>
+              </div>
+              <div class="metric-chip">
+                <strong class="tabular">3 Verified</strong>
+                <span data-i18n="essay2_hl_2">IETF RFC errata · 0 Held · 0 Rejected</span>
+              </div>
+              <div class="metric-chip">
+                <strong>4-Rule Gate</strong>
+                <span data-i18n="essay2_hl_3">local pre-flight checklist before PR</span>
+              </div>
+              <div class="metric-chip">
+                <strong>Zero Noise</strong>
+                <span data-i18n="essay2_hl_4">when NOT to open a micro-PR</span>
+              </div>
             </div>
-            <div class="metric-chip">
-              <strong class="tabular">-95.9%</strong>
-              <span data-i18n="essay_hl_2">cargo test log cut (32.3 KB -> 1.3 KB)</span>
-            </div>
-            <div class="metric-chip">
-              <strong class="tabular">74 PRs</strong>
-              <span data-i18n="essay_hl_3">verified upstream PRs &amp; 3 IETF errata</span>
-            </div>
-            <div class="metric-chip">
-              <strong>Negative Controls</strong>
-              <span data-i18n="essay_hl_4">includes when NOT to use ap</span>
-            </div>
-          </div>
 
-          <div class="essay-actions">
-            <div class="link-pills" style="margin-bottom: 0;">
-              <a class="pill-link primary" href="essays/deterministic-harness.html" data-i18n="essay_read_cta">Read Full Essay -&gt;</a>
-              <a class="pill-link" href="essays/index.html" data-i18n="essay_all_cta">All Essays -&gt;</a>
-              <a class="pill-link" href="feed.xml" data-i18n="essay_rss_cta">RSS Feed (feed.xml)</a>
+            <div class="essay-actions">
+              <div class="link-pills" style="margin-bottom: 0;">
+                <a class="pill-link primary" href="essays/zero-fp-oss-and-ietf-errata.html" data-i18n="essay_read_cta">Read Full Essay -&gt;</a>
+                <a class="pill-link" href="essays/index.html" data-i18n="essay_all_cta">All Essays -&gt;</a>
+                <a class="pill-link" href="https://www.rfc-editor.org/errata/eid9352" target="_blank" rel="noopener noreferrer">RFC 8995 EID 9352</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-03</span>
+              <span class="badge">~6 min read</span>
+              <span class="badge">Essay #1 · Flagship</span>
+              <span class="badge">Rust · Agent Harness · Benchmarks</span>
+            </div>
+
+            <h3 class="essay-feature-title">
+              <a href="essays/deterministic-harness.html" data-i18n="essay1_title">
+                Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead
+              </a>
+            </h3>
+
+            <p class="essay-feature-sub" data-i18n="essay1_sub">
+              Lessons from auditing 101,108 coding-agent tool calls, shipping 74 merged upstream PRs across Go/Rust/Python, and building a zero-dependency Rust harness (xgbtxy/ap + ap-harness-lite).
+            </p>
+
+            <div class="essay-highlights">
+              <div class="metric-chip">
+                <strong class="tabular">101,108</strong>
+                <span data-i18n="essay_hl_1">tool-call traces audited</span>
+              </div>
+              <div class="metric-chip">
+                <strong class="tabular">-95.9%</strong>
+                <span data-i18n="essay_hl_2">cargo test log cut (32.3 KB -> 1.3 KB)</span>
+              </div>
+              <div class="metric-chip">
+                <strong class="tabular">74 PRs</strong>
+                <span data-i18n="essay_hl_3">verified upstream PRs &amp; 3 IETF errata</span>
+              </div>
+              <div class="metric-chip">
+                <strong>Negative Controls</strong>
+                <span data-i18n="essay_hl_4">includes when NOT to use ap</span>
+              </div>
+            </div>
+
+            <div class="essay-actions">
+              <div class="link-pills" style="margin-bottom: 0;">
+                <a class="pill-link primary" href="essays/deterministic-harness.html" data-i18n="essay_read_cta">Read Full Essay -&gt;</a>
+                <a class="pill-link" href="essays/index.html" data-i18n="essay_all_cta">All Essays -&gt;</a>
+                <a class="pill-link" href="feed.xml" data-i18n="essay_rss_cta">RSS Feed (feed.xml)</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -725,8 +817,8 @@
               Open-source recipes and validation schemas designed to save the first two days of wiring reliable coding-agent workflows around ap.
             </p>
           </div>
-          <a class="pill-link primary" href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" data-i18n="kit_cta">
-            Download Lite Kit v1.0.0 (MIT) ->
+          <a class="pill-link primary" href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" data-i18n="kit_cta">
+            Download Lite Kit v1.1.0 (MIT) ->
           </a>
         </div>
 
@@ -753,6 +845,12 @@
             <div class="kit-num">MODULE 04 · BENCHMARK</div>
             <h3 data-i18n="kit_4_title">Reproducible ap bench Guide</h3>
             <p data-i18n="kit_4_desc">Self-contained instructions to measure speedup and token delta locally, including negative controls.</p>
+          </div>
+
+          <div class="kit-card kit-card-wide">
+            <div class="kit-num">MODULE 05 · OFFLINE TOKEN AUDIT (NEW IN v1.1.0)</div>
+            <h3 data-i18n="kit_5_title">Zero-Install Offline Token-Waste Auditor (Python 3 Stdlib)</h3>
+            <p data-i18n="kit_5_desc">Run in under 0.1s with zero dependencies and no ap binary required: audits raw CI logs, JSONL streams, and a 70 B negative control with --json output and 24/24 CI-verified unit tests.</p>
           </div>
         </div>
       </div>

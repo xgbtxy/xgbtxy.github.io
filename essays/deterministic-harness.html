@@ -20,6 +20,30 @@
   <meta name="twitter:description" content="101,108 tool-call traces, 74 merged upstream PRs, 3 Verified IETF RFC errata, and pure-Rust deterministic coding-agent primitives (xgbtxy/ap).">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead",
+    "description": "Lessons from auditing 101,108 coding-agent tool calls, shipping 74 merged upstream PRs across Go/Rust/Python, and building a zero-dependency Rust harness (xgbtxy/ap + ap-harness-lite).",
+    "url": "https://xgbtxy.github.io/essays/deterministic-harness.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/deterministic-harness.html",
+    "datePublished": "2026-12-03",
+    "dateModified": "2026-12-04",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -155,7 +179,7 @@
           </div>
 
           <p>
-            On the synthetic 597-line <code>cargo test</code> failure log bundled in our companion MIT Lite Kit (<a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap-harness-lite</code></a>), <code>ap sieve</code> shrinks <strong>32,258 B (~8,065 tokens) down to 1,307 B (~327 tokens) — a 95.9% cut</strong> while keeping both buried assertion failures directly readable. You can test the deterministic compaction logic locally in your browser on the <a href="../index.html#sieve">interactive <code>ap sieve</code> playground</a>.
+            On the synthetic 597-line <code>cargo test</code> failure log bundled in our companion MIT Lite Kit (<a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap-harness-lite</code></a>), <code>ap sieve</code> shrinks <strong>32,258 B (~8,065 tokens) down to 1,307 B (~327 tokens) — a 95.9% cut</strong> while keeping both buried assertion failures directly readable. You can test the deterministic compaction logic locally in your browser on the <a href="../index.html#sieve">interactive <code>ap sieve</code> playground</a>.
           </p>
 
           <h2>3. Budgeted Micro-Rule Retrieval (<code>ap recall</code>)</h2>
@@ -257,7 +281,8 @@
           <ul>
             <li>Interactive Token-Savings Estimator, Sieve Playground &amp; Track Record: <a href="../index.html"><code>xgbtxy.github.io</code></a></li>
             <li>Pure-Rust Single Binary (<code>v2.93.0</code>, 5 platforms): <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a></li>
-            <li>Free MIT Companion Lite Kit (<code>v1.0.0</code>, FTS5 recipes + 14/14 CI-tested Task-DAG validator): <a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap-harness-lite/releases/tag/v1.0.0</code></a></li>
+            <li>Free MIT Companion Lite Kit (<code>v1.1.0</code>, FTS5 recipes + 24/24 CI-tested Task-DAG &amp; zero-install offline token auditor): <a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0</code></a></li>
+            <li>Essay #2 (74 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata): <a href="zero-fp-oss-and-ietf-errata.html"><code>/essays/zero-fp-oss-and-ietf-errata.html</code></a></li>
             <li>5 Short <code>1080p</code> Terminal Walkthroughs (~100s each): <a href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer"><code>youtube.com/playlist?list=PLBVbhUxEeai4</code></a></li>
           </ul>
 
@@ -272,9 +297,10 @@
             </p>
             <div class="link-pills" style="margin-bottom: 0;">
               <a class="pill-link primary" href="../index.html" data-i18n="article_back_home">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="zero-fp-oss-and-ietf-errata.html" data-i18n="essay2_short_link">Essay #2: 74 PRs &amp; IETF Errata</a>
               <a class="pill-link" href="../tip.html" data-i18n="article_support_cta">Support / Tip -&gt;</a>
               <a class="pill-link" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">github.com/xgbtxy/ap</a>
-              <a class="pill-link" href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Lite Kit v1.0.0 (MIT)</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Lite Kit v1.1.0 (MIT)</a>
               <a class="pill-link" href="../feed.xml">RSS Feed</a>
             </div>
           </div>
