@@ -3,23 +3,23 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses, empirical benchmarks, upstream open-source fixes (74 merged PRs), and verified IETF RFC errata.</description>
+    <description>Deterministic Rust coding-agent harnesses, empirical benchmarks, upstream open-source fixes (77 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 02:10:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>74 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust</title>
+      <title>77 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust</title>
       <link>https://xgbtxy.github.io/essays/zero-fp-oss-and-ietf-errata.html</link>
       <guid isPermaLink="true">https://xgbtxy.github.io/essays/zero-fp-oss-and-ietf-errata.html</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Concrete lessons from 74 merged upstream PRs across Apache, CNCF, OCI, HTTP, and AI SDKs (including etcd-io/bbolt#1372, opencontainers/runtime-spec#1337, valyala/fasthttp#2613, and a2aproject/a2a-python#1526), 3 officially Verified IETF RFC errata (EID 9311, EID 9330, and EID 9352), a 4-rule local pre-flight checklist, and when not to open a micro-PR.</description>
+      <description>Concrete lessons from 77 merged upstream PRs across Apache, CNCF, OCI, HTTP, and AI SDKs (including psf/black#5750, apache/iceberg-go#2793, cloudevents/spec#1418, etcd-io/bbolt#1372, opencontainers/runtime-spec#1337, valyala/fasthttp#2613, and a2aproject/a2a-python#1526), 3 officially Verified IETF RFC errata (EID 9311, EID 9330, and EID 9352), a 4-rule local pre-flight checklist, and when not to open a micro-PR.</description>
     </item>
     <item>
       <title>Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead</title>
       <link>https://xgbtxy.github.io/essays/deterministic-harness.html</link>
       <guid isPermaLink="true">https://xgbtxy.github.io/essays/deterministic-harness.html</guid>
       <pubDate>Thu, 03 Dec 2026 14:00:00 GMT</pubDate>
-      <description>Lessons from auditing 101,108 coding-agent tool calls, shipping 74 merged upstream PRs across Go/Rust/Python (including etcd-io/bbolt, opencontainers/runtime-spec, a2aproject/a2a-python, and valyala/fasthttp), and building a zero-dependency pure-Rust harness (xgbtxy/ap + ap-harness-lite) with honest negative controls.</description>
+      <description>Lessons from auditing 101,108 coding-agent tool calls, shipping 77 merged upstream PRs across Go/Rust/Python (including psf/black, apache/iceberg-go, etcd-io/bbolt, opencontainers/runtime-spec, a2aproject/a2a-python, and valyala/fasthttp), and building a zero-dependency pure-Rust harness (xgbtxy/ap + ap-harness-lite) with honest negative controls.</description>
     </item>
   </channel>
 </rss>
