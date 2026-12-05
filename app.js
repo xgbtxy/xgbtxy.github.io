@@ -349,6 +349,10 @@
         "Every item below maps to a public repository, merged upstream pull request, or authoritative standards record.",
       flagship_desc:
         "Single pure-Rust binary uniting 7 crates (atlas, splice, probe, sieve, guard, recall, baton), 6 compiled Tree-sitter grammars (Py/TS/JS/Go/Rust/C), embedded SQLite FTS5, 37 MCP tools, and 5-platform prebuilt binaries + SHA256SUMS.",
+      oag_desc:
+        "Guardrail and deterministic verification layer for open agentic web workflows, with live interactive demo and upstream integration PR.",
+      fcg_desc:
+        "Context-budget and workspace guardrail for Atlassian Forge agentic workflows with deterministic verification and green CI.",
       chip_audit: "cached ap audit (10.03s -> 416ms)",
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
@@ -561,6 +565,10 @@
         "以下每项记录均对应公开代码仓库、主线合并 PR 或权威标准组织官方条目。",
       flagship_desc:
         "纯 Rust 单二进制工具箱，集成 7 个 crate（atlas、splice、probe、sieve、guard、recall、baton）、6 套内置 Tree-sitter 语法解析器（Py/TS/JS/Go/Rust/C）、嵌入式 SQLite FTS5、37 个 MCP 工具及 5 平台预编译二进制与 SHA256SUMS。",
+      oag_desc:
+        "面向开放 Agentic Web 工作流的护栏与确定性验证层，提供在线交互演示及主线集成 PR。",
+      fcg_desc:
+        "面向 Atlassian Forge 工作流的上下文预算与工作区护栏工具，具备确定性校验与全绿 CI。",
       chip_audit: "热缓存 ap audit（10.03s -> 416ms）",
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
