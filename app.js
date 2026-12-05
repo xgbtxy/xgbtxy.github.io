@@ -28,8 +28,8 @@
       "serde v1.0.217", "serde_json v1.0.138", "memchr v2.7.4", "regex-syntax v0.8.5",
       "aho-corasick v1.1.3", "regex-automata v0.4.9", "regex v1.11.1", "tree-sitter v0.24.7",
       "rusqlite v0.32.1", "libsqlite3-sys v0.30.1", "walkdir v2.5.0", "ignore v0.4.23",
-      "clap_lex v0.7.4", "clap_builder v4.5.27", "clap v4.5.27", "ap-atlas v2.94.0",
-      "ap-splice v2.94.0", "ap-sieve v2.94.0", "ap-recall v2.94.0", "ap-baton v2.94.0"
+      "clap_lex v0.7.4", "clap_builder v4.5.27", "clap v4.5.27", "ap-atlas v2.95.0",
+      "ap-splice v2.95.0", "ap-sieve v2.95.0", "ap-recall v2.95.0", "ap-baton v2.95.0"
     ];
     var testsA = [
       "atlas::tests::maps_rust_functions", "atlas::tests::maps_go_methods", "atlas::tests::maps_python_classes",
@@ -252,7 +252,7 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.94.0 · Zero External Dependencies",
+      hero_status: "MIT · Pure Rust · ap v2.95.0 · Zero External Dependencies",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
@@ -283,7 +283,7 @@
       bar_saved_lbl: "Estimated reduction",
       est_disclaimer:
         "Honest benchmark note: Estimates use empirical trace bounds (101,108 tool-call traces on xgbtxy/ap v2.94.0, 36.7%–83.3% token-waste reduction, 1.52x–2.36x speedup). Actual savings depend on repo size and task mix; run ap bench locally—including its negative controls—to measure your own repo.",
-      code_qs_title: "ap v2.94.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
+      code_qs_title: "ap v2.95.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
       btn_copy: "Copy",
       btn_copied: "Copied",
       btn_copy_addr: "Copy Address",
@@ -308,7 +308,7 @@
       sieve_bar_retained: "Digest retained",
       sieve_bar_saved: "Noise collapsed to FTS5",
       sieve_digest_title: "Sieved Digest Output (Verbatim Indexed in FTS5)",
-      sieve_cli_title: "Run Locally With ap v2.94.0",
+      sieve_cli_title: "Run Locally With ap v2.95.0",
       essays_kicker: "Engineering Notes · Long-Form",
       essays_title: "Featured Essays",
       essays_desc:
@@ -468,7 +468,7 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.94.0 · 零外部依赖",
+      hero_status: "MIT · 纯 Rust · ap v2.95.0 · 零外部依赖",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",

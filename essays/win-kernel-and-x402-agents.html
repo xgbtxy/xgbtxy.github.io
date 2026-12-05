@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows kernel hygiene for coding agents, and a small x402 machine-economy stack | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="xgbtxy/ap v2.95.0: Windows --io-low / EcoQoS job-object isolation (49/49 tests), NTFS junction canonical_path_shield, 359/359 workspace tests, plus three public x402/pay-per-event agent repos: cf-x402-mcp (Base USDC), coingecko-longtail-agent (Solana USDC) and agent-docs-distiller-actor (Apify PPE).">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/win-kernel-and-x402-agents.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Windows kernel hygiene for coding agents, and a small x402 machine-economy stack">
+  <meta property="og:description" content="xgbtxy/ap v2.95.0: Windows --io-low / EcoQoS job-object isolation (49/49 tests), NTFS junction canonical_path_shield, 359/359 workspace tests, plus three public x402/pay-per-event agent repos: cf-x402-mcp (Base USDC), coingecko-longtail-agent (Solana USDC) and agent-docs-distiller-actor (Apify PPE).">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/win-kernel-and-x402-agents.html">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Windows kernel hygiene for coding agents, and a small x402 machine-economy stack">
+  <meta name="twitter:description" content="xgbtxy/ap v2.95.0: Windows --io-low / EcoQoS job-object isolation (49/49 tests), NTFS junction canonical_path_shield, 359/359 workspace tests, plus three public x402/pay-per-event agent repos: cf-x402-mcp (Base USDC), coingecko-longtail-agent (Solana USDC) and agent-docs-distiller-actor (Apify PPE).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Windows kernel hygiene for coding agents, and a small x402 machine-economy stack",
+    "description": "xgbtxy/ap v2.95.0: Windows --io-low / EcoQoS job-object isolation (49/49 tests), NTFS junction canonical_path_shield, 359/359 workspace tests, plus three public x402/pay-per-event agent repos: cf-x402-mcp (Base USDC), coingecko-longtail-agent (Solana USDC) and agent-docs-distiller-actor (Apify PPE).",
+    "url": "https://xgbtxy.github.io/essays/win-kernel-and-x402-agents.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/win-kernel-and-x402-agents.html",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["Rust", "Windows", "Job Objects", "x402", "MCP", "Cloudflare Workers"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>tool-call-overhead-windows</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-05</span>
+            <span class="badge">~4 min read</span>
+            <span class="badge">Rust · Windows · x402</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Windows kernel hygiene for coding agents, and a small x402 machine-economy stack</h1>
+          <p class="article-subtitle">What shipped in <code>xgbtxy/ap</code> v2.95.0 for Windows agent sandboxing, and three small public repos that put pay-per-call x402 / pay-per-event pricing in front of agent tools. Facts only; no revenue claims.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>This week I shipped <a href="https://github.com/xgbtxy/ap/releases/tag/v2.95.0" target="_blank" rel="noopener noreferrer"><code>ap</code> v2.95.0</a> and, separately, put a few small agent services on public repos with per-call pricing. Both are about the same thing: making agent work cheap to run and safe to leave alone. Here is what is actually in them.</p>
+
+          <h2>ap v2.95.0: Windows kernel hygiene</h2>
+          <p>The headline is <code>--io-low</code> in <code>ap-winjob</code>. It sets Win32 <code>ProcessMemoryPriority</code> to Low and I/O priority to Low via <code>NtSetInformationProcess</code>, on top of the existing <code>BELOW_NORMAL_PRIORITY_CLASS</code> and EcoQoS settings. The goal is mundane: parallel agent builds and tests should not make your interactive desktop stutter. That crate has 49/49 tests.</p>
+          <p>The second piece is <code>canonical_path_shield</code> in <code>ap-hook</code>. It resolves symlinks and NTFS junctions, including up to three non-existent trailing path components, before the policy and airgap checks run. A junction that points outside the allowed tree should not be a way around a path rule. There is also a <code>quiet_frontier</code> meter that prints one factual line and prefilters JSONL cheaply.</p>
+          <p>Release verification, as recorded in the release notes: <code>cargo fmt --check</code> passes, clippy is clean with <code>-D warnings</code>, and <code>cargo test --workspace</code> reports 359 passed, 0 failed. Prebuilt artifacts cover Windows x64, Linux x64 (musl), Linux arm64, and macOS x64 and arm64, with a SHA256SUMS file. There is also a <code>install-windows-agent-kit.ps1</code> installer with a dry-run environment audit.</p>
+
+          <h2>Three small x402 / pay-per-event repos</h2>
+          <p>x402 is HTTP 402 used literally: a tool call without payment gets a 402 plus payment requirements, and a paid retry succeeds. I wanted to see how little code that takes.</p>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>cf-x402-mcp</code></a>: a stateless Streamable-HTTP MCP server on Cloudflare Workers. Paid tools return 402 with a <code>PAYMENT-REQUIRED</code> header (x402 v2, scheme <code>exact</code>, USDC on Base). Prices in the README: <code>ci_log_sieve</code> 0.01, <code>repo_sec_triage</code> 0.02, <code>market_edge_feed</code> 0.01 USDC; <code>"sample": true</code> gives a free preview.</li>
+            <li><a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer"><code>coingecko-longtail-agent</code></a>: a Solana long-tail pool risk agent built on the CoinGecko Onchain API, exposed as CLI, HTTP and MCP, with a Solana USDC x402 paywall on the premium dossier. Data by CoinGecko API.</li>
+            <li><a href="https://github.com/xgbtxy/agent-docs-distiller-actor" target="_blank" rel="noopener noreferrer"><code>agent-docs-distiller-actor</code></a>: an Apify Actor with pay-per-event pricing: <code>actor-start</code> $0.002, <code>page-distilled</code> $0.005, <code>spec-discovered</code> $0.010. Failed fetches are never charged as distilled pages.</li>
+          </ul>
+
+          <h2>What I am not claiming</h2>
+          <p>These are working demos with public code, not businesses. I have no revenue numbers to share and I am not going to imply any. The x402 repos default to a public facilitator and a placeholder pay-to address, and the READMEs say so. Check the code and the tests rather than my summary.</p>
+
+          <p>Earlier notes: <a href="tool-call-overhead-windows.html">Raw tool-call overhead on Windows</a> and <a href="freehand-vs-ap-windows.html">FreeHand vs ap on Windows</a>.</p>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

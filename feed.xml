@@ -5,8 +5,15 @@
     <link>https://xgbtxy.github.io/</link>
     <description>Deterministic Rust coding-agent harnesses, empirical benchmarks, upstream open-source fixes (80 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:30:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Windows kernel hygiene for coding agents, and a small x402 machine-economy stack</title>
+      <link>https://xgbtxy.github.io/essays/win-kernel-and-x402-agents.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/win-kernel-and-x402-agents.html</guid>
+      <pubDate>Sun, 06 Dec 2026 00:30:00 GMT</pubDate>
+      <description>xgbtxy/ap v2.95.0: Windows --io-low / EcoQoS job-object isolation (49/49 tests), NTFS junction canonical_path_shield, 359/359 workspace tests, plus three public x402/pay-per-event agent repos: cf-x402-mcp (Base USDC), coingecko-longtail-agent (Solana USDC) and agent-docs-distiller-actor (Apify PPE).</description>
+    </item>
     <item>
       <title>Raw tool-call overhead vs a zero-MCP CLI on Windows: what I measured</title>
       <link>https://xgbtxy.github.io/essays/tool-call-overhead-windows.html</link>
