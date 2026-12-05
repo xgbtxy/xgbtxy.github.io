@@ -353,6 +353,8 @@
         "Guardrail and deterministic verification layer for open agentic web workflows, with live interactive demo and upstream integration PR.",
       fcg_desc:
         "Context-budget and workspace guardrail for Atlassian Forge agentic workflows with deterministic verification and green CI.",
+      c9_desc:
+        "Deterministic Fearless Draft & Macro Scouting engine, MCP server (3 tools), and browser workbench built on synthetic fixtures.",
       chip_audit: "cached ap audit (10.03s -> 416ms)",
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
@@ -569,6 +571,8 @@
         "面向开放 Agentic Web 工作流的护栏与确定性验证层，提供在线交互演示及主线集成 PR。",
       fcg_desc:
         "面向 Atlassian Forge 工作流的上下文预算与工作区护栏工具，具备确定性校验与全绿 CI。",
+      c9_desc:
+        "基于合成对局数据的确定性无畏征召（Fearless Draft）与宏观侦察引擎、MCP 服务（3 个工具）及浏览器交互工作台。",
       chip_audit: "热缓存 ap audit（10.03s -> 416ms）",
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
