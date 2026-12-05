@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>79 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust | Yan Chen (xgbtxy)</title>
-  <meta name="description" content="How zero-false-positive local verification earned 79 merged upstream PRs across Apache, CNCF, OCI, HTTP, and AI SDK repos plus 3 officially Verified IETF RFC errata (0 Held, 0 Rejected).">
+  <title>80 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="How zero-false-positive local verification earned 80 merged upstream PRs across Apache, CNCF, OCI, HTTP, and AI SDK repos plus 3 officially Verified IETF RFC errata (0 Held, 0 Rejected).">
   <link rel="canonical" href="https://xgbtxy.github.io/essays/zero-fp-oss-and-ietf-errata.html">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Yan Chen (xgbtxy)">
-  <meta property="og:title" content="79 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust">
-  <meta property="og:description" content="Concrete lessons from 79 merged upstream PRs (Apache, CNCF, grpc-gateway, opendal, etcd-io/bbolt, opencontainers/runtime-spec, valyala/fasthttp, psf/black, AI SDKs) and 3 Verified IETF RFC errata (EID 9311, 9330, 9352).">
+  <meta property="og:title" content="80 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust">
+  <meta property="og:description" content="Concrete lessons from 80 merged upstream PRs (Apache, CNCF, grpc-gateway, opendal, etcd-io/bbolt, opencontainers/runtime-spec, valyala/fasthttp, psf/black, AI SDKs) and 3 Verified IETF RFC errata (EID 9311, 9330, 9352).">
   <meta property="og:url" content="https://xgbtxy.github.io/essays/zero-fp-oss-and-ietf-errata.html">
   <meta property="article:published_time" content="2026-12-04">
   <meta property="article:author" content="Yan Chen">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@yan179539549809">
-  <meta name="twitter:title" content="79 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust">
+  <meta name="twitter:title" content="80 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust">
   <meta name="twitter:description" content="Why small, test-backed diffs and deterministic grammar checks beat noisy PR spam across Apache, CNCF, OCI, AI SDKs, and IETF RFC errata.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
@@ -24,8 +24,8 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "79 Merged Upstream PRs & 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust",
-    "description": "How zero-false-positive local verification earned 79 merged upstream PRs across Apache, CNCF, OCI, HTTP, and AI SDK repos plus 3 officially Verified IETF RFC errata (0 Held, 0 Rejected).",
+    "headline": "80 Merged Upstream PRs & 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust",
+    "description": "How zero-false-positive local verification earned 80 merged upstream PRs across Apache, CNCF, OCI, HTTP, and AI SDK repos plus 3 officially Verified IETF RFC errata (0 Held, 0 Rejected).",
     "url": "https://xgbtxy.github.io/essays/zero-fp-oss-and-ietf-errata.html",
     "mainEntityOfPage": "https://xgbtxy.github.io/essays/zero-fp-oss-and-ietf-errata.html",
     "datePublished": "2026-12-04",
@@ -105,9 +105,9 @@
             <a class="rss-badge" href="../feed.xml">RSS</a>
           </div>
 
-          <h1>79 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust</h1>
+          <h1>80 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust</h1>
           <p class="article-subtitle">
-            Why busy maintainers close speculative, noisy pull requests on sight—and how small, test-backed diffs and deterministic grammar checks earned 79 upstream merges across Apache, CNCF, OCI, HTTP, and AI SDK repos plus 3 officially Verified IETF errata (0 Held, 0 Rejected).
+            Why busy maintainers close speculative, noisy pull requests on sight—and how small, test-backed diffs and deterministic grammar checks earned 80 upstream merges across Apache, CNCF, OCI, HTTP, and AI SDK repos plus 3 officially Verified IETF errata (0 Held, 0 Rejected).
           </p>
         </div>
       </div>
@@ -133,7 +133,7 @@
           </p>
 
           <p>
-            My own view of software craft is pretty relaxed: technology has fewer real walls than ever today—specs, compilers, and test suites are wide open—so the whole game is using clean local checks to do the right small thing at the right time. That habit carried across <strong>79 officially merged mainline upstream PRs</strong> and <strong>3 officially Verified IETF RFC technical errata</strong> (0 Held, 0 Rejected).
+            My own view of software craft is pretty relaxed: technology has fewer real walls than ever today—specs, compilers, and test suites are wide open—so the whole game is using clean local checks to do the right small thing at the right time. That habit carried across <strong>80 officially merged mainline upstream PRs</strong> and <strong>3 officially Verified IETF RFC technical errata</strong> (0 Held, 0 Rejected).
           </p>
 
           <h2>1. What Actually Gets Merged Across Busy Upstream Ecosystems</h2>
@@ -258,7 +258,7 @@
           <h2>Explore the Tools &amp; Public Records</h2>
 
           <ul>
-            <li>Core Pure-Rust Deterministic CLI (<code>v2.93.0</code>, MIT): <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a></li>
+            <li>Core Pure-Rust Deterministic CLI (<code>v2.94.0</code>, MIT): <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a></li>
             <li>Companion Lite Kit (<code>v1.1.0</code>, MIT — includes zero-install Module 05 offline token auditor &amp; 24 CI tests): <a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0</code></a></li>
             <li>Essay #1 (Deterministic Coding-Agent Tool Substrates): <a href="deterministic-harness.html"><code>/essays/deterministic-harness.html</code></a></li>
             <li>6 Short <code>1080p</code> Terminal Walkthroughs (including Ep 02 on RFC 8995 <code>EID 9352</code> &amp; Ep 06 on <code>ap sieve</code>): <a href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer"><code>youtube.com/playlist?list=PLBVbhUxEeai4</code></a></li>

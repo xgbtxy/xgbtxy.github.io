@@ -28,8 +28,8 @@
       "serde v1.0.217", "serde_json v1.0.138", "memchr v2.7.4", "regex-syntax v0.8.5",
       "aho-corasick v1.1.3", "regex-automata v0.4.9", "regex v1.11.1", "tree-sitter v0.24.7",
       "rusqlite v0.32.1", "libsqlite3-sys v0.30.1", "walkdir v2.5.0", "ignore v0.4.23",
-      "clap_lex v0.7.4", "clap_builder v4.5.27", "clap v4.5.27", "ap-atlas v2.93.0",
-      "ap-splice v2.93.0", "ap-sieve v2.93.0", "ap-recall v2.93.0", "ap-baton v2.93.0"
+      "clap_lex v0.7.4", "clap_builder v4.5.27", "clap v4.5.27", "ap-atlas v2.94.0",
+      "ap-splice v2.94.0", "ap-sieve v2.94.0", "ap-recall v2.94.0", "ap-baton v2.94.0"
     ];
     var testsA = [
       "atlas::tests::maps_rust_functions", "atlas::tests::maps_go_methods", "atlas::tests::maps_python_classes",
@@ -252,7 +252,7 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.93.0 · Zero External Dependencies",
+      hero_status: "MIT · Pure Rust · ap v2.94.0 · Zero External Dependencies",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
@@ -278,12 +278,12 @@
       kpi_tokens_lbl: "Est. Monthly Tokens Saved",
       kpi_cost_lbl: "Est. Monthly Cost Saved",
       kpi_speed_lbl: "Projected Speedup Range",
-      kpi_speed_sub: "Empirical v2.93.0 bounds",
+      kpi_speed_sub: "Empirical v2.94.0 bounds",
       bar_baseline_lbl: "Monthly baseline input",
       bar_saved_lbl: "Estimated reduction",
       est_disclaimer:
-        "Honest benchmark note: Estimates use empirical trace bounds (101,108 tool-call traces on xgbtxy/ap v2.93.0, 36.7%–83.3% token-waste reduction, 1.52x–2.36x speedup). Actual savings depend on repo size and task mix; run ap bench locally—including its negative controls—to measure your own repo.",
-      code_qs_title: "ap v2.93.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
+        "Honest benchmark note: Estimates use empirical trace bounds (101,108 tool-call traces on xgbtxy/ap v2.94.0, 36.7%–83.3% token-waste reduction, 1.52x–2.36x speedup). Actual savings depend on repo size and task mix; run ap bench locally—including its negative controls—to measure your own repo.",
+      code_qs_title: "ap v2.94.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
       btn_copy: "Copy",
       btn_copied: "Copied",
       btn_copy_addr: "Copy Address",
@@ -308,7 +308,7 @@
       sieve_bar_retained: "Digest retained",
       sieve_bar_saved: "Noise collapsed to FTS5",
       sieve_digest_title: "Sieved Digest Output (Verbatim Indexed in FTS5)",
-      sieve_cli_title: "Run Locally With ap v2.93.0",
+      sieve_cli_title: "Run Locally With ap v2.94.0",
       essays_kicker: "Engineering Notes · Long-Form",
       essays_title: "Featured Essays",
       essays_desc:
@@ -316,7 +316,7 @@
       essay3_title:
         "What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives",
       essay3_sub:
-        "Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax runtime with xgbtxy/ap v2.93.0's pure-Rust Windows-native substrate (ap-winjob Win32 Job Objects, SQLite FTS5 sieve/recall, and Hashline AST edits)—with honest trade-offs and negative controls.",
+        "Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax runtime with xgbtxy/ap v2.94.0's pure-Rust Windows-native substrate (ap-winjob Win32 Job Objects, SQLite FTS5 sieve/recall, and Hashline AST edits)—with honest trade-offs and negative controls.",
       essay3_hl_1: "FreeHand gain across 5 benchmarks",
       essay3_hl_2: "Win32 Job Objects vs POSIX killpg",
       essay3_hl_3: "cargo test log cut via FTS5 ap sieve",
@@ -325,9 +325,9 @@
       essay1_title:
         "Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead",
       essay1_sub:
-        "Lessons from auditing 101,108 coding-agent tool calls, shipping 79 merged upstream PRs across Go/Rust/Python, and building a zero-dependency Rust harness (xgbtxy/ap + ap-harness-lite).",
+        "Lessons from auditing 101,108 coding-agent tool calls, shipping 80 merged upstream PRs across Go/Rust/Python, and building a zero-dependency Rust harness (xgbtxy/ap + ap-harness-lite).",
       essay2_title:
-        "79 Merged Upstream PRs & 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust",
+        "80 Merged Upstream PRs & 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust",
       essay2_sub:
         "Why busy maintainers merge small, test-backed diffs across Apache, CNCF, OCI, HTTP, and AI SDK repos—plus spotting an unclosed CDDL brace in RFC 8995 §5.7 (EID 9352) and a 4-rule local pre-flight checklist.",
       essay2_hl_1: "merged across Apache, CNCF, OCI & AI SDKs",
@@ -335,7 +335,7 @@
       essay2_hl_3: "local pre-flight checklist before PR",
       essay2_hl_4: "when NOT to open a micro-PR",
       essay1_short_link: "Essay #1: Deterministic Harness",
-      essay2_short_link: "Essay #2: 79 PRs & IETF Errata",
+      essay2_short_link: "Essay #2: 80 PRs & IETF Errata",
       essay_hl_1: "tool-call traces audited",
       essay_hl_2: "cargo test log cut (32.3 KB -> 1.3 KB)",
       essay_hl_3: "verified upstream PRs & 3 IETF errata",
@@ -353,8 +353,9 @@
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
       chip_shield: "content-hashed anchors + TTL file leases",
-      sub_prs: "79 Officially Merged Mainline Upstream PRs",
-      recent_prs_label: "Fresh Verified Merges · 2026-12-03 / 12-04",
+      sub_prs: "80 Officially Merged Mainline Upstream PRs",
+      recent_prs_label: "Fresh Verified Merges · 2026-12-03 / 12-05",
+      pr_oksvg_desc: "Support uppercase E and explicit + exponents in SVG path numbers",
       pr_grpc_gateway_desc: "Do not emit OpenAPIv3 tags for services with no HTTP operations",
       pr_opendal_desc: "Preserve configured root directory on fs root delete",
       pr_black_desc: "Recognize lazy imports after colons, semicolons & continuations",
@@ -463,7 +464,7 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.93.0 · 零外部依赖",
+      hero_status: "MIT · 纯 Rust · ap v2.94.0 · 零外部依赖",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
@@ -489,12 +490,12 @@
       kpi_tokens_lbl: "预估每月节省 Token",
       kpi_cost_lbl: "预估每月节省费用",
       kpi_speed_lbl: "预估端到端提速区间",
-      kpi_speed_sub: "v2.93.0 实测范围",
+      kpi_speed_sub: "v2.94.0 实测范围",
       bar_baseline_lbl: "月度原始输入量",
       bar_saved_lbl: "预估压缩比例",
       est_disclaimer:
-        "实测声明：以上估算基于 xgbtxy/ap v2.93.0 在 101,108 条工具调用轨迹上的实测区间（Token 浪费降低 36.7%–83.3%，端到端提速 1.52x–2.36x）。真实收益取决于仓库体量与任务结构，建议本地运行 ap bench（含负对照样本）验证你自己的代码库。",
-      code_qs_title: "ap v2.93.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
+        "实测声明：以上估算基于 xgbtxy/ap v2.94.0 在 101,108 条工具调用轨迹上的实测区间（Token 浪费降低 36.7%–83.3%，端到端提速 1.52x–2.36x）。真实收益取决于仓库体量与任务结构，建议本地运行 ap bench（含负对照样本）验证你自己的代码库。",
+      code_qs_title: "ap v2.94.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
       btn_copy: "复制",
       btn_copied: "已复制",
       btn_copy_addr: "复制地址",
@@ -519,7 +520,7 @@
       sieve_bar_retained: "摘要保留占比",
       sieve_bar_saved: "噪声已折入 FTS5",
       sieve_digest_title: "压薄后摘要输出（原文全量索引至 FTS5）",
-      sieve_cli_title: "使用 ap v2.93.0 本地运行",
+      sieve_cli_title: "使用 ap v2.94.0 本地运行",
       essays_kicker: "深度工程笔记",
       essays_title: "精选工程长文",
       essays_desc:
@@ -527,7 +528,7 @@
       essay3_title:
         "微软 FreeHand（arXiv:2612.02442）做对了哪些极简 Harness 原则——以及原生 Windows 为何仍需要确定性底层原语",
       essay3_sub:
-        "深度对比 microsoft/FreeHand 的单 bash、零 MCP Schema 税极简外环，与 xgbtxy/ap v2.93.0 纯 Rust 原生 Windows 底座（ap-winjob 进程树、SQLite FTS5 压薄/召回与 Hashline 锚点编辑），附小模型负对照与组合建议。",
+        "深度对比 microsoft/FreeHand 的单 bash、零 MCP Schema 税极简外环，与 xgbtxy/ap v2.94.0 纯 Rust 原生 Windows 底座（ap-winjob 进程树、SQLite FTS5 压薄/召回与 Hashline 锚点编辑），附小模型负对照与组合建议。",
       essay3_hl_1: "FreeHand 在 5 大基准平均领先（成本 -49%）",
       essay3_hl_2: "Win32 作业对象确定性清理子进程树",
       essay3_hl_3: "FTS5 日志压薄实测（32.3 KB -> 1.3 KB）",
@@ -536,9 +537,9 @@
       essay1_title:
         "别再过度编排 Agent “怎么想”——把底层工具做成确定性原语",
       essay1_sub:
-        "审计 101,108 条编程代理工具调用轨迹、向主流开源社区合入 79 个上游 PR，并打造零依赖纯 Rust 底座（xgbtxy/ap + ap-harness-lite）后的工程复盘。",
+        "审计 101,108 条编程代理工具调用轨迹、向主流开源社区合入 80 个上游 PR，并打造零依赖纯 Rust 底座（xgbtxy/ap + ap-harness-lite）后的工程复盘。",
       essay2_title:
-        "79 个主流开源合并 PR 与 3 条 IETF Verified 勘误：零误报本地检查如何赢得维护者信任",
+        "80 个主流开源合并 PR 与 3 条 IETF Verified 勘误：零误报本地检查如何赢得维护者信任",
       essay2_sub:
         "复盘如何在 Apache、CNCF、OCI、HTTP 与 AI SDK 仓库靠小而实的测试驱动补丁获得合并，分享发现 RFC 8995 §5.7 CDDL 未闭合花括号（EID 9352）的过程与提交前 4 条检查清单。",
       essay2_hl_1: "个合并 PR（Apache/CNCF/OCI/AI SDK）",
@@ -546,7 +547,7 @@
       essay2_hl_3: "条提交前本地零误报检查清单",
       essay2_hl_4: "附反向约束：何时不要提微 PR",
       essay1_short_link: "长文 #1：确定性工具底座",
-      essay2_short_link: "长文 #2：79 PR 与 IETF 勘误",
+      essay2_short_link: "长文 #2：80 PR 与 IETF 勘误",
       essay_hl_1: "条真实调用轨迹审计",
       essay_hl_2: "测试日志压薄（32.3 KB -> 1.3 KB）",
       essay_hl_3: "个主线合并 PR + 3 条 IETF 勘误",
@@ -564,8 +565,9 @@
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
       chip_shield: "内容哈希锚点 + TTL 文件租约",
-      sub_prs: "79 个主流开源社区官方主线合并 PR",
-      recent_prs_label: "最新核验合并 · 2026-12-03 / 12-04",
+      sub_prs: "80 个主流开源社区官方主线合并 PR",
+      recent_prs_label: "最新核验合并 · 2026-12-03 / 12-05",
+      pr_oksvg_desc: "支持 SVG 路径数字中的大写 E 与显式 + 指数",
       pr_grpc_gateway_desc: "无 HTTP 操作的服务不再输出冗余 OpenAPIv3 标签",
       pr_opendal_desc: "修复 fs 服务根目录删除时保留已配置根目录",
       pr_black_desc: "支持冒号、分号与续行符后的延迟导入语法解析",
@@ -653,11 +655,11 @@
       article_bc_home: "主页",
       article_bc_essays: "工程笔记",
       article_lang_note:
-        "中文导读（正文为英文原版）：审计 101,108 条编程代理调用轨迹并合入 79 个主流开源 PR 后发现，过度编排模型“怎么想”往往适得其反；把 AST 行哈希锚点（ap splice）、SQLite FTS5 日志压薄（ap sieve）、BM25 微规则召回（ap recall）与 TTL 文件租约（ap baton）沉淀成零依赖纯 Rust 底座，才带来可复现的 36.7%–83.3% 上下文降本。文末附诚实负对照（何时不该用 ap）。",
+        "中文导读（正文为英文原版）：审计 101,108 条编程代理调用轨迹并合入 80 个主流开源 PR 后发现，过度编排模型“怎么想”往往适得其反；把 AST 行哈希锚点（ap splice）、SQLite FTS5 日志压薄（ap sieve）、BM25 微规则召回（ap recall）与 TTL 文件租约（ap baton）沉淀成零依赖纯 Rust 底座，才带来可复现的 36.7%–83.3% 上下文降本。文末附诚实负对照（何时不该用 ap）。",
       article2_lang_note:
-        "中文导读（正文为英文原版）：主流开源维护者每天都在关闭大量低信噪比、未经测试的 PR。坚持“先用确定性本地检查证明缺陷、只改单一根因、补齐失败复现单测”的零误报习惯，已在 Apache、CNCF、OCI、HTTP 与 AI SDK 等社区合入 79 个主线 PR，并凭借自动化 CDDL 语法校验发现 RFC 8995 §5.7 未闭合花括号（EID 9352），累计获得 3 条 IETF 官方 Verified 勘误（0 挂起、0 驳回）。文末附提交前 4 条检查清单及何时不该提微 PR 的边界建议。",
+        "中文导读（正文为英文原版）：主流开源维护者每天都在关闭大量低信噪比、未经测试的 PR。坚持“先用确定性本地检查证明缺陷、只改单一根因、补齐失败复现单测”的零误报习惯，已在 Apache、CNCF、OCI、HTTP 与 AI SDK 等社区合入 80 个主线 PR，并凭借自动化 CDDL 语法校验发现 RFC 8995 §5.7 未闭合花括号（EID 9352），累计获得 3 条 IETF 官方 Verified 勘误（0 挂起、0 驳回）。文末附提交前 4 条检查清单及何时不该提微 PR 的边界建议。",
       article3_lang_note:
-        "中文导读（正文为英文原版）：微软研究院 FreeHand（arXiv:2612.02442）用约 200 词提示词 + 单一 bash 工具与按需加载 MCP，验证了去膨胀外环的价值；但它目前仍依赖 POSIX killpg 与 fcntl，原生 Windows 尚处于 coming soon。本文对比拆解 FreeHand 与纯 Rust 原生 Windows 工具底座 xgbtxy/ap（v2.93.0，CI 47465666416 全绿）：ap-winjob（Win32 Job Objects 确定性杀进程树）、SQLite FTS5 预过滤 ap sieve（597 行 Cargo 日志压薄 95.9%）、0.33ms ap recall 召回与 ap splice --hashline 原子编辑，并附 Honest Negative Controls（何时不用 ap）与组合用法。",
+        "中文导读（正文为英文原版）：微软研究院 FreeHand（arXiv:2612.02442）用约 200 词提示词 + 单一 bash 工具与按需加载 MCP，验证了去膨胀外环的价值；但它目前仍依赖 POSIX killpg 与 fcntl，原生 Windows 尚处于 coming soon。本文对比拆解 FreeHand 与纯 Rust 原生 Windows 工具底座 xgbtxy/ap（v2.94.0，CI 47465666416 全绿）：ap-winjob（Win32 Job Objects 确定性杀进程树）、SQLite FTS5 预过滤 ap sieve（597 行 Cargo 日志压薄 95.9%）、0.33ms ap recall 召回与 ap splice --hashline 原子编辑，并附 Honest Negative Controls（何时不用 ap）与组合用法。",
       article_footer_title: "探索相关开源项目与工具",
       article_footer_desc:
         "返回主页体验交互式 Token 估算器与 ap sieve 日志压缩演练场，查看 MIT 预编译二进制，或通过支持页面请喝咖啡。",

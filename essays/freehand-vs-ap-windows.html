@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives | Yan Chen (xgbtxy)</title>
-  <meta name="description" content="Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax findings with xgbtxy/ap v2.93.0's pure-Rust Windows-native substrate (ap-winjob Win32 Job Objects, SQLite FTS5 sieve/recall, and Hashline AST edits)—including honest trade-offs and negative controls.">
+  <meta name="description" content="Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax findings with xgbtxy/ap v2.94.0's pure-Rust Windows-native substrate (ap-winjob Win32 Job Objects, SQLite FTS5 sieve/recall, and Hashline AST edits)—including honest trade-offs and negative controls.">
   <link rel="canonical" href="https://xgbtxy.github.io/essays/freehand-vs-ap-windows.html">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Yan Chen (xgbtxy)">
   <meta property="og:title" content="What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives">
-  <meta property="og:description" content="Where microsoft/FreeHand and pure-Rust xgbtxy/ap v2.93.0 converge on context bloat, why Native Windows needs Win32 Job Objects (ap-winjob) + FTS5 sieving, and how both compose together.">
+  <meta property="og:description" content="Where microsoft/FreeHand and pure-Rust xgbtxy/ap v2.94.0 converge on context bloat, why Native Windows needs Win32 Job Objects (ap-winjob) + FTS5 sieving, and how both compose together.">
   <meta property="og:url" content="https://xgbtxy.github.io/essays/freehand-vs-ap-windows.html">
   <meta property="article:published_time" content="2026-12-05">
   <meta property="article:author" content="Yan Chen">
@@ -25,7 +25,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives",
-    "description": "Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax findings with xgbtxy/ap v2.93.0's pure-Rust Windows-native substrate (Win32 Job Objects, FTS5 sieve/recall, and Hashline AST edits)—including honest trade-offs and negative controls.",
+    "description": "Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax findings with xgbtxy/ap v2.94.0's pure-Rust Windows-native substrate (Win32 Job Objects, FTS5 sieve/recall, and Hashline AST edits)—including honest trade-offs and negative controls.",
     "url": "https://xgbtxy.github.io/essays/freehand-vs-ap-windows.html",
     "mainEntityOfPage": "https://xgbtxy.github.io/essays/freehand-vs-ap-windows.html",
     "datePublished": "2026-12-05",
@@ -107,7 +107,7 @@
 
           <h1>What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives</h1>
           <p class="article-subtitle">
-            Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax findings with xgbtxy/ap v2.93.0's pure-Rust Windows-native substrate (Win32 Job Objects, SQLite FTS5 sieve/recall, and Hashline AST edits)—including honest trade-offs and negative controls.
+            Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax findings with xgbtxy/ap v2.94.0's pure-Rust Windows-native substrate (Win32 Job Objects, SQLite FTS5 sieve/recall, and Hashline AST edits)—including honest trade-offs and negative controls.
           </p>
         </div>
       </div>
@@ -129,7 +129,7 @@
           </p>
 
           <p>
-            I like building from a simple premise: technology has fewer real walls than ever today—papers, compilers, and specs are right in front of us, so the fun part is testing good ideas locally and shipping clean primitives where gaps remain. Looking closely at FreeHand's codebase and our own pure-Rust agent toolkit <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><strong><code>xgbtxy/ap</code></strong></a> (<code>v2.93.0</code>, MIT; <code>CI &amp; Benchmarks</code> green on <code>main</code> run <a href="https://github.com/xgbtxy/ap/actions/runs/47465666416" target="_blank" rel="noopener noreferrer"><code>47465666416</code></a>), two ideas stand out immediately: <strong>FreeHand and <code>ap</code> converge on the exact same diagnosis of context bloat, while solving opposite halves of the stack.</strong>
+            I like building from a simple premise: technology has fewer real walls than ever today—papers, compilers, and specs are right in front of us, so the fun part is testing good ideas locally and shipping clean primitives where gaps remain. Looking closely at FreeHand's codebase and our own pure-Rust agent toolkit <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><strong><code>xgbtxy/ap</code></strong></a> (<code>v2.94.0</code>, MIT; <code>CI &amp; Benchmarks</code> green on <code>main</code> run <a href="https://github.com/xgbtxy/ap/actions/runs/47465666416" target="_blank" rel="noopener noreferrer"><code>47465666416</code></a>), two ideas stand out immediately: <strong>FreeHand and <code>ap</code> converge on the exact same diagnosis of context bloat, while solving opposite halves of the stack.</strong>
           </p>
 
           <h2>1. Where FreeHand and <code>ap</code> Agree Completely</h2>
@@ -164,7 +164,7 @@
                 <tr>
                   <th>Layer</th>
                   <th>microsoft/FreeHand (Outer Harness)</th>
-                  <th>xgbtxy/ap v2.93.0 (Inner Substrate)</th>
+                  <th>xgbtxy/ap v2.94.0 (Inner Substrate)</th>
                 </tr>
               </thead>
               <tbody>
@@ -236,8 +236,8 @@
             In <code>ap</code>:
           </p>
           <ul>
-            <li><strong><code>ap recall</code></strong> replaces monolithic always-on rule files with sub-millisecond FTS5/BM25 retrieval (<code>0.33ms</code> over 10,000 rules in <code>v2.93.0</code>), injecting only the 1–3 rules matching the current file path or command.</li>
-            <li><strong><code>ap splice --hashline</code></strong> reads enclosing Tree-sitter AST symbols tagged with short content hashes and applies <code>--stdin --test --rollback-on-test-fail</code> atomically. Across our empirical Windows 11 traces (<code>101,108</code> calls) and <strong>79 merged upstream OSS PRs</strong>, moving these checks into the binary substrate delivered <strong><code>1.52x–2.36x</code> end-to-end speedups</strong>, <strong><code>36.7%–83.3%</code> token-waste reduction</strong>, and <strong><code>62.5% -&gt; 100.0%</code> mutation-kill improvement</strong>.</li>
+            <li><strong><code>ap recall</code></strong> replaces monolithic always-on rule files with sub-millisecond FTS5/BM25 retrieval (<code>0.33ms</code> over 10,000 rules in <code>v2.94.0</code>), injecting only the 1–3 rules matching the current file path or command.</li>
+            <li><strong><code>ap splice --hashline</code></strong> reads enclosing Tree-sitter AST symbols tagged with short content hashes and applies <code>--stdin --test --rollback-on-test-fail</code> atomically. Across our empirical Windows 11 traces (<code>101,108</code> calls) and <strong>80 merged upstream OSS PRs</strong>, moving these checks into the binary substrate delivered <strong><code>1.52x–2.36x</code> end-to-end speedups</strong>, <strong><code>36.7%–83.3%</code> token-waste reduction</strong>, and <strong><code>62.5% -&gt; 100.0%</code> mutation-kill improvement</strong>.</li>
           </ul>
 
           <h2>3. Honest Trade-Offs and Negative Controls</h2>
@@ -289,9 +289,9 @@
           <h2>Explore the Artifacts &amp; Benchmarks</h2>
 
           <ul>
-            <li>Core Pure-Rust Binary (<code>v2.93.0</code>, MIT; green CI run <a href="https://github.com/xgbtxy/ap/actions/runs/47465666416" target="_blank" rel="noopener noreferrer"><code>47465666416</code></a>): <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a></li>
+            <li>Core Pure-Rust Binary (<code>v2.94.0</code>, MIT; green CI run <a href="https://github.com/xgbtxy/ap/actions/runs/47465666416" target="_blank" rel="noopener noreferrer"><code>47465666416</code></a>): <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a></li>
             <li>MIT Starter Kit (<code>v1.1.0</code>, includes offline token auditor &amp; 24/24 CI tests): <a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0</code></a></li>
-            <li>Interactive Benchmark Estimator &amp; Sieve Playground (79 merged PRs · 3 Verified IETF errata): <a href="../index.html"><code>xgbtxy.github.io</code></a></li>
+            <li>Interactive Benchmark Estimator &amp; Sieve Playground (80 merged PRs · 3 Verified IETF errata): <a href="../index.html"><code>xgbtxy.github.io</code></a></li>
             <li>FreeHand Paper &amp; Repository: <a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener noreferrer"><code>arxiv.org/abs/2612.02442</code></a> · <a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener noreferrer"><code>github.com/microsoft/FreeHand</code></a></li>
             <li>Support Open-Source Maintenance (USDC / USDT · BNB Smart Chain BEP20): <a href="../tip.html"><code>/tip.html</code></a></li>
           </ul>
@@ -307,7 +307,7 @@
             </p>
             <div class="link-pills" style="margin-bottom: 0;">
               <a class="pill-link primary" href="../index.html" data-i18n="article_back_home">&lt;- Overview &amp; Playgrounds</a>
-              <a class="pill-link" href="zero-fp-oss-and-ietf-errata.html" data-i18n="essay2_short_link">Essay #2: 79 PRs &amp; IETF Errata</a>
+              <a class="pill-link" href="zero-fp-oss-and-ietf-errata.html" data-i18n="essay2_short_link">Essay #2: 80 PRs &amp; IETF Errata</a>
               <a class="pill-link" href="deterministic-harness.html" data-i18n="essay1_short_link">Essay #1: Deterministic Harness</a>
               <a class="pill-link" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">github.com/xgbtxy/ap</a>
               <a class="pill-link" href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Lite Kit v1.1.0 (MIT)</a>
