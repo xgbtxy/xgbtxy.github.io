@@ -5,8 +5,15 @@
     <link>https://xgbtxy.github.io/</link>
     <description>Deterministic Rust coding-agent harnesses, empirical benchmarks, upstream open-source fixes (80 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 01:30:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Shipping ap v2.96.0 as an official Antigravity plugin bundle: strict validation, a zero-dependency SessionStart hook, and a core MCP profile</title>
+      <link>https://xgbtxy.github.io/essays/antigravity-plugin-ap-v296.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/antigravity-plugin-ap-v296.html</guid>
+      <pubDate>Sun, 06 Dec 2026 01:30:00 GMT</pubDate>
+      <description>Notes on packaging my open-source Rust agent toolkit as an Antigravity plugin: a self-contained plugin/ bundle passing agy plugin validate --strict with findings: [], a zero-dependency SessionStart hook, ap mcp --profile core, and ap-winjob memory-flag aliases (xgbtxy/ap v2.96.0, 361/361 tests).</description>
+    </item>
     <item>
       <title>Windows kernel hygiene for coding agents, and a small x402 machine-economy stack</title>
       <link>https://xgbtxy.github.io/essays/win-kernel-and-x402-agents.html</link>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipping ap v2.96.0 as an official Antigravity plugin bundle: strict validation, a zero-dependency SessionStart hook, and a core MCP profile | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Notes on packaging my open-source Rust agent toolkit as an Antigravity plugin: a self-contained plugin/ bundle passing agy plugin validate --strict with findings: [], a zero-dependency SessionStart hook, ap mcp --profile core, and ap-winjob memory-flag aliases (xgbtxy/ap v2.96.0, 361/361 tests).">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/antigravity-plugin-ap-v296.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Shipping ap v2.96.0 as an official Antigravity plugin bundle: strict validation, a zero-dependency SessionStart hook, and a core MCP profile">
+  <meta property="og:description" content="Notes on packaging my open-source Rust agent toolkit as an Antigravity plugin: a self-contained plugin/ bundle passing agy plugin validate --strict with findings: [], a zero-dependency SessionStart hook, ap mcp --profile core, and ap-winjob memory-flag aliases (xgbtxy/ap v2.96.0, 361/361 tests).">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/antigravity-plugin-ap-v296.html">
+  <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Shipping ap v2.96.0 as an official Antigravity plugin bundle: strict validation, a zero-dependency SessionStart hook, and a core MCP profile">
+  <meta name="twitter:description" content="Notes on packaging my open-source Rust agent toolkit as an Antigravity plugin: a self-contained plugin/ bundle passing agy plugin validate --strict with findings: [], a zero-dependency SessionStart hook, ap mcp --profile core, and ap-winjob memory-flag aliases (xgbtxy/ap v2.96.0, 361/361 tests).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Shipping ap v2.96.0 as an official Antigravity plugin bundle: strict validation, a zero-dependency SessionStart hook, and a core MCP profile",
+    "description": "Notes on packaging my open-source Rust agent toolkit as an Antigravity plugin: a self-contained plugin/ bundle passing agy plugin validate --strict with findings: [], a zero-dependency SessionStart hook, ap mcp --profile core, and ap-winjob memory-flag aliases (xgbtxy/ap v2.96.0, 361/361 tests).",
+    "url": "https://xgbtxy.github.io/essays/antigravity-plugin-ap-v296.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/antigravity-plugin-ap-v296.html",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["Antigravity","plugin","MCP","SessionStart hook","Rust"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>antigravity-plugin-ap-v296</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-06</span>
+            <span class="badge">~4 min read</span>
+            <span class="badge">Plugins · MCP · Rust</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Shipping ap v2.96.0 as an official Antigravity plugin bundle: strict validation, a zero-dependency SessionStart hook, and a core MCP profile</h1>
+          <p class="article-subtitle">Notes on packaging my open-source Rust agent toolkit as an Antigravity plugin: a self-contained plugin/ bundle passing agy plugin validate --strict with findings: [], a zero-dependency SessionStart hook, ap mcp --profile core, and ap-winjob memory-flag aliases (xgbtxy/ap v2.96.0, 361/361 tests).</p>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>I shipped <code>ap</code> v2.96.0 on 2026-12-05. The repo is github.com/xgbtxy/ap, MIT licensed. The main change is a new <code>plugin/</code> directory: a self-contained Antigravity plugin bundle. It validates cleanly with <code>agy plugin validate plugin/ --strict --json</code>, returning <code>findings: []</code> and reporting mcpServers: 1, hooks: 1, rules: 1, skills: 1. This post is about what went into it and the decisions behind the layout.</p>
+          <h2>1. What a bundle contains</h2>
+          <p>The bundle is deliberately flat and readable. <code>plugin/plugin.json</code> is the manifest, with <code>plugin/assets/logo.svg</code> next to it. <code>plugin/mcp_config.json</code> starts the MCP server as <code>ap mcp --profile core</code>. <code>plugin/hooks.json</code> wires up a single SessionStart hook, and <code>plugin/scripts/session-boot.mjs</code> is the script it runs. <code>plugin/rules/AGENTS.md</code> holds the rules, and <code>plugin/skills/ap-primitives/SKILL.md</code> holds the one skill.</p>
+          <p>Installation is one command either way: <code>plugin/install.ps1</code> on Windows and <code>plugin/install.sh</code> elsewhere. Both accept <code>-DryRun</code> / <code>--dry-run</code>, so you can see what would be copied before anything touches disk. I added the dry-run flags because an installer that writes into a tool's config directory should be inspectable first.</p>
+          <h2>2. Why a zero-dependency SessionStart hook</h2>
+          <p>The hook is a single <code>.mjs</code> file with no dependencies. It takes a snapshot of the repo at session start and hands that context to the agent. I kept it dependency-free on purpose. A hook runs before anything else in the session, so if it needs a package install or a native build step, a broken environment turns into a broken session with a confusing error. A plain module with no imports beyond the standard library is the smallest thing that can fail.</p>
+          <p>Cross-OS was the other constraint. The same script has to work on Windows and on Unix-like systems without branching into two implementations. Keeping it to standard library APIs made that tractable, and it means the hook has nothing to audit beyond the file itself.</p>
+          <h2>3. A core MCP profile instead of everything</h2>
+          <p><code>ap mcp --profile core</code> is what the bundle launches. The toolkit has more surface than a default session needs, and exposing all of it at startup makes the tool list noisy and the first turn slower. The core profile is the smaller subset intended for starting work, without the rest.</p>
+          <p>This is a judgment call, not a measurement. If the core profile turns out too thin in practice, the fix is a config change in <code>mcp_config.json</code>, not a code change, which is part of why I put the profile name in the bundle rather than hardcoding a default.</p>
+          <h2>4. ap-winjob aliases</h2>
+          <p>Separately, the <code>ap-winjob</code> CLI picked up <code>--max-mem-mb</code> and <code>--max-ram-mb</code> as aliases for <code>--memory-limit-mb</code>. Same flag, three spellings. I kept the original as canonical and added the shorter aliases for convenience. The unit tests cover 51 of 51 cases.</p>
+          <h2>5. Verification</h2>
+          <p>Before tagging, I ran the usual gates:</p>
+          <ul>
+            <li><code>cargo fmt --all -- --check</code>: PASS</li>
+            <li><code>cargo clippy --workspace --all-targets -- -D warnings</code>: 0 warnings</li>
+            <li><code>cargo test --workspace</code>: 361 passed, 0 failed</li>
+          </ul>
+          <p>The plugin bundle itself was checked with the strict validator above, which is the check that matters most for this release since the bundle is the new artifact.</p>
+          <h2>What I am unsure about</h2>
+          <ul>
+            <li>I have not tested the bundle against a wide range of Antigravity versions. The strict validator passes on the version I used, but I do not know how much the manifest and hook schema drift between releases.</li>
+            <li>The core MCP profile is my guess at a sensible default. I have no data on whether most users want more or less exposed at session start, and the right split may differ by project type.</li>
+          </ul>
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a> (v2.96.0, MIT)</li>
+            <li><a href="https://github.com/xgbtxy/ap/releases/tag/v2.96.0" target="_blank" rel="noopener noreferrer">v2.96.0 release notes</a></li>
+            <li><a href="zero-token-swarm-pow.html">Essay: Cutting Multi-Agent Token Burn</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>
