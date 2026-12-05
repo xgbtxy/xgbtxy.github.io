@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cutting Multi-Agent Token Burn: A Zero-Token Board, Disposable Workers, and Checks That Are Code | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Notes from running small multi-agent setups: make the coordination channel cost nothing while idle, reclaim cheap workers immediately, and keep mechanical checks as deterministic code (xgbtxy/ap v2.94.0, 344/344 tests).">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/zero-token-swarm-pow.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Cutting Multi-Agent Token Burn: A Zero-Token Board, Disposable Workers, and Checks That Are Code">
+  <meta property="og:description" content="Notes from running small multi-agent setups: make the coordination channel cost nothing while idle, reclaim cheap workers immediately, and keep mechanical checks as deterministic code (xgbtxy/ap v2.94.0, 344/344 tests).">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/zero-token-swarm-pow.html">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Cutting Multi-Agent Token Burn: A Zero-Token Board, Disposable Workers, and Checks That Are Code">
+  <meta name="twitter:description" content="Notes from running small multi-agent setups: make the coordination channel cost nothing while idle, reclaim cheap workers immediately, and keep mechanical checks as deterministic code (xgbtxy/ap v2.94.0, 344/344 tests).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Cutting Multi-Agent Token Burn: A Zero-Token Board, Disposable Workers, and Checks That Are Code",
+    "description": "Notes from running small multi-agent setups: make the coordination channel cost nothing while idle, reclaim cheap workers immediately, and keep mechanical checks as deterministic code (xgbtxy/ap v2.94.0, 344/344 tests).",
+    "url": "https://xgbtxy.github.io/essays/zero-token-swarm-pow.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/zero-token-swarm-pow.html",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["multi-agent","token cost","coordination","Rust","deterministic checks"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>zero-token-swarm-pow</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-05</span>
+            <span class="badge">~4 min read</span>
+            <span class="badge">Multi-Agent · Cost · Rust</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Cutting Multi-Agent Token Burn: A Zero-Token Board, Disposable Workers, and Checks That Are Code</h1>
+          <p class="article-subtitle">Notes from running small multi-agent setups: make the coordination channel cost nothing while idle, reclaim cheap workers immediately, and keep mechanical checks as deterministic code (xgbtxy/ap v2.94.0, 344/344 tests).</p>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>I've been running small multi-agent setups for a while, and the same thing kept happening: the expensive part wasn't the hard thinking, it was the coordination. Agents re-reading each other's status, a "manager" model polling a monitor model, long context carried into tasks that needed none of it. Here is what I changed, and what I'm still unsure about.</p>
+          <h2>1. Make the coordination channel cost nothing while idle</h2>
+          <p>A shared message board is fine. A board that wakes agents on a timer is not. The rule that worked: an agent sleeps until someone addresses it by name, and a wait costs zero tokens. Polling loops and "watcher" LLMs are replaced by a dumb script that checks for stalls and only then wakes a real agent. Fewer wake-ups meant less repeated context, which is where most of my spend went.</p>
+          <h2>2. Ephemeral, lower-tier workers with immediate reclaim</h2>
+          <p>The coordinator stays thin and keeps its own context small. Bounded jobs (draft one file, verify one claim) go to a cheaper model with a hard turn cap and a clear definition of done. When the result is verified, the worker is killed. A waiting worker is free, but a forgotten one that keeps looping is not, so reclaim is part of the protocol rather than cleanup.</p>
+          <p>The catch: cheap workers need tight briefs. A vague brief on a cheap model costs more than a good brief on a strong one.</p>
+          <h2>3. Interactive views instead of walls of text</h2>
+          <p>With MCP Apps, a tool result can render as an interactive view in a side pane. For things like swarm status or a result table, a view I can scan beats three paragraphs the model has to write and I have to read. It also stops me asking the model to "summarize the state again".</p>
+          <h2>4. Deterministic primitives for the checks</h2>
+          <p>Anything that can be a function shouldn't be a prompt. In my open-source Rust toolkit <code>ap</code> (<code>v2.94.0</code>) I keep the mechanical parts as code:</p>
+          <ul>
+            <li>a fast, regex-free scanner for indirect prompt injection and hidden Unicode (BiDi, tag characters), in the spirit of CaMeL-style separation of untrusted data from instructions;</li>
+            <li>a classifier that sorts tool errors into a small fixed set of classes so an agent can retry sensibly;</li>
+            <li>a Windows process-tree sandbox with no extra dependencies.</li>
+          </ul>
+          <p>The v2.94.0 release has 344/344 tests passing and zero clippy warnings, and prebuilt binaries come with SHA256SUMS.</p>
+          <h2>Verification, not vibes</h2>
+          <p>Any number I publish has to be checkable by a stranger. The public count of my merged PRs into other people's repos is whatever this GitHub search returns today (80 when I wrote this): <code>author:xgbtxy is:pr is:merged -user:xgbtxy is:public</code>. Likewise I have three IETF RFC errata marked Verified on rfc-editor.org. If a claim can't be backed by a public link, it doesn't go in.</p>
+          <h2>What I'm unsure about</h2>
+          <ul>
+            <li>How small can a worker's brief get before quality drops?</li>
+            <li>Is a stall-detector script enough, or do you still want a model in the loop for judgment calls?</li>
+          </ul>
+          <p>If you run multi-agent setups and have numbers on this, I'd like to compare notes.</p>
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a> (v2.94.0, MIT)</li>
+            <li><a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap-harness-lite</code> v1.1.0</a></li>
+            <li><a href="https://github.com/biTQ-m/awesome-antigravity-plugins/pull/52" target="_blank" rel="noopener noreferrer">awesome-antigravity-plugins PR #52</a> (open, listing request)</li>
+            <li><a href="freehand-vs-ap-windows.html">Essay: FreeHand vs ap on Windows</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

@@ -5,8 +5,15 @@
     <link>https://xgbtxy.github.io/</link>
     <description>Deterministic Rust coding-agent harnesses, empirical benchmarks, upstream open-source fixes (80 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 12:15:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 15:00:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cutting Multi-Agent Token Burn: A Zero-Token Board, Disposable Workers, and Checks That Are Code</title>
+      <link>https://xgbtxy.github.io/essays/zero-token-swarm-pow.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/zero-token-swarm-pow.html</guid>
+      <pubDate>Sat, 05 Dec 2026 15:00:00 GMT</pubDate>
+      <description>Notes from running small multi-agent setups: make the coordination channel cost nothing while idle, reclaim cheap workers immediately, and keep mechanical checks as deterministic code (xgbtxy/ap v2.94.0, 344/344 tests).</description>
+    </item>
     <item>
       <title>What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives</title>
       <link>https://xgbtxy.github.io/essays/freehand-vs-ap-windows.html</link>
