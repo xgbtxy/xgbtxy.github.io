@@ -284,6 +284,48 @@
       color: var(--accent);
       min-height: 1.2em;
     }
+    .verify-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tx-input {
+      flex: 1 1 250px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+    }
+    .unlock-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: rgba(34, 197, 94, 0.08);
+    }
+    .unlock-panel.visible { display: block; }
+    .code-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 6px 0;
+    }
+    .checklist {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.79rem;
+      line-height: 1.5;
+    }
     footer {
       font-size: 0.74rem;
       color: var(--hint);
@@ -577,6 +619,76 @@
             ② 打开官方 BEP20 收款页转入对应金额（USDT/USDC on BNB Smart Chain，免 Memo） →
             ③ 将「订单号 + BSC TxHash」评论发至上方公开 Gist（免 TG 登录）或私信发回，链上自动核验后 60 秒交付。
           </div>
+
+          <div id="bscSelfVerifySection" style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);">
+            <div>
+              <strong id="bscVerifyTitle">⚡ 3 秒链上自助验真并即时解锁</strong>
+              <span class="badge cheapest" id="bscVerifyBadge">0-Backend · BSC RPC</span>
+            </div>
+            <div class="subtitle" id="bscVerifySub" style="margin-top:4px;">
+              付款后粘贴 BSC TxHash（0x + 64位十六进制），浏览器直连 BSC 公共节点核验并 3 秒原地解锁完整《80/20 混合路由实战审计包》。
+            </div>
+            <div class="verify-input-row">
+              <input id="bscTxHashInput" class="tx-input" type="text" placeholder="0x... (64-hex BSC TxHash)" aria-label="BSC TxHash" spellcheck="false" autocomplete="off" />
+              <button class="btn-primary" id="btnVerifyBscSelfServe" type="button" style="flex:0 1 auto;">⚡ 3秒验真并解锁</button>
+            </div>
+            <div class="subtitle" id="bscVerifyStatus" style="margin-top:6px;"></div>
+          </div>
+
+          <div class="unlock-panel" id="unlockedAuditPack">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <strong id="unlockPackTitle">🔓 已解锁：《80/20 混合路由实战审计包》</strong>
+              <span class="badge cheapest" id="unlockTierBadge">VERIFIED</span>
+            </div>
+            <div class="subtitle" id="unlockMetaLine" style="margin-top:4px;"></div>
+
+            <div id="b2bDeliveryCredentialBox" class="ton-box" style="margin-top:8px; border-color:var(--gold); background:rgba(245,158,11,0.08);">
+              <div><strong id="b2bCredTitle">🏆 $19/$29+ 优先 B2B 情报交付凭据</strong></div>
+              <div class="mono" id="b2bCredBody"></div>
+              <div class="cta-row" style="margin-top:6px;">
+                <button class="btn-ton" id="btnCopyB2bCred" type="button">一键复制交付凭据 (发往 Gist / TG 60秒拿情报)</button>
+              </div>
+            </div>
+
+            <div style="margin-top:10px;">
+              <strong id="unlockTableTitle" style="font-size:0.84rem;">① 精确月/年省钱拆解表（基于当前滑块参数）</strong>
+              <div style="overflow-x:auto; margin-top:4px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th id="uColItem">Routing Strategy</th>
+                      <th class="num" id="uColMonthly">Monthly (USD)</th>
+                      <th class="num" id="uColAnnual">Annual (USD)</th>
+                      <th class="num" id="uColDelta">Savings</th>
+                    </tr>
+                  </thead>
+                  <tbody id="unlockBreakdownBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="margin-top:10px;">
+              <strong id="unlockCodeTitle" style="font-size:0.84rem;">② 生产可用 80/20 OpenAI-Compatible 智能路由代码模板</strong>
+              <div class="cta-row" style="margin-top:6px;">
+                <button class="btn-secondary" id="btnCopyPythonTpl" type="button">Copy Python Router</button>
+                <button class="btn-secondary" id="btnCopyNodeTpl" type="button">Copy Node.js Router</button>
+              </div>
+              <div class="subtitle" style="margin-top:6px;">Python (OpenAI SDK compatible):</div>
+              <pre class="code-block" id="unlockPythonCode"></pre>
+              <div class="subtitle" style="margin-top:6px;">Node.js (fetch / OpenAI-compatible):</div>
+              <pre class="code-block" id="unlockNodeCode"></pre>
+            </div>
+
+            <div style="margin-top:10px;">
+              <strong id="unlockChecklistTitle" style="font-size:0.84rem;">③ 5 大官方免费额度 &amp; 错峰实操落地 Checklist</strong>
+              <ul class="checklist" id="unlockChecklist"></ul>
+            </div>
+
+            <div class="cta-row" style="margin-top:10px;">
+              <button class="btn-primary" id="btnDownloadAuditMd" type="button">⬇ 下载完整 .md 审计报告</button>
+              <button class="btn-ton" id="btnDownloadAuditJson" type="button">⬇ 下载 .json 路由配置</button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -713,7 +825,18 @@
         colModel: "Official Model",
         colRate: "In / Out ($/1M)",
         colOpt: "Est. Monthly",
-        colSave: "Saved"
+        colSave: "Saved",
+        bscVerifyTitle: "⚡ 3-Second On-Chain Self-Verify & Instant Unlock",
+        bscVerifySub: "Paste your BSC TxHash (0x + 64 hex chars) after payment. Your browser queries public BSC RPC nodes directly and unlocks the full 80/20 Hybrid Routing Audit Pack in-place.",
+        bscVerifyBtn: "⚡ Verify & Unlock (3s)",
+        unlockPackTitle: "🔓 Unlocked: 80/20 Hybrid Routing Audit Pack",
+        b2bCredTitle: "🏆 $19/$29+ Priority B2B Intelligence Delivery Credential",
+        btnCopyB2bCred: "Copy Delivery Credential (Send to Gist / TG for 60s Intel)",
+        unlockTableTitle: "① Monthly & Annual Savings Breakdown (Live Slider Params)",
+        unlockCodeTitle: "② Production-Ready 80/20 OpenAI-Compatible Smart Router Templates",
+        unlockChecklistTitle: "③ 5 Official Free-Credits & Off-Peak Execution Checklist",
+        btnDownloadAuditMd: "⬇ Download Full .md Audit Report",
+        btnDownloadAuditJson: "⬇ Download .json Router Config"
       },
       zh: {
         title: "TokenRadar v2.1 — AI 成本守卫",
@@ -749,7 +872,18 @@
         colModel: "官方模型",
         colRate: "输入/输出 ($/1M)",
         colOpt: "月估算费用",
-        colSave: "已节省"
+        colSave: "已节省",
+        bscVerifyTitle: "⚡ 3 秒链上自助验真并即时解锁",
+        bscVerifySub: "付款后粘贴 BSC TxHash（0x + 64位十六进制），浏览器直连 BSC 公共节点核验并 3 秒原地解锁完整《80/20 混合路由实战审计包》。",
+        bscVerifyBtn: "⚡ 3秒验真并解锁",
+        unlockPackTitle: "🔓 已解锁：《80/20 混合路由实战审计包》",
+        b2bCredTitle: "🏆 $19/$29+ 优先 B2B 情报交付凭据",
+        btnCopyB2bCred: "一键复制交付凭据 (发往 Gist / TG 60秒拿情报)",
+        unlockTableTitle: "① 精确月/年省钱拆解表（基于当前滑块参数）",
+        unlockCodeTitle: "② 生产可用 80/20 OpenAI-Compatible 智能路由代码模板",
+        unlockChecklistTitle: "③ 5 大官方免费额度 & 错峰实操落地 Checklist",
+        btnDownloadAuditMd: "⬇ 下载完整 .md 审计报告",
+        btnDownloadAuditJson: "⬇ 下载 .json 路由配置"
       }
     };
 
@@ -785,6 +919,21 @@
     let botUsername = "";
     let merchantUsdtNote = "";
     let currentOrderId = "";
+    let cachedMerchantBep20 = "";
+    let unlockedAuditState = null;
+
+    const BSC_RPC_URLS = [
+      "https://bsc-rpc.publicnode.com",
+      "https://bsc-dataseed.binance.org",
+      "https://bsc-dataseed1.defibit.io"
+    ];
+    const ERC20_TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+    const BSC_STABLECOIN_CONTRACTS = {
+      "0x55d398326f99059ff775485246999027b3197955": "USDT",
+      "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d": "USDC"
+    };
+    const DECIMALS_18 = 1000000000000000000n;
+    const MIN_AUDIT_WEI = 990000000000000000n;
 
     function getTg() {
       return window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -999,6 +1148,9 @@
       renderCredits(inM, outM, cachePct);
       updatePlanButtons();
       renderUsdtSlip();
+      if (unlockedAuditState) {
+        renderUnlockedAuditPack(unlockedAuditState);
+      }
     }
 
     function renderUsdtSlip() {
@@ -1257,6 +1409,22 @@
       if (bep20BtnEl && dict.bep20CheckoutBtn) bep20BtnEl.textContent = dict.bep20CheckoutBtn;
       const bep20GuideEl = document.getElementById("bep20GuideBox");
       if (bep20GuideEl && dict.bep20GuideHtml) bep20GuideEl.innerHTML = dict.bep20GuideHtml;
+      [
+        ["bscVerifyTitle", "bscVerifyTitle"],
+        ["bscVerifySub", "bscVerifySub"],
+        ["btnVerifyBscSelfServe", "bscVerifyBtn"],
+        ["unlockPackTitle", "unlockPackTitle"],
+        ["b2bCredTitle", "b2bCredTitle"],
+        ["btnCopyB2bCred", "btnCopyB2bCred"],
+        ["unlockTableTitle", "unlockTableTitle"],
+        ["unlockCodeTitle", "unlockCodeTitle"],
+        ["unlockChecklistTitle", "unlockChecklistTitle"],
+        ["btnDownloadAuditMd", "btnDownloadAuditMd"],
+        ["btnDownloadAuditJson", "btnDownloadAuditJson"]
+      ].forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        if (el && dict[key]) el.textContent = dict[key];
+      });
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
@@ -1350,6 +1518,433 @@
         try { await navigator.clipboard.writeText(lastUsdtSlipText); } catch (_e) {}
       }
       document.getElementById("toastMsg").textContent = `Copied 0-SIM order slip (${currentOrderId})!`;
+    });
+
+    function extractMerchantBep20FromHtml(htmlText) {
+      const matches = String(htmlText || "").match(/\b0x[0-9a-fA-F]{40}\b/g) || [];
+      for (const addr of matches) {
+        const lower = addr.toLowerCase();
+        if (!BSC_STABLECOIN_CONTRACTS[lower]) {
+          return lower;
+        }
+      }
+      return "";
+    }
+
+    async function resolveMerchantBep20Address() {
+      if (cachedMerchantBep20) return cachedMerchantBep20;
+      const sources = [
+        "/tip.html",
+        "https://raw.githubusercontent.com/xgbtxy/xgbtxy.github.io/main/tip.html"
+      ];
+      for (const url of sources) {
+        try {
+          const resp = await fetch(url, { cache: "no-store" });
+          if (!resp.ok) continue;
+          const text = await resp.text();
+          const extracted = extractMerchantBep20FromHtml(text);
+          if (extracted) {
+            cachedMerchantBep20 = extracted;
+            return cachedMerchantBep20;
+          }
+        } catch (_err) {
+          // Try next fallback source
+        }
+      }
+      return "";
+    }
+
+    async function fetchBscTxReceipt(txHash) {
+      const payload = JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "eth_getTransactionReceipt",
+        params: [txHash]
+      });
+      let lastErr = null;
+      for (const rpcUrl of BSC_RPC_URLS) {
+        try {
+          const resp = await fetch(rpcUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload
+          });
+          if (!resp.ok) {
+            lastErr = new Error(`RPC HTTP ${resp.status}`);
+            continue;
+          }
+          const data = await resp.json();
+          if (data && data.result) {
+            return { receipt: data.result, rpcUrl };
+          }
+          if (data && data.result === null) {
+            return { receipt: null, rpcUrl };
+          }
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error("All BSC RPC endpoints failed");
+    }
+
+    function formatWei18Usd(weiBigInt) {
+      const whole = weiBigInt / DECIMALS_18;
+      const frac = (weiBigInt % DECIMALS_18) / 10000000000000000n;
+      return `${whole.toString()}.${frac.toString().padStart(2, "0")}`;
+    }
+
+    function matchTierFromWei(weiBigInt) {
+      if (weiBigInt >= 29n * DECIMALS_18) return "single_category_unlock";
+      if (weiBigInt >= 19n * DECIMALS_18) return "weekly_floor_radar";
+      if (weiBigInt >= 14990000000000000000n) return "team_desk_monthly";
+      if (weiBigInt >= 2990000000000000000n) return "pro_monthly";
+      if (weiBigInt >= MIN_AUDIT_WEI) return "stack_audit_pack";
+      return null;
+    }
+
+    function verifyBscReceiptLogs(receipt, merchantAddr) {
+      if (!receipt || typeof receipt !== "object") {
+        return { ok: false, reason: "tx_not_found" };
+      }
+      if (String(receipt.status || "").toLowerCase() !== "0x1") {
+        return { ok: false, reason: "tx_failed" };
+      }
+      const targetMerchant = String(merchantAddr || "").toLowerCase();
+      if (!/^0x[0-9a-f]{40}$/.test(targetMerchant)) {
+        return { ok: false, reason: "merchant_unresolved" };
+      }
+      const logs = Array.isArray(receipt.logs) ? receipt.logs : [];
+      let bestMatch = null;
+      let sawWrongRecipient = false;
+      let sawUnderpaid = false;
+
+      for (const log of logs) {
+        if (!log || !Array.isArray(log.topics) || log.topics.length < 3) continue;
+        const topic0 = String(log.topics[0] || "").toLowerCase();
+        if (topic0 !== ERC20_TRANSFER_TOPIC) continue;
+        const contractAddr = String(log.address || "").toLowerCase();
+        const asset = BSC_STABLECOIN_CONTRACTS[contractAddr];
+        if (!asset) continue;
+        const toTopic = String(log.topics[2] || "").toLowerCase();
+        if (!/^0x[0-9a-f]{64}$/.test(toTopic)) continue;
+        const recipient = "0x" + toTopic.slice(-40);
+        if (recipient !== targetMerchant) {
+          sawWrongRecipient = true;
+          continue;
+        }
+        let rawWei = 0n;
+        try {
+          rawWei = BigInt(log.data || "0x0");
+        } catch (_e) {
+          continue;
+        }
+        if (rawWei < MIN_AUDIT_WEI) {
+          sawUnderpaid = true;
+          continue;
+        }
+        if (!bestMatch || rawWei > bestMatch.rawWei) {
+          bestMatch = { asset, contractAddr, recipient, rawWei };
+        }
+      }
+
+      if (!bestMatch) {
+        if (sawUnderpaid) return { ok: false, reason: "amount_insufficient" };
+        if (sawWrongRecipient) return { ok: false, reason: "recipient_mismatch" };
+        return { ok: false, reason: "no_valid_transfer" };
+      }
+
+      return {
+        ok: true,
+        asset: bestMatch.asset,
+        amountUsdStr: formatWei18Usd(bestMatch.rawWei),
+        rawWeiStr: bestMatch.rawWei.toString(),
+        matchedTier: matchTierFromWei(bestMatch.rawWei),
+        isB2bPriority: bestMatch.rawWei >= 19n * DECIMALS_18
+      };
+    }
+
+    function getSliderRoutingContext() {
+      const inM = Number(document.getElementById("inSlider").value);
+      const outM = Number(document.getElementById("outSlider").value);
+      const cachePct = Number(document.getElementById("cacheSlider").value);
+      const compPct = Number(document.getElementById("compSlider").value);
+      const useBatch = document.getElementById("batchToggle").checked;
+      const cap = document.getElementById("capFilter").value;
+      const filtered = OFFICIAL_MODELS.filter(m =>
+        (cap === "all" || m.caps.includes(cap)) &&
+        (activeProvider === "all" || m.provider === activeProvider)
+      );
+      const scope = filtered.length ? filtered : OFFICIAL_MODELS;
+      const frontiers = scope.filter(m => m.tier === "frontier");
+      const routines = scope.filter(m => m.tier !== "frontier");
+      const topFrontier = (frontiers.length ? frontiers : scope).slice().sort((a, b) => (b.inP * 0.75 + b.outP * 0.25) - (a.inP * 0.75 + a.outP * 0.25))[0];
+      const topRoutine = (routines.length ? routines : scope).slice().sort((a, b) => (a.inP * 0.75 + a.outP * 0.25) - (b.inP * 0.75 + b.outP * 0.25))[0];
+      const pureF = calcCost(topFrontier, inM, outM, 0, 0, false).opt;
+      const hyb = calcCost(topRoutine, inM * 0.8, outM * 0.8, cachePct, compPct, useBatch).opt
+        + calcCost(topFrontier, inM * 0.2, outM * 0.2, cachePct, compPct, useBatch).opt;
+      const saved = Math.max(0, pureF - hyb);
+      const pct = pureF > 0 ? (saved / pureF * 100) : 0;
+      return { inM, outM, cachePct, compPct, useBatch, topRoutine, topFrontier, pureF, hyb, saved, pct };
+    }
+
+    function buildAuditPackContent(verifiedInfo) {
+      const ctx = getSliderRoutingContext();
+      const routineId = ctx.topRoutine ? ctx.topRoutine.id : "deepseek/deepseek-chat";
+      const frontierId = ctx.topFrontier ? ctx.topFrontier.id : "anthropic/claude-sonnet-4";
+      const pyCode = [
+        "import os",
+        "from openai import OpenAI",
+        "",
+        `ROUTINE_MODEL = ${JSON.stringify(routineId)}`,
+        `FRONTIER_MODEL = ${JSON.stringify(frontierId)}`,
+        "",
+        "client = OpenAI(api_key=os.environ['LLM_API_KEY'], base_url=os.environ.get('LLM_BASE_URL', 'https://api.openai.com/v1'))",
+        "",
+        "def route_80_20(prompt: str, complexity_score: float = 0.2):",
+        "    # Route 80% routine/extraction/classification to economy model; 20% hard reasoning to frontier",
+        "    model = FRONTIER_MODEL if complexity_score >= 0.8 else ROUTINE_MODEL",
+        "    return client.chat.completions.create(",
+        "        model=model,",
+        "        messages=[{'role': 'user', 'content': prompt}],",
+        f"        extra_headers={{'X-TokenRadar-Cache-Target': '{ctx.cachePct}%', 'X-TokenRadar-Comp': '{ctx.compPct}%'}}",
+        "    )"
+      ].join("\n");
+
+      const nodeCode = [
+        `const ROUTINE_MODEL = ${JSON.stringify(routineId)};`,
+        `const FRONTIER_MODEL = ${JSON.stringify(frontierId)};`,
+        "",
+        "export async function route8020(prompt, complexityScore = 0.2) {",
+        "  const model = complexityScore >= 0.8 ? FRONTIER_MODEL : ROUTINE_MODEL;",
+        "  const res = await fetch((process.env.LLM_BASE_URL || 'https://api.openai.com/v1') + '/chat/completions', {",
+        "    method: 'POST',",
+        "    headers: {",
+        "      'Content-Type': 'application/json',",
+        "      'Authorization': `Bearer ${process.env.LLM_API_KEY}`",
+        "    },",
+        "    body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] })",
+        "  });",
+        "  return res.json();",
+        "}"
+      ].join("\n");
+
+      const configJson = {
+        schema: "tokenradar.routing_audit.v2.1",
+        verified_payment: {
+          order_id: verifiedInfo.orderId,
+          tx_hash: verifiedInfo.txHash,
+          asset: verifiedInfo.asset,
+          amount_usd: verifiedInfo.amountUsdStr,
+          tier: verifiedInfo.matchedTier
+        },
+        workload: {
+          monthly_input_m: ctx.inM,
+          monthly_output_m: ctx.outM,
+          prompt_cache_hit_pct: ctx.cachePct,
+          context_compression_pct: ctx.compPct,
+          batch_api_enabled: ctx.useBatch
+        },
+        routing_80_20: {
+          routine_share_pct: 80,
+          routine_model: routineId,
+          frontier_share_pct: 20,
+          frontier_model: frontierId,
+          pure_frontier_monthly_usd: Number(ctx.pureF.toFixed(2)),
+          hybrid_monthly_usd: Number(ctx.hyb.toFixed(2)),
+          monthly_savings_usd: Number(ctx.saved.toFixed(2)),
+          annual_savings_usd: Number((ctx.saved * 12).toFixed(2)),
+          savings_pct: Number(ctx.pct.toFixed(1))
+        },
+        free_credits_checklist: FREE_CREDITS.map(p => ({
+          id: p.id,
+          provider: p.provider,
+          program_name: p.program_name,
+          requirements: p.requirements,
+          official_docs_url: p.official_docs_url
+        }))
+      };
+
+      const mdLines = [
+        `# TokenRadar v2.1 — 80/20 Hybrid Routing Audit Report (${verifiedInfo.orderId})`,
+        `- **Verified On-Chain**: $${verifiedInfo.amountUsdStr} ${verifiedInfo.asset} (BEP20) · Tier \`${verifiedInfo.matchedTier}\``,
+        `- **TxHash**: \`${verifiedInfo.txHash}\``,
+        `- **Workload**: ${ctx.inM}M input / ${ctx.outM}M output per month · ${ctx.cachePct}% cache · ${ctx.compPct}% compression · Batch=${ctx.useBatch}`,
+        "",
+        "## 1. Monthly & Annual Savings Breakdown",
+        `- **Pure Frontier (${frontierId})**: $${ctx.pureF.toFixed(2)}/mo ($${(ctx.pureF * 12).toFixed(2)}/yr)`,
+        `- **80/20 Hybrid (80% ${routineId} + 20% ${frontierId})**: $${ctx.hyb.toFixed(2)}/mo ($${(ctx.hyb * 12).toFixed(2)}/yr)`,
+        `- **Net Savings**: **-$${ctx.saved.toFixed(2)}/mo (-$${(ctx.saved * 12).toFixed(2)}/yr, -${ctx.pct.toFixed(1)}%)**`,
+        "",
+        "## 2. Python OpenAI-Compatible 80/20 Router",
+        "```python",
+        pyCode,
+        "```",
+        "",
+        "## 3. Node.js OpenAI-Compatible 80/20 Router",
+        "```javascript",
+        nodeCode,
+        "```",
+        "",
+        "## 4. 5 Official White-Hat Free Credits & Off-Peak Checklist",
+        ...FREE_CREDITS.map((p, idx) => `${idx + 1}. **${p.program_name}** (${p.provider}): ${p.requirements} ([Docs](${p.official_docs_url}))`)
+      ];
+
+      return { ctx, pyCode, nodeCode, configJson, mdReport: mdLines.join("\n") };
+    }
+
+    function renderUnlockedAuditPack(verifiedInfo) {
+      const panel = document.getElementById("unlockedAuditPack");
+      if (!panel) return;
+      const pack = buildAuditPackContent(verifiedInfo);
+      const { ctx } = pack;
+      const tierInfo = USDT_PLANS[verifiedInfo.matchedTier] || { title: verifiedInfo.matchedTier };
+
+      document.getElementById("unlockTierBadge").textContent = `${verifiedInfo.matchedTier} · $${verifiedInfo.amountUsdStr} ${verifiedInfo.asset}`;
+      document.getElementById("unlockMetaLine").textContent = lang === "zh"
+        ? `链上核验通过！订单 ${verifiedInfo.orderId} · Tx ${verifiedInfo.txHash.slice(0, 12)}...${verifiedInfo.txHash.slice(-6)} · 匹配档位：${tierInfo.title}`
+        : `On-chain verified! Order ${verifiedInfo.orderId} · Tx ${verifiedInfo.txHash.slice(0, 12)}...${verifiedInfo.txHash.slice(-6)} · Tier: ${tierInfo.title}`;
+
+      const b2bBox = document.getElementById("b2bDeliveryCredentialBox");
+      if (verifiedInfo.isB2bPriority) {
+        b2bBox.classList.add("visible");
+        const credText = [
+          `TOKENRADAR_PRIORITY_CREDENTIAL`,
+          `ORDER_ID: ${verifiedInfo.orderId}`,
+          `TIER: ${verifiedInfo.matchedTier}`,
+          `VERIFIED_AMOUNT: $${verifiedInfo.amountUsdStr} ${verifiedInfo.asset} (BEP20)`,
+          `TX_HASH: ${verifiedInfo.txHash}`
+        ].join("\n");
+        document.getElementById("b2bCredBody").textContent = credText;
+      } else {
+        b2bBox.classList.remove("visible");
+      }
+
+      document.getElementById("unlockBreakdownBody").innerHTML = [
+        `<tr><td>100% Frontier (${escHtml(ctx.topFrontier ? ctx.topFrontier.name : "Frontier")})</td><td class="num">$${ctx.pureF.toFixed(2)}</td><td class="num">$${(ctx.pureF * 12).toFixed(2)}</td><td class="num">—</td></tr>`,
+        `<tr><td><strong>80/20 Hybrid</strong> (80% ${escHtml(ctx.topRoutine ? ctx.topRoutine.name : "Routine")})</td><td class="num"><strong>$${ctx.hyb.toFixed(2)}</strong></td><td class="num"><strong>$${(ctx.hyb * 12).toFixed(2)}</strong></td><td class="num">-${ctx.pct.toFixed(1)}%</td></tr>`,
+        `<tr><td><strong>Net Savings</strong></td><td class="num" style="color:var(--accent);"><strong>-$${ctx.saved.toFixed(2)}</strong></td><td class="num" style="color:var(--accent);"><strong>-$${(ctx.saved * 12).toFixed(2)}</strong></td><td class="num"><strong>-${ctx.pct.toFixed(1)}%</strong></td></tr>`
+      ].join("");
+
+      document.getElementById("unlockPythonCode").textContent = pack.pyCode;
+      document.getElementById("unlockNodeCode").textContent = pack.nodeCode;
+      document.getElementById("unlockChecklist").innerHTML = FREE_CREDITS.map(p =>
+        `<li><strong>${escHtml(p.program_name)}</strong> (${escHtml(p.provider)}): ${escHtml(p.requirements || "")} <a class="credit-link" href="${escHtml(p.official_docs_url || "#")}" target="_blank" rel="noopener">Docs →</a></li>`
+      ).join("");
+
+      panel.classList.add("visible");
+    }
+
+    function triggerBlobDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function handleBscSelfVerify() {
+      const inputEl = document.getElementById("bscTxHashInput");
+      const statusEl = document.getElementById("bscVerifyStatus");
+      const txHash = (inputEl ? inputEl.value : "").trim();
+      if (!/^0x[0-9a-fA-F]{64}$/.test(txHash)) {
+        statusEl.style.color = "#f59e0b";
+        statusEl.textContent = lang === "zh"
+          ? "请输入有效的 66 位 BSC TxHash（0x 开头 + 64 位十六进制字符）。"
+          : "Please enter a valid 66-char BSC TxHash (0x followed by 64 hex chars).";
+        return;
+      }
+
+      statusEl.style.color = "var(--btn)";
+      statusEl.textContent = lang === "zh"
+        ? "正在动态解析收款地址并直连 BSC RPC 核验交易回执..."
+        : "Resolving merchant address & querying BSC RPC receipt...";
+
+      const merchantAddr = await resolveMerchantBep20Address();
+      if (!merchantAddr) {
+        statusEl.style.color = "#f59e0b";
+        statusEl.textContent = lang === "zh"
+          ? "无法在线解析 tip.html 收款地址（可能处于离线环境）；请打开官方 tip.html 并前往上方 Gist 留言完成人工核验。"
+          : "Unable to resolve tip.html address (offline/network blocked). Please open tip.html and post in the Gist comments above for manual verification.";
+        return;
+      }
+
+      let rpcRes;
+      try {
+        rpcRes = await fetchBscTxReceipt(txHash);
+      } catch (_err) {
+        statusEl.style.color = "#f59e0b";
+        statusEl.textContent = lang === "zh"
+          ? "BSC 公共 RPC 节点暂不可达，请稍后重试或将订单号 + TxHash 留言至上方 Gist 人工核验。"
+          : "Public BSC RPC endpoints unreachable; retry shortly or post Order ID + TxHash to Gist above.";
+        return;
+      }
+
+      const check = verifyBscReceiptLogs(rpcRes.receipt, merchantAddr);
+      if (!check.ok) {
+        statusEl.style.color = "#ef4444";
+        const errMap = {
+          tx_not_found: lang === "zh" ? "链上暂未查到该交易回执（可能仍在打包确认中，请等待 3-6 秒后重试）。" : "Transaction receipt not found yet (may still be confirming; retry in 3-6s).",
+          tx_failed: lang === "zh" ? "该 BSC 交易执行失败（status != 0x1），未发生有效扣款。" : "BSC transaction failed on-chain (status != 0x1).",
+          amount_insufficient: lang === "zh" ? "检测到向收款地址转账，但金额低于最低解锁门槛 $0.99 USDT/USDC。" : "Transfer detected, but amount is below the $0.99 USDT/USDC minimum.",
+          recipient_mismatch: lang === "zh" ? "检测到 USDT/USDC 转账，但收款地址与官方 tip.html 收款地址不一致。" : "Stablecoin transfer found, but recipient does not match official tip.html address.",
+          no_valid_transfer: lang === "zh" ? "未在该交易中检测到向官方收款地址转入 BSC USDT/USDC 的记录。" : "No valid BSC USDT/USDC Transfer event to merchant address found in receipt."
+        };
+        statusEl.textContent = errMap[check.reason] || "Verification failed.";
+        return;
+      }
+
+      const orderId = currentOrderId || generateOrderId();
+      unlockedAuditState = {
+        orderId,
+        txHash,
+        asset: check.asset,
+        amountUsdStr: check.amountUsdStr,
+        rawWeiStr: check.rawWeiStr,
+        matchedTier: check.matchedTier,
+        isB2bPriority: check.isB2bPriority
+      };
+      statusEl.style.color = "var(--accent)";
+      statusEl.textContent = lang === "zh"
+        ? `✅ 核验成功！已确认 $${check.amountUsdStr} ${check.asset} 到账，3 秒审计包已原地解锁。`
+        : `✅ Verified! $${check.amountUsdStr} ${check.asset} confirmed on BSC. Audit pack unlocked below.`;
+      renderUnlockedAuditPack(unlockedAuditState);
+    }
+
+    document.getElementById("btnVerifyBscSelfServe").addEventListener("click", handleBscSelfVerify);
+    document.getElementById("btnCopyB2bCred").addEventListener("click", async () => {
+      const credEl = document.getElementById("b2bCredBody");
+      if (navigator.clipboard && credEl && credEl.textContent) {
+        try { await navigator.clipboard.writeText(credEl.textContent); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = lang === "zh" ? "已复制 $19/$29+ 优先交付凭据！" : "Copied priority B2B delivery credential!";
+    });
+    document.getElementById("btnCopyPythonTpl").addEventListener("click", async () => {
+      const el = document.getElementById("unlockPythonCode");
+      if (navigator.clipboard && el && el.textContent) {
+        try { await navigator.clipboard.writeText(el.textContent); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = "Copied Python 80/20 router template!";
+    });
+    document.getElementById("btnCopyNodeTpl").addEventListener("click", async () => {
+      const el = document.getElementById("unlockNodeCode");
+      if (navigator.clipboard && el && el.textContent) {
+        try { await navigator.clipboard.writeText(el.textContent); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = "Copied Node.js 80/20 router template!";
+    });
+    document.getElementById("btnDownloadAuditMd").addEventListener("click", () => {
+      if (!unlockedAuditState) return;
+      const pack = buildAuditPackContent(unlockedAuditState);
+      triggerBlobDownload(`tokenradar-audit-${unlockedAuditState.orderId}.md`, pack.mdReport, "text/markdown;charset=utf-8");
+    });
+    document.getElementById("btnDownloadAuditJson").addEventListener("click", () => {
+      if (!unlockedAuditState) return;
+      const pack = buildAuditPackContent(unlockedAuditState);
+      triggerBlobDownload(`tokenradar-router-${unlockedAuditState.orderId}.json`, JSON.stringify(pack.configJson, null, 2), "application/json;charset=utf-8");
     });
 
     applyLang();
