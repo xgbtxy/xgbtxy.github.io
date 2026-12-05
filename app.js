@@ -316,9 +316,9 @@
       essay1_title:
         "Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead",
       essay1_sub:
-        "Lessons from auditing 101,108 coding-agent tool calls, shipping 77 merged upstream PRs across Go/Rust/Python, and building a zero-dependency Rust harness (xgbtxy/ap + ap-harness-lite).",
+        "Lessons from auditing 101,108 coding-agent tool calls, shipping 79 merged upstream PRs across Go/Rust/Python, and building a zero-dependency Rust harness (xgbtxy/ap + ap-harness-lite).",
       essay2_title:
-        "77 Merged Upstream PRs & 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust",
+        "79 Merged Upstream PRs & 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust",
       essay2_sub:
         "Why busy maintainers merge small, test-backed diffs across Apache, CNCF, OCI, HTTP, and AI SDK repos—plus spotting an unclosed CDDL brace in RFC 8995 §5.7 (EID 9352) and a 4-rule local pre-flight checklist.",
       essay2_hl_1: "merged across Apache, CNCF, OCI & AI SDKs",
@@ -326,7 +326,7 @@
       essay2_hl_3: "local pre-flight checklist before PR",
       essay2_hl_4: "when NOT to open a micro-PR",
       essay1_short_link: "Essay #1: Deterministic Harness",
-      essay2_short_link: "Essay #2: 77 PRs & IETF Errata",
+      essay2_short_link: "Essay #2: 79 PRs & IETF Errata",
       essay_hl_1: "tool-call traces audited",
       essay_hl_2: "cargo test log cut (32.3 KB -> 1.3 KB)",
       essay_hl_3: "verified upstream PRs & 3 IETF errata",
@@ -344,8 +344,10 @@
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
       chip_shield: "content-hashed anchors + TTL file leases",
-      sub_prs: "77 Officially Merged Mainline Upstream PRs",
+      sub_prs: "79 Officially Merged Mainline Upstream PRs",
       recent_prs_label: "Fresh Verified Merges · 2026-12-03 / 12-04",
+      pr_grpc_gateway_desc: "Do not emit OpenAPIv3 tags for services with no HTTP operations",
+      pr_opendal_desc: "Preserve configured root directory on fs root delete",
       pr_black_desc: "Recognize lazy imports after colons, semicolons & continuations",
       pr_iceberg_desc: "Preserve nested column path in SanitizeExpression",
       pr_cloudevents_desc: "Align protobuf format snippets with cloudevents.proto",
@@ -514,9 +516,9 @@
       essay1_title:
         "别再过度编排 Agent “怎么想”——把底层工具做成确定性原语",
       essay1_sub:
-        "审计 101,108 条编程代理工具调用轨迹、向主流开源社区合入 77 个上游 PR，并打造零依赖纯 Rust 底座（xgbtxy/ap + ap-harness-lite）后的工程复盘。",
+        "审计 101,108 条编程代理工具调用轨迹、向主流开源社区合入 79 个上游 PR，并打造零依赖纯 Rust 底座（xgbtxy/ap + ap-harness-lite）后的工程复盘。",
       essay2_title:
-        "77 个主流开源合并 PR 与 3 条 IETF Verified 勘误：零误报本地检查如何赢得维护者信任",
+        "79 个主流开源合并 PR 与 3 条 IETF Verified 勘误：零误报本地检查如何赢得维护者信任",
       essay2_sub:
         "复盘如何在 Apache、CNCF、OCI、HTTP 与 AI SDK 仓库靠小而实的测试驱动补丁获得合并，分享发现 RFC 8995 §5.7 CDDL 未闭合花括号（EID 9352）的过程与提交前 4 条检查清单。",
       essay2_hl_1: "个合并 PR（Apache/CNCF/OCI/AI SDK）",
@@ -524,7 +526,7 @@
       essay2_hl_3: "条提交前本地零误报检查清单",
       essay2_hl_4: "附反向约束：何时不要提微 PR",
       essay1_short_link: "长文 #1：确定性工具底座",
-      essay2_short_link: "长文 #2：77 PR 与 IETF 勘误",
+      essay2_short_link: "长文 #2：79 PR 与 IETF 勘误",
       essay_hl_1: "条真实调用轨迹审计",
       essay_hl_2: "测试日志压薄（32.3 KB -> 1.3 KB）",
       essay_hl_3: "个主线合并 PR + 3 条 IETF 勘误",
@@ -542,8 +544,10 @@
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
       chip_shield: "内容哈希锚点 + TTL 文件租约",
-      sub_prs: "77 个主流开源社区官方主线合并 PR",
+      sub_prs: "79 个主流开源社区官方主线合并 PR",
       recent_prs_label: "最新核验合并 · 2026-12-03 / 12-04",
+      pr_grpc_gateway_desc: "无 HTTP 操作的服务不再输出冗余 OpenAPIv3 标签",
+      pr_opendal_desc: "修复 fs 服务根目录删除时保留已配置根目录",
       pr_black_desc: "支持冒号、分号与续行符后的延迟导入语法解析",
       pr_iceberg_desc: "修复 SanitizeExpression 中嵌套列路径保留问题",
       pr_cloudevents_desc: "对齐 protobuf 规范片段与 cloudevents.proto 定义",
@@ -629,9 +633,9 @@
       article_bc_home: "主页",
       article_bc_essays: "工程笔记",
       article_lang_note:
-        "中文导读（正文为英文原版）：审计 101,108 条编程代理调用轨迹并合入 77 个主流开源 PR 后发现，过度编排模型“怎么想”往往适得其反；把 AST 行哈希锚点（ap splice）、SQLite FTS5 日志压薄（ap sieve）、BM25 微规则召回（ap recall）与 TTL 文件租约（ap baton）沉淀成零依赖纯 Rust 底座，才带来可复现的 36.7%–83.3% 上下文降本。文末附诚实负对照（何时不该用 ap）。",
+        "中文导读（正文为英文原版）：审计 101,108 条编程代理调用轨迹并合入 79 个主流开源 PR 后发现，过度编排模型“怎么想”往往适得其反；把 AST 行哈希锚点（ap splice）、SQLite FTS5 日志压薄（ap sieve）、BM25 微规则召回（ap recall）与 TTL 文件租约（ap baton）沉淀成零依赖纯 Rust 底座，才带来可复现的 36.7%–83.3% 上下文降本。文末附诚实负对照（何时不该用 ap）。",
       article2_lang_note:
-        "中文导读（正文为英文原版）：主流开源维护者每天都在关闭大量低信噪比、未经测试的 PR。坚持“先用确定性本地检查证明缺陷、只改单一根因、补齐失败复现单测”的零误报习惯，已在 Apache、CNCF、OCI、HTTP 与 AI SDK 等社区合入 77 个主线 PR，并凭借自动化 CDDL 语法校验发现 RFC 8995 §5.7 未闭合花括号（EID 9352），累计获得 3 条 IETF 官方 Verified 勘误（0 挂起、0 驳回）。文末附提交前 4 条检查清单及何时不该提微 PR 的边界建议。",
+        "中文导读（正文为英文原版）：主流开源维护者每天都在关闭大量低信噪比、未经测试的 PR。坚持“先用确定性本地检查证明缺陷、只改单一根因、补齐失败复现单测”的零误报习惯，已在 Apache、CNCF、OCI、HTTP 与 AI SDK 等社区合入 79 个主线 PR，并凭借自动化 CDDL 语法校验发现 RFC 8995 §5.7 未闭合花括号（EID 9352），累计获得 3 条 IETF 官方 Verified 勘误（0 挂起、0 驳回）。文末附提交前 4 条检查清单及何时不该提微 PR 的边界建议。",
       article_footer_title: "探索相关开源项目与工具",
       article_footer_desc:
         "返回主页体验交互式 Token 估算器与 ap sieve 日志压缩演练场，查看 MIT 预编译二进制，或通过支持页面请喝咖啡。",
