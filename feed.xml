@@ -5,8 +5,15 @@
     <link>https://xgbtxy.github.io/</link>
     <description>Deterministic Rust coding-agent harnesses, empirical benchmarks, upstream open-source fixes (79 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 02:25:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 03:05:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives</title>
+      <link>https://xgbtxy.github.io/essays/freehand-vs-ap-windows.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/freehand-vs-ap-windows.html</guid>
+      <pubDate>Sat, 05 Dec 2026 03:00:00 GMT</pubDate>
+      <description>Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax findings (arXiv:2612.02442) with xgbtxy/ap v2.93.0's pure-Rust Windows-native substrate (ap-winjob Win32 Job Objects, SQLite FTS5 ap sieve cutting 597-line cargo test logs by 95.9%, 0.33ms ap recall, and Hashline AST edits across 101,108 traces and 79 merged upstream PRs; green CI run 47465666416), plus honest negative controls.</description>
+    </item>
     <item>
       <title>79 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust</title>
       <link>https://xgbtxy.github.io/essays/zero-fp-oss-and-ietf-errata.html</link>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax findings with xgbtxy/ap v2.93.0's pure-Rust Windows-native substrate (ap-winjob Win32 Job Objects, SQLite FTS5 sieve/recall, and Hashline AST edits)—including honest trade-offs and negative controls.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/freehand-vs-ap-windows.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives">
+  <meta property="og:description" content="Where microsoft/FreeHand and pure-Rust xgbtxy/ap v2.93.0 converge on context bloat, why Native Windows needs Win32 Job Objects (ap-winjob) + FTS5 sieving, and how both compose together.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/freehand-vs-ap-windows.html">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Microsoft FreeHand (arXiv:2612.02442) vs. Pure-Rust Windows-Native xgbtxy/ap">
+  <meta name="twitter:description" content="Why single-bash outer harnesses still need deterministic inner substrates on Native Windows: ap-winjob, SQLite FTS5 sieve/recall, and Hashline AST edits.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives",
+    "description": "Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax findings with xgbtxy/ap v2.93.0's pure-Rust Windows-native substrate (Win32 Job Objects, FTS5 sieve/recall, and Hashline AST edits)—including honest trade-offs and negative controls.",
+    "url": "https://xgbtxy.github.io/essays/freehand-vs-ap-windows.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/freehand-vs-ap-windows.html",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": [
+      "Microsoft FreeHand",
+      "arXiv:2612.02442",
+      "xgbtxy/ap",
+      "Windows",
+      "Win32 Job Objects",
+      "Rust",
+      "SQLite FTS5",
+      "coding agent harness"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html" data-i18n="article_bc_home">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html" data-i18n="article_bc_essays">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>freehand-vs-ap-windows</span>
+          </nav>
+
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-05</span>
+            <span class="badge">~7 min read</span>
+            <span class="badge">Rust · Windows · Agent Harness</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+
+          <h1>What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives</h1>
+          <p class="article-subtitle">
+            Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax findings with xgbtxy/ap v2.93.0's pure-Rust Windows-native substrate (Win32 Job Objects, SQLite FTS5 sieve/recall, and Hashline AST edits)—including honest trade-offs and negative controls.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <div class="zh-tldr-box" data-i18n="article3_lang_note">
+            Canonical English edition · Toggle 中文 above for a concise Chinese executive summary and localized navigation. Every benchmark, CI run (47465666416), and source path cited below is publicly verifiable.
+          </div>
+
+          <p>
+            Reading Microsoft Research's <a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener noreferrer"><strong>FreeHand</strong></a> (<a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener noreferrer">arXiv:2612.02442</a>) is refreshing if you spend real hours wiring coding agents to actual repositories.
+          </p>
+
+          <p>
+            Instead of piling on 20+ specialized tools, prescriptive planner loops, and forced auto-compaction thresholds, FreeHand's runtime prompt (<code>src/freehand/prompt.md</code>) fits in roughly <strong>200 words (~0.35K tokens)</strong> and hands a frontier model <strong>one <code>bash</code> tool</strong>, an editable <code>{transcript_path}</code>, and a turn-by-turn cost/context meter. Across 11 settings spanning five benchmarks (<code>Terminal-Bench 4</code>, <code>Terminal-Bench Science</code>, <code>Agents' Last Exam</code>, <code>OSWorld 2.1</code>, and <code>AutomationBench</code>) with <code>GPT-6-astra</code>, <code>Claude Opus 5.5</code>, and <code>Gemini 4 Carbon</code>, that minimal design beat first-party harnesses by <strong>5.1 points</strong> on average at <strong>49% lower cost</strong>.
+          </p>
+
+          <p>
+            I like building from a simple premise: technology has fewer real walls than ever today—papers, compilers, and specs are right in front of us, so the fun part is testing good ideas locally and shipping clean primitives where gaps remain. Looking closely at FreeHand's codebase and our own pure-Rust agent toolkit <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><strong><code>xgbtxy/ap</code></strong></a> (<code>v2.93.0</code>, MIT; <code>CI &amp; Benchmarks</code> green on <code>main</code> run <a href="https://github.com/xgbtxy/ap/actions/runs/47465666416" target="_blank" rel="noopener noreferrer"><code>47465666416</code></a>), two ideas stand out immediately: <strong>FreeHand and <code>ap</code> converge on the exact same diagnosis of context bloat, while solving opposite halves of the stack.</strong>
+          </p>
+
+          <h2>1. Where FreeHand and <code>ap</code> Agree Completely</h2>
+
+          <h3>CLI-First Beats Eager MCP Schema Tax</h3>
+          <p>
+            In <code>src/freehand/mcp.py</code>, FreeHand makes a deliberate architectural choice:
+          </p>
+
+          <div class="callout-box">
+            <em>"Freehand gives the model one tool, bash, and that does not change here. A session whose person has set up MCP servers is told their names and these two commands in its first message; the model lists a server's tools when it wants them and calls one like any other command. No tool schema is in the context until the model asks for it."</em>
+          </div>
+
+          <p>
+            That mirrors what we measured auditing <strong>101,108 coding-agent tool-call traces</strong> while building <code>xgbtxy/ap</code>. Exposing dozens of JSON tool schemas up front taxes every single turn—even when the agent only needs <code>git</code>, <code>rg</code>, or a targeted test run. In <code>ap</code>, the CLI is the primary interface (<code>ap orient</code>, <code>ap search</code>, <code>ap read --symbol</code>, <code>ap sieve</code>, <code>ap splice</code>, <code>ap recall</code>, <code>ap guard</code>, <code>ap baton</code>), while <code>ap mcp</code> remains purely optional for MCP-only hosts that lack a shell.
+          </p>
+
+          <h3>Keep Raw Noise Out of the Context Window</h3>
+          <p>
+            Both projects start from the same observation: dumping uncurated terminal output and bloated instruction files into the prompt ruins frontier-model reasoning long before you hit the hard context limit.
+          </p>
+
+          <h2>2. Where the Two Designs Diverge: Outer Harness vs. Inner Substrate</h2>
+
+          <p>
+            FreeHand simplifies the <strong>outer loop</strong> (Python standard-library runtime, minimal prompt, single <code>bash</code> tool). <code>ap</code> hardens the <strong>inner tool substrate</strong> inside a single statically linked pure-Rust binary (7 crates, 6 compiled Tree-sitter grammars, embedded SQLite FTS5) so the model does not waste turns fighting raw files, truncated logs, or OS process quirks.
+          </p>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>microsoft/FreeHand (Outer Harness)</th>
+                  <th>xgbtxy/ap v2.93.0 (Inner Substrate)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tool Interface</strong></td>
+                  <td>Single <code>bash</code> tool + lazy on-demand MCP CLI</td>
+                  <td>Direct CLI-first (<code>ap orient/sieve/splice/recall</code>); optional <code>ap mcp</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Windows Process Control</strong></td>
+                  <td>POSIX <code>os.killpg(SIGKILL)</code> + <code>fcntl.flock</code> (<em>Native Windows: coming soon</em>)</td>
+                  <td>Native Windows binary + <code>ap-winjob</code> Win32 Job Object tree kill</td>
+                </tr>
+                <tr>
+                  <td><strong>Large Log Output</strong></td>
+                  <td><code>truncate_middle</code> at <code>40,000</code> chars; manual transcript pruning</td>
+                  <td>Pre-context SQLite FTS5 digest (<code>-95.9%</code> on 597-line <code>cargo test</code>) + lossless <code>search</code>/<code>peek</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Rules &amp; Edits</strong></td>
+                  <td><code>~200</code>-word runtime prompt; Unix <code>sed</code>/<code>python</code>/<code>grep</code> inside bash</td>
+                  <td><code>0.33ms</code> BM25 <code>ap recall</code> (10k rules) + <code>ap splice --hashline</code> atomic AST rollback</td>
+                </tr>
+                <tr>
+                  <td><strong>Target Sweet Spot</strong></td>
+                  <td>Frontier models on macOS, Linux, and WSL2</td>
+                  <td>Native Windows + Unix; tightens smaller/cheaper model reliability too</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>A. Native Windows (<code>ap-winjob</code>) vs. POSIX-Only <code>killpg</code> (<em>"Native Windows: coming soon"</em>)</h3>
+          <p>
+            FreeHand's <code>README.md</code> currently notes:
+          </p>
+
+          <div class="callout-box">
+            <em>"Supported platforms: macOS and Linux. The CLI and web interface also run in Linux under WSL2. <strong>Native Windows: coming soon.</strong>"</em>
+          </div>
+
+          <p>
+            Inspecting <code>src/freehand/runtime/agent.py</code> shows why: <code>tool_bash</code> executes <code>bash -lc</code>, terminates timed-out or interrupted commands via POSIX <code>os.killpg(p.pid, signal.SIGKILL)</code>, and guards session state with <code>fcntl.flock</code> (falling back to a no-op when <code>fcntl is None</code>).
+          </p>
+
+          <p>
+            On native Windows, killing a parent shell without Win32 process-tree containment frequently leaves orphaned compilers, test runners, or file-locking daemons alive after a timeout. <code>xgbtxy/ap</code> ships native Windows binaries out of the box and pairs <code>ap exec</code> with <strong><code>ap-winjob</code></strong>, binding spawned command trees into <strong>Win32 Job Objects</strong> so timeouts tear down the entire child tree deterministically with zero orphaned processes.
+          </p>
+
+          <h3>B. Out-of-Context FTS5 Sieving (<code>ap sieve</code>) vs. Middle-Truncation at 40K Chars</h3>
+          <p>
+            When a bash command produces huge output in FreeHand (<code>src/freehand/runtime/agent.py</code>), <code>truncate_middle</code> caps the returned transcript text at <code>tool_output_max_chars</code> (default <code>40,000</code> characters) while saving the full file on disk—leaving the model to manually prune <code>transcript.json</code> later if context swells.
+          </p>
+
+          <p>
+            <code>ap sieve</code> filters <strong>before</strong> output ever enters the context window:
+          </p>
+          <ul>
+            <li><code>ap sieve run -- &lt;cmd&gt;</code> compresses noisy test/build logs into a deterministic signal digest (on the 597-line <code>cargo test</code> failure log in <a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap-harness-lite</code></a> <code>v1.1.0</code>, shrinking <code>32,258 B</code> down to <code>1,307 B</code>—a <strong>95.9% cut</strong> while preserving buried assertion frames).</li>
+            <li>Every byte of the verbatim output stays indexed in an embedded <strong>SQLite FTS5</strong> store, so the model can query <code>ap sieve search</code> or <code>ap sieve peek --lines</code> on demand instead of guessing what was clipped out of the middle.</li>
+          </ul>
+
+          <h3>C. Budgeted Micro-Rules (<code>ap recall</code>) and Content-Hashed AST Edits (<code>ap splice --hashline</code>)</h3>
+          <p>
+            FreeHand leaves file editing and rule recall to whatever Unix utilities (<code>sed</code>, <code>python</code>, <code>grep</code>) the model scripts inside <code>bash</code>. That works well with frontier models, yet brittle line-number edits and giant <code>AGENTS.md</code> files still cause avoidable retries.
+          </p>
+
+          <p>
+            In <code>ap</code>:
+          </p>
+          <ul>
+            <li><strong><code>ap recall</code></strong> replaces monolithic always-on rule files with sub-millisecond FTS5/BM25 retrieval (<code>0.33ms</code> over 10,000 rules in <code>v2.93.0</code>), injecting only the 1–3 rules matching the current file path or command.</li>
+            <li><strong><code>ap splice --hashline</code></strong> reads enclosing Tree-sitter AST symbols tagged with short content hashes and applies <code>--stdin --test --rollback-on-test-fail</code> atomically. Across our empirical Windows 11 traces (<code>101,108</code> calls) and <strong>79 merged upstream OSS PRs</strong>, moving these checks into the binary substrate delivered <strong><code>1.52x–2.36x</code> end-to-end speedups</strong>, <strong><code>36.7%–83.3%</code> token-waste reduction</strong>, and <strong><code>62.5% -&gt; 100.0%</code> mutation-kill improvement</strong>.</li>
+          </ul>
+
+          <h2>3. Honest Trade-Offs and Negative Controls</h2>
+
+          <p>
+            No single design wins everywhere, and both codebases document clear boundaries:
+          </p>
+
+          <div class="callout-box">
+            <strong>Both FreeHand and <code>ap</code> publish explicit failure boundaries and negative controls:</strong>
+            <ol>
+              <li><strong>Model-tier sensitivity (FreeHand's own negative result)</strong>: FreeHand explicitly warns that its minimal harness is built for frontier models. On <code>Terminal-Bench 4</code>, the trend reversed with smaller models—first-party harnesses beat FreeHand with <code>GPT-6 Sol</code> (<code>34.9%</code> vs. <code>29.2%</code>), <code>Claude Sonnet 5.5</code> (<code>41.6%</code> vs. <code>34.9%</code>), and <code>DeepSeek V4.1 Flash</code> (<code>28.9%</code> vs. <code>23.8%</code>). Deterministic guardrails in <code>ap</code> help bridge that reliability gap when running smaller or cheaper models.</li>
+              <li><strong>Trust boundary</strong>: FreeHand intentionally ships <strong>no sandbox and no approval prompt</strong> (<code>docs/security.md</code>), running commands directly with your permissions unless you wrap it in a container or VM.</li>
+              <li><strong>When <code>ap</code> is overhead (built-in negative controls)</strong>:
+                <ul>
+                  <li><strong>Tiny outputs (<code>&lt;1.2 KB</code> stdout)</strong>: Wrapping a 70-byte <code>git status -s</code> output adds wrapper metadata (<code>+48 B</code> in <code>ap bench</code>'s built-in negative control). Run <code>git status -s</code> directly or pass <code>ap exec --raw</code>.</li>
+                  <li><strong>Small files (<code>&lt;80</code> lines)</strong>: Just read the file directly instead of invoking AST symbol slicing.</li>
+                  <li><strong>MCP-only clients</strong>: Only load <code>ap mcp</code> when the host truly has no shell; otherwise direct CLI calls save every schema token.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <h2>4. They Compose Better Together Than Alone</h2>
+
+          <p>
+            If you are on macOS, Linux, or WSL2 and want to test FreeHand's Bitter-Lesson loop, you don't have to choose between the two philosophies. Keep FreeHand as the minimal single-<code>bash</code> outer harness, and drop the static <code>ap</code> binary inside its <code>PATH</code> so the model's <code>bash</code> calls get FTS5 log sieving, content-hashed AST edits, and sub-millisecond rule recall for free. And if you work natively on Windows today without waiting for WSL2, <code>ap</code> + <a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"><code>ap-harness-lite</code></a> (<code>v1.1.0</code>) bring those same deterministic primitives straight to Win32 via <code>ap-winjob</code>.
+          </p>
+
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-title">Using ap Inside a Minimal Single-Shell Loop (Native Windows or POSIX)</span>
+              <button type="button" class="copy-btn" data-copy-target="essay3-code-1" data-orig-i18n="btn_copy" data-i18n="btn_copy">Copy</button>
+            </div>
+            <pre class="code-body" id="essay3-code-1"><span class="c-comment"># 1. Run noisy test suite inside Win32 Job Object / FTS5 sieve</span>
+<span class="c-cmd">ap sieve run</span> -- cargo test
+
+<span class="c-comment"># 2. Inspect only the buried failure frames without 40K middle-truncation</span>
+<span class="c-cmd">ap sieve search</span> "panicked at"
+
+<span class="c-comment"># 3. Apply a content-hashed symbol edit with atomic rollback on test failure</span>
+<span class="c-cmd">ap splice view</span> src/lib.rs --hashline
+<span class="c-cmd">ap splice apply</span> --hashline --stdin --test --rollback-on-test-fail
+
+<span class="c-comment"># 4. Retrieve only the 1-3 rules matching the touched path (0.33ms BM25)</span>
+<span class="c-cmd">ap recall match</span> --query "src/lib.rs"</pre>
+          </div>
+
+          <h2>Explore the Artifacts &amp; Benchmarks</h2>
+
+          <ul>
+            <li>Core Pure-Rust Binary (<code>v2.93.0</code>, MIT; green CI run <a href="https://github.com/xgbtxy/ap/actions/runs/47465666416" target="_blank" rel="noopener noreferrer"><code>47465666416</code></a>): <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a></li>
+            <li>MIT Starter Kit (<code>v1.1.0</code>, includes offline token auditor &amp; 24/24 CI tests): <a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0</code></a></li>
+            <li>Interactive Benchmark Estimator &amp; Sieve Playground (79 merged PRs · 3 Verified IETF errata): <a href="../index.html"><code>xgbtxy.github.io</code></a></li>
+            <li>FreeHand Paper &amp; Repository: <a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener noreferrer"><code>arxiv.org/abs/2612.02442</code></a> · <a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener noreferrer"><code>github.com/microsoft/FreeHand</code></a></li>
+            <li>Support Open-Source Maintenance (USDC / USDT · BNB Smart Chain BEP20): <a href="../tip.html"><code>/tip.html</code></a></li>
+          </ul>
+
+          <p>
+            How are you splitting work between your agent harness and your local CLI tools right now? Feel free to open a GitHub Issue or compare notes on <a href="https://x.com/yan179539549809" target="_blank" rel="noopener noreferrer">X (@yan179539549809)</a>.
+          </p>
+
+          <div class="article-footer-box">
+            <h3 data-i18n="article_footer_title">Explore the Open-Source Artifacts</h3>
+            <p data-i18n="article_footer_desc">
+              Try the interactive token estimator and ap sieve log-compression playground on the home hub, inspect the MIT binaries, or support ongoing maintenance.
+            </p>
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html" data-i18n="article_back_home">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="zero-fp-oss-and-ietf-errata.html" data-i18n="essay2_short_link">Essay #2: 79 PRs &amp; IETF Errata</a>
+              <a class="pill-link" href="deterministic-harness.html" data-i18n="essay1_short_link">Essay #1: Deterministic Harness</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">github.com/xgbtxy/ap</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Lite Kit v1.1.0 (MIT)</a>
+              <a class="pill-link" href="../tip.html" data-i18n="article_support_cta">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a> · <a href="../tip.html" data-i18n="nav_tip">Support / Tip</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

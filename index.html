@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yan Chen (xgbtxy)">
   <meta property="og:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta property="og:description" content="Maintainer of xgbtxy/ap (MIT pure-Rust), 79 merged upstream PRs (Apache, CNCF, OCI, AI SDKs), 3 Verified IETF RFC errata, interactive Token Estimator &amp; ap sieve Playground.">
+  <meta property="og:description" content="Maintainer of xgbtxy/ap (MIT pure-Rust), FreeHand vs. ap Windows-native breakdown, 79 merged upstream PRs (Apache, CNCF, OCI, AI SDKs), 3 Verified IETF RFC errata, interactive Token Estimator &amp; ap sieve Playground.">
   <meta property="og:url" content="https://xgbtxy.github.io/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@yan179539549809">
@@ -406,9 +406,55 @@
         <div class="essay-stack">
           <article class="essay-feature-card">
             <div class="essay-meta">
+              <span class="badge emerald">2026-12-05</span>
+              <span class="badge">~7 min read</span>
+              <span class="badge">Essay #3 · New</span>
+              <span class="badge">Rust · Windows · Agent Harness</span>
+            </div>
+
+            <h3 class="essay-feature-title">
+              <a href="essays/freehand-vs-ap-windows.html" data-i18n="essay3_title">
+                What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives
+              </a>
+            </h3>
+
+            <p class="essay-feature-sub" data-i18n="essay3_sub">
+              Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax runtime with xgbtxy/ap v2.93.0's pure-Rust Windows-native substrate (ap-winjob Win32 Job Objects, SQLite FTS5 sieve/recall, and Hashline AST edits)—with honest trade-offs and negative controls.
+            </p>
+
+            <div class="essay-highlights">
+              <div class="metric-chip">
+                <strong class="tabular">5.1 pts / -49%</strong>
+                <span data-i18n="essay3_hl_1">FreeHand gain across 5 benchmarks</span>
+              </div>
+              <div class="metric-chip">
+                <strong>ap-winjob</strong>
+                <span data-i18n="essay3_hl_2">Win32 Job Objects vs POSIX killpg</span>
+              </div>
+              <div class="metric-chip">
+                <strong class="tabular">-95.9%</strong>
+                <span data-i18n="essay3_hl_3">cargo test log cut via FTS5 ap sieve</span>
+              </div>
+              <div class="metric-chip">
+                <strong class="tabular">79 PRs</strong>
+                <span data-i18n="essay3_hl_4">upstream PRs &amp; green CI 47465666416</span>
+              </div>
+            </div>
+
+            <div class="essay-actions">
+              <div class="link-pills" style="margin-bottom: 0;">
+                <a class="pill-link primary" href="essays/freehand-vs-ap-windows.html" data-i18n="essay_read_cta">Read Full Essay -&gt;</a>
+                <a class="pill-link" href="essays/index.html" data-i18n="essay_all_cta">All Essays -&gt;</a>
+                <a class="pill-link" href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener noreferrer">arXiv:2612.02442</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
               <span class="badge emerald">2026-12-04</span>
               <span class="badge">~6 min read</span>
-              <span class="badge">Essay #2 · New</span>
+              <span class="badge">Essay #2</span>
               <span class="badge">Open Source · IETF RFC · Verification</span>
             </div>
 

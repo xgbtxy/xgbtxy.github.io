@@ -313,6 +313,15 @@
       essays_title: "Featured Essays",
       essays_desc:
         "Deep-dive writeups on deterministic coding-agent substrates, zero-false-positive upstream OSS verification, IETF RFC errata, and honest negative controls.",
+      essay3_title:
+        "What Microsoft FreeHand (arXiv:2612.02442) Got Right About Minimal Harnesses—And Why Native Windows Still Needs Deterministic Primitives",
+      essay3_sub:
+        "Comparing microsoft/FreeHand's single-bash, zero-MCP-schema-tax runtime with xgbtxy/ap v2.93.0's pure-Rust Windows-native substrate (ap-winjob Win32 Job Objects, SQLite FTS5 sieve/recall, and Hashline AST edits)—with honest trade-offs and negative controls.",
+      essay3_hl_1: "FreeHand gain across 5 benchmarks",
+      essay3_hl_2: "Win32 Job Objects vs POSIX killpg",
+      essay3_hl_3: "cargo test log cut via FTS5 ap sieve",
+      essay3_hl_4: "upstream PRs & green CI 47465666416",
+      essay3_short_link: "Essay #3: FreeHand vs ap",
       essay1_title:
         "Stop Scripting How Your Coding Agent Thinks — Make the Tool Substrate Deterministic Instead",
       essay1_sub:
@@ -436,6 +445,8 @@
         "Canonical English edition · Toggle 中文 above for a concise Chinese executive summary and localized navigation. Every command and benchmark table below is reproducible locally on public repos.",
       article2_lang_note:
         "Canonical English edition · Toggle 中文 above for a concise Chinese executive summary and localized navigation. Every repository, pull request, and IETF erratum cited below is publicly verifiable.",
+      article3_lang_note:
+        "Canonical English edition · Toggle 中文 above for a concise Chinese executive summary and localized navigation. Every benchmark, CI run (47465666416), and source path cited below is publicly verifiable.",
       article_footer_title: "Explore the Open-Source Artifacts",
       article_footer_desc:
         "Try the interactive token estimator and ap sieve log-compression playground on the home hub, inspect the MIT binaries, or support ongoing maintenance.",
@@ -513,6 +524,15 @@
       essays_title: "精选工程长文",
       essays_desc:
         "关于确定性编程代理底座、零误报开源上游验证、IETF 标准勘误与诚实负对照实验的深度复盘。",
+      essay3_title:
+        "微软 FreeHand（arXiv:2612.02442）做对了哪些极简 Harness 原则——以及原生 Windows 为何仍需要确定性底层原语",
+      essay3_sub:
+        "深度对比 microsoft/FreeHand 的单 bash、零 MCP Schema 税极简外环，与 xgbtxy/ap v2.93.0 纯 Rust 原生 Windows 底座（ap-winjob 进程树、SQLite FTS5 压薄/召回与 Hashline 锚点编辑），附小模型负对照与组合建议。",
+      essay3_hl_1: "FreeHand 在 5 大基准平均领先（成本 -49%）",
+      essay3_hl_2: "Win32 作业对象确定性清理子进程树",
+      essay3_hl_3: "FTS5 日志压薄实测（32.3 KB -> 1.3 KB）",
+      essay3_hl_4: "个主线合并 PR + 全绿 CI 47465666416",
+      essay3_short_link: "长文 #3：FreeHand 对比 ap",
       essay1_title:
         "别再过度编排 Agent “怎么想”——把底层工具做成确定性原语",
       essay1_sub:
@@ -636,6 +656,8 @@
         "中文导读（正文为英文原版）：审计 101,108 条编程代理调用轨迹并合入 79 个主流开源 PR 后发现，过度编排模型“怎么想”往往适得其反；把 AST 行哈希锚点（ap splice）、SQLite FTS5 日志压薄（ap sieve）、BM25 微规则召回（ap recall）与 TTL 文件租约（ap baton）沉淀成零依赖纯 Rust 底座，才带来可复现的 36.7%–83.3% 上下文降本。文末附诚实负对照（何时不该用 ap）。",
       article2_lang_note:
         "中文导读（正文为英文原版）：主流开源维护者每天都在关闭大量低信噪比、未经测试的 PR。坚持“先用确定性本地检查证明缺陷、只改单一根因、补齐失败复现单测”的零误报习惯，已在 Apache、CNCF、OCI、HTTP 与 AI SDK 等社区合入 79 个主线 PR，并凭借自动化 CDDL 语法校验发现 RFC 8995 §5.7 未闭合花括号（EID 9352），累计获得 3 条 IETF 官方 Verified 勘误（0 挂起、0 驳回）。文末附提交前 4 条检查清单及何时不该提微 PR 的边界建议。",
+      article3_lang_note:
+        "中文导读（正文为英文原版）：微软研究院 FreeHand（arXiv:2612.02442）用约 200 词提示词 + 单一 bash 工具与按需加载 MCP，验证了去膨胀外环的价值；但它目前仍依赖 POSIX killpg 与 fcntl，原生 Windows 尚处于 coming soon。本文对比拆解 FreeHand 与纯 Rust 原生 Windows 工具底座 xgbtxy/ap（v2.93.0，CI 47465666416 全绿）：ap-winjob（Win32 Job Objects 确定性杀进程树）、SQLite FTS5 预过滤 ap sieve（597 行 Cargo 日志压薄 95.9%）、0.33ms ap recall 召回与 ap splice --hashline 原子编辑，并附 Honest Negative Controls（何时不用 ap）与组合用法。",
       article_footer_title: "探索相关开源项目与工具",
       article_footer_desc:
         "返回主页体验交互式 Token 估算器与 ap sieve 日志压缩演练场，查看 MIT 预编译二进制，或通过支持页面请喝咖啡。",
