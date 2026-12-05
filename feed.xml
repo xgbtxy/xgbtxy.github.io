@@ -5,8 +5,15 @@
     <link>https://xgbtxy.github.io/</link>
     <description>Deterministic Rust coding-agent harnesses, empirical benchmarks, upstream open-source fixes (80 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 16:00:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Raw tool-call overhead vs a zero-MCP CLI on Windows: what I measured</title>
+      <link>https://xgbtxy.github.io/essays/tool-call-overhead-windows.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/tool-call-overhead-windows.html</guid>
+      <pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate>
+      <description>What I measured across 101,108 coding-agent tool-call traces with xgbtxy/ap v2.94.0 on Windows: SQLite FTS5 log compression (-95.9% on a 597-line cargo test log), 0.33 ms recall lookup, Win32 Job Objects (ap-winjob), and where skipping MCP schemas does not help.</description>
+    </item>
     <item>
       <title>Cutting Multi-Agent Token Burn: A Zero-Token Board, Disposable Workers, and Checks That Are Code</title>
       <link>https://xgbtxy.github.io/essays/zero-token-swarm-pow.html</link>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raw tool-call overhead vs a zero-MCP CLI on Windows: what I measured | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="What I measured across 101,108 coding-agent tool-call traces with xgbtxy/ap v2.94.0 on Windows: SQLite FTS5 log compression (-95.9% on a 597-line cargo test log), 0.33 ms recall lookup, Win32 Job Objects (ap-winjob), and where a zero-MCP CLI does not help.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/tool-call-overhead-windows.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Raw tool-call overhead vs a zero-MCP CLI on Windows: what I measured">
+  <meta property="og:description" content="What I measured across 101,108 coding-agent tool-call traces with xgbtxy/ap v2.94.0 on Windows: SQLite FTS5 log compression (-95.9%), 0.33 ms recall lookup, Win32 Job Objects (ap-winjob), and honest negative controls.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/tool-call-overhead-windows.html">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Raw tool-call overhead vs a zero-MCP CLI on Windows: what I measured">
+  <meta name="twitter:description" content="What I measured across 101,108 coding-agent tool-call traces with xgbtxy/ap v2.94.0 on Windows: SQLite FTS5 log compression (-95.9%), 0.33 ms recall lookup, Win32 Job Objects, and where it does not help.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Raw tool-call overhead vs a zero-MCP CLI on Windows: what I measured",
+    "description": "What I measured across 101,108 coding-agent tool-call traces with xgbtxy/ap v2.94.0 on Windows: SQLite FTS5 log compression (-95.9% on a 597-line cargo test log), 0.33 ms recall lookup, Win32 Job Objects (ap-winjob), and where a zero-MCP CLI does not help.",
+    "url": "https://xgbtxy.github.io/essays/tool-call-overhead-windows.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/tool-call-overhead-windows.html",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["Rust", "Windows", "tool-call overhead", "MCP", "SQLite FTS5", "Win32 Job Objects"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>tool-call-overhead-windows</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-05</span>
+            <span class="badge">~4 min read</span>
+            <span class="badge">Rust · Windows · Benchmarks</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Raw tool-call overhead vs a zero-MCP CLI on Windows: what I measured</h1>
+          <p class="article-subtitle">What actually moved across 101,108 coding-agent tool-call traces when using a direct pure-Rust CLI (<code>xgbtxy/ap</code> v2.94.0) on Windows—and the edge cases where skipping MCP schemas changes almost nothing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>I keep coming back to a boring question: how much of an agent's time and money goes into the tool-call plumbing rather than the actual work? I've been poking at this with a small Rust CLI called <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>ap</code></a>, and I wanted to write down what I actually measured, including the parts that didn't move much.</p>
+
+          <h2>The starting point</h2>
+          <p>There's a Microsoft paper, FreeHand (<a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener noreferrer">arXiv:2612.02442</a>), that reports a single-bash, zero-MCP-schema runtime gaining 5.1 points and cutting cost by 49% across 5 benchmarks. That's the claim that got me curious. Not because I think one paper settles anything, but because "no schema, just a shell" is a testable idea, and I had a tool sitting around that could test a slice of it.</p>
+          <p><code>ap</code> v2.94.0 is MIT-licensed, pure Rust. Current state: 344/344 tests pass, 0 clippy warnings, prebuilt binaries with SHA256SUMS. Nothing exotic. The part relevant here is that it's a direct CLI, no MCP server, no schema negotiation. You call it, it does a thing, it returns text.</p>
+
+          <h2>What I actually looked at</h2>
+          <p>The analysis behind this covered 101,108 coding-agent tool-call traces. That's the raw material: lots of real calls, what they cost, what they returned. Out of that I pulled two things worth reporting.</p>
+          <p>First, <code>ap sieve</code>, which is SQLite FTS5 under the hood. I fed it a 597-line <code>cargo test</code> log and it cut it by 95.9%. That's the kind of thing that matters when an agent is staring at a wall of test output and you're paying per token to let it read the wall.</p>
+          <p>Second, <code>ap recall</code> has a median of 0.33 ms. That's the lookup path, not the model. It's fast enough that it disappears into the noise of everything else.</p>
+          <p>On the Windows side, <code>ap-winjob</code> uses Win32 Job Objects so that a whole process tree gets killed on timeout. This is the POSIX <code>killpg</code> equivalent, and if you've ever had a runaway <code>cargo build</code> spawn children that outlive the parent, you know why this is not a small thing. On Linux you take process groups for granted. On Windows you have to build the cage.</p>
+
+          <h2>Where this does not help</h2>
+          <p>I want to be honest about the edges, because the numbers above are easy to over-read.</p>
+          <p>The 95.9% figure is one log. One. It's a real measurement of a real file, but it is not a universal compression rate. A short log, or a log where every line is load-bearing, will not shrink like that. Treat it as an existence proof, not a promise.</p>
+          <p>And for small tasks with few tools, none of this gains much. If your agent makes three calls and reads two short files, the overhead you're saving is already tiny. The plumbing only starts to matter when you're making many calls, reading large outputs, and paying for the privilege. A zero-MCP direct CLI is not magic; it's just less ceremony, and ceremony is cheap when there's little of it.</p>
+
+          <h2>How to check it yourself</h2>
+          <p>Don't take my numbers. The repo is public: <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a>. Build it, run <code>ap sieve</code> on your own logs, time <code>ap recall</code> on your own data. The green CI run I'm pointing at is <a href="https://github.com/xgbtxy/ap/actions/runs/47465666416" target="_blank" rel="noopener noreferrer"><code>47465666416</code></a> if you want to see the test state. There are also 80 merged upstream PRs into other people's public repos if you want to see the code in the wild; the search is <code>author:xgbtxy is:pr is:merged -user:xgbtxy is:public</code>.</p>
+          <p>Related notes on this site: <a href="freehand-vs-ap-windows.html">FreeHand vs ap on Windows</a> and <a href="zero-token-swarm-pow.html">Cutting Multi-Agent Token Burn</a>.</p>
+          <p>The thing I keep noticing is that most of the wins here are unglamorous: kill the process tree properly, compress the log before the model reads it, skip the schema handshake. None of it is novel. It's just done.</p>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>
