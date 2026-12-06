@@ -1,0 +1,177 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Yan Chen (xgbtxy)",
+    "email": "xgbtxy@users.noreply.github.com",
+    "description": "Independent Rust and AI tooling builder maintaining MIT-licensed deterministic coding-agent primitives (xgbtxy/ap), four Official MCP Registry servers under io.github.xgbtxy/*, and zero-dependency agentic web tools, alongside 93 merged upstream open-source PRs and 3 Verified IETF RFC errata.",
+    "webpageUrl": {
+      "url": "https://xgbtxy.github.io/"
+    }
+  },
+  "projects": [
+    {
+      "guid": "ap",
+      "name": "xgbtxy/ap",
+      "description": "Single pure-Rust deterministic coding-agent CLI (v2.100.0, 786+ release downloads across 84 releases) uniting 7 crates (atlas, splice, probe, sieve, guard, recall, baton), 6 Tree-sitter grammars, embedded SQLite FTS5 log sieving, Hashline edits, TTL file leases, and 37 MCP tools published on the Official MCP Registry (io.github.xgbtxy/ap).",
+      "webpageUrl": {
+        "url": "https://xgbtxy.github.io/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/xgbtxy/ap"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "developer-tools",
+        "artificial-intelligence",
+        "programming",
+        "software-engineering",
+        "productivity"
+      ]
+    },
+    {
+      "guid": "cf-x402-mcp",
+      "name": "xgbtxy/cf-x402-mcp",
+      "description": "Stateless Streamable HTTP MCP server on Cloudflare Workers (v0.4.0, Glama Grade A, 61/61 Vitest checks) exposing 7 tools including an SSRF-guarded x402_endpoint_audit scanner and Base USDC x402 v2 payment verification (io.github.xgbtxy/cf-x402-mcp).",
+      "webpageUrl": {
+        "url": "https://xgbtxy.github.io/essays/three-x402-mcp-workers-and-base-equities.html"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/xgbtxy/cf-x402-mcp"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "developer-tools",
+        "api",
+        "payments",
+        "cloud",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "guid": "coingecko-longtail-agent",
+      "name": "xgbtxy/coingecko-longtail-agent",
+      "description": "Read-only Solana long-tail pool due-diligence MCP server on Cloudflare Workers (v0.3.0, Glama Grade B, 43/43 Vitest checks) with 3-tier Jupiter USDC exit-liquidity curves, multi-token comparison matrix, unsigned Solana Memo v2 SHA-256 attestations, and Solana USDC x402 v2 settlement (io.github.xgbtxy/coingecko-longtail-agent).",
+      "webpageUrl": {
+        "url": "https://xgbtxy.github.io/essays/three-x402-mcp-workers-and-base-equities.html"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/xgbtxy/coingecko-longtail-agent"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "analytics",
+        "api",
+        "finance",
+        "artificial-intelligence",
+        "security"
+      ]
+    },
+    {
+      "guid": "base-stock-sentinel-mcp",
+      "name": "xgbtxy/base-stock-sentinel-mcp",
+      "description": "Keyless Coinbase Base B20 tokenized US equities MCP server on Cloudflare Workers (v0.1.0, 27/27 Vitest checks) combining corporate-action multiplier drift detection across 100 equities with GeckoTerminal Base DEX pool spread, slippage routing, and Base USDC x402 v2 tools (io.github.xgbtxy/base-stock-sentinel-mcp).",
+      "webpageUrl": {
+        "url": "https://xgbtxy.github.io/essays/three-x402-mcp-workers-and-base-equities.html"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/xgbtxy/base-stock-sentinel-mcp"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "analytics",
+        "api",
+        "finance",
+        "payments",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "guid": "ap-harness-lite",
+      "name": "xgbtxy/ap-harness-lite",
+      "description": "Zero-dependency MIT companion harness bundle (v1.1.0) with FTS5 sieve recipes, Task-DAG validator, Hashline and file-lease templates, reproducible benchmark guides, and an offline Python 3 stdlib token-waste auditor.",
+      "webpageUrl": {
+        "url": "https://xgbtxy.github.io/#kit"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/xgbtxy/ap-harness-lite"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "developer-tools",
+        "artificial-intelligence",
+        "devops",
+        "documentation"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/xgbtxy",
+        "description": "Recurring or one-time open-source sponsorship via GitHub Sponsors."
+      },
+      {
+        "guid": "direct-support",
+        "type": "other",
+        "address": "https://xgbtxy.github.io/tip.html",
+        "description": "Public open-source support hub for xgbtxy/ap and io.github.xgbtxy/* MIT tooling."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "community-support",
+        "status": "active",
+        "name": "Community Support (Any Amount)",
+        "description": "Voluntary one-time contribution supporting ongoing maintenance of MIT-licensed Rust CLI and MCP server releases.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "github-sponsors",
+          "direct-support"
+        ]
+      },
+      {
+        "guid": "monthly-maintenance",
+        "status": "active",
+        "name": "Monthly Open-Source Maintenance",
+        "description": "Covers CI validation, cross-platform binary packaging, and issue triage for xgbtxy/ap and four Official MCP Registry servers.",
+        "amount": 250,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": [
+          "github-sponsors",
+          "direct-support"
+        ]
+      },
+      {
+        "guid": "annual-oss-grant",
+        "status": "active",
+        "name": "Annual Independent OSS & Standards Grant",
+        "description": "Sustains independent development of deterministic coding-agent primitives, upstream open-source bug fixes, and formal IETF/MCP standards verification.",
+        "amount": 12000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": [
+          "github-sponsors",
+          "direct-support"
+        ]
+      }
+    ]
+  }
+}

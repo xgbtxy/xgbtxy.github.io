@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipping Three Stateless x402 MCP Workers on Cloudflare: Endpoint Auditing, Solana Exit Curves, and Base B20 Tokenized Equities | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Architecture, wire protocols, and honest edge trade-offs from shipping cf-x402-mcp v0.4.0, coingecko-longtail-agent v0.3.0, and base-stock-sentinel-mcp v0.1.0 across Base and Solana USDC.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/three-x402-mcp-workers-and-base-equities.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Shipping Three Stateless x402 MCP Workers on Cloudflare: Endpoint Auditing, Solana Exit Curves, and Base B20 Tokenized Equities">
+  <meta property="og:description" content="Architecture, wire protocols, and honest edge trade-offs from shipping cf-x402-mcp v0.4.0, coingecko-longtail-agent v0.3.0, and base-stock-sentinel-mcp v0.1.0 across Base and Solana USDC.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/three-x402-mcp-workers-and-base-equities.html">
+  <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Shipping Three Stateless x402 MCP Workers on Cloudflare: Endpoint Auditing, Solana Exit Curves, and Base B20 Tokenized Equities">
+  <meta name="twitter:description" content="Architecture, wire protocols, and honest edge trade-offs from shipping cf-x402-mcp v0.4.0, coingecko-longtail-agent v0.3.0, and base-stock-sentinel-mcp v0.1.0 across Base and Solana USDC.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Shipping Three Stateless x402 MCP Workers on Cloudflare: Endpoint Auditing, Solana Exit Curves, and Base B20 Tokenized Equities",
+    "description": "Architecture, wire protocols, and honest edge trade-offs from shipping cf-x402-mcp v0.4.0, coingecko-longtail-agent v0.3.0, and base-stock-sentinel-mcp v0.1.0 across Base and Solana USDC.",
+    "url": "https://xgbtxy.github.io/essays/three-x402-mcp-workers-and-base-equities.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/three-x402-mcp-workers-and-base-equities.html",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["MCP", "Cloudflare Workers", "x402", "Web3", "Open Source", "Base USDC", "Solana USDC", "Tokenized Equities", "Coinbase B20", "Jupiter", "SSRF"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>three-x402-mcp-workers-and-base-equities</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-06</span>
+            <span class="badge">~8 min read</span>
+            <span class="badge">Cloudflare Workers · x402 v2 · MCP Registry (4x) · Base &amp; Solana</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Shipping Three Stateless x402 MCP Workers on Cloudflare: Endpoint Auditing, Solana Exit Curves, and Base B20 Tokenized Equities</h1>
+          <p class="article-subtitle">Architecture, wire protocols, and honest edge trade-offs from shipping cf-x402-mcp v0.4.0, coingecko-longtail-agent v0.3.0, and base-stock-sentinel-mcp v0.1.0 across Base and Solana USDC.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Connecting an autonomous agent to onchain markets or paid remote tools exposes two recurring failure modes. First, discovery metadata drifts from runtime behavior: a server advertises an OpenAPI document or an MCP endpoint, yet an unpaid request returns <code>HTTP 400</code> or strips <code>Access-Control-Expose-Headers: PAYMENT-REQUIRED</code> so browser and SDK clients never see the payment challenge. Second, onchain spot prices routinely mask unexecutable liquidity or corporate-action adjustments — whether a Solana pool reporting <code>$60,000</code> in paper reserves that collapses on a <code>$2,500</code> Jupiter sell, or a tokenized US stock on Base whose share-to-token <code>multiplier</code> shifted after a split or dividend reinvestment.</p>
+          <p>Public REST feeds, JSON-RPC endpoints, Streamable HTTP MCP, and the x402 v2 HTTP header specification expose every primitive needed to verify discovery contracts and executable DEX depth directly inside stateless edge isolates — without custodial backends, database clusters, or upstream API keys.</p>
+          <p>Using <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">xgbtxy/ap <code>v2.100.0</code></a> (<code>786</code> release binary downloads across <code>84</code> releases, <code>93</code> merged upstream open-source PRs, published on the Official MCP Registry as <code>io.github.xgbtxy/ap</code>) as my local AST, log-sieve, and verification harness, I shipped and upgraded three MIT-licensed, zero-private-key Cloudflare Workers — bringing <code>io.github.xgbtxy/*</code> to <strong>four live servers</strong> on the <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry</a> backed by <strong><code>131/131</code> deterministic offline Vitest checks</strong> (<code>61 + 43 + 27</code>):</p>
+          <ol>
+            <li><strong><a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">xgbtxy/cf-x402-mcp <code>v0.4.0</code></a></strong> (<code>50f7a74</code>, <a href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">live Worker &amp; Playground</a>, <a href="https://cf-x402-mcp.yan8925298.workers.dev/llms.txt" target="_blank" rel="noopener noreferrer">/llms.txt</a>, <a href="https://glama.ai/mcp/servers/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">Glama</a> Connector Grade <code>A</code>, <a href="https://www.x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec" target="_blank" rel="noopener noreferrer">x402scan</a>) — <strong><code>7</code> MCP tools</strong> (<code>6</code> paid Base-USDC <code>eip155:8453</code> tools + <code>1</code> free <code>sample_tools</code> discovery helper), adding an SSRF-guarded <strong><code>x402_endpoint_audit</code></strong> (<code>$0.02</code>) compliance scanner and content-negotiated browser Playground (<code>61/61</code> Vitest checks across <code>3</code> test files).</li>
+            <li><strong><a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer">xgbtxy/coingecko-longtail-agent <code>v0.3.0</code></a></strong> (<code>59bc3f9</code>, <a href="https://coingecko-longtail-agent.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">live Worker &amp; Terminal</a>, <a href="https://coingecko-longtail-agent.yan8925298.workers.dev/llms.txt" target="_blank" rel="noopener noreferrer">/llms.txt</a>, <a href="https://glama.ai/mcp/servers/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer">Glama Grade <code>B</code></a>, <a href="https://www.x402scan.com/server/c5162bc1-30f4-453e-b328-d7b69f2c8319" target="_blank" rel="noopener noreferrer">x402scan</a>) — <strong><code>3</code> free MCP tools</strong> for read-only Solana long-tail due diligence (<code>Data by CoinGecko API</code>) with <strong><code>$500 / $2,500 / $10,000</code> Jupiter USDC exit curves</strong>, a 2–5 token <strong><code>/compare</code> matrix</strong>, unsigned Solana Memo v2 SHA-256 attestations, and a Solana-USDC x402 v2 <code>/premium/analyze</code> REST dossier route (<code>43/43</code> offline Vitest checks across <code>13</code> <code>describe</code> suites in <code>test/agent.test.ts</code>, plus <code>1</code> opt-in <code>LIVE_SMOKE=1</code> probe).</li>
+            <li><strong><a href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer">xgbtxy/base-stock-sentinel-mcp <code>v0.1.0</code></a></strong> (<code>5f89074</code>, <a href="https://base-stock-sentinel-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">live Worker &amp; Terminal</a>, <a href="https://base-stock-sentinel-mcp.yan8925298.workers.dev/llms.txt" target="_blank" rel="noopener noreferrer">/llms.txt</a>) — <strong><code>4</code> MCP tools</strong> (<code>3</code> paid Base-USDC x402 v2 tools + <code>1</code> free <code>sample_tools</code> helper) plus a free <code>GET /api/catalog</code> REST route across <strong><code>100</code> keyless Coinbase Base B20 tokenized US equities</strong>, combining corporate-action <strong><code>multiplier != 1</code> drift detection</strong> with GeckoTerminal Base DEX pool spread and <code>$1k / $10k / $50k</code> slippage routing (<code>27/27</code> Vitest checks across <code>2</code> test files).</li>
+          </ol>
+          <p>Below are the protocol mechanics, real wire outputs, and architectural trade-offs across all three Workers.</p>
+
+          <h2>1. Side-by-Side Architecture: One Edge Pattern Across Three Domains</h2>
+          <p>Although the three Workers inspect very different targets — HTTP payment headers, Solana SPL liquidity pools, and Base <code>8453</code> tokenized equities — they share a strict stateless isolate contract: zero private keys, content-negotiated <code>GET /</code> (serving zero-CDN interactive HTML terminals to browsers and compact JSON to API clients), <code>$0</code> deterministic offline modes (<code>sample: true</code> or <code>?demo=1</code>), and Official MCP Registry <code>2025-12-11</code> schemas published via GitHub OIDC.</p>
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th><code>cf-x402-mcp</code> (<code>v0.4.0</code>)</th>
+                  <th><code>coingecko-longtail-agent</code> (<code>v0.3.0</code>)</th>
+                  <th><code>base-stock-sentinel-mcp</code> (<code>v0.1.0</code>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>MCP Registry ID</strong></td>
+                  <td><code>io.github.xgbtxy/cf-x402-mcp</code></td>
+                  <td><code>io.github.xgbtxy/coingecko-longtail-agent</code></td>
+                  <td><code>io.github.xgbtxy/base-stock-sentinel-mcp</code></td>
+                </tr>
+                <tr>
+                  <td><strong>MCP Transport</strong></td>
+                  <td>Streamable HTTP (<code>POST /mcp</code>: <code>7</code> tools = <code>6</code> paid + <code>1</code> free <code>sample_tools</code>)</td>
+                  <td>Streamable HTTP (<code>POST /mcp</code>: <code>3</code> free tools)</td>
+                  <td>Streamable HTTP (<code>POST /mcp</code>: <code>4</code> tools = <code>3</code> paid + <code>1</code> free <code>sample_tools</code>) + free <code>GET /api/catalog</code></td>
+                </tr>
+                <tr>
+                  <td><strong>x402 v2 Settlement</strong></td>
+                  <td>Base USDC (<code>eip155:8453</code>, <code>$0.01</code>–<code>$0.02</code> on <code>6</code> MCP tools &amp; <code>7</code> <code>POST /api/*</code> routes)</td>
+                  <td>Solana USDC (<code>solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp</code>, <code>$0.02</code> on <code>GET /premium/analyze</code>)</td>
+                  <td>Base USDC (<code>eip155:8453</code>, <code>$0.01</code>–<code>$0.02</code> on <code>3</code> MCP tools &amp; <code>3</code> <code>POST /api/*</code> routes)</td>
+                </tr>
+                <tr>
+                  <td><strong>Keyless Upstream Feeds</strong></td>
+                  <td>Target HTTPS x402 origin (<code>x402_endpoint_audit</code> / <code>web_md_distill</code>)</td>
+                  <td>CoinGecko Onchain, Solana JSON-RPC, Jupiter Quote API</td>
+                  <td>Coinbase B20 Tokenized Stocks API (<code>100</code> equities), GeckoTerminal Base v2</td>
+                </tr>
+                <tr>
+                  <td><strong>Integrity / Audit Trail</strong></td>
+                  <td>Deterministic <code>0–100</code> (<code>A–F</code>) rubric</td>
+                  <td>Unsigned Solana Memo v2 (<code>MemoSq4gq...</code>) SHA-256 instruction</td>
+                  <td>Canonical JSON Web Crypto SHA-256 <code>decisionDigest</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Test Suite</strong></td>
+                  <td><code>61/61</code> Vitest (<code>32</code> <code>core</code>, <code>22</code> <code>http</code>, <code>7</code> <code>poly-signals</code>)</td>
+                  <td><code>43/43</code> Vitest (<code>13</code> suites in <code>test/agent.test.ts</code> + <code>1</code> opt-in live smoke)</td>
+                  <td><code>27/27</code> Vitest (<code>13</code> <code>core</code>, <code>14</code> <code>http</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2. <code>cf-x402-mcp</code> <code>v0.4.0</code>: Auditing Live x402 Servers Without Opening an SSRF Vector</h2>
+          <p>Earlier versions of <code>cf-x402-mcp</code> shipped five paid developer tools (<code>ci_log_sieve</code>, <code>repo_sec_triage</code>, <code>market_edge_feed</code>, <code>web_md_distill</code>, and <code>llm_cost_router</code>) alongside the free <code>sample_tools</code> MCP helper. While getting <code>10/10</code> endpoints listed with zero warnings on <code>x402scan</code>, I kept running into subtle protocol mismatches — such as validating JSON request bodies <em>before</em> checking payment headers (causing unpaid schema probes to see <code>HTTP 400</code> instead of <code>HTTP 402</code>), or forgetting to expose <code>PAYMENT-REQUIRED</code> over CORS.</p>
+          <p><code>v0.4.0</code> brings <code>POST /mcp</code> to <strong><code>7</code> tools total</strong> (<code>6</code> paid + <code>1</code> free <code>sample_tools</code>) by turning that checklist into <strong><code>x402_endpoint_audit</code></strong> (<code>$0.02</code>, <a href="https://github.com/xgbtxy/cf-x402-mcp/blob/main/src/core/x402Audit.ts" target="_blank" rel="noopener noreferrer"><code>src/core/x402Audit.ts</code></a>). It scores any public HTTPS x402 origin from <code>0</code> to <code>100</code> (<code>Grade A–F</code>) across four weighted probes:</p>
+          <ol>
+            <li><strong><code>well_known_x402</code> (<code>30</code> pts)</strong>: Verifies <code>GET /.well-known/x402</code> returns <code>HTTP 200</code> JSON with <code>x402Version: 2</code>, CAIP-2 <code>network</code>, settlement <code>asset</code>, and a non-burn EVM or Solana <code>payTo</code> address (<code>0x...dead</code> and zero addresses are flagged as <code>placeholder_pay_to</code>).</li>
+            <li><strong><code>openapi_spec</code> (<code>30</code> pts)</strong>: Checks <code>GET /openapi.json</code> for OpenAPI <code>3.x</code>, paid operations annotated with complete <code>x-payment-info</code> (<code>price</code> + <code>protocols</code>), request schemas, <code>200</code> response schemas, and explicit <code>402</code> responses.</li>
+            <li><strong><code>llms_txt</code> (<code>10</code> pts)</strong>: Confirms <code>GET /llms.txt</code> returns structured plain text or Markdown (<code>&gt;= 40</code> chars) rather than an SPA HTML fallback.</li>
+            <li><strong><code>payment_402_challenge</code> (<code>30</code> pts)</strong>: Infers a paid route from <code>/.well-known/x402</code> or <code>/openapi.json</code> (with automatic <code>POST</code> &lt;-&gt; <code>GET</code> fallback on <code>HTTP 405</code>) and verifies an unpaid call returns <code>HTTP 402</code>, a valid base64-encoded <code>PAYMENT-REQUIRED</code> header, <code>Access-Control-Expose-Headers</code> containing <code>PAYMENT-REQUIRED</code>, and <code>Access-Control-Allow-Origin</code>.</li>
+          </ol>
+
+          <h3>Guarding against WHATWG URL IPv6 normalization traps</h3>
+          <p>Any Worker tool that fetches caller-supplied URLs is an immediate Server-Side Request Forgery (SSRF) target. A naive check that only rejects <code>127.0.0.1</code>, <code>localhost</code>, and dotted <code>::ffff:127.0.0.1</code> misses how JavaScript's standard <code>new URL()</code> canonicalizes IPv4-mapped IPv6 literals: <code>new URL("https://[::ffff:127.0.0.1]/").hostname</code> normalizes to <code>[::ffff:7f00:1]</code> in hex.</p>
+          <p>In <code>src/core/x402Audit.ts</code>, <code>assertSafeAuditUrl</code> enforces <code>https:</code> only, rejects URL credentials and internal TLDs (<code>.localhost</code>, <code>.local</code>, <code>.internal</code>, cloud <code>metadata</code>), blocks private/CGNAT/link-local IPv4 octets, unpacks canonical hex IPv4-mapped (<code>::ffff:xxxx:xxxx</code>), 6to4 (<code>2002:xxxx:xxxx::</code>), unique-local (<code>fc00::/7</code>), and link-local (<code>fe80::/10</code>) IPv6 ranges, and sets <code>redirect: "manual"</code> so a <code>30x</code> redirect cannot bounce onto a loopback or metadata IP without passing <code>assertSafeAuditUrl</code> a second time:</p>
+          <pre><code>// WHATWG URL normalizes [::ffff:127.0.0.1] -&gt; [::ffff:7f00:1]; unpack hex words before octet checks:
+const mappedHex = v6.match(/^(?:0*:)*:ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+if (mappedHex) {
+  const hi = parseInt(mappedHex[1], 16);
+  const lo = parseInt(mappedHex[2], 16);
+  return isPrivateIpv4Octets((hi &gt;&gt; 8) &amp; 0xff, hi &amp; 0xff, (lo &gt;&gt; 8) &amp; 0xff, lo &amp; 0xff);
+}</code></pre>
+          <p>You can test both the <code>$0</code> deterministic sample mode over Streamable HTTP MCP and the live unpaid <code>HTTP 402</code> Base-USDC challenge directly with <code>curl</code>:</p>
+          <pre><code># 1. Free MCP JSON-RPC call ($0 offline sample mode)
+curl -sS -X POST "https://cf-x402-mcp.yan8925298.workers.dev/mcp" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"x402_endpoint_audit","arguments":{"sample":true}}}'
+
+# 2. Unpaid probe ($0 as written — omits payment headers, safely returning HTTP 402 without moving funds)
+curl -i -sS -X POST "https://cf-x402-mcp.yan8925298.workers.dev/api/x402-endpoint-audit" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://base-stock-sentinel-mcp.yan8925298.workers.dev"}'</code></pre>
+          <p>Because command <code>#2</code> sends no <code>PAYMENT-SIGNATURE</code> or <code>X-PAYMENT</code> header, running it as written is completely free and stops at the paywall with <code>HTTP/1.1 402 Payment Required</code> and <code>Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE, Mcp-Session-Id</code>, advertising <code>"scheme": "exact"</code>, <code>"network": "eip155:8453"</code>, <code>"amount": "20000"</code>, and Base USDC <code>"asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"</code> (incurring <code>$0.02</code> Base USDC only when re-submitted by an x402-enabled wallet or SDK client). Opening <a href="https://cf-x402-mcp.yan8925298.workers.dev/" target="_blank" rel="noopener noreferrer"><code>https://cf-x402-mcp.yan8925298.workers.dev/</code></a> in a browser (<code>Accept: text/html</code>) renders the new zero-CDN Interactive Playground (<code>src/playground.ts</code>) to run sample calls or inspect <code>402</code> headers in one click while keeping JSON status intact for API callers.</p>
+
+          <h2>3. <code>coingecko-longtail-agent</code> <code>v0.3.0</code>: Catching <code>7.5x</code> Paper-Liquidity Traps on Solana</h2>
+          <p>On long-tail DEX pools, reported TVL (<code>reserve_in_usd</code>) is frequently distorted by one-sided concentrated ticks, unroutable token pairs, or wash-traded volume. Upgrading <strong><code>coingecko-longtail-agent</code></strong> to <code>v0.3.0</code> adds three capabilities around CoinGecko Onchain (<code>Data by CoinGecko API</code>), Solana JSON-RPC, and read-only Jupiter quotes (<code>https://lite-api.jup.ag/swap/v1/quote</code>):</p>
+          <ol>
+            <li><strong>3-Tier Jupiter Exit-Liquidity Curve (<code>$500 / $2,500 / $10,000</code>)</strong>: <a href="https://github.com/xgbtxy/coingecko-longtail-agent/blob/main/src/jupiter.ts" target="_blank" rel="noopener noreferrer"><code>src/jupiter.ts</code></a> simulates three progressive sells into Solana SPL USDC (<code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>), recording <code>maxSafeExitUsd</code> (largest clip with <code>&lt;= 15%</code> slippage) and <code>impliedRealLiquidityUsd = Math.round((2 * deepest.outUsd) / slipFrac)</code> to compute <strong><code>paperVsRealRatio</code></strong>.</li>
+            <li><strong>Multi-Token Comparison Matrix (<code>GET /compare</code> &amp; MCP <code>compare_longtail_tokens</code>)</strong>: <a href="https://github.com/xgbtxy/coingecko-longtail-agent/blob/main/src/agent.ts" target="_blank" rel="noopener noreferrer"><code>src/agent.ts</code></a> evaluates <code>2–5</code> mints concurrently and ranks them by <code>compositeSafetyScore</code> (combining <code>100 - riskScore</code>, executable exit-tier bonuses, <code>paperVsRealRatio</code> penalties, and wash-trade anomaly deductions). If every candidate scores <code>HIGH</code> or <code>CRITICAL</code> (or supports <code>&lt; $500</code> safe exit), <code>recommendedPick.safe</code> flips to <code>false</code> with an explicit <strong><code>NO SAFE PICK</code></strong> guard rather than forcing a bad recommendation.</li>
+            <li><strong>Unsigned Solana Memo v2 Attestation</strong>: Every <code>/analyze</code> and <code>/compare</code> entry hashes its canonical decision fields with SHA-256 into an unsigned <code>MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr</code> instruction (<code>keys: []</code>) so a caller's wallet can anchor the due-diligence digest on-chain while the Worker holds <strong>zero private keys</strong>.</li>
+          </ol>
+          <p>Running the live deterministic <code>?demo=1</code> comparison across three fixture pools (<code>SOLID / SOL</code>, <code>WASHY / SOL</code>, and <code>RUGGY / SOL</code>) shows <code>paperVsRealRatio</code> catching a wash-traded pool whose <code>$60,000</code> reported liquidity hides <code>$8,000</code> of real executable depth (<code>7.5x</code> gap):</p>
+          <pre><code>curl -sS "https://coingecko-longtail-agent.yan8925298.workers.dev/compare?q=SoundFixtureMint111111111111111111111111,WashTradeFixtureMint11111111111111111111,RugRiskFixtureMint1111111111111111111111&amp;demo=1"</code></pre>
+          <pre><code>{
+  "attribution": "Data by CoinGecko API",
+  "count": 3,
+  "recommendedPick": {
+    "name": "SOLID / SOL",
+    "level": "LOW",
+    "riskScore": 0,
+    "maxSafeExitUsd": 10000,
+    "safe": true,
+    "summary": "SOLID / SOL (LOW risk 0/100, max safe exit $10,000, worst slippage 0.8%) leads on structural safety and executable USDC exit depth."
+  },
+  "matrix": [
+    { "rank": 1, "name": "SOLID / SOL", "liquidityUsd": 2400000, "riskScore": 0, "worstSlippagePct": 0.83, "maxSafeExitUsd": 10000, "paperVsRealRatio": 1 },
+    { "rank": 2, "name": "WASHY / SOL", "liquidityUsd": 60000, "riskScore": 80, "worstSlippagePct": 71.43, "maxSafeExitUsd": 500, "paperVsRealRatio": 7.5, "topFlags": ["LIQ_LOW", "FDV_LIQ_GAP", "WASH_VOLUME", "REPEAT_TRADERS"] },
+    { "rank": 3, "name": "RUGGY / SOL", "liquidityUsd": 3200, "riskScore": 100, "worstSlippagePct": 86.21, "maxSafeExitUsd": 0, "paperVsRealRatio": 1, "topFlags": ["LIQ_CRITICAL", "FDV_LIQ_GAP", "HIGH_TURNOVER", "IMBALANCE"] }
+  ]
+}</code></pre>
+          <p>On <code>WASHY / SOL</code>, a <code>$500</code> exit already loses <code>11.11%</code> (<code>$444.44</code> out), <code>$2,500</code> loses <code>38.46%</code> (<code>$1,538.46</code> out), and <code>$10,000</code> loses <strong><code>71.43%</code></strong> (<code>$2,857.14</code> out) — immediately surfacing what raw volume (<code>$2.8M</code> 24h) and headline TVL conceal.</p>
+
+          <h2>4. <code>base-stock-sentinel-mcp</code> <code>v0.1.0</code>: Corporate-Action Multipliers on <code>100</code> Base B20 Equities</h2>
+          <p>Tokenized US equities on Base (<strong>Coinbase B20 Tokenized Stocks</strong>) introduce an equity-specific trap that standard ERC-20 DEX analytics ignore. When an underlying company executes a stock split or distributes dividends that are reinvested into the token wrapper, the B20 contract updates its share-to-token <strong><code>multiplier</code></strong> (<code>GET https://api.coinbase.com/v1/tokenized-stocks</code>). Any agent comparing a Base DEX pool quote directly against an offchain Nasdaq or NYSE stock price without dividing by <code>multiplier</code> (<code>underlyingEquivalentUsd = dexPriceUsd / multiplier</code>) will hallucinate an arbitrage spread where none exists.</p>
+          <p><strong><a href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer">base-stock-sentinel-mcp</a></strong> (<code>v0.1.0</code>) joins keyless Coinbase B20 catalog and Base <code>8453</code> protocol contract metadata (<code>policy_registry_address: 0x8453000000000000000000000000000000000002</code>) with live GeckoTerminal Base DEX pool telemetry (<code>Aerodrome Slipstream</code> and <code>Uniswap V3</code>). Over <code>POST /mcp</code>, it exposes <strong><code>4</code> MCP tools</strong> (<code>3</code> paid Base-USDC x402 v2 tools — <code>stock_inspect</code> at <code>$0.01</code>, <code>stock_compare</code> at <code>$0.02</code>, and <code>multiplier_radar</code> at <code>$0.01</code> — plus <code>1</code> free <code>sample_tools</code> discovery helper), paired with a free HTTP <code>GET /api/catalog</code> endpoint.</p>
+          <p>Querying the live catalog filtered to adjusted equities (<code>?only_adjusted=true</code>) reveals <strong><code>5</code> out of <code>100</code> Base B20 stocks</strong> carrying active <code>multiplier != 1</code> drift today:</p>
+          <pre><code>curl -sS "https://base-stock-sentinel-mcp.yan8925298.workers.dev/api/catalog?only_adjusted=true"</code></pre>
+          <ul>
+            <li><strong><code>SNDKc</code> (Sandisk Corporation, <code>0xb200000000000000000000397293Cb8cda9a10c5</code>)</strong>: <code>multiplier: 8</code> (<code>+700%</code> / <code>70,000 bps</code> -&gt; <code>SPLIT_OR_MAJOR_ADJUSTMENT</code>)</li>
+            <li><strong><code>SANc</code> (Banco Santander, <code>0xB20000000000000000000017BB66E9301E913A99</code>)</strong>: <code>multiplier: 1.010571...</code> (<code>106 bps</code> -&gt; <code>DIVIDEND_REINVEST</code>)</li>
+            <li><strong><code>NOKc</code> (Nokia Corporation, <code>0xB2000000000000000000005ac674f707E357409c</code>)</strong>: <code>multiplier: 1.001960...</code> (<code>20 bps</code> -&gt; <code>DIVIDEND_REINVEST</code>)</li>
+            <li><strong><code>GOOGLc</code> (Alphabet Inc., <code>0xb2000000000000000000002D0BA3164cc74f58B7</code>)</strong>: <code>multiplier: 1.000377...</code> (<code>4 bps</code> -&gt; <code>DIVIDEND_REINVEST</code>)</li>
+            <li><strong><code>ORCLc</code> (Oracle Corporation, <code>0xb200000000000000000000347AFbA223D7B6b63C</code>)</strong>: <code>multiplier: 1.000040...</code> (<code>DIVIDEND_REINVEST</code>)</li>
+          </ul>
+          <p>In <a href="https://github.com/xgbtxy/base-stock-sentinel-mcp/blob/main/src/core/analytics.ts" target="_blank" rel="noopener noreferrer"><code>src/core/analytics.ts</code></a>, <code>analyzeStock</code> computes liquidity-weighted DEX pricing, adjusts for <code>multiplier</code>, measures cross-venue spread (<code>crossPoolSpreadBps</code> across pools <code>&gt;= $1,000</code> TVL), models <code>$1,000 / $10,000 / $50,000</code> slippage (<code>maxSafeTradeUsd</code> capped at <code>&lt;= 1.5%</code> price impact), and seals the canonical JSON fields with a Web Crypto <code>SHA-256</code> <code>decisionDigest</code>:</p>
+          <pre><code># Free deterministic sample due-diligence report on dividend-adjusted GOOGLc ($0)
+curl -sS -X POST "https://base-stock-sentinel-mcp.yan8925298.workers.dev/api/stock-inspect?sample=true" \
+  -H "Content-Type: application/json" \
+  -d '{"query":"GOOGLc"}'
+
+# Side-by-side comparison of NVDAc, GOOGLc, and thin-pool fixture THINc ($0 sample)
+curl -sS -X POST "https://base-stock-sentinel-mcp.yan8925298.workers.dev/api/stock-compare?sample=true" \
+  -H "Content-Type: application/json" \
+  -d '{"queries":["NVDAc","GOOGLc","THINc"]}'</code></pre>
+          <p>On the sample comparison, <code>NVDAc</code> ranks <code>#1</code> (<code>0/100 LOW</code> risk, <code>$3.10M</code> liquidity, <code>$14,184</code> <code>&lt;= 1.5%</code> safe execution clip via <code>NVDAc / USDC 0.044%</code>), <code>GOOGLc</code> ranks <code>#2</code> (<code>5/100 LOW</code> risk, <code>MULTIPLIER_DRIFT</code> <code>4 bps</code> translating <code>$182.601</code> DEX price to <code>$182.5322</code> per-share equivalent, <code>$7,157</code> safe clip), and <code>THINc</code> is flagged <code>100/100 CRITICAL</code> (<code>$9,200</code> single-pool TVL, <code>68.49%</code> slippage on <code>$10k</code>, <code>$70</code> safe clip).</p>
+
+          <h2>5. Honest Engineering Trade-Offs at the Stateless Edge</h2>
+          <p>Keeping all three servers at <code>$0</code> idle infrastructure cost with zero credentials on disk comes with explicit engineering boundaries:</p>
+          <ol>
+            <li><strong>Ephemeral isolate caches vs. distributed state.</strong> <code>base-stock-sentinel-mcp</code> caches the <code>100</code>-stock Coinbase B20 catalog for <code>5</code> minutes in isolate memory (<code>CACHE_TTL_MS</code>), and <code>coingecko-longtail-agent</code> remembers scanned pools inside <code>seenPools</code> to absorb follow-up <code>/analyze</code> calls. When Cloudflare spins up a cold isolate in another region, that in-memory map starts empty. Avoiding KV or Durable Objects keeps deployment zero-config and latency low, while <code>?demo=1</code> and <code>{"sample": true}</code> give CI pipelines and MCP directory evaluators a <code>100%</code> deterministic <code>$0</code> verification path that never touches external networks.</li>
+            <li><strong>x402 facilitator trust boundaries and pre-validation gating.</strong> None of the three Workers embed an EVM or Solana signer; <code>src/x402.ts</code> delegates <code>PAYMENT-SIGNATURE</code> / <code>X-PAYMENT</code> verification and settlement to a configurable facilitator (<code>FACILITATOR_URL</code>). That keeps the Worker non-custodial (<code>PAY_TO</code> is strictly a public recipient address), though settlement availability tracks the configured facilitator's uptime. Equally important, payment checks execute <em>before</em> tool argument execution so unpaid discovery probes consistently receive <code>HTTP 402</code> + <code>PAYMENT-REQUIRED</code> rather than input-schema <code>400</code> errors.</li>
+            <li><strong>Keyless public rate limits and constant-product vs. concentrated-liquidity ticks.</strong> On Solana, <code>coingecko-longtail-agent</code> queries live Jupiter router quotes across <code>$500 / $2.5K / $10K</code>, capturing real multi-hop tick depth. On Base, to stay <code>100%</code> keyless without paid RPC archive nodes or DEX aggregator API keys, <code>base-stock-sentinel-mcp</code> models slippage from primary pool reserve depth (<code>R = primaryReserveUsd / 2</code>, <code>impact = dx / (R + dx)</code>). For concentrated Aerodrome Slipstream or Uniswap V3 pools, active tick liquidity near spot can be tighter than constant-product math for small clips yet drop off sharply if a large order crosses an unpopulated tick boundary — making <code>maxSafeTradeUsd</code> a fast pre-trade screening ceiling rather than a substitute for an onchain quoter <code>eth_call</code>.</li>
+            <li><strong>Why local deterministic tooling (<code>xgbtxy/ap</code>) matters when maintaining four MCP servers.</strong> Keeping OpenAPI <code>3.1</code> <code>x-payment-info</code> blocks, <code>server.json</code> OIDC manifests, <code>/llms.txt</code> guides, and <code>131</code> Vitest assertions synchronized across multiple repos gets noisy fast if an agent re-reads full files and verbose test logs on every edit. Running <code>ap</code> (<code>v2.100.0</code>) locally to jump straight to AST symbols and compress Vitest/tsc output kept iteration tight enough to ship clean, zero-warning artifacts.</li>
+          </ol>
+          <p>All four <code>io.github.xgbtxy/*</code> MCP servers and their full source (<code>cf-x402-mcp</code>, <code>coingecko-longtail-agent</code>, <code>base-stock-sentinel-mcp</code>, and <code>ap</code>) are MIT-licensed on GitHub. If you are building x402-gated MCP tools or routing agent analytics across Solana pools and Base tokenized equities, how are you handling concentrated-liquidity tick cliffs and facilitator fallbacks in production?</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/cf-x402-mcp</code></a> (<code>v0.4.0</code>, MIT, <code>7</code> MCP tools, SSRF-guarded <code>x402_endpoint_audit</code>, <code>61/61</code> Vitest, Glama Grade <code>A</code>) · <a href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Playground</a> · <a href="https://www.x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec" target="_blank" rel="noopener noreferrer">x402scan</a></li>
+            <li><a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/coingecko-longtail-agent</code></a> (<code>v0.3.0</code>, MIT, <code>3</code> MCP tools, Jupiter 3-tier exit curve &amp; <code>/compare</code> matrix, <code>43/43</code> Vitest, Glama Grade <code>B</code>) · <a href="https://coingecko-longtail-agent.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Terminal</a> · <a href="https://www.x402scan.com/server/c5162bc1-30f4-453e-b328-d7b69f2c8319" target="_blank" rel="noopener noreferrer">x402scan</a></li>
+            <li><a href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/base-stock-sentinel-mcp</code></a> (<code>v0.1.0</code>, MIT, <code>4</code> MCP tools + free <code>/api/catalog</code> across <code>100</code> Coinbase Base B20 equities, <code>27/27</code> Vitest) · <a href="https://base-stock-sentinel-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Terminal</a></li>
+            <li><a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry — <code>4x io.github.xgbtxy/*</code></a> · <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code> (<code>v2.100.0</code>, <code>786+</code> downloads across <code>84</code> releases)</a></li>
+            <li><a href="bittensor-scale-and-open-agentic-costguard.html">Essay #14: Decoding Bittensor L1 SCALE Without SDKs and Shipping a Zero-Backend Open Agentic CostGuard</a></li>
+            <li><a href="three-mcp-registry-x402scan.html">Essay #12: One Namespace, Three MCP Shapes: Rust stdio, Base x402, and Solana x402 v2 on the Official Registry</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

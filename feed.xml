@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.100.0 · 776+ downloads across 84 releases · 3 Official MCP Registry servers under io.github.xgbtxy/* · 10/10 zero-warning x402scan endpoints · 25 open directory submissions), zero-dependency Node 20 agentic tools, empirical benchmarks, upstream open-source fixes (93 merged PRs), and verified IETF RFC errata.</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.100.0 · 786+ downloads across 84 releases · 4 Official MCP Registry servers under io.github.xgbtxy/* · 10/10 zero-warning x402scan endpoints · 25 open directory submissions), zero-dependency Node 20 agentic tools, empirical benchmarks, upstream open-source fixes (93 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 12:15:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 14:15:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Shipping Three Stateless x402 MCP Workers on Cloudflare: Endpoint Auditing, Solana Exit Curves, and Base B20 Tokenized Equities</title>
+      <link>https://xgbtxy.github.io/essays/three-x402-mcp-workers-and-base-equities.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/three-x402-mcp-workers-and-base-equities.html</guid>
+      <pubDate>Sun, 06 Dec 2026 14:15:00 GMT</pubDate>
+      <description>Architecture, wire protocols, and honest edge trade-offs from shipping cf-x402-mcp v0.4.0 (Glama Grade A), coingecko-longtail-agent v0.3.0 (Glama Grade B), and base-stock-sentinel-mcp v0.1.0 across Base and Solana USDC (4x Official MCP Registry servers, 131/131 Vitest checks).</description>
+    </item>
     <item>
       <title>Decoding Bittensor L1 SCALE Without SDKs and Shipping a Zero-Backend Open Agentic CostGuard</title>
       <link>https://xgbtxy.github.io/essays/bittensor-scale-and-open-agentic-costguard.html</link>
