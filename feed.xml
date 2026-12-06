@@ -3,7 +3,7 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses, empirical benchmarks, upstream open-source fixes (88 merged PRs), and verified IETF RFC errata.</description>
+    <description>Deterministic Rust coding-agent harnesses, empirical benchmarks, upstream open-source fixes (90 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
     <lastBuildDate>Sun, 06 Dec 2026 02:00:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
