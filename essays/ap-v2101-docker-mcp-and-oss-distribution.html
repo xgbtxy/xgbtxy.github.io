@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Packaging a Pure-Rust Coding-Agent Toolkit (ap v2.101.0) for Docker's MCP Registry and Machine-Readable Distribution | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Manifest invariants, dual mcpb + OCI release gates, stdio vs. HTTP boundaries, and automated validator pitfalls from shipping xgbtxy/ap v2.101.0 across MCP registries and funding.json.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/ap-v2101-docker-mcp-and-oss-distribution.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Packaging a Pure-Rust Coding-Agent Toolkit (ap v2.101.0) for Docker's MCP Registry and Machine-Readable Distribution">
+  <meta property="og:description" content="Manifest invariants, dual mcpb + OCI release gates, stdio vs. HTTP boundaries, and automated validator pitfalls from shipping xgbtxy/ap v2.101.0 across MCP registries and funding.json.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/ap-v2101-docker-mcp-and-oss-distribution.html">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Packaging a Pure-Rust Coding-Agent Toolkit (ap v2.101.0) for Docker's MCP Registry and Machine-Readable Distribution">
+  <meta name="twitter:description" content="Manifest invariants, dual mcpb + OCI release gates, stdio vs. HTTP boundaries, and automated validator pitfalls from shipping xgbtxy/ap v2.101.0 across MCP registries and funding.json.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Packaging a Pure-Rust Coding-Agent Toolkit (ap v2.101.0) for Docker's MCP Registry and Machine-Readable Distribution",
+    "description": "Manifest invariants, dual mcpb + OCI release gates, stdio vs. HTTP boundaries, and automated validator pitfalls from shipping xgbtxy/ap v2.101.0 across MCP registries and funding.json.",
+    "url": "https://xgbtxy.github.io/essays/ap-v2101-docker-mcp-and-oss-distribution.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/ap-v2101-docker-mcp-and-oss-distribution.html",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["Rust", "MCP", "Docker MCP Registry", "OCI", "mcpb", "Open Source", "DevTools", "Tree-sitter", "Vyper", "funding.json", "FLOSS/fund"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>ap-v2101-docker-mcp-and-oss-distribution</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-07</span>
+            <span class="badge">~7 min read</span>
+            <span class="badge">Rust · ap v2.101.0 · Docker MCP Registry · funding.json v1.1.0</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Packaging a Pure-Rust Coding-Agent Toolkit (ap v2.101.0) for Docker's MCP Registry and Machine-Readable Distribution</h1>
+          <p class="article-subtitle">Manifest invariants, dual mcpb + OCI release gates, stdio vs. HTTP boundaries, and automated validator pitfalls from shipping xgbtxy/ap v2.101.0 across MCP registries and funding.json.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Compiling a self-contained Rust CLI binary takes one <code>cargo build --release --locked --bin ap</code> command. Turning that binary into an artifact that coding agents, container runtimes, MCP registries, and open-source grant crawlers can verify and run unattended exposes four engineering problems: divergent JSON and YAML registry contracts, propagation races between GitHub Release CDNs and OCI registries, container user-ID and filesystem mount boundaries, and strict automated validators across ecosystem directories.</p>
+
+          <p>With <strong><a href="https://github.com/xgbtxy/ap/releases/tag/v2.101.0" target="_blank" rel="noopener noreferrer">xgbtxy/ap <code>v2.101.0</code></a></strong> (<code>MIT</code>, commit <code>d44cb14dd7d78004b64a48b8cfe405dba34c2243</code> plus Scoop/Homebrew checksum sync <code>f0b029b</code>), I wired dual <code>.mcpb</code> + multi-arch GHCR <code>oci</code> publishing to the <a href="https://registry.modelcontextprotocol.io/v0/servers/io.github.xgbtxy%2Fap/versions/latest" target="_blank" rel="noopener noreferrer">Official MCP Registry (<code>io.github.xgbtxy/ap</code>)</a>, opened <a href="https://github.com/docker/mcp-registry/pull/8343" target="_blank" rel="noopener noreferrer"><code>docker/mcp-registry#8343</code></a> (<code>servers/ap/server.yaml</code>) for Docker's Official MCP Registry, deployed <a href="https://github.com/xgbtxy/.github" target="_blank" rel="noopener noreferrer"><code>xgbtxy/.github</code></a> (<code>8ba12b3</code>, bringing <code>xgbtxy/ap</code> to <code>100%</code> GitHub community profile health), and published a schema-validated <a href="https://xgbtxy.github.io/.well-known/funding.json" target="_blank" rel="noopener noreferrer">FLOSS/fund <code>v1.1.0</code> manifest</a> alongside <code>53</code> open directory pull requests (all mergeable).</p>
+
+          <p>Repository and registry state as of <code>2026-12-07</code>: <code>xgbtxy/ap</code> is a 10-member pure-Rust Cargo workspace (<code>agent-primitives</code> binary linking 7 core library crates — <code>ap-atlas</code>, <code>ap-splice</code>, <code>ap-probe</code>, <code>ap-sieve</code>, <code>ap-guard</code>, <code>ap-recall</code>, <code>ap-baton</code> — plus standalone <code>ap-winjob</code> and <code>ap-hook</code>). It compiles 7 Tree-sitter crates (<code>c</code>, <code>go</code>, <code>javascript</code>, <code>python</code>, <code>rust</code>, <code>solidity</code>, <code>typescript</code>), adds a zero-dependency native Vyper (<code>.vy</code>/<code>.vyi</code>) smart-contract AST and 7-axis DeFi security surface analyzer in <code>v2.101.0</code>, embeds SQLite FTS5 (<code>rusqlite</code> <code>0.43</code>), and exposes <strong><code>37</code> stdio MCP tools</strong>. Across <strong><code>85</code> releases</strong>, its prebuilt archives and <code>.mcpb</code> bundles have <strong><code>832</code> total GitHub release downloads</strong> (<code>40</code> on <code>v2.101.0</code> across <code>11</code> release assets), while the repository sits at <strong><code>2</code> GitHub stars, <code>1</code> fork, and <code>100%</code> community profile health</strong>. Across the maintainer's broader open-source work (<code>xgbtxy</code>), <strong><code>4</code> <code>io.github.xgbtxy/*</code> servers</strong> are active on the Official MCP Registry alongside <strong><code>94</code> merged pull requests</strong> authored in external upstream repositories and <strong><code>3</code> Verified IETF RFC errata</strong> (<code>EID 9311</code>, <code>EID 9330</code>, <code>EID 9352</code>).</p>
+
+          <h2>1. Five Machine-Readable Distribution Surfaces</h2>
+          <p>Each distribution channel in this stack expects a distinct machine-readable contract. Maintaining them by hand causes version drift, so <code>xgbtxy/ap</code> validates and updates them inside <code>.github/workflows/ci.yml</code> (<code>manifest-validate</code>, <code>docker-mcp-smoke</code>) and <code>.github/workflows/release.yml</code> (<code>publish-release</code>, <code>publish-ghcr</code>, <code>publish-mcp-registry</code>).</p>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Surface</th>
+                  <th>Canonical Artifact / Endpoint</th>
+                  <th>Schema / Auth Gate</th>
+                  <th>What It Verifies</th>
+                  <th>Live State (<code>2026-12-07</code>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Official MCP Registry</strong></td>
+                  <td><code>server.json</code> -&gt; <a href="https://registry.modelcontextprotocol.io/v0/servers/io.github.xgbtxy%2Fap/versions/latest" target="_blank" rel="noopener noreferrer"><code>io.github.xgbtxy/ap</code></a></td>
+                  <td><code>2025-12-11</code> JSON Schema + Cosign-verified <code>mcp-publisher v1.8.21</code> (<code>github-oidc</code>)</td>
+                  <td><code>5</code> SHA-256 <code>.mcpb</code> bundles (<code>windows-x64</code>, <code>darwin-arm64</code>, <code>darwin-x64</code>, <code>linux-x64</code>, <code>linux-arm64</code>) + <code>1</code> multi-arch <code>oci</code> image (<code>ghcr.io/xgbtxy/ap:2.101.0</code>)</td>
+                  <td><strong>Active (<code>2.101.0</code>, <code>isLatest: true</code>)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Docker MCP Registry</strong></td>
+                  <td><a href="https://github.com/docker/mcp-registry/pull/8343" target="_blank" rel="noopener noreferrer"><code>docker/mcp-registry#8343</code></a> (<code>servers/ap/server.yaml</code>)</td>
+                  <td>Docker catalog validator + 40-char commit pin + root <code>Dockerfile</code> source build</td>
+                  <td>Root <code>Dockerfile</code> (<code>rust:1-bookworm</code> -&gt; <code>debian:bookworm-slim</code>), <code>uid 10001</code>, <code>{{ap.paths|volume|into}}</code> mount</td>
+                  <td><strong>Open PR (<code>#8343</code>, awaiting maintainer review)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Glama MCP Directory</strong></td>
+                  <td><code>glama.json</code> -&gt; <a href="https://glama.ai/mcp/servers/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>glama.ai/mcp/servers/xgbtxy/ap</code></a></td>
+                  <td>Maintainer claim manifest + live tool schema inspection</td>
+                  <td><code>37</code> stdio MCP tools, MIT license, repository maintenance hygiene</td>
+                  <td><strong>Live (Maintenance rated <code>B</code>)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Scoop &amp; Homebrew</strong></td>
+                  <td><code>packaging/scoop/ap.json</code> &amp; <code>packaging/homebrew/ap.rb</code></td>
+                  <td><code>ci.yml</code> <code>manifest-validate</code></td>
+                  <td>Checksum-pinned native CLI installs (<code>6.38–7.30 MB</code> release archives)</td>
+                  <td><strong>Synced to <code>v2.101.0</code> (<code>f0b029b</code>)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>FLOSS/fund Manifest</strong></td>
+                  <td><a href="https://xgbtxy.github.io/.well-known/funding.json" target="_blank" rel="noopener noreferrer"><code>xgbtxy.github.io/.well-known/funding.json</code></a></td>
+                  <td><code>fundingjson.org/schema/v1.1.0.json</code> + <code>floss.fund/static/project-tags.txt</code></td>
+                  <td>Maintainer identity (<code>noreply</code> email), <code>5</code> <code>spdx:MIT</code> projects, <code>2</code> public channels, <code>3</code> funding plans</td>
+                  <td><strong>Live (<code>HTTP 200</code>, <code>6,498 B</code>)</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2. <code>server.json</code> vs. <code>server.yaml</code>: Dual <code>mcpb</code> + <code>oci</code> Invariants and Two Dockerfiles</h2>
+          <p>Publishing the same Rust MCP server to both the Official MCP Registry (<code>registry.modelcontextprotocol.io</code>) and Docker's Official MCP Registry (<code>github.com/docker/mcp-registry</code>) exposed two traps: <code>mcpb</code>-versus-<code>oci</code> field asymmetry inside <code>server.json</code>, and prebuilt binary packaging versus source-pinned container builds.</p>
+
+          <h3>Pitfall A: Static JSON Schema vs. <code>oci</code> package fields — plus CDN propagation races</h3>
+          <p>In <code>v2.101.0</code>, <code>server.json</code> ships <strong>dual distribution</strong>: five platform-specific <code>.mcpb</code> bundles (<code>ap-mcp-windows-x64.mcpb</code>, <code>ap-mcp-darwin-arm64.mcpb</code>, <code>ap-mcp-darwin-x64.mcpb</code>, <code>ap-mcp-linux-x64.mcpb</code>, <code>ap-mcp-linux-arm64.mcpb</code>) alongside one multi-arch <code>oci</code> package (<code>ghcr.io/xgbtxy/ap:2.101.0</code>).</p>
+          <p>In <code>https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json</code>, the generic <code>$defs.Package</code> object lists <code>"version"</code>, <code>"registryBaseUrl"</code>, and <code>"fileSha256"</code> as optional properties alongside <code>"identifier"</code>, so a generic JSON Schema check passes even if you copy those keys onto an <code>oci</code> entry. For <code>registryType: "oci"</code>, however, the live <code>2.101.0</code> registry entry omits <code>"version"</code>, <code>"registryBaseUrl"</code>, and <code>"fileSha256"</code> — carrying the version tag directly in <code>"identifier": "ghcr.io/xgbtxy/ap:2.101.0"</code> (an image reference rather than a download URL), while the container image carries the <code>io.modelcontextprotocol.server.name="io.github.xgbtxy/ap"</code> label asserted in the <code>publish-ghcr</code> QEMU smoke gate — whereas the registry's publish-time validation for <code>mcpb</code> entries requires URL identifiers, <code>"version"</code>, and <code>64</code>-hex <code>"fileSha256"</code> digests (abridged below to <code>1</code> of the <code>5</code> <code>mcpb</code> entries plus <code>oci</code>):</p>
+
+<pre><code>{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.xgbtxy/ap",
+  "title": "Agent Primitives (ap)",
+  "version": "2.101.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/xgbtxy/ap/releases/download/v2.101.0/ap-mcp-linux-x64.mcpb",
+      "version": "2.101.0",
+      "fileSha256": "c39d4520374d083ea5de861846e015930a025b9166bfc90276346208e2d9bd49",
+      "transport": { "type": "stdio" }
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/xgbtxy/ap:2.101.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}</code></pre>
+
+          <p>To enforce the absence of those three keys on every push, <code>ci.yml</code> (<code>manifest-validate</code>) asserts <code>{"version", "registryBaseUrl", "fileSha256"} &amp; set(p.keys()) == set()</code> for every <code>oci</code> entry, and <code>release.yml</code> (<code>publish-mcp-registry</code>, gated on <code>needs: [publish-release, publish-ghcr]</code>) runs an <code>Update server.json from release</code> Python step that populates <code>mcpb</code> hashes from <code>SHA256SUMS</code> and strips <code>"version"</code>, <code>"registryBaseUrl"</code>, and <code>"fileSha256"</code> on <code>oci</code>.</p>
+          <p>Even with valid JSON, calling <code>mcp-publisher publish</code> immediately after <code>softprops/action-gh-release@v2</code> or <code>docker/build-push-action@v6</code> races against GitHub's release asset CDN and GHCR manifest propagation. Before running Cosign-verified <code>mcp-publisher</code> (<code>v1.8.21</code>) via <code>github-oidc</code>, <code>release.yml</code> polls all five <code>.mcpb</code> URLs and exchanges an anonymous GHCR pull token to confirm the multi-arch OCI manifest index returns <code>HTTP 200</code>:</p>
+
+<pre><code># Poll each GitHub Release .mcpb asset until CDN serves HTTP 200
+for p in windows-x64 darwin-arm64 darwin-x64 linux-x64 linux-arm64; do
+  url="https://github.com/xgbtxy/ap/releases/download/${TAG}/ap-mcp-${p}.mcpb"
+  for i in $(seq 1 20); do
+    code=$(curl -s -o /dev/null -w '%{http_code}' -IL "$url" || true)
+    [ "$code" = "200" ] &amp;&amp; break; sleep 3
+  done
+  [ "$code" = "200" ]
+done
+
+# Exchange anonymous GHCR pull token and verify OCI manifest list HTTP 200
+tok=$(curl -fsSL "https://ghcr.io/token?scope=repository:xgbtxy/ap:pull" | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
+curl -fsS -o /dev/null -I -H "Authorization: Bearer $tok" \
+  -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json" \
+  "https://ghcr.io/v2/xgbtxy/ap/manifests/${VER}"</code></pre>
+
+          <h3>Pitfall B: Two Dockerfiles (<code>Dockerfile.release</code> vs. root <code>Dockerfile</code>)</h3>
+          <p>Compiling a 10-crate Rust workspace with C/C++ Tree-sitter grammars and bundled SQLite under QEMU <code>linux/arm64</code> emulation inside <code>docker buildx</code> is slower than native compilation. For our own GHCR image (<code>ghcr.io/xgbtxy/ap:2.101.0</code>), <code>release.yml</code> builds native Linux binaries first (<code>x86_64-unknown-linux-musl</code> on <code>ubuntu-latest</code> — statically linked against musl so it runs on Linux base images without glibc version constraints — and <code>aarch64-unknown-linux-gnu</code> on <code>ubuntu-24.04-arm</code>), then copies those prebuilt binaries into <code>packaging/docker/Dockerfile.release</code> (<code>FROM debian:trixie-slim</code>, <code>ARG TARGETARCH</code> — using <code>trixie-slim</code> rather than <code>bookworm-slim</code> because the <code>ubuntu-24.04-arm</code> binary links against glibc <code>2.39</code>, which exceeds <code>bookworm</code>'s glibc <code>2.36</code>). Before pushing, CI runs both <code>linux/amd64</code> and <code>linux/arm64</code> images through a QEMU smoke gate verifying <code>UID == 10001</code>, <code>io.modelcontextprotocol.server.name == "io.github.xgbtxy/ap"</code>, and a JSON-RPC <code>initialize</code> + <code>tools/list</code> stdio handshake returning at least <code>37</code> tools with zero non-JSON stdout noise.</p>
+
+          <p>In Docker's Official MCP Registry (<a href="https://github.com/docker/mcp-registry/pull/8343" target="_blank" rel="noopener noreferrer"><code>docker/mcp-registry#8343</code></a>), by contrast, the <code>server.yaml</code> catalog contract pins a 40-character <code>source.commit</code> and builds <code>mcp/ap</code> from a repository's root <code>Dockerfile</code> rather than pulling a maintainer-built <code>ghcr.io</code> image. We therefore maintain a multi-stage root <code>Dockerfile</code> (<code>rust:1-bookworm</code> -&gt; <code>debian:bookworm-slim</code> so build and runtime glibc match, <code>cargo build --release --locked --bin ap</code>, <code>USER appuser</code>, <code>ENTRYPOINT ["/usr/local/bin/ap", "mcp"]</code>), gated on every push by <code>docker-mcp-smoke</code> in <code>ci.yml</code>, alongside the 36-line <code>servers/ap/server.yaml</code> submitted in PR <code>#8343</code> (reproduced verbatim below, where <code>about.description</code> reflects the PR's submitted summary text):</p>
+
+<pre><code>name: ap
+image: mcp/ap
+type: server
+meta:
+  category: devops
+  tags:
+    - ast
+    - code-analysis
+    - developer-tools
+    - devops
+    - rust
+    - static-analysis
+about:
+  title: Agent Primitives
+  description: Pure-Rust 37-tool toolkit for Tree-sitter AST symbol read/edit across 14+ languages, SQLite FTS5 log compression, smart-contract security surface scanning, and headless browser inspection.
+  icon: https://raw.githubusercontent.com/xgbtxy/ap/main/assets/logo.svg
+source:
+  project: https://github.com/xgbtxy/ap
+  branch: main
+  commit: d44cb14dd7d78004b64a48b8cfe405dba34c2243
+run:
+  volumes:
+    - "{{ap.paths|volume|into}}"
+config:
+  description: Directories that Agent Primitives is allowed to inspect and edit
+  parameters:
+    type: object
+    properties:
+      paths:
+        type: array
+        items:
+          type: string
+        default:
+          - /Users/local-test
+    required:
+      - paths</code></pre>
+
+          <p>Two practical details in <code>server.yaml</code>:</p>
+          <ul>
+            <li><strong>Explicit volume interpolation (<code>{{ap.paths|volume|into}}</code>)</strong>: Declares <code>paths</code> as a required array parameter and mounts user-configured host directories into the <code>uid 10001</code> container; <code>default: ["/Users/local-test"]</code> is a placeholder path that users override at install time.</li>
+            <li><strong>Zero-secret manifest</strong>: Because <code>ap</code>'s core stdio tools run locally without requiring third-party API keys, omitting <code>secrets:</code> avoids manual test-credential handoffs during registry review.</li>
+          </ul>
+
+          <h2>3. <code>stdio</code> vs. Streamable HTTP Boundaries and <code>v2.101.0</code> Internals</h2>
+          <p>Across our four <code>io.github.xgbtxy/*</code> MCP servers, transport selection follows one rule: <strong>if a tool needs local filesystem or subprocess access, bind it to <code>stdio</code>; if it is stateless and network-facing, expose Streamable HTTP (<code>POST /mcp</code>)</strong>.</p>
+          <ul>
+            <li><strong>Local workspace &amp; process primitives (<code>io.github.xgbtxy/ap</code> on <code>stdio</code>)</strong>: Symbol-scoped AST reads (<code>ap-splice</code>), Win32 Job Object process caging (<code>ap-winjob</code>), and SQLite FTS5 log sieving (<code>ap-sieve</code>) operate directly on a local git worktree. Running <code>ap mcp</code> in stdio mode opens no listening HTTP socket.</li>
+            <li><strong>Tool-profile selection (<code>ap mcp --profile core|deferred|full</code>)</strong>: Passing <code>--profile core</code> or <code>--profile deferred</code> selects a subset of the <code>37</code> tools when an agent does not need the full tool list loaded into context on every turn.</li>
+            <li><strong>Stateless public-network probes (<code>cf-x402-mcp</code>, <code>coingecko-longtail-agent</code>, <code>base-stock-sentinel-mcp</code> on Streamable HTTP)</strong>: Our three companion Cloudflare Worker MCP servers inspect public HTTPS endpoints and on-chain market feeds with zero local files and zero private keys, letting clients call <code>POST /mcp</code> directly over HTTPS without installing a local binary.</li>
+          </ul>
+          <p>Inside the binary, <code>ap v2.101.0</code> adds <code>+3,901</code> lines across <code>crates/ap-atlas/*</code> and <code>crates/ap-splice/*</code> (<code>+1,524</code> in <code>crates/ap-splice/src/ast.rs</code>, <code>+713</code> in <code>crates/ap-atlas/src/surface.rs</code>) to ship a zero-dependency native <strong>Vyper (<code>.vy</code> / <code>.vyi</code>, Vyper <code>0.3</code> and <code>0.4</code>)</strong> parser alongside <code>tree-sitter-solidity</code> (<code>1.2.13</code>, added in <code>v2.99.0</code> and expanded in <code>v2.100.0</code>), extracting a 7-axis DeFi attack surface (<code>vy_raw_call</code>, <code>vy_external_call</code>, <code>vy_unsafe_math</code>, <code>vy_value_transfer</code>, <code>vy_proxy_create</code>, <code>vy_sig_auth</code>, <code>vy_low_level_abi</code>) gated on <code>.vy</code> and <code>.vyi</code> extensions.</p>
+          <p>Outside Docker Desktop's <code>{{ap.paths|volume|into}}</code> launcher, the GHCR image sets <code>WORKDIR /workspace</code> and runs as <code>uid 10001</code> (<code>appuser</code>), so any bind-mounted host directory must be readable by unprivileged users. You can test the <code>2.101.0</code> stdio handshake directly (<code>protocolVersion: "2024-11-05"</code> matches CI's baseline probe):</p>
+
+<pre><code>printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"peer-check","version":"1.0"}}}' \
+  '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+  | docker run -i --rm -v "$PWD:/workspace:ro" ghcr.io/xgbtxy/ap:2.101.0</code></pre>
+
+          <h2>4. <code>.well-known/funding.json</code> (<code>v1.1.0</code>) and Automated Ecosystem Validator Pitfalls</h2>
+          <p>Deploying <code>funding.json</code> and maintaining <code>53</code> open directory pull requests surfaced four validator failure modes:</p>
+          <ol>
+            <li><strong>GitHub Pages <code>.nojekyll</code> + <code>funding.json</code> <code>v1.1.0</code> rules</strong>: GitHub Pages drops <code>.well-known/</code> unless <code>.nojekyll</code> exists at repo root (<code>xgbtxy/xgbtxy.github.io</code>). In <code>https://fundingjson.org/schema/v1.1.0.json</code>, <code>entity.required</code> enforces <code>["type", "role", "name", "email", "description", "webpageUrl"]</code> (satisfied via <code>xgbtxy@users.noreply.github.com</code> while omitting <code>phone</code>), and <code>projects[].tags</code> must come from <code>floss.fund/static/project-tags.txt</code> (our live manifest uses <code>developer-tools</code>, <code>artificial-intelligence</code>, <code>programming</code>, <code>software-engineering</code>, <code>productivity</code>). Prose descriptions inside <code>funding.json</code> go stale fast — cutting <code>ap v2.101.0</code> (<code>85</code> releases, <code>832</code> downloads, <code>94</code> external PRs) after deploying <code>funding.json</code> (<code>7a25821</code>, whose prose text still cites <code>v2.100.0</code> / <code>786+</code> downloads / <code>93</code> PRs) shows why versioned fields belong in release hooks rather than static prose. Hosting <code>funding.json</code> on <code>xgbtxy.github.io</code> while <code>repositoryUrl</code> points to <code>github.com/xgbtxy/*</code> also means cross-domain provenance checks look for <code>.well-known/funding-manifest-urls</code> in each repo, and <code>dir.fundingjson.org/submit</code> gates manual submission behind an ALTCHA challenge.</li>
+            <li><strong>Manifest shape vs. live HTTP <code>402</code> route (<code>Haustorium12/gold-402#577</code>)</strong>: When submitting <code>cf-x402-mcp</code> to <code>gold-402</code>, <code>scripts/submit_check.py</code> initially failed with <code>manifest declares no resources</code> on <code>/.well-known/x402</code> (which listed <code>"tools"</code> rather than <code>"resources"</code>), then passed (<code>Gold-402 Gate: PASSED</code>) once pointed directly at <code>POST /api/ci-log-sieve</code> (<code>HTTP 402</code>).</li>
+            <li><strong>Content-negotiated <code>GET /</code> vs. <code>Accept: */*</code> bots (<code>punkpeye/awesome-remote-mcp-servers#7354</code>)</strong>: <code>cf-x402-mcp</code> serves its <code>21,131</code>-byte HTML Playground (with Glama backlink) only when <code>Accept</code> contains <code>text/html</code>, returning a <code>287</code>-byte <code>application/json</code> status document on default <code>Accept: */*</code> — causing automated backlink crawlers to miss the link. Serving HTML by default on <code>GET /</code> unless <code>Accept: application/json</code> is explicitly requested satisfies both browsers and naive crawlers (<code>coingecko-longtail-agent</code>, for instance, returns its <code>30.9 KB</code> HTML page on default <code>GET /</code> probes).</li>
+            <li><strong>Schema-checked YAML catalogs and CLA gates</strong>: Directories such as <a href="https://github.com/awesome-opencode/awesome-opencode/pull/1114" target="_blank" rel="noopener noreferrer"><code>awesome-opencode/awesome-opencode#1114</code></a> (<code>11,218</code> stars) validate <code>data/projects/agent-primitives.yaml</code> via <code>node scripts/validate.js</code> instead of Markdown edits, while <code>e2b-dev/awesome-ai-agents#2178</code> and <code>ChromeDevTools/awesome-chrome-devtools#202</code> gate merges on human CLA signatures even when automated checks pass.</li>
+          </ol>
+
+          <h2>5. Benchmarks vs. Distribution Reality</h2>
+          <p>Every commit on <code>xgbtxy/ap</code> runs <code>cargo clippy --workspace --all-targets -- -D warnings</code> and <code>./target/release/ap bench --out bench/results.json</code> across Ubuntu, macOS, and Windows. In the checked-in <a href="https://github.com/xgbtxy/ap/blob/v2.101.0/bench/results.json" target="_blank" rel="noopener noreferrer"><code>bench/results.json</code></a>, <code>ap atlas</code> scans <code>64</code> Rust modules via Tree-sitter in <code>20.2 ms</code> (compressing <code>42,338</code> raw corpus tokens to <code>483</code> tokens, a <code>98.9%</code> reduction), and <code>recall_scale_10k_rules</code> queries <code>10,000</code> rules in <code>0.39 ms</code> median (<code>1.82 ms</code> P95, <code>20/20</code> top-1 recall).</p>
+          <p>Alongside <code>85</code> releases published via <code>release.yml</code> and <code>832</code> binary/bundle downloads, <code>xgbtxy/ap</code> sits at <code>2</code> GitHub stars, <code>1</code> fork, and <code>100%</code> community profile health (<code>docker/mcp-registry#8343</code> awaiting review). Machine-readable packaging (<code>server.json</code>, <code>server.yaml</code>, GHCR multi-arch OCI, Scoop/Homebrew checksums, and <code>.well-known/funding.json</code>) does not create adoption — it reduces first-run setup to a checksum-verified install and catches schema drift in CI before a release goes live.</p>
+          <p>Full MIT source, <code>server.json</code>, and release workflows are at <strong><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">github.com/xgbtxy/ap</a></strong>, with the Docker catalog PR at <strong><a href="https://github.com/docker/mcp-registry/pull/8343" target="_blank" rel="noopener noreferrer">docker/mcp-registry#8343</a></strong>. Because <code>release.yml</code> already updates <code>server.json</code> and <code>ghcr.io/xgbtxy/ap</code> automatically on every tag while <code>docker/mcp-registry</code>'s 40-character <code>source.commit</code> pin still requires an upstream PR, the clean follow-up once <code>#8343</code> merges is adding a post-release workflow job that branches <code>docker/mcp-registry</code> and opens an automated commit-bump PR for <code>servers/ap/server.yaml</code> on each release tag (still gated by upstream maintainer review).</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a> (<code>v2.101.0</code>, MIT, <code>85</code> releases, <code>832</code> downloads, <code>37</code> stdio MCP tools, <code>100%</code> community health) · <a href="https://github.com/xgbtxy/ap/releases/tag/v2.101.0" target="_blank" rel="noopener noreferrer">Release <code>v2.101.0</code></a> · <a href="https://github.com/xgbtxy/ap/blob/v2.101.0/bench/results.json" target="_blank" rel="noopener noreferrer"><code>bench/results.json</code></a></li>
+            <li><a href="https://registry.modelcontextprotocol.io/v0/servers/io.github.xgbtxy%2Fap/versions/latest" target="_blank" rel="noopener noreferrer">Official MCP Registry — <code>io.github.xgbtxy/ap</code> (<code>2.101.0</code>)</a> · <a href="https://github.com/docker/mcp-registry/pull/8343" target="_blank" rel="noopener noreferrer">Docker MCP Registry PR <code>#8343</code></a> · <a href="https://glama.ai/mcp/servers/xgbtxy/ap" target="_blank" rel="noopener noreferrer">Glama MCP Index</a></li>
+            <li><a href="https://xgbtxy.github.io/.well-known/funding.json" target="_blank" rel="noopener noreferrer">FLOSS/fund <code>.well-known/funding.json</code> (<code>v1.1.0</code>)</a> · <a href="https://github.com/xgbtxy/.github" target="_blank" rel="noopener noreferrer"><code>xgbtxy/.github</code> Community Health Repo</a></li>
+            <li><a href="three-x402-mcp-workers-and-base-equities.html">Essay #15: Shipping Three Stateless x402 MCP Workers on Cloudflare: Endpoint Auditing, Solana Exit Curves, and Base B20 Tokenized Equities</a></li>
+            <li><a href="ap-mcp-registry-bundle.html">Essay #10: Shipping a Pure-Rust MCP Server Across the Official Registry, Glama, Docker, and a Plugin Bundle</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

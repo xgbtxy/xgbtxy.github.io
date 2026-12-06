@@ -252,14 +252,14 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.100.0 (786+ dls) · 4 Official MCP Registry · 10/10 x402scan · 25 Open Submissions",
+      hero_status: "MIT · Pure Rust · ap v2.101.0 (832+ dls) · 4 Official MCP Registry · docker/mcp-registry#8343 · 53 Open PRs",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
-      proof_1_label: "xgbtxy/ap · 786+ downloads (84 releases) · MIT",
+      proof_1_label: "xgbtxy/ap · 832+ downloads (85 releases) · 100% health",
       proof_2_label: "Officially merged upstream PRs",
       proof_3_label: "Official IETF RFC errata · 0 rejected",
       proof_4_label: "1080p isolated terminal runs",
@@ -283,7 +283,7 @@
       bar_saved_lbl: "Estimated reduction",
       est_disclaimer:
         "Honest benchmark note: Estimates use empirical trace bounds (101,108 tool-call traces on xgbtxy/ap v2.94.0, 36.7%–83.3% token-waste reduction, 1.52x–2.36x speedup). Actual savings depend on repo size and task mix; run ap bench locally—including its negative controls—to measure your own repo.",
-      code_qs_title: "ap v2.100.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
+      code_qs_title: "ap v2.101.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
       btn_copy: "Copy",
       btn_copied: "Copied",
       btn_copy_addr: "Copy Address",
@@ -308,7 +308,7 @@
       sieve_bar_retained: "Digest retained",
       sieve_bar_saved: "Noise collapsed to FTS5",
       sieve_digest_title: "Sieved Digest Output (Verbatim Indexed in FTS5)",
-      sieve_cli_title: "Run Locally With ap v2.100.0",
+      sieve_cli_title: "Run Locally With ap v2.101.0",
       essays_kicker: "Engineering Notes · Long-Form",
       essays_title: "Featured Essays",
       essays_desc:
@@ -348,7 +348,7 @@
       rec_desc:
         "Every item below maps to a public repository, merged upstream pull request, or authoritative standards record.",
       flagship_desc:
-        "Single pure-Rust binary uniting 7 crates (atlas, splice, probe, sieve, guard, recall, baton), 6 compiled Tree-sitter grammars (Py/TS/JS/Go/Rust/C), embedded SQLite FTS5, 37 MCP tools, and 5-platform prebuilt binaries + SHA256SUMS.",
+        "Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 7 compiled Tree-sitter grammars (C/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) analyzer, embedded SQLite FTS5, 37 stdio MCP tools, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.",
       x402_stack_desc:
         "Stateless Streamable HTTP MCP servers on Cloudflare Workers: cf-x402-mcp v0.4.0 (Base USDC, Glama Grade A, 6/6 x402scan, 61/61 Vitest), coingecko-longtail-agent v0.3.0 (Solana USDC, Glama Grade B, 4/4 x402scan, 43/43 Vitest), and base-stock-sentinel-mcp v0.1.0 (Base B20 equities, 27/27 Vitest) — alongside local Rust stdio io.github.xgbtxy/ap.",
       oag_desc:
@@ -371,8 +371,9 @@
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
       chip_shield: "content-hashed anchors + TTL file leases",
-      sub_prs: "93 Officially Merged Mainline Upstream PRs",
+      sub_prs: "94 Officially Merged Mainline Upstream PRs",
       recent_prs_label: "Fresh Verified Merges · 2026-12-03 / 12-06",
+      pr_okhosting_100_desc: "Add Agent Primitives (ap) to AI-powered security tools",
       pr_tensorblock_8171_desc: "Add cf-x402-mcp to Developer Productivity & Utilities",
       pr_gimli_1039_desc: "Check full raw thunk value for null terminator in PE ImportThunkList",
       pr_valkey_236_desc: "Strip json tag options when parsing struct schema in om",
@@ -487,14 +488,14 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.100.0 (786+ 下载) · 4 大官方 MCP Registry · 10/10 x402scan · 25 项开放目录提交",
+      hero_status: "MIT · 纯 Rust · ap v2.101.0 (832+ 下载) · 4 大官方 MCP Registry · docker/mcp-registry#8343 · 53 个开放目录 PR",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
-      proof_1_label: "xgbtxy/ap · 786+ 累计下载 (84 版本) · MIT",
+      proof_1_label: "xgbtxy/ap · 832+ 累计下载 (85 版本) · 100% 社区健康度",
       proof_2_label: "主流开源社区官方主线合并",
       proof_3_label: "IETF 官方 Verified 勘误 · 0 驳回",
       proof_4_label: "1080p 纯净终端实录演示",
@@ -518,7 +519,7 @@
       bar_saved_lbl: "预估压缩比例",
       est_disclaimer:
         "实测声明：以上估算基于 xgbtxy/ap v2.94.0 在 101,108 条工具调用轨迹上的实测区间（Token 浪费降低 36.7%–83.3%，端到端提速 1.52x–2.36x）。真实收益取决于仓库体量与任务结构，建议本地运行 ap bench（含负对照样本）验证你自己的代码库。",
-      code_qs_title: "ap v2.100.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
+      code_qs_title: "ap v2.101.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
       btn_copy: "复制",
       btn_copied: "已复制",
       btn_copy_addr: "复制地址",
@@ -543,7 +544,7 @@
       sieve_bar_retained: "摘要保留占比",
       sieve_bar_saved: "噪声已折入 FTS5",
       sieve_digest_title: "压薄后摘要输出（原文全量索引至 FTS5）",
-      sieve_cli_title: "使用 ap v2.100.0 本地运行",
+      sieve_cli_title: "使用 ap v2.101.0 本地运行",
       essays_kicker: "深度工程笔记",
       essays_title: "精选工程长文",
       essays_desc:
@@ -583,7 +584,7 @@
       rec_desc:
         "以下每项记录均对应公开代码仓库、主线合并 PR 或权威标准组织官方条目。",
       flagship_desc:
-        "纯 Rust 单二进制工具箱，集成 7 个 crate（atlas、splice、probe、sieve、guard、recall、baton）、6 套内置 Tree-sitter 语法解析器（Py/TS/JS/Go/Rust/C）、嵌入式 SQLite FTS5、37 个 MCP 工具及 5 平台预编译二进制与 SHA256SUMS。",
+        "纯 Rust 单二进制工具箱，集成 7 个核心 crate（atlas、splice、probe、sieve、guard、recall、baton）、7 套内置 Tree-sitter 语法解析器（C/Go/JS/Py/Rust/Solidity/TS）+ 原生 Vyper（.vy/.vyi）分析器、嵌入式 SQLite FTS5、37 个 stdio MCP 工具、5 平台 .mcpb + 多架构 GHCR OCI 双分发，并借 xgbtxy/.github 达成 100% 社区健康度。",
       x402_stack_desc:
         "Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.0（Base USDC，Glama A 级，x402scan 6/6，61/61 Vitest）、coingecko-longtail-agent v0.3.0（Solana USDC，Glama B 级，x402scan 4/4，43/43 Vitest）与 base-stock-sentinel-mcp v0.1.0（Base B20 代币化美股，27/27 Vitest），与本地纯 Rust stdio 服务 io.github.xgbtxy/ap 同属官方 MCP Registry 命名空间。",
       oag_desc:
@@ -606,8 +607,9 @@
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
       chip_shield: "内容哈希锚点 + TTL 文件租约",
-      sub_prs: "93 个主流开源社区官方主线合并 PR",
+      sub_prs: "94 个主流开源社区官方主线合并 PR",
       recent_prs_label: "最新核验合并 · 2026-12-03 / 12-06",
+      pr_okhosting_100_desc: "将 Agent Primitives (ap) 合入 AI 驱动安全工具目录",
       pr_tensorblock_8171_desc: "将 cf-x402-mcp 合入 Developer Productivity & Utilities 目录",
       pr_gimli_1039_desc: "修复 PE ImportThunkList 空终止符完整原始 thunk 值校验",
       pr_valkey_236_desc: "修复 om 结构体 Schema 解析时剥离 json 标签选项",
