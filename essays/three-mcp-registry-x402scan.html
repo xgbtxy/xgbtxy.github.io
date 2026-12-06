@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Namespace, Three MCP Shapes: Rust stdio, Base x402, and Solana x402 v2 on the Official Registry | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Notes from publishing three structurally different MCP servers under io.github.xgbtxy/* via GitHub OIDC and getting 10/10 Base and Solana endpoints to zero warnings on x402scan.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/three-mcp-registry-x402scan.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="One Namespace, Three MCP Shapes: Rust stdio, Base x402, and Solana x402 v2 on the Official Registry">
+  <meta property="og:description" content="Notes from publishing three structurally different MCP servers under io.github.xgbtxy/* via GitHub OIDC and getting 10/10 Base and Solana endpoints to zero warnings on x402scan.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/three-mcp-registry-x402scan.html">
+  <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="One Namespace, Three MCP Shapes: Rust stdio, Base x402, and Solana x402 v2 on the Official Registry">
+  <meta name="twitter:description" content="Notes from publishing three structurally different MCP servers under io.github.xgbtxy/* via GitHub OIDC and getting 10/10 Base and Solana endpoints to zero warnings on x402scan.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "One Namespace, Three MCP Shapes: Rust stdio, Base x402, and Solana x402 v2 on the Official Registry",
+    "description": "Notes from publishing three structurally different MCP servers under io.github.xgbtxy/* via GitHub OIDC and getting 10/10 Base and Solana endpoints to zero warnings on x402scan.",
+    "url": "https://xgbtxy.github.io/essays/three-mcp-registry-x402scan.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/three-mcp-registry-x402scan.html",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["MCP", "Official MCP Registry", "Rust", "Cloudflare Workers", "x402", "x402scan", "Base", "Solana", "CAIP-2", "OpenAPI 3.1"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>three-mcp-registry-x402scan</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-06</span>
+            <span class="badge">~6 min read</span>
+            <span class="badge">MCP · Rust · Cloudflare · x402scan</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>One Namespace, Three MCP Shapes: Rust stdio, Base x402, and Solana x402 v2 on the Official Registry</h1>
+          <p class="article-subtitle">Notes from publishing three structurally different MCP servers under io.github.xgbtxy/* via GitHub OIDC and getting 10/10 Base and Solana endpoints to zero warnings on x402scan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Shipping a single MCP server usually teaches you one happy path: either you bundle a local <code>stdio</code> binary for desktop coding agents, or you put a stateless <code>streamable-http</code> endpoint behind a Worker.</p>
+          <p>Putting three very different servers under the same <code>io.github.xgbtxy/*</code> namespace in the <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry</a> — and getting both remote Workers to <strong><code>10/10</code> registered resources (<code>6/6</code> + <code>4/4</code>) with zero errors and zero warnings on <code>x402scan</code></strong> — forced every hidden schema assumption into the open.</p>
+          <p>Here are the three live entries currently active under <code>io.github.xgbtxy/*</code>:</p>
+          <ol>
+            <li><strong><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">xgbtxy/ap</a></strong> (<code>io.github.xgbtxy/ap</code>, <code>v2.98.0</code>, also on <a href="https://glama.ai/mcp/servers/xgbtxy/ap" target="_blank" rel="noopener noreferrer">Glama</a>) — a zero-dependency pure-Rust 37-tool local <code>stdio</code> MCP server and CLI (AST symbol read/edit, SQLite FTS5 log sieve, headless CDP checks, and Win32 process isolation), distributed as five platform <code>.mcpb</code> bundles.</li>
+            <li><strong><a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">xgbtxy/cf-x402-mcp</a></strong> (<code>io.github.xgbtxy/cf-x402-mcp</code>, <code>v0.3.0</code>, <a href="https://cf-x402-mcp.yan8925298.workers.dev/llms.txt" target="_blank" rel="noopener noreferrer">/llms.txt</a>, <a href="https://glama.ai/mcp/servers/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">Glama</a>) — a stateless <code>streamable-http</code> MCP server on Cloudflare Workers settling per-call Base USDC (<code>eip155:8453</code>) via x402 v2, with <code>6/6</code> endpoints registered on <a href="https://www.x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec" target="_blank" rel="noopener noreferrer">x402scan</a>.</li>
+            <li><strong><a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer">xgbtxy/coingecko-longtail-agent</a></strong> (<code>io.github.xgbtxy/coingecko-longtail-agent</code>, <code>v0.2.0</code>, <a href="https://coingecko-longtail-agent.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">live Worker</a>) — a Cloudflare Worker combining free Solana token discovery/risk MCP tools (<code>Data by CoinGecko API</code> + Solana JSON-RPC mint/holder checks) with a Solana USDC (<code>solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp</code>) x402 v2 paywall for Jupiter exit-slippage simulation and unsigned Solana Memo v2 attestations, with <code>4/4</code> resources registered on <a href="https://www.x402scan.com/server/c5162bc1-30f4-453e-b328-d7b69f2c8319" target="_blank" rel="noopener noreferrer">x402scan</a>.</li>
+          </ol>
+          <p>In an earlier note I covered discovery surfaces around <code>cf-x402-mcp</code> alone. Below is a side-by-side look at what actually differed across local Rust <code>stdio</code>, Base x402, and Solana x402 v2 — and the concrete schema pitfalls that broke CI or scanner checks along the way.</p>
+
+          <h2>1. Three MCP shapes under one namespace</h2>
+          <p>All three repositories validate against the same <code>2025-12-11</code> Registry schema (<code>https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json</code>) and publish via passwordless GitHub Actions OIDC (<code>./mcp-publisher login github-oidc</code>), yet almost everything underneath differs:</p>
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th><code>io.github.xgbtxy/ap</code> (<code>v2.98.0</code>)</th>
+                  <th><code>io.github.xgbtxy/cf-x402-mcp</code> (<code>v0.3.0</code>)</th>
+                  <th><code>io.github.xgbtxy/coingecko-longtail-agent</code> (<code>v0.2.0</code>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Runtime</strong></td>
+                  <td>Native single binary (pure Rust)</td>
+                  <td>Cloudflare Workers (TypeScript)</td>
+                  <td>Cloudflare Workers (TypeScript)</td>
+                </tr>
+                <tr>
+                  <td><strong>MCP transport</strong></td>
+                  <td><code>stdio</code></td>
+                  <td><code>streamable-http</code> (<code>POST /mcp</code>)</td>
+                  <td><code>streamable-http</code> (<code>POST /mcp</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong><code>server.json</code> shape</strong></td>
+                  <td><code>packages</code> (<code>5</code> <code>.mcpb</code> archives + <code>fileSha256</code>)</td>
+                  <td><code>remotes</code> (<code>1</code> HTTPS URL)</td>
+                  <td><code>remotes</code> (<code>1</code> HTTPS URL)</td>
+                </tr>
+                <tr>
+                  <td><strong>Payment rail</strong></td>
+                  <td>Free / MIT local binary</td>
+                  <td>x402 v2 · Base USDC (<code>eip155:8453</code>, <code>$0.01</code>–<code>$0.02</code>)</td>
+                  <td>x402 v2 · Solana USDC (<code>solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp</code>, <code>$0.02</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong><code>$0</code> inspection path</strong></td>
+                  <td>Local CLI / <code>--help</code> / MCP <code>tools/list</code></td>
+                  <td><code>{"sample": true}</code> / <code>?sample=true</code> + <code>/api/poly-signals/preview</code></td>
+                  <td>Free <code>/scan</code>, <code>/analyze</code>, <code>/mcp</code> + <code>?demo=1</code> offline fixtures</td>
+                </tr>
+                <tr>
+                  <td><strong><code>x402scan</code> status</strong></td>
+                  <td>N/A (local <code>stdio</code>)</td>
+                  <td><strong><code>6/6</code> endpoints (<code>0</code> errors, <code>0</code> warnings)</strong></td>
+                  <td><strong><code>4/4</code> endpoints (<code>0</code> errors, <code>0</code> warnings)</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2. <code>server.json</code> and GitHub OIDC: <code>packages</code> vs. <code>remotes</code></h2>
+          <p>Using GitHub OIDC (<code>permissions: id-token: write</code>) was the cleanest part of the setup. Because the repository owner matches the reversed namespace (<code>io.github.xgbtxy/*</code>), <code>mcp-publisher</code> exchanges GitHub's short-lived OIDC token directly with the Registry — zero long-lived registry credentials stored in repository secrets.</p>
+          <p>Where the workflows diverged was artifact verification:</p>
+          <ul>
+            <li><strong>Local <code>stdio</code> (<code>packages</code> + <code>.mcpb</code>) has a release-CDN timing trap.</strong> In <code>xgbtxy/ap</code>, <code>server.json</code> declares five <code>registryType: "mcpb"</code> entries (<code>windows-x64</code>, <code>darwin-arm64</code>, <code>darwin-x64</code>, <code>linux-x64</code>, <code>linux-arm64</code>), each requiring an exact <code>fileSha256</code>. Keeping real hashes committed in <code>main</code> guarantees stale metadata on the next tag, so the repo keeps zeroed placeholders and stamps computed SHA-256 digests during <code>release.yml</code>. Even then, running <code>mcp-publisher publish</code> immediately after uploading GitHub Release assets can race GitHub's release CDN. Adding a bounded <code>curl -IL</code> readiness loop until all five <code>.mcpb</code> download URLs return <code>HTTP 200</code> — plus verifying the <code>mcp-publisher</code> tarball with Sigstore <code>cosign verify-blob</code> before <code>validate</code> and <code>publish</code> — eliminated flaky release runs.</li>
+            <li><strong>Remote Workers (<code>remotes</code> + <code>streamable-http</code>) are simpler, until metadata limits bite.</strong> Both <code>cf-x402-mcp</code> and <code>coingecko-longtail-agent</code> omit <code>packages</code> entirely and declare a single <code>remotes</code> entry:</li>
+          </ul>
+          <pre><code>{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.xgbtxy/coingecko-longtail-agent",
+  "description": "Solana long-tail token due-diligence &amp; exit-liquidity MCP server (Data by CoinGecko API).",
+  "version": "0.2.0",
+  "repository": { "url": "https://github.com/xgbtxy/coingecko-longtail-agent", "source": "github" },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://coingecko-longtail-agent.yan8925298.workers.dev/mcp" }
+  ]
+}</code></pre>
+          <p>Two small traps showed up across all three repos:</p>
+          <ol>
+            <li><strong>The <code>&lt;= 100</code>-character <code>description</code> ceiling.</strong> Registry validation rejects verbose repository taglines (<code>cf-x402-mcp</code> failed publish until <code>v0.2.1</code> trimmed <code>description</code> down; the three live descriptions now sit at <code>96</code>, <code>97</code>, and <code>89</code> characters).</li>
+            <li><strong>Immutable published versions.</strong> You cannot overwrite <code>0.2.0</code> in place after noticing a typo; every <code>server.json</code> fix requires bumping semver and pushing a fresh <code>v*</code> tag. Running <code>./mcp-publisher validate</code> in CI before tagging saves burning patch numbers on schema mistakes.</li>
+          </ol>
+
+          <h2>3. Getting <code>10/10</code> (<code>6/6</code> + <code>4/4</code>) clean on <code>x402scan</code> across Base and Solana</h2>
+          <p><code>cf-x402-mcp</code> (<code>6</code> <code>POST</code> tool/signal routes on Base) and <code>coingecko-longtail-agent</code> (<code>GET /scan</code>, <code>GET /analyze</code>, <code>GET /premium/analyze</code>, and <code>POST /mcp</code> on Solana) look similar from 10,000 feet, yet <code>coingecko-longtail-agent</code> initially failed <code>x402scan</code> compatibility because its paywall started with x402 v1 habits.</p>
+          <p>Reaching <strong><code>10/10</code> registered endpoints with zero errors and zero warnings</strong> came down to three groups of fixes:</p>
+
+          <h3>A. Upgrading from informal v1 fields to strict x402 v2 + CAIP-2</h3>
+          <p>In x402 v1 examples, it was common to see <code>x402Version: 1</code>, <code>"network": "solana"</code>, <code>"maxAmountRequired": "20000"</code>, and <code>"error": "X-PAYMENT header is required"</code>. Strict v2 indexers reject or downgrade that shape. Moving <code>coingecko-longtail-agent</code> to match <code>cf-x402-mcp</code> required:</p>
+          <ul>
+            <li>Setting <code>x402Version: 2</code>, <code>error: "payment required"</code>, and a top-level <code>resource: { url, description, mimeType: "application/json" }</code> block.</li>
+            <li>Using <code>amount</code> (atomic USDC units: <code>"10000"</code> for <code>$0.01</code>, <code>"20000"</code> for <code>$0.02</code>) inside <code>accepts[]</code> rather than <code>maxAmountRequired</code>.</li>
+            <li>Using <strong>CAIP-2</strong> chain identifiers paired with canonical USDC mint/contract addresses:
+              <ul>
+                <li><strong>Base mainnet</strong>: <code>network: "eip155:8453"</code>, <code>asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"</code> (<a href="https://cf-x402-mcp.yan8925298.workers.dev/.well-known/x402" target="_blank" rel="noopener noreferrer">/.well-known/x402</a>).</li>
+                <li><strong>Solana mainnet</strong>: <code>network: "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"</code>, <code>asset: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"</code> (<a href="https://coingecko-longtail-agent.yan8925298.workers.dev/.well-known/x402" target="_blank" rel="noopener noreferrer">/.well-known/x402</a>).</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>B. HTTP <code>402</code> headers and CORS exposure</h3>
+          <p>Returning JSON in the <code>402</code> response body is not enough. Both Workers encode the v2 challenge JSON as Base64 in the <code>PAYMENT-REQUIRED</code> header <strong>and</strong> include <code>Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE</code> (plus <code>Mcp-Session-Id</code> on <code>cf-x402-mcp</code>). Without <code>Access-Control-Expose-Headers</code>, <code>curl -i</code> looks completely fine in your terminal while browser-based inspectors and web agents see an empty header map.</p>
+
+          <h3>C. OpenAPI 3.1 lint details that silently trip scanners</h3>
+          <p>Directory scanners read <code>/openapi.json</code> literally:</p>
+          <ul>
+            <li><strong>Query parameter drift</strong>: in <code>coingecko-longtail-agent</code>, the Worker parsed <code>?q=&lt;mint&gt;</code> on <code>/analyze</code> and <code>/premium/analyze</code>, while the early OpenAPI spec still named the query parameter <code>mint</code>. Aligning both routes to <code>q</code> fixed automated probe mismatches.</li>
+            <li><strong>Mixed free and paid routes</strong>: unlike <code>cf-x402-mcp</code> (where all six REST routes in <a href="https://cf-x402-mcp.yan8925298.workers.dev/openapi.json" target="_blank" rel="noopener noreferrer">openapi.json</a> are paid <code>POST</code> endpoints), <code>coingecko-longtail-agent</code>'s <a href="https://coingecko-longtail-agent.yan8925298.workers.dev/openapi.json" target="_blank" rel="noopener noreferrer">openapi.json</a> mixes three free routes (<code>/scan</code>, <code>/analyze</code>, <code>/mcp</code>) with one paid route (<code>/premium/analyze</code>). Explicitly marking free operations with <code>security: []</code>, adding typed <code>200</code> <code>application/json</code> schemas, and including <code>info.contact</code> metadata cleared the last scanner warnings across all four Solana resources.</li>
+          </ul>
+
+          <h2>4. <code>$0</code> trial paths and keyless CI keep you honest</h2>
+          <p>A paywall makes cold-start testing painful for both external callers and your own CI pipeline. Two patterns kept iteration fast without holding any wallet keys in Worker secrets or GitHub Actions:</p>
+          <ol>
+            <li><strong>Deterministic <code>$0</code> inspection modes</strong>:
+              <ul>
+                <li>Every tool on <code>cf-x402-mcp</code> advertises <code>"sampleArguments": { "sample": true }</code> in <code>/.well-known/x402</code>, returning a deterministic response at <code>$0</code> via MCP or <code>?sample=true</code> over REST.</li>
+                <li><code>coingecko-longtail-agent</code> keeps <code>/scan</code>, <code>/analyze</code>, and <code>/mcp</code> (<code>scan_longtail</code>, <code>analyze_token</code>) free, and supports <code>?demo=1</code> (plus <code>--offline</code> on the CLI) backed by deterministic <code>RUGGY</code> and <code>SOLID</code> token fixtures so anyone — or CI — can exercise the full risk scorer, Jupiter <code>$500</code>/<code>$2,500</code> exit-slippage check, and SHA-256 Solana Memo v2 instruction builder with zero API keys or funds.</li>
+              </ul>
+            </li>
+            <li><strong>Contract tests on the unpaid <code>402</code> boundary</strong>:
+              <ul>
+                <li><code>cf-x402-mcp</code> (<code>51/51</code> Vitest tests) and <code>coingecko-longtail-agent</code> assert <code>x402Version === 2</code>, exact CAIP-2 <code>network</code> strings, atomic <code>amount</code> values, Base64 <code>PAYMENT-REQUIRED</code> headers, and OpenAPI schema parity on every push before deployment.</li>
+                <li>Neither Worker ever holds a wallet signing key: payments verify via facilitator, and Solana audit trails are emitted as <strong>unsigned</strong> Memo Program v2 instructions for the caller's own wallet to sign if they choose.</li>
+              </ul>
+            </li>
+          </ol>
+
+          <h2>5. Honest limits and what is still rough</h2>
+          <p>Having <code>3/3</code> active entries on the Official MCP Registry and <code>10/10</code> zero-warning endpoints on <code>x402scan</code> feels tidy, though I want to be candid about what it does <em>not</em> solve:</p>
+          <ul>
+            <li><strong>Schema compliance is not settlement load-testing.</strong> Zero warnings on <code>x402scan</code> proves that discovery manifests, OpenAPI 3.1 specs, and unpaid <code>402</code> headers match the v2 contract. It does not prove facilitator latency, RPC rate-limit resilience, or wallet UX when real Base or Solana transactions hit concurrently.</li>
+            <li><strong>Discovery surfaces still drift across repos.</strong> <code>cf-x402-mcp</code> serves <code>/llms.txt</code>, <code>/.well-known/x402</code>, and <code>/openapi.json</code>; <code>coingecko-longtail-agent</code> currently ships <code>/.well-known/x402</code>, <code>/openapi.json</code>, and an interactive browser terminal at <code>/</code>, without <code>/llms.txt</code> yet. Every extra repo multiplies metadata maintenance.</li>
+            <li><strong>Client tooling is still split down the middle.</strong> Desktop coding agents make local <code>stdio</code> (<code>ap</code>) effortless, whereas very few general-purpose MCP clients automatically negotiate <code>streamable-http</code> <em>and</em> retry HTTP <code>402</code> challenges across both EVM (<code>eip155:8453</code>) and Solana (<code>solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp</code>) without custom client glue.</li>
+          </ul>
+          <p>If you are maintaining multiple MCP servers under one namespace — or shipping x402 v2 endpoints on either Base or Solana — I would love to compare notes: which schema check or client quirk cost you the most debugging time?</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry · <code>io.github.xgbtxy/*</code> (3 active servers)</a></li>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a> (MIT, <code>v2.98.0</code>, <code>691+</code> release downloads, 5-platform <code>.mcpb</code> bundles)</li>
+            <li><a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/cf-x402-mcp</code></a> (MIT, <code>v0.3.0</code>, 51/51 Vitest tests, Base USDC) · <a href="https://www.x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec" target="_blank" rel="noopener noreferrer">x402scan (6/6, 0 warnings)</a></li>
+            <li><a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/coingecko-longtail-agent</code></a> (MIT, <code>v0.2.0</code>, Solana USDC) · <a href="https://www.x402scan.com/server/c5162bc1-30f4-453e-b328-d7b69f2c8319" target="_blank" rel="noopener noreferrer">x402scan (4/4, 0 warnings)</a></li>
+            <li><a href="x402-v030-and-apify-actors.html">Essay #11: Discovery Is the Hard Part: Shipping an x402 MCP Server Agents Can Actually Find</a></li>
+            <li><a href="ap-mcp-registry-bundle.html">Essay #10: Shipping a Pure-Rust MCP Server Across the Official Registry, Glama, Docker, and a Plugin Bundle</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

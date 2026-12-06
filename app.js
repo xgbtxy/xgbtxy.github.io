@@ -252,14 +252,14 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.98.0 · cf-x402-mcp v0.3.0 · Official MCP Registry",
+      hero_status: "MIT · Pure Rust · ap v2.98.0 (691+ dls) · 3 Official MCP Registry · 10/10 x402scan",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
-      proof_1_label: "xgbtxy/ap · 7 crates · MIT",
+      proof_1_label: "xgbtxy/ap · 691+ downloads · MIT",
       proof_2_label: "Officially merged upstream PRs",
       proof_3_label: "Official IETF RFC errata · 0 rejected",
       proof_4_label: "1080p isolated terminal runs",
@@ -349,6 +349,8 @@
         "Every item below maps to a public repository, merged upstream pull request, or authoritative standards record.",
       flagship_desc:
         "Single pure-Rust binary uniting 7 crates (atlas, splice, probe, sieve, guard, recall, baton), 6 compiled Tree-sitter grammars (Py/TS/JS/Go/Rust/C), embedded SQLite FTS5, 37 MCP tools, and 5-platform prebuilt binaries + SHA256SUMS.",
+      x402_stack_desc:
+        "Stateless streamable-http MCP servers on Cloudflare Workers: cf-x402-mcp v0.3.0 (Base USDC, 6/6 x402scan) and coingecko-longtail-agent v0.2.0 (Solana USDC, 4/4 x402scan) — alongside local Rust stdio io.github.xgbtxy/ap.",
       oag_desc:
         "Guardrail and deterministic verification layer for open agentic web workflows, with live interactive demo and upstream integration PR.",
       fcg_desc:
@@ -359,8 +361,9 @@
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
       chip_shield: "content-hashed anchors + TTL file leases",
-      sub_prs: "91 Officially Merged Mainline Upstream PRs",
+      sub_prs: "92 Officially Merged Mainline Upstream PRs",
       recent_prs_label: "Fresh Verified Merges · 2026-12-03 / 12-06",
+      pr_gimli_1039_desc: "Check full raw thunk value for null terminator in PE ImportThunkList",
       pr_valkey_236_desc: "Strip json tag options when parsing struct schema in om",
       pr_valkey_desc: "Guard prefix and slot bounds in valkeylock onInvalidations",
       pr_agentic_web_desc: "Add Open Agentic Guard node to agentic_websites.md",
@@ -473,14 +476,14 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.98.0 · cf-x402-mcp v0.3.0 · 官方 MCP Registry",
+      hero_status: "MIT · 纯 Rust · ap v2.98.0 (691+ 下载) · 3 大官方 MCP Registry · 10/10 x402scan",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
-      proof_1_label: "xgbtxy/ap · 7 个 crate · MIT",
+      proof_1_label: "xgbtxy/ap · 691+ 累计下载 · MIT",
       proof_2_label: "主流开源社区官方主线合并",
       proof_3_label: "IETF 官方 Verified 勘误 · 0 驳回",
       proof_4_label: "1080p 纯净终端实录演示",
@@ -570,6 +573,8 @@
         "以下每项记录均对应公开代码仓库、主线合并 PR 或权威标准组织官方条目。",
       flagship_desc:
         "纯 Rust 单二进制工具箱，集成 7 个 crate（atlas、splice、probe、sieve、guard、recall、baton）、6 套内置 Tree-sitter 语法解析器（Py/TS/JS/Go/Rust/C）、嵌入式 SQLite FTS5、37 个 MCP 工具及 5 平台预编译二进制与 SHA256SUMS。",
+      x402_stack_desc:
+        "Cloudflare Workers 无状态 streamable-http MCP 服务：cf-x402-mcp v0.3.0（Base USDC，x402scan 6/6）与 coingecko-longtail-agent v0.2.0（Solana USDC，x402scan 4/4），与本地纯 Rust stdio 服务 io.github.xgbtxy/ap 同属官方 MCP Registry 命名空间。",
       oag_desc:
         "面向开放 Agentic Web 工作流的护栏与确定性验证层，提供在线交互演示及主线集成 PR。",
       fcg_desc:
@@ -580,8 +585,9 @@
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
       chip_shield: "内容哈希锚点 + TTL 文件租约",
-      sub_prs: "91 个主流开源社区官方主线合并 PR",
+      sub_prs: "92 个主流开源社区官方主线合并 PR",
       recent_prs_label: "最新核验合并 · 2026-12-03 / 12-06",
+      pr_gimli_1039_desc: "修复 PE ImportThunkList 空终止符完整原始 thunk 值校验",
       pr_valkey_236_desc: "修复 om 结构体 Schema 解析时剥离 json 标签选项",
       pr_valkey_desc: "修复 valkeylock onInvalidations 前缀与槽位边界校验",
       pr_agentic_web_desc: "将 Open Agentic Guard 节点合入 agentic_websites.md",
