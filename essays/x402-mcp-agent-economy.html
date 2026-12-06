@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiring HTTP 402 Paywalls Into MCP Servers on Cloudflare Workers (Base USDC + Solana USDC) | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Notes from building cf-x402-mcp and coingecko-longtail-agent: hand-rolling an x402 server paywall in front of @modelcontextprotocol/sdk, testing two chains, and honest caveats.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/x402-mcp-agent-economy.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Wiring HTTP 402 Paywalls Into MCP Servers on Cloudflare Workers (Base USDC + Solana USDC)">
+  <meta property="og:description" content="Notes from building cf-x402-mcp and coingecko-longtail-agent: hand-rolling an x402 server paywall in front of @modelcontextprotocol/sdk, testing two chains, and honest caveats.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/x402-mcp-agent-economy.html">
+  <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Wiring HTTP 402 Paywalls Into MCP Servers on Cloudflare Workers (Base USDC + Solana USDC)">
+  <meta name="twitter:description" content="Notes from building cf-x402-mcp and coingecko-longtail-agent: hand-rolling an x402 server paywall in front of @modelcontextprotocol/sdk, testing two chains, and honest caveats.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Wiring HTTP 402 Paywalls Into MCP Servers on Cloudflare Workers (Base USDC + Solana USDC)",
+    "description": "Notes from building cf-x402-mcp and coingecko-longtail-agent: hand-rolling an x402 server paywall in front of @modelcontextprotocol/sdk, testing two chains, and honest caveats.",
+    "url": "https://xgbtxy.github.io/essays/x402-mcp-agent-economy.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/x402-mcp-agent-economy.html",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["MCP","x402","Cloudflare Workers","Base USDC","Solana USDC"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>x402-mcp-agent-economy</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-06</span>
+            <span class="badge">~4 min read</span>
+            <span class="badge">MCP · x402 · Cloudflare</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Wiring HTTP 402 Paywalls Into MCP Servers on Cloudflare Workers (Base USDC + Solana USDC)</h1>
+          <p class="article-subtitle">Notes from building cf-x402-mcp and coingecko-longtail-agent: hand-rolling an x402 server paywall in front of @modelcontextprotocol/sdk, testing two chains, and honest caveats.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>I wanted to see what it actually takes to put a per-call USDC paywall in front of an MCP server on Cloudflare Workers without pulling in a heavy framework.</p>
+          <p>There is a lot of talk about "agent economies," mostly at the slide-deck level. I wanted to test the plumbing myself: deploy real endpoints, wire up HTTP <code>402</code> challenges, and see where the rough edges are.</p>
+
+          <h2>1. The Gap: <code>agents@0.35</code> Ships the Client, Not the Server Paywall</h2>
+          <p>When I started <code>cf-x402-mcp</code>, I noticed that <code>agents@0.35</code> ships the x402 <em>client</em> (<code>agents/x402</code>), but there is no server-side <code>withX402</code> or <code>paidTool</code> helper.</p>
+          <p>So in <a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>src/x402.ts</code></a>, I wrote a small, zero-extra-dependency paywall right in front of <code>@modelcontextprotocol/sdk</code>'s <code>WebStandardStreamableHTTPServerTransport</code> (<code>POST /mcp</code>).</p>
+          <p>The request flow is straightforward:</p>
+          <ol>
+            <li>A paid tool call arrives without payment.</li>
+            <li>The Worker returns HTTP <code>402</code> with a <code>PAYMENT-REQUIRED</code> header (x402 v2, scheme <code>exact</code>, USDC on Base <code>eip155:8453</code>).</li>
+            <li>When a payment header is attached, it is verified and settled through a configurable x402 facilitator (<code>FACILITATOR_URL</code>, defaulting to <code>https://x402.org/facilitator</code>).</li>
+            <li>Only after verification does the request reach the MCP transport.</li>
+          </ol>
+
+          <h2>2. Base USDC: <code>cf-x402-mcp</code></h2>
+          <p>The live endpoint is running on Cloudflare Workers:</p>
+          <ul>
+            <li><strong>MCP Endpoint</strong>: <code>https://cf-x402-mcp.yan8925298.workers.dev/mcp</code></li>
+            <li><strong>Discovery Manifest</strong>: <code>https://cf-x402-mcp.yan8925298.workers.dev/.well-known/x402</code></li>
+            <li><strong>OpenAPI 3.1 Spec</strong>: <code>https://cf-x402-mcp.yan8925298.workers.dev/openapi.json</code></li>
+            <li><strong>x402scan Directory</strong>: <a href="https://www.x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec" target="_blank" rel="noopener noreferrer"><code>x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec</code></a> (4/4 endpoints registered)</li>
+          </ul>
+          <p>It exposes four paid tools (<code>ci_log_sieve</code> at <code>0.01</code> USDC, <code>repo_sec_triage</code> at <code>0.02</code> USDC, <code>market_edge_feed</code> at <code>0.01</code> USDC, <code>web_md_distill</code> at <code>0.01</code> USDC) plus a free <code>sample_tools</code> helper. Every paid tool also supports <code>"sample": true</code> so anyone can test the response shape at <code>$0</code> before paying.</p>
+          <p>For example, <code>ci_log_sieve</code> pairs naturally with <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>ap</code> v2.96.0</a> when you want to compress noisy CI/build logs into root causes and deduped errors before feeding them back to an LLM.</p>
+
+          <h2>3. Solana USDC: <code>coingecko-longtail-agent</code></h2>
+          <p>To check whether the same pattern holds on another chain, I built <a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer"><code>coingecko-longtail-agent</code></a> (live demo at <code>https://coingecko-longtail-agent.yan8925298.workers.dev</code>) for the Superteam x CoinGecko Long Tail Hackathon.</p>
+          <p>It combines:</p>
+          <ul>
+            <li><strong>CoinGecko Onchain API</strong> (<code>/networks/solana/new_pools</code>, <code>/networks/solana/trending_pools</code>, <code>/networks/solana/tokens/{mint}/pools</code>, <code>/search/pools?network=solana</code>) for pool telemetry.</li>
+            <li><strong>Solana JSON-RPC</strong> (<code>getAccountInfo</code>, <code>getTokenLargestAccounts</code>) for SPL mint/freeze authority and holder concentration checks.</li>
+            <li><strong>Jupiter</strong> read-only swap quotes (<code>$500</code> and <code>$2,500</code> simulated exits against Solana USDC) to flag paper liquidity vs. real exit slippage.</li>
+            <li><strong>Solana Memo Program v2</strong> (<code>MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr</code>) to hash audit decisions into unsigned memo instructions without the agent holding private keys.</li>
+            <li><strong>Solana USDC x402 Paywall</strong>: <code>/premium/analyze</code> returns <code>402</code> with <code>accepts[0].network = "solana"</code>.</li>
+          </ul>
+
+          <h2>What I am unsure about</h2>
+          <p>The plumbing works, and both Workers are live, but a few things are still open questions for me:</p>
+          <ul>
+            <li><strong>Real agent payment volume is tiny.</strong> Right now these are working demos with real settlement paths, not a bustling market. I don't know how long it will take for MCP clients to handle <code>402</code> challenges seamlessly out of the box.</li>
+            <li><strong>Facilitator dependency.</strong> Verification and settlement route through an external facilitator (<code>X402_FACILITATOR_URL</code>). That is a liveness and trust assumption worth calling out explicitly.</li>
+            <li><strong>Heuristic risk scoring limits.</strong> The deterministic scoring in <code>coingecko-longtail-agent</code> (<code>src/risk.ts</code>) is a useful filter for obvious rug/wash-trade signals, not a security guarantee.</li>
+          </ul>
+          <p>If you are building paid MCP tools or experimenting with x402 on Cloudflare Workers, I would love to compare notes on how you handle facilitator timeouts and client-side <code>402</code> retries.</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/cf-x402-mcp</code></a> (MIT)</li>
+            <li><a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/coingecko-longtail-agent</code></a> (MIT)</li>
+            <li><a href="win-kernel-and-x402-agents.html">Essay: Windows kernel hygiene for coding agents, and a small x402 machine-economy stack</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

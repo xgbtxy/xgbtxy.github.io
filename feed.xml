@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses, empirical benchmarks, upstream open-source fixes (80 merged PRs), and verified IETF RFC errata.</description>
+    <description>Deterministic Rust coding-agent harnesses, empirical benchmarks, upstream open-source fixes (88 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 01:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 02:00:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Wiring HTTP 402 Paywalls Into MCP Servers on Cloudflare Workers (Base USDC + Solana USDC)</title>
+      <link>https://xgbtxy.github.io/essays/x402-mcp-agent-economy.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/x402-mcp-agent-economy.html</guid>
+      <pubDate>Sun, 06 Dec 2026 02:00:00 GMT</pubDate>
+      <description>Notes from building cf-x402-mcp and coingecko-longtail-agent: hand-rolling an x402 server paywall in front of @modelcontextprotocol/sdk, testing two chains, and honest caveats.</description>
+    </item>
     <item>
       <title>Shipping ap v2.96.0 as an official Antigravity plugin bundle: strict validation, a zero-dependency SessionStart hook, and a core MCP profile</title>
       <link>https://xgbtxy.github.io/essays/antigravity-plugin-ap-v296.html</link>
