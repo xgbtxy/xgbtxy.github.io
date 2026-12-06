@@ -5,8 +5,15 @@
     <link>https://xgbtxy.github.io/</link>
     <description>Deterministic Rust coding-agent harnesses (Official MCP Registry io.github.xgbtxy/ap), empirical benchmarks, upstream open-source fixes (91 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 05:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 06:00:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Discovery Is the Hard Part: Shipping an x402 MCP Server Agents Can Actually Find</title>
+      <link>https://xgbtxy.github.io/essays/x402-v030-and-apify-actors.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/x402-v030-and-apify-actors.html</guid>
+      <pubDate>Sun, 06 Dec 2026 06:00:00 GMT</pubDate>
+      <description>Moving cf-x402-mcp from v0.1.0 to v0.3.0 taught me that HTTP 402 plumbing is the easy part; discovery (/llms.txt, Official MCP Registry, Glama) and browserless verification actors are where the real friction lives.</description>
+    </item>
     <item>
       <title>Shipping a Pure-Rust MCP Server Across the Official Registry, Glama, Docker, and a Plugin Bundle</title>
       <link>https://xgbtxy.github.io/essays/ap-mcp-registry-bundle.html</link>

@@ -252,7 +252,7 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.98.0 · Official MCP Registry (io.github.xgbtxy/ap)",
+      hero_status: "MIT · Pure Rust · ap v2.98.0 · cf-x402-mcp v0.3.0 · Official MCP Registry",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
@@ -473,7 +473,7 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.98.0 · 官方 MCP Registry (io.github.xgbtxy/ap)",
+      hero_status: "MIT · 纯 Rust · ap v2.98.0 · cf-x402-mcp v0.3.0 · 官方 MCP Registry",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discovery Is the Hard Part: Shipping an x402 MCP Server Agents Can Actually Find | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Moving cf-x402-mcp from v0.1.0 to v0.3.0 taught me that HTTP 402 plumbing is the easy part; discovery (/llms.txt, Official MCP Registry, Glama) and browserless verification actors are where the real friction lives.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/x402-v030-and-apify-actors.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Discovery Is the Hard Part: Shipping an x402 MCP Server Agents Can Actually Find">
+  <meta property="og:description" content="Moving cf-x402-mcp from v0.1.0 to v0.3.0 taught me that HTTP 402 plumbing is the easy part; discovery (/llms.txt, Official MCP Registry, Glama) and browserless verification actors are where the real friction lives.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/x402-v030-and-apify-actors.html">
+  <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Discovery Is the Hard Part: Shipping an x402 MCP Server Agents Can Actually Find">
+  <meta name="twitter:description" content="Moving cf-x402-mcp from v0.1.0 to v0.3.0 taught me that HTTP 402 plumbing is the easy part; discovery (/llms.txt, Official MCP Registry, Glama) and browserless verification actors are where the real friction lives.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Discovery Is the Hard Part: Shipping an x402 MCP Server Agents Can Actually Find",
+    "description": "Moving cf-x402-mcp from v0.1.0 to v0.3.0 taught me that HTTP 402 plumbing is the easy part; discovery (/llms.txt, Official MCP Registry, Glama) and browserless verification actors are where the real friction lives.",
+    "url": "https://xgbtxy.github.io/essays/x402-v030-and-apify-actors.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/x402-v030-and-apify-actors.html",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["MCP", "x402", "Cloudflare Workers", "Apify", "llms.txt", "OpenAPI", "Official MCP Registry"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>x402-v030-and-apify-actors</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-06</span>
+            <span class="badge">~5 min read</span>
+            <span class="badge">MCP · x402 · Cloudflare · Apify</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Discovery Is the Hard Part: Shipping an x402 MCP Server Agents Can Actually Find</h1>
+          <p class="article-subtitle">Moving cf-x402-mcp from v0.1.0 to v0.3.0 taught me that HTTP 402 plumbing is the easy part; discovery (/llms.txt, Official MCP Registry, Glama) and browserless verification actors are where the real friction lives.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Getting a Cloudflare Worker to return HTTP <code>402</code> with a Base-USDC <code>PAYMENT-REQUIRED</code> header is the easy part. I covered that plumbing in my earlier notes on <code>cf-x402-mcp</code> <code>v0.1.0</code>.</p>
+          <p>What tripped me up next was a much more mundane question: once a paid MCP server is deployed, how does an agent or another developer actually <em>find</em> it, inspect what it returns without paying first, and verify that its manifests are not broken?</p>
+          <p>Between <strong><code>v0.1.0</code></strong> and <strong><code>v0.3.0</code></strong> of <strong><a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">xgbtxy/cf-x402-mcp</a></strong> (<code>51/51</code> Vitest tests passing in CI), most of my work shifted away from payment plumbing and toward discovery and verification surfaces — plus two small, browserless Pay-Per-Event (PPE) Apify Actor repos built around the same HTTP-first pattern. Here is what actually worked, where the seams are, and what I am still unsure about.</p>
+
+          <h2>1. Three discovery surfaces, three different contracts</h2>
+          <p>In <code>v0.3.0</code>, <code>cf-x402-mcp</code> exposes five paid tools (<code>ci_log_sieve</code>, <code>repo_sec_triage</code>, <code>market_edge_feed</code>, <code>web_md_distill</code>, and the newly added <code>llm_cost_router</code> at <code>$0.01</code> USDC) across six OpenAPI 3.1 REST routes plus a stateless <code>streamable-http</code> MCP endpoint at <code>POST /mcp</code>.</p>
+          <p>To make the server discoverable without asking someone to read a README first, it now publishes to three distinct surfaces:</p>
+          <ol>
+            <li><strong>Self-hosted machine-readable endpoints</strong>:
+              <ul>
+                <li><code>GET /llms.txt</code> (<code>HTTP 200</code>, <code>text/plain; charset=utf-8</code>) — concise plain-text index of the MCP URL, discovery manifest, OpenAPI spec, and free preview route.</li>
+                <li><code>GET /.well-known/x402</code> (<code>HTTP 200</code>) — x402 v2 manifest declaring <code>network: eip155:8453</code>, Base USDC asset, facilitator URL, <code>mcpEndpoint: "/mcp"</code>, and per-tool atomic pricing.</li>
+                <li><code>GET /openapi.json</code> — OpenAPI 3.1 schema covering all six REST routes (<code>/api/ci-log-sieve</code>, <code>/api/llm-cost-router</code>, <code>/api/market-edge-feed</code>, <code>/api/poly-signals</code>, <code>/api/repo-sec-triage</code>, <code>/api/web-md-distill</code>).</li>
+              </ul>
+            </li>
+            <li><strong>Official MCP Registry (<code>io.github.xgbtxy/cf-x402-mcp</code>)</strong>:
+              <ul>
+                <li>Published at <code>v0.3.0</code> (<code>status: active</code>, <code>isLatest: true</code>) via GitHub OIDC, declaring a <code>streamable-http</code> remote pointing to <code>https://cf-x402-mcp.yan8925298.workers.dev/mcp</code>.</li>
+                <li>One small detail that bit me at <code>v0.2.1</code>: <code>server.json</code> enforces a tight description length (<code>&lt;= 100</code> chars), so registry metadata cannot just be a copy-paste of your repo tagline.</li>
+              </ul>
+            </li>
+            <li><strong>Third-party directories</strong>:
+              <ul>
+                <li><strong>Glama</strong>: <a href="https://glama.ai/mcp/servers/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>https://glama.ai/mcp/servers/xgbtxy/cf-x402-mcp</code></a> (<code>HTTP 200</code>).</li>
+                <li><strong>x402scan</strong>: <a href="https://www.x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec" target="_blank" rel="noopener noreferrer"><code>https://www.x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec</code></a> (<code>6/6</code> endpoints registered).</li>
+              </ul>
+            </li>
+          </ol>
+          <p>The catch is obvious once you maintain all three: none of them is a single source of truth. Each surface has its own schema, staleness window, and versioning rules. Updating a route in the Worker updates <code>/llms.txt</code> and <code>/openapi.json</code> immediately, whereas the Official MCP Registry only moves when you push a <code>v*</code> tag and run the OIDC publish workflow, and external directories refresh on their own schedule.</p>
+
+          <h2>2. <code>"sample": true</code> as the practical trust primitive</h2>
+          <p>Nobody — human or agent — wants to sign a USDC payment just to discover that a tool's JSON output shape does not match what their parser expects.</p>
+          <p>Every paid tool in <code>cf-x402-mcp</code> accepts <code>"sample": true</code> (or <code>?sample=true</code> on REST routes) at <code>$0</code>, returning a deterministic built-in response without triggering the paywall. There is also a free <code>GET /api/poly-signals/preview</code> endpoint for a single-signal preview.</p>
+          <p>In practice, <code>"sample": true</code> has been more useful than prose documentation. You can test the exact response shape with a single <code>curl</code>:</p>
+          <pre><code>curl -X POST "https://cf-x402-mcp.yan8925298.workers.dev/api/ci-log-sieve?sample=true"</code></pre>
+          <p>The trade-off: sample responses can quietly drift from live paid outputs if they are not generated through the same core formatter. Right now unit tests cover both paths (<code>test/core.test.ts</code>, <code>test/http.test.ts</code>, <code>test/poly-signals.test.ts</code>), which helps, but there is no runtime schema assertion guaranteeing zero drift in production.</p>
+
+          <h2>3. Two browserless Pay-Per-Event Apify Actors (and the honest seams)</h2>
+          <p>Alongside the Cloudflare Worker, I built two companion MIT-licensed Apify Actor repositories using Pay-Per-Event (PPE) billing:</p>
+          <ul>
+            <li><strong><a href="https://github.com/xgbtxy/agent-docs-distiller-actor" target="_blank" rel="noopener noreferrer">xgbtxy/agent-docs-distiller-actor</a></strong> (<code>8/8</code> Vitest tests passing in CI): pure HTTP <code>fetch</code> + <code>cheerio</code> + <code>turndown</code> in a 128–512 MB Node.js container (no Playwright/Chromium). It strips boilerplate, extracts HTML <code>&lt;table&gt;</code> elements into typed <code>{ headers, rows }</code> JSON, probes origins for <code>/llms.txt</code> and <code>/openapi.json</code>, and writes a Dataset, <code>OUTPUT</code> summary, and <code>LLMS_FULL.md</code> RAG bundle. PPE events: <code>$0.002</code> <code>actor-start</code>, <code>$0.005</code> <code>page-distilled</code>, <code>$0.010</code> <code>spec-discovered</code> (failed HTTP fetches are never billed <code>page-distilled</code>).</li>
+            <li><strong><a href="https://github.com/xgbtxy/x402-endpoint-auditor-actor" target="_blank" rel="noopener noreferrer">xgbtxy/x402-endpoint-auditor-actor</a></strong> (<code>27/27</code> Vitest tests passing in CI): pure HTTP compliance auditor for x402 v2 and MCP origins. It checks discovery (<code>/.well-known/x402</code>, <code>/openapi.json</code>, <code>/llms.txt</code>, <code>/favicon.ico</code>), runs optional MCP JSON-RPC <code>initialize</code> + <code>tools/list</code>, probes paid routes for HTTP <code>402</code> + Base64 <code>PAYMENT-REQUIRED</code> headers (<code>x402Version</code>, CAIP-2 <code>network</code>, USDC asset, <code>payTo</code>), and outputs a <code>0–100</code> <code>readinessScore</code>, A–F <code>grade</code>, and <code>AUDIT_REPORT.md</code>. PPE events: <code>$0.002</code> <code>actor-start</code>, <code>$0.005</code> <code>manifest-checked</code>, <code>$0.020</code> <code>endpoint-audited</code> (SSRF-blocked or unreachable origins are never billed).</li>
+          </ul>
+          <p>I want to be careful not to oversell the relationship between the Cloudflare Worker and these two Apify Actors. They do <strong>not</strong> share a runtime, a billing system, a registry, or an auth layer. One settles Base USDC on Cloudflare Workers via x402; the other bills USD per-event on Apify's platform.</p>
+          <p>What they <em>do</em> share is a narrow engineering preference: pure HTTP over headless browsers, explicit per-call/per-event pricing instead of opaque subscriptions, fail-closed CI tests, and treating <code>llms.txt</code> / OpenAPI / <code>/.well-known/x402</code> as machine-verifiable contracts.</p>
+          <p>Two deliberate scope limits in <code>x402-endpoint-auditor-actor</code> are worth calling out explicitly:</p>
+          <ol>
+            <li><strong>Strict SSRF guard</strong>: it rejects localhost, loopback, RFC1918, link-local, IPv6 loopback/ULA, DNS rebinding, and redirects to internal hosts before billing or probing.</li>
+            <li><strong>Zero payment is ever sent</strong>: the auditor only inspects unpaid <code>402</code> challenges and discovery manifests. That means a <code>100</code> / <code>A</code> score on my own server is a shape check and a smoke test — <strong>not</strong> a proof that live facilitator settlement or on-chain finality will succeed under load.</li>
+          </ol>
+          <p>Also, to be completely transparent about current status: <strong>both Apify Actor repositories are public and CI-green on GitHub, but Apify Store console publishing is still pending.</strong> They are runnable locally (<code>npm test</code>, <code>npm run dry-run</code>), not yet listed on the Apify Storefront.</p>
+
+          <h2>4. Architectural trade-offs I actually felt</h2>
+          <ul>
+            <li><strong>Pure HTTP (<code>fetch</code> + <code>cheerio</code>) vs. headless Chromium</strong>: startup is fast and memory stays in 128–512 MB, which makes <code>$0.005/page</code> economics plausible. The obvious downside is that client-side-only SPAs that render documentation purely via JavaScript come back thin or empty.</li>
+            <li><strong>Two billing rails (x402 Base USDC vs. Apify PPE)</strong>: x402 gives permissionless per-call crypto settlement on Cloudflare Workers, while Apify PPE plugs into an existing developer billing platform (<code>mcp.apify.com</code>). Supporting both means maintaining two completely separate operational surfaces instead of one clean stack.</li>
+            <li><strong>Static shape audits vs. live paid end-to-end tests</strong>: refusing to hold private keys or send funds inside <code>x402-endpoint-auditor-actor</code> keeps the auditor safe to run on untrusted URLs, at the cost that settlement bugs still have to be caught separately.</li>
+          </ul>
+
+          <h2>5. What I am unsure about</h2>
+          <ul>
+            <li><strong>Whether registry presence drives real agent traffic or mostly human curiosity.</strong> Being active on the Official MCP Registry (<code>io.github.xgbtxy/cf-x402-mcp</code>), Glama, and x402scan makes the server cleaner to inspect, but I have no evidence yet that autonomous agents are discovering and paying for third-party x402 tools in the wild at meaningful volume.</li>
+            <li><strong>Whether micro-priced PPE events survive real-world unit economics.</strong> <code>$0.002</code> for <code>actor-start</code> and <code>$0.005</code> for <code>page-distilled</code> looks friendly on paper, and pending Apify Store publication means I have zero live billing data yet to see how platform fees and noisy crawls behave in practice.</li>
+            <li><strong>How much value a self-written auditor has beyond catching my own regressions.</strong> Using <code>x402-endpoint-auditor-actor</code> against <code>cf-x402-mcp</code> is genuinely handy for catching missing headers or malformed manifests in CI, but an author auditing their own server is never an independent stamp of quality.</li>
+          </ul>
+          <p>If you are publishing remote <code>streamable-http</code> MCP servers or experimenting with <code>/llms.txt</code> and <code>/.well-known/x402</code> discovery, I would love to hear which discovery surfaces have actually sent you real traffic — and which ones turned out to be pure maintenance overhead.</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/cf-x402-mcp</code></a> (MIT, v0.3.0, 51/51 Vitest tests)</li>
+            <li><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xgbtxy%2Fcf-x402-mcp/versions/latest" target="_blank" rel="noopener noreferrer">Official MCP Registry · <code>io.github.xgbtxy/cf-x402-mcp</code></a></li>
+            <li><a href="https://glama.ai/mcp/servers/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">Glama · <code>xgbtxy/cf-x402-mcp</code></a></li>
+            <li><a href="https://www.x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec" target="_blank" rel="noopener noreferrer">x402scan · <code>cf-x402-mcp</code> (6/6 endpoints)</a></li>
+            <li><a href="https://github.com/xgbtxy/agent-docs-distiller-actor" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/agent-docs-distiller-actor</code></a> (MIT, 8/8 Vitest tests)</li>
+            <li><a href="https://github.com/xgbtxy/x402-endpoint-auditor-actor" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/x402-endpoint-auditor-actor</code></a> (MIT, 27/27 Vitest tests)</li>
+            <li><a href="ap-mcp-registry-bundle.html">Essay #10: Shipping a Pure-Rust MCP Server Across the Official Registry, Glama, Docker, and a Plugin Bundle</a></li>
+            <li><a href="x402-mcp-agent-economy.html">Essay #8: Wiring HTTP 402 Paywalls Into MCP Servers on Cloudflare Workers (Base USDC + Solana USDC)</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>
