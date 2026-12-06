@@ -3,9 +3,9 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses, empirical benchmarks, upstream open-source fixes (90 merged PRs), and verified IETF RFC errata.</description>
+    <description>Deterministic Rust coding-agent harnesses (Official MCP Registry io.github.xgbtxy/ap), empirical benchmarks, upstream open-source fixes (91 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 04:20:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Wiring HTTP 402 Paywalls Into MCP Servers on Cloudflare Workers (Base USDC + Solana USDC)</title>
