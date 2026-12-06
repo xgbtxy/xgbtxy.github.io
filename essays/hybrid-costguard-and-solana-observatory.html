@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipping Zero-Infra-Cost Agentic Tools: An 80/20 Hybrid LLM CostGuard MCP Server and a Static Solana Forensics Observatory | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Architectural teardown of two zero-dependency Node 20 systems: a self-hosted 80/20 LLM CostGuard MCP + x402 container and a static CoinGecko + Solana RPC forensics observatory.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/hybrid-costguard-and-solana-observatory.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Shipping Zero-Infra-Cost Agentic Tools: An 80/20 Hybrid LLM CostGuard MCP Server and a Static Solana Forensics Observatory">
+  <meta property="og:description" content="Architectural teardown of two zero-dependency Node 20 systems: a self-hosted 80/20 LLM CostGuard MCP + x402 container and a static CoinGecko + Solana RPC forensics observatory.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/hybrid-costguard-and-solana-observatory.html">
+  <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Shipping Zero-Infra-Cost Agentic Tools: An 80/20 Hybrid LLM CostGuard MCP Server and a Static Solana Forensics Observatory">
+  <meta name="twitter:description" content="Architectural teardown of two zero-dependency Node 20 systems: a self-hosted 80/20 LLM CostGuard MCP + x402 container and a static CoinGecko + Solana RPC forensics observatory.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Shipping Zero-Infra-Cost Agentic Tools: An 80/20 Hybrid LLM CostGuard MCP Server and a Static Solana Forensics Observatory",
+    "description": "Architectural teardown of two zero-dependency Node 20 systems: a self-hosted 80/20 LLM CostGuard MCP + x402 container and a static CoinGecko + Solana RPC forensics observatory.",
+    "url": "https://xgbtxy.github.io/essays/hybrid-costguard-and-solana-observatory.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/hybrid-costguard-and-solana-observatory.html",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["MCP", "AI", "Solana", "Open Source", "Node 20", "x402", "LLM Cost Routing", "CoinGecko API", "Token-2022", "GitHub Pages"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>hybrid-costguard-and-solana-observatory</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-06</span>
+            <span class="badge">~7 min read</span>
+            <span class="badge">Node 20 · MCP · x402 · Solana</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Shipping Zero-Infra-Cost Agentic Tools: An 80/20 Hybrid LLM CostGuard MCP Server and a Static Solana Forensics Observatory</h1>
+          <p class="article-subtitle">Architectural teardown of two zero-dependency Node 20 systems: a self-hosted 80/20 LLM CostGuard MCP + x402 container and a static CoinGecko + Solana RPC forensics observatory.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Most side-project developer tools do not die from lack of users; they die from infrastructure fatigue. You wire up a <code>$20/month</code> managed database, a Redis queue, a frontend bundler, and 800 transitive npm packages for a weekend idea — and three months later you spend your Saturday fixing <code>npm audit</code> alerts and paying cloud bills for an idle staging box.</p>
+          <p>A personal conviction I keep coming back to while tinkering with AI workflows and open-source tools is simple: <strong>technical barriers are lower than ever right now — public specs, APIs, and runtimes are sitting right in front of us, which makes it much easier to build the right small tool at the right moment without overcomplicating it.</strong></p>
+          <p>Over the past week, alongside cutting <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">xgbtxy/ap <code>v2.99.0</code></a> (our zero-dependency pure-Rust coding-agent toolkit, now past <code>733</code> GitHub release binary downloads) and landing our 92nd+ upstream open-source PR in <a href="https://github.com/gimli-rs/object/pull/1039" target="_blank" rel="noopener noreferrer">gimli-rs/object#1039</a>, I shipped two standalone Node 20+ systems designed around a strict <strong><code>$0</code> recurring infrastructure budget and <code>0</code> runtime npm dependencies</strong>:</p>
+          <ol>
+            <li><strong><a href="https://github.com/xgbtxy/pi-solohost-costguard" target="_blank" rel="noopener noreferrer">xgbtxy/pi-solohost-costguard</a></strong> (<a href="https://xgbtxy.github.io/pi-solohost-costguard/" target="_blank" rel="noopener noreferrer">live static preview</a>, container <code>ghcr.io/xgbtxy/pi-solohost-costguard:1.0.0</code>) — a self-hosted 12-model LLM API cost comparator, deterministic 80/20 hybrid compute router, local monthly spend redline guard, Streamable HTTP MCP server (<code>POST /mcp</code>), and x402 v2 HTTP <code>402</code> compute-metering sandbox packaged for loopback execution (<code>127.0.0.1:18080</code>) on Pi Desktop SoloHost or any local Docker/Node host.</li>
+            <li><strong><a href="https://github.com/xgbtxy/solana-longtail-observatory" target="_blank" rel="noopener noreferrer">xgbtxy/solana-longtail-observatory</a></strong> (<a href="https://xgbtxy.github.io/solana-longtail-observatory/" target="_blank" rel="noopener noreferrer">live terminal</a>, <a href="https://xgbtxy.github.io/solana-longtail-observatory/data/snapshot.json" target="_blank" rel="noopener noreferrer">snapshot.json</a>, <a href="https://xgbtxy.github.io/solana-longtail-observatory/data/daily-story.md" target="_blank" rel="noopener noreferrer">daily-story.md</a>) — a static onchain market forensics observatory combining CoinGecko API + GeckoTerminal v2 pool cohorts with batched Solana Mainnet JSON-RPC (<code>getMultipleAccounts</code> <code>jsonParsed</code>) authority audits, refreshed every 6 hours via GitHub Actions onto GitHub Pages.</li>
+          </ol>
+          <p>Below is a practical teardown of how both systems are put together, the exact routing and forensic math inside them, and the real tradeoffs of refusing external dependencies and always-on cloud backends.</p>
+
+          <h2>1. Two Different Domains, Same Zero-Dependency Constraints</h2>
+          <p>At first glance, local LLM budget routing and Solana DEX pool forensics have nothing in common. Architecturally, though, both follow the exact same set of constraints:</p>
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th><code>xgbtxy/pi-solohost-costguard</code></th>
+                  <th><code>xgbtxy/solana-longtail-observatory</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Runtime</strong></td>
+                  <td>Node <code>&gt;=20.0.0</code> ESM (<code>0</code> npm deps)</td>
+                  <td>Node <code>&gt;=20.0.0</code> ESM (<code>0</code> npm deps)</td>
+                </tr>
+                <tr>
+                  <td><strong>Deployment</strong></td>
+                  <td><code>node:20-alpine</code> on <code>127.0.0.1:18080</code> + Pages preview</td>
+                  <td>Static <code>docs/</code> on GitHub Pages + 6h Actions cron (<code>17 */6 * * *</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Persistence</strong></td>
+                  <td>Named volume <code>/data/state.json</code> (in-memory fallback)</td>
+                  <td>Git-versioned <code>snapshot.json</code> + <code>daily-story.md</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Interfaces</strong></td>
+                  <td><code>POST /mcp</code> (<code>3</code> tools) + x402 v2 <code>POST /api/x402/route-audit</code></td>
+                  <td>Frameless <code>?embed=</code> cards, SVG/2x PNG exports &amp; daily briefs</td>
+                </tr>
+                <tr>
+                  <td><strong>Secrets</strong></td>
+                  <td>Zero signing keys; optional <code>PI_API_KEY</code> stays server-side</td>
+                  <td>Zero wallet keys; CoinGecko API + public Solana Mainnet RPC</td>
+                </tr>
+                <tr>
+                  <td><strong>Tests</strong></td>
+                  <td><code>20</code> <code>node:test</code> checks + live SoloHost validator (<code>ok: true</code>)</td>
+                  <td><code>18</code> <code>node:test</code> checks (math, schema, secrets, SVG geometry)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Targeting Node 20+ (and Node 22 in CI) eliminates most excuses for pulling in dozens of day-one packages: native <code>fetch</code> + <code>AbortController</code> covers HTTP and JSON-RPC retries; <code>node --test</code> + <code>node:assert/strict</code> spins up ephemeral loopback servers on port <code>0</code> in milliseconds; and plain ES modules let <code>docs/lib/analytics.mjs</code> run identically across the Node collector (<code>scripts/collect.mjs</code>), test suite (<code>tests/observatory.test.mjs</code>), and browser UI (<code>docs/app.js</code>) with zero bundler.</p>
+          <p>Working on low-level Rust repositories reinforces that habit. In <a href="https://github.com/gimli-rs/object/pull/1039" target="_blank" rel="noopener noreferrer">gimli-rs/object#1039</a>, fixing a subtle PE import-table bug came down to checking <code>thunk.raw() == 0</code> instead of <code>thunk.address() == 0</code> in <code>ImportThunkList::next</code> so high flag bits with a zeroed low address are not misread as a null terminator. Keeping codebases small and dependency-free keeps invariants just as legible.</p>
+
+          <h2>2. Inside <code>pi-solohost-costguard</code>: 80/20 Hybrid Routing, Spend Redlines, and Loopback MCP</h2>
+
+          <h3>Why LLM bills actually spike</h3>
+          <p>When multi-agent loops burn through an API budget, the culprit is rarely the 15 minutes of hard architectural synthesis where you genuinely needed a flagship model. The culprit is sending thousands of routine classification, summarization, JSON-extraction, drafting, and log-triage calls to that same <code>$3/$15</code> or <code>$15/$75</code> per-million-token endpoint out of habit.</p>
+          <p>In <a href="https://github.com/xgbtxy/pi-solohost-costguard/blob/main/src/catalog.mjs" target="_blank" rel="noopener noreferrer"><code>src/catalog.mjs</code></a>, <code>pi-solohost-costguard</code> encodes <code>12</code> official public API models across five providers (Mistral, OpenAI, Google, DeepSeek, Anthropic), split into three explicit tiers with uncached input, prompt-cached input (<code>cachedInputPer1M</code>), and output rates per <code>1,000,000</code> tokens:</p>
+          <ul>
+            <li><strong>Economy (<code>5</code> models)</strong>: <code>mistral/mistral-small-3</code> (<code>$0.10</code> / <code>$0.30</code>), <code>openai/gpt-4o-mini</code> (<code>$0.15</code> / <code>$0.60</code>), <code>google/gemini-2.5-flash</code> (<code>$0.15</code> / <code>$0.60</code>, <code>$0.0375</code> cached), <code>deepseek/deepseek-chat</code> (<code>$0.27</code> / <code>$1.10</code>), and <code>openai/gpt-4.1-mini</code> (<code>$0.40</code> / <code>$1.60</code>).</li>
+            <li><strong>Balanced (<code>3</code> models)</strong>: <code>deepseek/deepseek-reasoner</code> (<code>$0.55</code> / <code>$2.19</code>), <code>anthropic/claude-3-5-haiku</code> (<code>$0.80</code> / <code>$4.00</code>), and <code>openai/o3-mini</code> (<code>$1.10</code> / <code>$4.40</code>).</li>
+            <li><strong>Frontier (<code>4</code> models)</strong>: <code>google/gemini-2.5-pro</code> (<code>$1.25</code> / <code>$10.00</code>), <code>openai/gpt-4.1</code> (<code>$2.00</code> / <code>$8.00</code>), <code>anthropic/claude-sonnet-4</code> (<code>$3.00</code> / <code>$15.00</code>, <code>$0.30</code> cached), and <code>anthropic/claude-opus-4</code> (<code>$15.00</code> / <code>$75.00</code>).</li>
+          </ul>
+
+          <h3>Why an 80/20 split still needs a local budget redline state machine</h3>
+          <p>Running <code>optimizeHybridRoute</code> on a realistic solo-builder agent workload — <code>10,000</code> requests/month averaging <code>2,500</code> input tokens, <code>900</code> output tokens, and a <code>25%</code> prompt-cache hit rate — changes the bill significantly:</p>
+          <ul>
+            <li><strong><code>100%</code> <code>anthropic/claude-sonnet-4</code> baseline</strong>: <strong><code>$193.13/month</code></strong> (<code>$2,317.56/year</code>).</li>
+            <li><strong><code>hybrid_80_20</code> split</strong> (<code>80%</code> <code>google/gemini-2.5-flash</code> at <code>$6.76/month</code> + <code>20%</code> <code>anthropic/claude-sonnet-4</code> at <code>$38.63/month</code>): <strong><code>$45.39/month</code></strong> (<code>$544.63/year</code>) — cutting <strong><code>76.5%</code></strong> (<code>$147.74/month</code> or <code>$1,772.93/year</code>) while keeping complex debugging, architecture, and security review on the frontier tier.</li>
+          </ul>
+          <p>Notice what happens next, though, if the operator configured a hard <strong><code>$25/month</code></strong> spend ceiling (<code>MONTHLY_BUDGET_USD=25</code>): even <code>$45.39/month</code> is still <code>181.54%</code> of budget! A static percentage split alone cannot guarantee a dollar cap when request volume spikes.</p>
+          <p>That is why <code>checkBudgetRedline</code> pairs hybrid routing with an explicit three-state guardrail (<code>OK</code>, <code>WARNING</code>, <code>BREACH</code>):</p>
+          <pre><code>let status = "OK";
+let action = "ALLOW";
+if (projectedMonthlyUsd &gt; monthlyBudgetUsd) {
+  status = "BREACH";
+  action = "DOWNSHIFT_TO_HYBRID";
+} else if (utilizationPct &gt;= 80) {
+  status = "WARNING";
+  action = "ENABLE_CACHE_AND_WATCH";
+}
+
+const fallbackPlan = optimizeHybridRoute({
+  profile: status === "BREACH" ? "ultra_frugal" : defaults.routingProfile || "hybrid_80_20",
+  frontierModelId:
+    input.currentModelId &amp;&amp; getModelById(input.currentModelId)
+      ? input.currentModelId
+      : "anthropic/claude-sonnet-4",
+  economyModelId: status === "BREACH" ? "mistral/mistral-small-3" : "google/gemini-2.5-flash",
+  requestsPerMonth: input.requestsPerMonth || 5000,
+  avgInputTokens: input.avgInputTokens || 2500,
+  avgOutputTokens: input.avgOutputTokens || 900,
+});</code></pre>
+          <p>When projected burn crosses <code>80%</code> of the monthly ceiling, agents get a <code>WARNING</code> (<code>ENABLE_CACHE_AND_WATCH</code>). When it crosses <code>100%</code>, <code>BREACH</code> computes an <code>ultra_frugal</code> fallback (<code>90%</code> <code>mistral/mistral-small-3</code> + <code>10%</code> frontier) and explicitly returns <code>fitsWithinBudget</code> (<code>true</code> or <code>false</code>) — so if even a <code>90/10</code> downshift still exceeds a tight <code>$25</code> ceiling at <code>10,000</code> requests/month, the caller sees <code>fitsWithinBudget: false</code> instead of assuming the downshift solved the overrun.</p>
+
+          <h3>Exposing CostGuard over Streamable HTTP MCP and x402 v2</h3>
+          <p>Rather than trapping that math inside a browser calculator, <a href="https://github.com/xgbtxy/pi-solohost-costguard/blob/main/src/mcp.mjs" target="_blank" rel="noopener noreferrer"><code>src/mcp.mjs</code></a> serves JSON-RPC 2.0 Streamable HTTP MCP at <code>POST /mcp</code> (<code>protocolVersion: "2025-03-26"</code>), exposing <code>estimate_llm_cost</code>, <code>optimize_hybrid_route</code>, and <code>check_budget_redline</code> with typed <code>structuredContent</code> bound to <code>/data/state.json</code>. Alongside <code>/mcp</code>, <a href="https://github.com/xgbtxy/pi-solohost-costguard/blob/main/src/x402.mjs" target="_blank" rel="noopener noreferrer"><code>src/x402.mjs</code></a> meters <code>POST /api/x402/route-audit</code>: unpaid calls receive HTTP <code>402 Payment Required</code> with a Base64 <code>PAYMENT-REQUIRED</code> header (<code>x402Version: 2</code>, CAIP-2 <code>eip155:84532</code> or <code>eip155:8453</code>, atomic USDC units, and CORS <code>Access-Control-Expose-Headers</code>), while <code>?sample=true</code> returns an instant <code>$0</code> <code>HTTP 200</code> 12-model audit preview (<code>X-X402-Mode: free-sample</code>).</p>
+
+          <h3>Loopback-first container hardening for Pi SoloHost</h3>
+          <p>Packaging for self-hosted desktop node operators enforces strict container hygiene checked against Pi's SoloHost staging validator (<code>npm run validate:solohost</code> -&gt; <code>ok: true</code>). <a href="https://github.com/xgbtxy/pi-solohost-costguard/blob/main/solohost/docker-compose.yml" target="_blank" rel="noopener noreferrer"><code>solohost/docker-compose.yml</code></a> runs <code>node:20-alpine</code> as non-root <code>USER node</code>, binds strictly to loopback (<code>127.0.0.1:${PORT:-18080}:8080</code>), uses a named volume (<code>costguard_data:/data</code>) with zero <code>privileged:</code> or host bind mounts, and keeps optional <code>PI_API_KEY</code> (<code>preserve_if_blank: true</code>) strictly server-side — verified never to appear in <code>/health</code>, <code>/api/config</code>, or HTML by sentinel tests in <code>tests/costguard.test.mjs</code>.</p>
+
+          <h2>3. Inside <code>solana-longtail-observatory</code>: Static Git-Backed Onchain Forensics</h2>
+
+          <h3>Why headline 24h DEX volume misleads</h3>
+          <p>On long-tail Solana markets, flat token leaderboards rank pools by 24-hour USD volume. That single number routinely mixes together three completely different phenomena:</p>
+          <ol>
+            <li>Genuine two-sided liquidity with revoked token authorities.</li>
+            <li>Tight wash-trading or sybil loops recycling <code>$800K+</code> of volume over <code>$1.5K</code> of pool reserve.</li>
+            <li>Post-pump LP drains where a pool racked up <code>$25M+</code> in 24-hour volume before liquidity was pulled below <code>$500</code>, leaving stale volume sitting near the top of 24-hour charts.</li>
+          </ol>
+          <p>Building a custom indexer with Postgres and paid WebSocket streams just to separate those cohorts would violate the <code>$0</code> maintenance goal. Instead, <code>solana-longtail-observatory</code> turns GitHub Actions + GitHub Pages into a deterministic 6-hour forensic pipeline (<code>.github/workflows/refresh-data.yml</code>, <code>cron: '17 */6 * * *'</code>).</p>
+
+          <h3>Multi-venue cohort sampling + batched Solana Mainnet RPC</h3>
+          <p>Every collection run (<code>node scripts/collect.mjs</code>) executes three stages without external libraries:</p>
+          <ol>
+            <li><strong>Multi-venue pool discovery (CoinGecko API / GeckoTerminal v2)</strong>: Samples <code>trending_pools</code>, <code>new_pools</code>, and six venue cohorts (<code>pumpswap</code>, <code>pump-fun</code>, <code>raydium</code>, <code>raydium-clmm</code>, <code>meteora</code>, <code>orca</code>) with <code>2,300ms</code> request pacing and exponential backoff (<code>Retry-After</code> aware) to stay comfortably inside the <code>30 req/min</code> public allowance — while automatically upgrading to CoinGecko's <code>/onchain/networks/solana/pools/megafilter</code> if <code>COINGECKO_PRO_API_KEY</code> or <code>COINGECKO_DEMO_API_KEY</code> is present.</li>
+            <li><strong>Batched Solana Mainnet JSON-RPC authority audits (<code>auditMintsOnSolanaRpc</code>)</strong>: Firing 150 separate <code>getAccountInfo</code> calls against public <code>https://api.mainnet-beta.solana.com</code> asks to get rate-limited. Instead, <code>collect.mjs</code> filters out canonical wrapped/custodial majors (<code>SOL</code>, <code>USDC</code>, <code>USDT</code>, <code>mSOL</code>, <code>JitoSOL</code>, <code>cbBTC</code>, <code>WETH</code>, <code>JLP</code>), deduplicates the subject long-tail mints, and queries <code>getMultipleAccounts</code> (<code>encoding: "jsonParsed"</code>, <code>commitment: "confirmed"</code>) in batches of <strong><code>90</code> pubkeys per RPC call</strong> — auditing all <code>111</code> deduplicated long-tail mints in two HTTP round-trips (up to <code>180</code> mints per pair of batches).</li>
+            <li><strong>SPL Token &amp; Token-2022 extension parsing (<code>parseMintAccount</code>)</strong>: Checks account ownership across both classic SPL Token (<code>TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA</code>) and <strong>Token-2022</strong> (<code>TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb</code>), verifying <code>mintAuthority === null</code>, <code>freezeAuthority === null</code>, and scanning <code>info.extensions</code> for active <code>permanentDelegate</code>, <code>transferHook</code>, <code>defaultAccountState === "frozen"</code>, or non-zero <code>transferFeeConfig</code> basis points.</li>
+          </ol>
+
+          <h3>The deterministic <code>0–100</code> forensic scorer</h3>
+          <p>In <a href="https://github.com/xgbtxy/solana-longtail-observatory/blob/main/docs/lib/analytics.mjs" target="_blank" rel="noopener noreferrer"><code>docs/lib/analytics.mjs</code></a>, <code>computePoolMetrics</code> combines reserve depth (<code>0–35 pts</code>), onchain authority hygiene (<code>0–30 pts</code>, <code>-6</code> if risky Token-2022 hooks/delegates are active), organic turnover sanity (<code>0–20 pts</code>), and <code>FDV / Reserve</code> backing (<code>0–15 pts</code>) alongside explicit anomaly flags:</p>
+          <pre><code>const rawWashRatio = reserveUsd &gt; 0 ? volume24hUsd / reserveUsd : 0;
+const liquidityDrained = volume24hUsd &gt;= 10_000 &amp;&amp; reserveUsd &lt; 500;
+const washRatio = Math.min(rawWashRatio, 9999.99);
+const washAnomaly = reserveUsd &gt; 0 &amp;&amp; rawWashRatio &gt; THRESHOLDS.WASH_VOLUME_RATIO; // &gt; 15x
+const fdvLiquidityRatio =
+  reserveUsd &gt;= 100 &amp;&amp; fdvUsd &gt; 0 ? Math.min(fdvUsd / reserveUsd, 99999.99) : null;
+const fragileFdv =
+  fdvLiquidityRatio !== null &amp;&amp; fdvLiquidityRatio &gt; THRESHOLDS.FRAGILE_FDV_LIQ_RATIO; // &gt; 50x
+const txnsPerTrader = uniqueTraders24h &gt; 0 ? txns24h / uniqueTraders24h : null;
+const sybilLoopSuspect =
+  washAnomaly &amp;&amp; txnsPerTrader !== null &amp;&amp; txnsPerTrader &gt; THRESHOLDS.SYBIL_TXNS_PER_TRADER; // &gt; 25</code></pre>
+          <p>Ordering the <code>verdict</code> ladder so <code>LIQUIDITY_DRAINED</code> (<code>reserveUsd &lt; $500</code> after <code>&gt;=$10K</code> 24h volume) is evaluated <em>before</em> generic turnover ratios prevents drained rugs from masquerading as "high-velocity breakout pools."</p>
+
+          <h3>What the live Solana snapshot surfaced</h3>
+          <p>Looking at the live <code>2026-12-06</code> snapshot committed in <a href="https://xgbtxy.github.io/solana-longtail-observatory/data/daily-story.md" target="_blank" rel="noopener noreferrer"><code>docs/data/daily-story.md</code></a> (<strong><code>153</code> live Solana pools</strong> holding <code>$116.93M</code> in reserves across <code>$567.69M</code> in 24h volume, plus <strong><code>111</code> RPC-audited long-tail mints</strong> and <strong><code>10</code> CoinGecko narrative categories</strong>):</p>
+          <ul>
+            <li><strong>Exit liquidity is much thinner than volume suggests</strong>: Only <strong><code>49.7%</code></strong> of sampled active pools held <code>&gt;$50K</code> in real reserve depth (median <code>$46.8K</code>). <code>Raydium AMM</code> (<code>86.4%</code> <code>&gt;$50K</code>) and <code>Orca Whirlpool</code> (<code>85.0%</code> <code>&gt;$50K</code>) held the deepest liquidity, whereas <code>PumpSwap</code> sat at <code>37.5%</code> <code>&gt;$50K</code> (<code>$31.9K</code> median) and pre-graduation <code>Pump.fun</code> bonding-curve pools averaged <code>$1.4K</code> median reserve (<code>0.0%</code> <code>&gt;$10K</code>).</li>
+            <li><strong>One-third of active pools tripped the <code>&gt;15x</code> wash-turnover threshold (<code>33.3%</code>)</strong>: <code>Meteora DLMM</code> (<code>59.1%</code>) and <code>PumpSwap</code> (<code>56.3%</code>) showed the highest high-turnover concentrations — including extreme outliers above <code>460x</code> <code>Vol/Reserve</code> and two post-volume LP drains (<code>$34.52M</code> and <code>$26.03M</code> 24h volume with <code>$0</code> and <code>$5.51</code> remaining reserve).</li>
+            <li><strong>Token-2022 dominates new launches, while authority risk hides in larger pools</strong>: <strong><code>65.8%</code></strong> of audited long-tail mints used Token-2022 and <strong><code>87.4%</code></strong> (<code>97</code> of <code>111</code>) had revoked both mint and freeze authorities — yet <code>14</code> active pools still carried live <code>mintAuthority</code> or <code>freezeAuthority</code> on multi-million-dollar 24h volume pairs.</li>
+          </ul>
+          <p>Because researchers and newsletter writers rarely want to screenshot a busy dashboard, the static frontend (<code>docs/app.js</code>) also renders frameless <code>?embed=survival</code>, <code>?embed=narratives</code>, and <code>?embed=pool&amp;addr=&lt;pool&gt;</code> cards plus pure-SVG downloads — backed by a bounding-box collision test in <code>tests/observatory.test.mjs</code> (<code>test #18</code>) that mathematically asserts zero overlapping text labels on the narrative scatter plot before any snapshot commit can push.</p>
+
+          <h2>4. Tradeoffs: Where Zero-Infra Designs Hit Their Ceiling</h2>
+          <p>Shipping with zero npm dependencies and zero recurring cloud bills keeps maintenance near zero, though it comes with deliberate boundaries worth stating plainly:</p>
+          <ol>
+            <li><strong>CostGuard is a deterministic policy advisor and sandbox, not an inline API proxy.</strong> <code>pi-solohost-costguard</code> computes 12-model routing splits, enforces <code>/data/state.json</code> budget redlines over MCP, and demonstrates x402 v2 header negotiation (<code>local-sandbox-receipt-check</code>), rather than holding upstream OpenAI/Anthropic keys or settling mainnet USDC via a remote facilitator (unlike <a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>cf-x402-mcp</code></a>). Keeping LLM and wallet keys out of the container limits credential exposure on home nodes, while requiring the calling agent to honor <code>check_budget_redline</code>'s returned tier.</li>
+            <li><strong>6-hour Git snapshots optimize for cohort forensics, not sub-second execution.</strong> <code>solana-longtail-observatory</code> samples page-1 venue cohorts (<code>~153</code> pools/run) on a 6-hour schedule (plus an optional live browser refresh). It fits structural venue forensics and data journalism, not mempool-speed execution.</li>
+            <li><strong>Turnover heuristics differ between passive AMMs and concentrated liquidity.</strong> Concentrated-liquidity bins (<code>Raydium CLMM</code>, <code>Meteora DLMM</code>, <code>Orca Whirlpool</code>) naturally turn over active-tick capital faster than <code>x*y=k</code> pools. Separating <code>major_pair</code> benchmarks (<code>SOL/USDC</code>) from <code>longtail</code> tokens and pairing <code>washRatio &gt; 15x</code> with <code>txnsPerTrader &gt; 25</code> and <code>FDV / Reserve &gt; 50x</code> cuts false positives, though tight LP rebalancing can still look noisy without tick-level history.</li>
+          </ol>
+          <p>The main lesson from building both back-to-back is how far standard platform primitives (<code>node:http</code>, <code>node:test</code>, <code>fetch</code>, <code>getMultipleAccounts</code>, GitHub Actions cron, and GitHub Pages) carry you before you ever need a framework or a monthly server bill. When running an experiment costs <code>$0</code> to keep online next year, you get to try ten more ideas without worrying which old side project is quietly charging your card, hhh.</p>
+          <p>If you are running hybrid economy/frontier routing in your own local MCP setup — or building lightweight onchain analytics without a dedicated indexer — how are you drawing the line between staying dependency-free and reaching for heavier infrastructure?</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/pi-solohost-costguard" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/pi-solohost-costguard</code></a> (MIT, Node 20 ESM, 0 npm deps, 12-model 80/20 hybrid router + Streamable HTTP MCP + x402 v2) · <a href="https://xgbtxy.github.io/pi-solohost-costguard/" target="_blank" rel="noopener noreferrer">Live Static Preview</a></li>
+            <li><a href="https://github.com/xgbtxy/solana-longtail-observatory" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/solana-longtail-observatory</code></a> (MIT, Node 20 ESM, 0 npm deps, CoinGecko API + batched Solana Mainnet RPC) · <a href="https://xgbtxy.github.io/solana-longtail-observatory/" target="_blank" rel="noopener noreferrer">Live Observatory</a> · <a href="https://xgbtxy.github.io/solana-longtail-observatory/data/daily-story.md" target="_blank" rel="noopener noreferrer">daily-story.md</a></li>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a> (MIT, <code>v2.99.0</code>, <code>733+</code> release downloads, Official MCP Registry <code>io.github.xgbtxy/ap</code>)</li>
+            <li><a href="https://github.com/gimli-rs/object/pull/1039" target="_blank" rel="noopener noreferrer"><code>gimli-rs/object#1039</code></a> (Merged Rust PE import-table fix)</li>
+            <li><a href="three-mcp-registry-x402scan.html">Essay #12: One Namespace, Three MCP Shapes: Rust stdio, Base x402, and Solana x402 v2 on the Official Registry</a></li>
+            <li><a href="x402-v030-and-apify-actors.html">Essay #11: Discovery Is the Hard Part: Shipping an x402 MCP Server Agents Can Actually Find</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

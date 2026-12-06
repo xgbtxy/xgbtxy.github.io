@@ -252,14 +252,14 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.99.0 (711+ dls) · 3 Official MCP Registry · 10/10 x402scan",
+      hero_status: "MIT · Pure Rust · ap v2.99.0 (733+ dls) · 3 Official MCP Registry · 10/10 x402scan",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
-      proof_1_label: "xgbtxy/ap · 711+ downloads · MIT",
+      proof_1_label: "xgbtxy/ap · 733+ downloads · MIT",
       proof_2_label: "Officially merged upstream PRs",
       proof_3_label: "Official IETF RFC errata · 0 rejected",
       proof_4_label: "1080p isolated terminal runs",
@@ -358,15 +358,16 @@
       c9_desc:
         "Deterministic Fearless Draft & Macro Scouting engine, MCP server (3 tools), and browser workbench built on synthetic fixtures.",
       slo_desc:
-        "Live Solana long-tail liquidity survival forensics, wash-volume anomaly detection, SPL/Token-2022 mint authority audits & narrative rotation quadrant powered by CoinGecko API.",
+        "Static 6h Git-backed Solana long-tail forensics observatory: 153 live pools, batched Mainnet RPC SPL/Token-2022 mint audits (111 mints), wash-volume detection & frameless SVG embed cards.",
       psc_desc:
-        "Self-hosted AI CostGuard, 80/20 hybrid LLM router, streamable-HTTP MCP server, Pi SDK testnet & x402 metering workbench.",
+        "Self-hosted 12-model AI CostGuard, deterministic 80/20 hybrid LLM router, monthly budget redline guard, Streamable HTTP MCP (POST /mcp) & x402 v2 loopback container for Pi SoloHost.",
       chip_audit: "cached ap audit (10.03s -> 416ms)",
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
       chip_shield: "content-hashed anchors + TTL file leases",
-      sub_prs: "92 Officially Merged Mainline Upstream PRs",
+      sub_prs: "93 Officially Merged Mainline Upstream PRs",
       recent_prs_label: "Fresh Verified Merges · 2026-12-03 / 12-06",
+      pr_tensorblock_8171_desc: "Add cf-x402-mcp to Developer Productivity & Utilities",
       pr_gimli_1039_desc: "Check full raw thunk value for null terminator in PE ImportThunkList",
       pr_valkey_236_desc: "Strip json tag options when parsing struct schema in om",
       pr_valkey_desc: "Guard prefix and slot bounds in valkeylock onInvalidations",
@@ -480,14 +481,14 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.99.0 (711+ 下载) · 3 大官方 MCP Registry · 10/10 x402scan",
+      hero_status: "MIT · 纯 Rust · ap v2.99.0 (733+ 下载) · 3 大官方 MCP Registry · 10/10 x402scan",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
-      proof_1_label: "xgbtxy/ap · 711+ 累计下载 · MIT",
+      proof_1_label: "xgbtxy/ap · 733+ 累计下载 · MIT",
       proof_2_label: "主流开源社区官方主线合并",
       proof_3_label: "IETF 官方 Verified 勘误 · 0 驳回",
       proof_4_label: "1080p 纯净终端实录演示",
@@ -586,15 +587,16 @@
       c9_desc:
         "基于合成对局数据的确定性无畏征召（Fearless Draft）与宏观侦察引擎、MCP 服务（3 个工具）及浏览器交互工作台。",
       slo_desc:
-        "基于 CoinGecko API 的 Solana 长尾池流动性存活取证、刷量异常检测、SPL/Token-2022 铸币权限审计与叙事轮动象限在线演示。",
+        "零依赖 Node 20 静态 Solana 长尾池取证观测站（每 6 小时自动刷新）：153 个实时池、批量主网 RPC SPL/Token-2022 权限审计（111 铸币）、刷量检测与无边框 SVG 嵌入卡。",
       psc_desc:
-        "自托管 AI CostGuard、80/20 混合 LLM 路由、Streamable HTTP MCP 服务、Pi SDK 测试网与 x402 计量工作台。",
+        "零依赖自托管 12 模型 AI CostGuard：确定性 80/20 混合 LLM 路由、月度预算红线状态机、Streamable HTTP MCP（POST /mcp）与 Pi SoloHost 回环 x402 v2 容器。",
       chip_audit: "热缓存 ap audit（10.03s -> 416ms）",
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
       chip_shield: "内容哈希锚点 + TTL 文件租约",
-      sub_prs: "92 个主流开源社区官方主线合并 PR",
+      sub_prs: "93 个主流开源社区官方主线合并 PR",
       recent_prs_label: "最新核验合并 · 2026-12-03 / 12-06",
+      pr_tensorblock_8171_desc: "将 cf-x402-mcp 合入 Developer Productivity & Utilities 目录",
       pr_gimli_1039_desc: "修复 PE ImportThunkList 空终止符完整原始 thunk 值校验",
       pr_valkey_236_desc: "修复 om 结构体 Schema 解析时剥离 json 标签选项",
       pr_valkey_desc: "修复 valkeylock onInvalidations 前缀与槽位边界校验",

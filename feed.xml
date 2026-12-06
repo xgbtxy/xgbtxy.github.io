@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.99.0 · 711+ downloads · 3 Official MCP Registry servers under io.github.xgbtxy/* · 10/10 zero-warning x402scan endpoints · 21 open directory submissions), empirical benchmarks, upstream open-source fixes (92 merged PRs), and verified IETF RFC errata.</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.99.0 · 733+ downloads · 3 Official MCP Registry servers under io.github.xgbtxy/* · 10/10 zero-warning x402scan endpoints · 20 open directory submissions), zero-dependency Node 20 agentic tools, empirical benchmarks, upstream open-source fixes (93 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 09:15:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 09:50:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Shipping Zero-Infra-Cost Agentic Tools: An 80/20 Hybrid LLM CostGuard MCP Server and a Static Solana Forensics Observatory</title>
+      <link>https://xgbtxy.github.io/essays/hybrid-costguard-and-solana-observatory.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/hybrid-costguard-and-solana-observatory.html</guid>
+      <pubDate>Sun, 06 Dec 2026 09:50:00 GMT</pubDate>
+      <description>Architectural teardown of two zero-dependency Node 20 systems: a self-hosted 80/20 LLM CostGuard MCP + x402 container (pi-solohost-costguard) and a static CoinGecko + batched Solana Mainnet RPC forensics observatory (solana-longtail-observatory).</description>
+    </item>
     <item>
       <title>One Namespace, Three MCP Shapes: Rust stdio, Base x402, and Solana x402 v2 on the Official Registry</title>
       <link>https://xgbtxy.github.io/essays/three-mcp-registry-x402scan.html</link>
