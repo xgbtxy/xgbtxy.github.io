@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decoding Bittensor L1 SCALE Without SDKs and Shipping a Zero-Backend Open Agentic CostGuard | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Inside two zero-dependency Node 20 systems: a byte-exact Subtensor Finney SCALE &amp; dTAO inference cost observatory and a browser-callable Open Agentic Website (MVP 0.3, WebMCP &amp; Streamable HTTP MCP).">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/bittensor-scale-and-open-agentic-costguard.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Decoding Bittensor L1 SCALE Without SDKs and Shipping a Zero-Backend Open Agentic CostGuard">
+  <meta property="og:description" content="Inside two zero-dependency Node 20 systems: a byte-exact Subtensor Finney SCALE &amp; dTAO inference cost observatory and a browser-callable Open Agentic Website (MVP 0.3, WebMCP &amp; Streamable HTTP MCP).">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/bittensor-scale-and-open-agentic-costguard.html">
+  <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Decoding Bittensor L1 SCALE Without SDKs and Shipping a Zero-Backend Open Agentic CostGuard">
+  <meta name="twitter:description" content="Inside two zero-dependency Node 20 systems: a byte-exact Subtensor Finney SCALE &amp; dTAO inference cost observatory and a browser-callable Open Agentic Website (MVP 0.3, WebMCP &amp; Streamable HTTP MCP).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Decoding Bittensor L1 SCALE Without SDKs and Shipping a Zero-Backend Open Agentic CostGuard",
+    "description": "Inside two zero-dependency Node 20 systems: a byte-exact Subtensor Finney SCALE & dTAO inference cost observatory and a browser-callable Open Agentic Website (MVP 0.3, WebMCP & Streamable HTTP MCP).",
+    "url": "https://xgbtxy.github.io/essays/bittensor-scale-and-open-agentic-costguard.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/bittensor-scale-and-open-agentic-costguard.html",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["MCP", "AI", "Web3", "Open Source", "Bittensor", "Substrate SCALE", "dTAO", "Open Agentic Web", "WebMCP", "x402", "Node 20"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>bittensor-scale-and-open-agentic-costguard</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-06</span>
+            <span class="badge">~8 min read</span>
+            <span class="badge">Node 20 · Bittensor SCALE · OAW MVP 0.3 · WebMCP</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Decoding Bittensor L1 SCALE Without SDKs and Shipping a Zero-Backend Open Agentic CostGuard</h1>
+          <p class="article-subtitle">Inside two zero-dependency Node 20 systems: a byte-exact Subtensor Finney SCALE &amp; dTAO inference cost observatory and a browser-callable Open Agentic Website (MVP 0.3, WebMCP &amp; Streamable HTTP MCP).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Whenever you connect an autonomous coding or research agent to external compute and peer tools, two operational risks surface immediately. On the supply side, decentralized inference networks advertise steep discounts over frontier APIs, yet per-token rate cards rarely reveal whether the underlying subnet has deep AMM reserves or thin-pool slippage. On the caller side, as static websites expose cross-origin agent actions, an unguarded loop or untrusted tool result can breach a monthly API ceiling or leak private session state across origins.</p>
+          <p>Because binary wire specs, public archive RPCs, and emerging agentic web standards are all open, technical barriers are lower than ever — making it practical to build small, zero-dependency tools at the right moment instead of wrapping megabytes of SDK middleware.</p>
+          <p>Alongside shipping <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">xgbtxy/ap <code>v2.100.0</code></a> (<code>776</code> GitHub release binary downloads) and crossing <code>93</code> merged upstream open-source PRs (<a href="https://github.com/TensorBlock/awesome-mcp-servers/pull/8171" target="_blank" rel="noopener noreferrer">TensorBlock/awesome-mcp-servers#8171</a>, <a href="https://github.com/gimli-rs/object/pull/1039" target="_blank" rel="noopener noreferrer">gimli-rs/object#1039</a>, <a href="https://github.com/valkey-io/valkey-go/pull/236" target="_blank" rel="noopener noreferrer">valkey-io/valkey-go#236</a>), I built two MIT-licensed, <strong>zero-npm-dependency</strong> Node 20+ systems on <strong><code>$0</code>/month</strong> static + loopback hosting:</p>
+          <ol>
+            <li><strong><a href="https://github.com/xgbtxy/bittensor-subnet-cost-observatory" target="_blank" rel="noopener noreferrer">xgbtxy/bittensor-subnet-cost-observatory</a></strong> (<code>c4f5532</code>, <a href="https://xgbtxy.github.io/bittensor-subnet-cost-observatory/" target="_blank" rel="noopener noreferrer">live terminal</a>, <a href="https://xgbtxy.github.io/bittensor-subnet-cost-observatory/data/snapshot.json" target="_blank" rel="noopener noreferrer">snapshot.json</a>, <a href="https://xgbtxy.github.io/bittensor-subnet-cost-observatory/data/daily-brief.md" target="_blank" rel="noopener noreferrer">daily-brief.md</a>) — a 310-line Substrate SCALE decoder for Opentensor's Subtensor Finney Mainnet L1 RPC, dTAO AMM slippage and operator-cluster auditor, live SN64 Chutes (including hardware TEE) vs. centralized LLM cost comparator, and Streamable HTTP MCP server.</li>
+            <li><strong><a href="https://github.com/xgbtxy/open-agentic-costguard" target="_blank" rel="noopener noreferrer">xgbtxy/open-agentic-costguard</a></strong> (<code>5223009</code>, <a href="https://xgbtxy.github.io/open-agentic-costguard/" target="_blank" rel="noopener noreferrer">live workbench</a>, <a href="https://xgbtxy.github.io/open-agentic-costguard/agentic-manifest.json" target="_blank" rel="noopener noreferrer">agentic-manifest.json</a>, <a href="https://xgbtxy.github.io/open-agentic-costguard/agent-manifest.json" target="_blank" rel="noopener noreferrer">agent-manifest.json</a>) — a client-side Open Agentic Website (Worldwide Agentic Web MVP Profile <code>0.3</code>, W3C WebMCP <code>navigator.modelContext</code>, NANDA <code>/.well-known/agent.json</code>, cross-origin <code>MessageChannel</code> bridge, and Streamable HTTP MCP) passing <code>cognizant-ai-labs/agentic-web</code>'s <code>check_partner.mjs</code> validator with <strong><code>0</code> errors and <code>0</code> warnings</strong> across all <code>7/7</code> CORS endpoints.</li>
+          </ol>
+          <p>Below are the wire-format details, routing and micropayment equations, cross-origin capability checks, and design trade-offs from building both.</p>
+
+          <h2>1. Side-by-Side Architecture: Zero Transitive Dependencies, Isomorphic ESM</h2>
+          <p>One repository decodes binary Substrate RPC buffers from a Layer-1 blockchain; the other coordinates browser-to-browser <code>MessageChannel</code> calls. Both use an isomorphic ES module layout so the exact same pure functions execute in Node CLI scripts, CI tests, loopback MCP servers, and static GitHub Pages tabs without a bundler:</p>
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th><code>bittensor-subnet-cost-observatory</code> (<code>c4f5532</code>)</th>
+                  <th><code>open-agentic-costguard</code> (<code>5223009</code>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Runtime &amp; Deps</strong></td>
+                  <td>Node <code>&gt;=20.0.0</code> ESM · <code>0</code> npm dependencies</td>
+                  <td>Browser ESM + Node <code>&gt;=20.0.0</code> (<code>20</code> &amp; <code>22</code> CI) · <code>0</code> npm dependencies</td>
+                </tr>
+                <tr>
+                  <td><strong>Core Wire / Schema Layer</strong></td>
+                  <td>310-line Substrate SCALE reader (<code>src/lib/scale-subtensor.mjs</code>) on Finney L1 RPC</td>
+                  <td>Unified 4-tool JSON Schema registry (<code>docs/lib/tools-registry.mjs</code>, <code>additionalProperties: false</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Agent Protocols</strong></td>
+                  <td>Streamable HTTP MCP (<code>POST /mcp</code>, protocol <code>2025-03-26</code>, <code>3</code> tools) + <code>?embed=</code> iframes</td>
+                  <td>OAW MVP <code>0.3</code> (<code>nsdeploy-actions-v1</code> bridge), WebMCP (<code>navigator.modelContext</code>), NANDA, Streamable HTTP MCP (<code>2025-03-26</code>, <code>4</code> tools)</td>
+                </tr>
+                <tr>
+                  <td><strong>Hosting &amp; Refresh</strong></td>
+                  <td>GitHub Pages + 6h GitHub Actions cron (<code>17 */6 * * *</code>)</td>
+                  <td>100% client-side GitHub Pages (<code>$0</code> host inference; optional visitor BYOK via Mozilla Otari / OpenRouter)</td>
+                </tr>
+                <tr>
+                  <td><strong>Verification</strong></td>
+                  <td><code>17/17</code> <code>node:test</code> checks (SCALE rao conservation, Gini/HHI, SVG NaN guard, live MCP)</td>
+                  <td><code>20/20</code> <code>node:test</code> checks + upstream <code>check_partner.mjs</code> (<code>7/7</code> HTTP <code>200</code> + CORS, <code>0</code> errors / <code>0</code> warnings)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Pulling a full blockchain SDK or schema validation library introduces hundreds of megabytes of transitive dependencies and forces a build step that breaks direct <code>&lt;script type="module"&gt;</code> execution on static hosts. Sticking to standard primitives (<code>Uint8Array</code>, <code>BigInt</code>, <code>fetch</code>, <code>MessageChannel</code>, <code>node:http</code>, and <code>node:test</code>) keeps cold starts under <code>50ms</code> and every byte boundary auditable.</p>
+
+          <h2>2. Inside <code>bittensor-subnet-cost-observatory</code>: Decoding Subtensor Finney SCALE Without an SDK</h2>
+          <h3>Three wire-format traps in raw Subtensor RPC responses</h3>
+          <p>Most Bittensor analytics tools rely on paid indexer keys or heavy Python/TypeScript SDKs (<code>bittensor</code>, <code>@polkadot/api</code>). Yet Opentensor's public Finney Mainnet endpoint (<code>https://entrypoint-finney.opentensor.ai</code>) exposes the complete Dynamic TAO (<code>dTAO</code>) state across three runtime RPC calls: <code>subnetInfo_getAllDynamicInfo</code>, <code>subnetInfo_getSubnetsInfo_v2</code>, and <code>swap_simSwapTaoForAlpha</code>.</p>
+          <p>Those runtime methods return raw <strong>Substrate SCALE</strong> byte arrays rather than JSON. Writing <a href="https://github.com/xgbtxy/bittensor-subnet-cost-observatory/blob/main/src/lib/scale-subtensor.mjs" target="_blank" rel="noopener noreferrer"><code>src/lib/scale-subtensor.mjs</code></a> (<code>310</code> lines) directly against Subtensor's Rust struct definitions (<code>pallets/subtensor/src/rpc_info/dynamic_info.rs</code> and <code>subnet_info.rs</code>) surfaced three binary layout quirks that break naive parsers:</p>
+          <ol>
+            <li><strong><code>Vec&lt;Compact&lt;u8&gt;&gt;</code> vs. standard <code>Vec&lt;u8&gt;</code> strings</strong>: In <code>SubnetIdentityV3</code>, fields like <code>github_repo</code> and <code>subnet_url</code> are standard length-prefixed UTF-8 slices (<code>readString()</code>). Inside <code>DynamicInfo</code>, however, <code>subnet_name</code> and <code>token_symbol</code> are typed as <code>Vec&lt;Compact&lt;u8&gt;&gt;</code> — wrapping <em>each byte</em> as its own SCALE compact integer (<code>0–63</code> uses 1-byte mode <code>0b00</code>; <code>64–16,383</code> uses 2-byte little-endian mode <code>0b01</code>). Because <code>u8</code> maxes out at <code>255</code>, every byte <code>&gt;= 64</code> (<code>0x40</code>, including all ASCII letters <code>A–Z</code> / <code>a–z</code> and UTF-8 continuation bytes like Greek <code>α</code>) encodes as <code>((byte &lt;&lt; 2) | 0b01)</code> across <strong>two wire bytes</strong>. Reading <code>subnet_name</code> as a plain <code>Vec&lt;u8&gt;</code> shifts every downstream emission and pool reserve field.</li>
+            <li><strong>Signed <code>I96F32</code> fixed-point EMA prices</strong>: Subtensor stores each subnet's exponential moving price (<code>moving_price</code>) as Substrate <code>I96F32</code> (<code>96</code> integer bits + <code>32</code> fractional bits) inside a 128-bit little-endian two's-complement word (sign at bit <code>127</code>), decoded via <code>Number(reader.readI128Big()) / 2^32</code> (<code>4,294,967,296</code>).</li>
+            <li><strong>Fail-closed trailing-byte assertions + PII scrubbing</strong>: Without fetching chain metadata at runtime, an upstream struct addition must never silently shift field offsets. Both <code>decodeAllDynamicInfo</code> and <code>decodeAllSubnetsInfoV2</code> assert <code>reader.remaining === 0</code> after decoding the <code>Vec&lt;Option&lt;...&gt;&gt;</code> buffer, throwing immediately on a single unconsumed byte. Meanwhile, <code>decodeSubnetIdentityV3</code> reads past <code>subnet_contact</code> and discards it (<code>void _subnetContact</code>) so personal operator emails never enter <code>docs/data/snapshot.json</code> (enforced by test <code>#17</code>).</li>
+          </ol>
+          <pre><code>readCompactByteVecUtf8() {
+  const len = this.readCompactNum();
+  const raw = new Uint8Array(len);
+  for (let i = 0; i &lt; len; i++) {
+    raw[i] = this.readCompactNum(); // Vec&lt;Compact&lt;u8&gt;&gt;: byte &gt;= 0x40 uses 2-byte ((b &lt;&lt; 2) | 0b01) LE mode
+  }
+  return Buffer.from(raw).toString('utf8');
+}
+
+// Signed I96F32 (96-bit signed int + 32-bit frac in LE i128) + trailing-byte check:
+const movingPrice = Number(reader.readI128Big()) / 4294967296; // 2^32
+// ...
+const items = reader.readVec(() =&gt; reader.readOption(() =&gt; decodeDynamicInfoItem(reader)));
+if (reader.remaining !== 0) {
+  throw new Error(`DynamicInfo trailing bytes: ${reader.remaining}`);
+}</code></pre>
+
+          <h3>Verifying real 100-TAO AMM slippage and operator clusters at Finney Block <code>#9,661,977</code></h3>
+          <p>In Bittensor's dTAO model, each subnet operates an automated market maker (<code>tao_in</code> vs. <code>alpha_in</code>). Ranking subnets solely by daily emission share hides liquidity fragility: a subnet can capture a large slice of daily TAO emissions while sitting over a shallow pool where a <code>100 TAO</code> order suffers double-digit price impact.</p>
+          <p>In <a href="https://github.com/xgbtxy/bittensor-subnet-cost-observatory/blob/main/scripts/collect.mjs" target="_blank" rel="noopener noreferrer"><code>scripts/collect.mjs</code></a> and <a href="https://github.com/xgbtxy/bittensor-subnet-cost-observatory/blob/main/docs/lib/economics-core.mjs" target="_blank" rel="noopener noreferrer"><code>docs/lib/economics-core.mjs</code></a>, the collector pairs full-network SCALE decoding with batched <code>swap_simSwapTaoForAlpha(netuid, 100_000_000_000)</code> runtime calls (<code>100 TAO</code> in rao across <code>22</code> priority high-emission and inference subnets, <code>6</code> concurrent RPC calls per batch, with constant-product fallback for smaller pools). In the committed Finney Block <strong><code>#9,661,977</code></strong> snapshot (<code>2026-12-06T09:05:42Z</code>, <code>TAO</code> at <strong><code>$148.15</code></strong> cross-checked across CoinGecko and Coinbase, subnet lock cost <strong><code>295.52 TAO</code> / <code>$43,781</code></strong>):</p>
+          <ul>
+            <li><strong>Macro dispersion vs. pool skew</strong>: Across <strong><code>134</code> active dTAO subnets</strong> locking <strong><code>1,887,114 TAO</code></strong> (<code>$559.2M</code> bilateral pool depth) and emitting <strong><code>1,424.96 TAO/day</code></strong> (<code>$211,108/day</code>), network-wide emission <strong>HHI is <code>338.6</code></strong> (<code>Distributed / Competitive</code>, Top-5 emission share <code>30.49%</code>). At the same time, <strong>Emission Gini is <code>0.758</code></strong> and <strong>Liquidity Gini is <code>0.6798</code></strong>, with the top 5 pools holding <strong><code>35.82%</code></strong> of all locked TAO — led by <strong>SN64 Chutes</strong> (<code>188,477 TAO</code> reserve, <code>0.10%</code> 100-TAO slippage), <strong>SN51 lium.io</strong> (<code>182,839 TAO</code>, <code>0.11%</code> slippage), and <strong>SN4 Targon</strong> (<code>136,047 TAO</code>).</li>
+            <li><strong><code>11</code> critical thin-pool &amp; burn-wall redlines (<code>25</code> watch)</strong>: <code>evaluateSubnetHealth</code> measures <strong>Pool Coverage Days</strong> (<code>tao_in / daily_tao_emission</code>). <strong>SN35 TTedu</strong> captured <strong><code>9.10%</code></strong> of total Finney emission (<code>129.62 TAO/day</code>, <code>$19,203/day</code>) backed by <strong><code>853 TAO</code></strong> in pool reserve (<code>6.6</code> days coverage, <strong><code>10.53%</code></strong> <code>100-TAO</code> price impact -&gt; <code>THIN_ALPHA_LIQUIDITY</code> + <code>HIGH_AMM_SLIPPAGE</code> + <code>EMISSION_WHALE_SHARE</code>), while <strong>SN113 Elo</strong> recorded <strong><code>15.85%</code></strong> <code>100-TAO</code> slippage on a <code>532.3 TAO</code> reserve (<code>daily-brief.md</code> #4) alongside a <code>100%</code>-full neuron table (<code>256/256</code> UIDs, <code>1.000 TAO</code> registration burn -&gt; <code>MINER_BURN_WALL</code>).</li>
+            <li><strong>Multi-subnet entity clustering</strong>: Joining 8-hex L1 owner coldkey tags (<code>ck-...</code>) with verified on-chain <code>SubnetIdentityV3</code> GitHub organizations (<code>extractOperatorKey</code>) maps multi-subnet operators directly from chain state — including <code>gh:datura-ai</code> (<code>SN51 lium.io</code>, <code>SN22 Desearch</code> — <code>7.286%</code> combined emission, <code>189,908 TAO</code>), <code>gh:macrocosm-os</code> (<code>SN9</code>, <code>SN1</code>, <code>SN13</code> — <code>3</code> subnets, <code>90,372 TAO</code>), and <code>gh:taostat</code> (<code>SN28</code>, <code>SN19</code> — <code>52,590 TAO</code>).</li>
+          </ul>
+
+          <h3>Live SN64 TEE vs. centralized frontier 80/20 inference TCO</h3>
+          <p>To tie subnet depth directly to LLM routing budgets, <code>collect.mjs</code> queries live token rates from Bittensor <strong>SN64 Chutes</strong> (<code>https://llm.chutes.ai/v1/models</code>, <code>29</code> live models including hardware-attested Confidential Compute TEE endpoints) alongside <code>464</code> models in OpenRouter's public catalog. On a <code>500M</code> tokens/month workload (<code>70%</code> input / <code>30%</code> output):</p>
+          <ul>
+            <li><strong>SN64 primary (<code>80%</code>)</strong>: Hardware-attested <strong><code>Qwen/Qwen3.8-27B-TEE</code></strong> (<code>$0.039/1M</code> input, <code>$1.25/1M</code> output -&gt; <strong><code>$0.4023/1M</code></strong> blended, <code>0.002716 TAO/1M</code> at <code>$148.15/TAO</code>, <code>$201.15/mo</code> at <code>100%</code>).</li>
+            <li><strong>Centralized fallback (<code>20%</code>)</strong>: <strong><code>google/gemini-2.5-pro-preview</code></strong> (<code>$1.25/1M</code> input, <code>$10.00/1M</code> output -&gt; <strong><code>$3.875/1M</code></strong> blended, <code>$1,937.50/mo</code> at <code>100%</code>).</li>
+            <li><strong>80/20 hybrid bill</strong>: <code>0.80 × $201.15 + 0.20 × $1,937.50 = $160.92 + $387.50 =</code> <strong><code>$548.42/month</code></strong> vs. <strong><code>$1,937.50/month</code></strong> pure centralized — saving <strong><code>$1,389.08/month</code> (<code>71.7%</code>, <code>$16,668.96/year</code>)</strong>, exposed to IDE agents via <code>POST /mcp</code> (<code>get_bittensor_subnet_snapshot</code>, <code>compare_tao_vs_centralized_llm</code>, <code>audit_subnet_concentration</code>).</li>
+          </ul>
+
+          <h2>3. Inside <code>open-agentic-costguard</code>: Four Agentic Surfaces from One Static Codebase</h2>
+          <h3>Wiring one pure-ESM tool registry across OAW MVP 0.3, WebMCP, NANDA, and HTTP MCP</h3>
+          <p>Building on an earlier Unicode scanner experiment (<a href="https://github.com/xgbtxy/open-agentic-guard" target="_blank" rel="noopener noreferrer">open-agentic-guard</a>), <strong><a href="https://github.com/xgbtxy/open-agentic-costguard" target="_blank" rel="noopener noreferrer">open-agentic-costguard</a></strong> (<code>5223009</code>) packages one static GitHub Pages bundle simultaneously as an interactive FinOps workbench, a verified <strong>Open Agentic Web (MVP Profile 0.3)</strong> peer node, an in-tab <strong>W3C WebMCP</strong> provider, and a local <strong>Streamable HTTP MCP</strong> server (<code>2025-03-26</code> HTTP transport replacing legacy HTTP+SSE) at <strong><code>$0</code></strong> host inference cost.</p>
+          <p><a href="https://github.com/xgbtxy/open-agentic-costguard/blob/main/docs/lib/tools-registry.mjs" target="_blank" rel="noopener noreferrer"><code>docs/lib/tools-registry.mjs</code></a> defines one frozen <code>MANIFEST_TOOLS</code> table (<code>estimate_llm_cost</code>, <code>optimize_hybrid_route</code>, <code>audit_prompt_safety_redline</code>, <code>inspect_x402_pricing</code>) with <code>additionalProperties: false</code> JSON Schemas across four thin adapters:</p>
+          <ol>
+            <li><strong>Open Agentic Web MVP 0.3 &amp; Portable Neuro SAN Graph</strong> (<a href="https://xgbtxy.github.io/open-agentic-costguard/agent-manifest.json" target="_blank" rel="noopener noreferrer"><code>docs/agent-manifest.json</code></a> + <a href="https://xgbtxy.github.io/open-agentic-costguard/open_agentic_costguard.network.json" target="_blank" rel="noopener noreferrer"><code>open_agentic_costguard.network.json</code></a>): Declares a 3-agent graph (<code>costguard_architect</code> at <code>max_steps: 12</code> -&gt; <code>hybrid_route_optimizer</code> and <code>policy_budget_auditor</code> at <code>max_steps: 8</code>), <code>peer_policy.mode: "closed"</code>, <code>sly_data</code> deny-by-default, and visitor BYOK via Mozilla Otari or OpenRouter. Running <code>cognizant-ai-labs/agentic-web</code>'s <code>check_partner.mjs</code> passes all <strong><code>7/7</code> CORS endpoints</strong> (<code>agent-manifest.json</code>, <code>open_agentic_costguard.network.json</code>, <code>links.json</code>, <code>bridge/action-bridge.html</code>, <code>bridge/bridge.js</code>, <code>bridge/agent-manifest.json</code>, and <code>bridge/bridge-actions.js</code>) with <strong><code>0</code> errors and <code>0</code> warnings</strong>.</li>
+            <li><strong>Replay-guarded <code>nsdeploy-actions-v1</code> <code>MessageChannel</code> Action Bridge</strong> (<a href="https://github.com/xgbtxy/open-agentic-costguard/blob/main/docs/bridge/bridge.js" target="_blank" rel="noopener noreferrer"><code>docs/bridge/bridge.js</code></a>): When a peer site loads <code>bridge/action-bridge.html</code> in a hidden iframe and transfers a <code>MessageChannel</code> port, the bridge rejects <code>"null"</code> origins, restricts cross-origin calls to <code>entry.effect === "read"</code>, serializes calls behind a <code>busy</code> flag, and tracks <code>seenRequestIds</code> to reject replayed <code>execute</code> messages:</li>
+          </ol>
+          <pre><code>if (entry.effect !== "read") {
+  throw new Error("Bridge permits read-only capabilities only.");
+}
+if (
+  typeof req.requestId !== "string" ||
+  !req.requestId ||
+  req.requestId.length &gt; 200 ||
+  seenRequestIds.has(req.requestId)
+) {
+  throw new Error("Invalid or replayed requestId.");
+}
+const valid = validateToolArgs(entry.inputSchema, req.args || {});
+if (!valid.ok) throw new Error(valid.error);</code></pre>
+          <ol start="3">
+            <li><strong>In-page WebMCP (<code>navigator.modelContext</code>) &amp; NANDA discovery</strong>: <a href="https://github.com/xgbtxy/open-agentic-costguard/blob/main/docs/lib/webmcp-shim.mjs" target="_blank" rel="noopener noreferrer"><code>docs/lib/webmcp-shim.mjs</code></a> mounts all four tools on <code>navigator.modelContext</code> (<code>listTools()</code>, <code>callTool()</code>) alongside <code>/.well-known/agent.json</code>, <code>&lt;link rel="agent-manifest"&gt;</code>, and JSON-LD so browser agents call structured functions instead of scraping DOM nodes.</li>
+            <li><strong>Loopback Streamable HTTP MCP (<code>src/mcp-server.mjs</code>)</strong>: <code>node src/mcp-server.mjs --serve-docs</code> serves JSON-RPC 2.0 <code>POST /mcp</code> (<code>protocolVersion: "2025-03-26"</code>, batch array support, <code>1 MiB</code> <code>413</code> body limit) on <code>127.0.0.1:8788</code>.</li>
+          </ol>
+
+          <h3>Reverse-inferring workloads from an invoice + x402 vs. Stripe unit economics</h3>
+          <p>Teams rarely track exact monthly token counts offhand, though they always know last month's dollar bill. In <a href="https://github.com/xgbtxy/open-agentic-costguard/blob/main/docs/lib/cost-engine.mjs" target="_blank" rel="noopener noreferrer"><code>docs/lib/cost-engine.mjs</code></a>, <code>inferRequestsFromMonthlyBill</code> works backward from a monthly invoice across <code>12</code> official APIs (<code>Claude Opus 4.6</code>, <code>Claude Sonnet 4.6</code>, <code>GPT-4.1</code>, <code>Gemini 2.5 Pro</code>, <code>OpenAI o4-mini</code>, <code>Claude 3.5 Haiku</code>, <code>GPT-4.1 mini</code>, <code>Gemini 2.5 Flash</code>, <code>DeepSeek V3.2</code>, <code>Llama 4 Maverick</code>, <code>Qwen 3.8 Flash</code>, and <code>GPT-4.1 nano</code>).</p>
+          <p>Given <em>"Cut our $1,200/mo Claude Sonnet bill by 60% with 80/20 routing and enforce a $400 redline"</em>, <code>planAndExecuteIntent</code> runs a deterministic 3-step trace:</p>
+          <ul>
+            <li><strong>Step 1 (<code>estimate_llm_cost</code>)</strong>: Using <code>Claude Sonnet 4.6</code> rates (<code>$3.00</code> uncached input / <code>$0.30</code> cached input / <code>$15.00</code> output per <code>1M</code> tokens) at <code>1,800</code> avg input tokens, <code>650</code> output tokens, and a <code>25%</code> cache hit ratio (<code>$0.013935/call</code>), a <code>$1,200.00/mo</code> bill infers <strong><code>86,114</code> requests/month</strong> (<code>155.01M</code> input + <code>55.97M</code> output tokens).</li>
+            <li><strong>Step 2 (<code>optimize_hybrid_route</code>)</strong>: On that same token volume, <code>DeepSeek V3.2</code> (<code>$0.27</code> uncached / <code>$0.07</code> cached / <code>$1.10</code> output per <code>1M</code>) costs <code>$34.10</code> input + <code>$61.57</code> output = <strong><code>$95.68/mo</code></strong> at <code>100%</code>. Pairing <code>80%</code> <code>DeepSeek V3.2</code> + <code>20%</code> <code>Claude Sonnet 4.6</code> yields <code>0.80 × $95.68 + 0.20 × $1,200.00 =</code> <strong><code>$316.54/month</code></strong> — saving <strong><code>$883.46/month</code> (<code>73.6%</code>)</strong>, retaining <strong><code>94.9%</code></strong> blended quality (<code>90.2</code> vs. <code>95</code>), cutting latency from <code>980ms</code> to <code>692ms</code>, and leaving <strong><code>$83.46</code> headroom</strong> under the <code>$400/mo</code> ceiling. Test <code>#17</code> verifies zero label collisions (<code>verifyZeroLabelOverlap</code>) across all <code>13</code> pure-SVG bars.</li>
+          </ul>
+          <p>For paid agent endpoints, <code>inspect_x402_pricing</code> quantifies why per-call machine APIs break on legacy card rails. Charging <strong><code>$0.005/call</code></strong> across <strong><code>180,000</code> calls/month</strong> yields <strong><code>$900.00</code></strong> gross revenue, backed by <strong><code>$73.87/mo</code></strong> of <code>alibaba/qwen3.8-flash</code> (<code>1,200</code> input tokens at <code>30%</code> cache hit on <code>$0.15/$0.04</code> + <code>450</code> output tokens on <code>$0.60</code> per <code>1M</code>):</p>
+          <ul>
+            <li><strong>Legacy card rail (<code>Stripe 2.9% + $0.30</code>)</strong>: <code>$0.30 + ($0.005 × 0.029) = $0.300145</code> fee per swipe -&gt; <strong><code>$54,026.10</code></strong> in processing fees (<strong><code>60.03×</code> gross revenue</strong>; Stripe's <code>$0.30</code> fixed floor eats <code>&gt;20%</code> of revenue anywhere below <code>$1.50/call</code>).</li>
+            <li><strong>x402 USDC on Base (<code>eip155:8453</code>, EIP-3009, <code>$0.00025</code> fixed)</strong>: <strong><code>$45.00</code></strong> in network fees (<code>5.0%</code> of gross), leaving <strong><code>$781.13/mo</code> net operating income (<code>86.8%</code> net margin)</strong> after <code>$73.87</code> inference.</li>
+            <li><strong>x402 USDC on Solana (<code>SPL</code>, <code>$0.00015</code> fixed)</strong>: <strong><code>$27.00</code></strong> in network fees (<code>3.0%</code> of gross), leaving <strong><code>$799.13/mo</code> net operating income (<code>88.8%</code> net margin)</strong>.</li>
+          </ul>
+
+          <h3>Deterministic 10-rule OAW policy gate (<code>OAW-*</code>)</h3>
+          <p>Step 3 terminates in <code>audit_prompt_safety_redline</code> (<a href="https://github.com/xgbtxy/open-agentic-costguard/blob/main/docs/lib/safety-engine.mjs" target="_blank" rel="noopener noreferrer"><code>docs/lib/safety-engine.mjs</code></a>), checking <code>10</code> rules mapped to MVP Profile <code>0.3</code>: direct role/system-tag overrides (<code>OAW-INJ-001</code>), indirect tool-result comments, markdown image-query exfiltration, and Unicode BiDi controls <code>U+202A..U+202E</code> / <code>U+2066..U+2069</code> (<code>OAW-INJ-002</code>), live credential redaction (<code>OAW-SEC-001</code>, masking matches as <code>sk-proj-...[REDACTED:31c]</code>), <code>sly_data</code> cross-boundary forwarding (<code>OAW-SEC-002</code>), unconfirmed <code>irreversible</code> tool calls (<code>OAW-ESC-001</code>), unapproved <code>allowed_peers</code> origins (<code>OAW-ESC-002</code>), partner-bound PII (<code>OAW-PII-001</code>), the <code>85%–100%</code> budget warning band vs. <code>&gt;100%</code> hard block (<code>OAW-FIN-001..002</code>), and single-call x402 / <code>max_steps &lt;= 24</code> runaway caps (<code>OAW-FIN-003</code>) — returning a synchronous 64-bit dual-FNV-1a receipt (<code>rcpt_oaw_&lt;16-hex&gt;</code>).</p>
+
+          <h2>4. Engineering Boundaries: Where Zero-SDK and Client-Side Designs Stop</h2>
+          <ol>
+            <li><strong>Hand-rolled SCALE codecs trade schema agility for zero-dependency speed.</strong> Because <code>ScaleReader</code> decodes Subtensor's <code>DynamicInfo</code> and <code>SubnetInfov2</code> structs directly rather than downloading a <code>3 MB</code> runtime metadata registry via <code>@polkadot/api</code>, an upstream Subtensor pallet upgrade that inserts a struct field will break binary alignment. Asserting <code>reader.remaining === 0</code> plus <code>17</code> CI invariant checks ensures any wire-format change fails closed in GitHub Actions rather than publishing shifted numbers.</li>
+            <li><strong>Selective L1 <code>simSwap</code> batching (<code>22</code> pools) vs. full-network AMM approximation.</strong> Firing <code>134</code> <code>swap_simSwapTaoForAlpha</code> runtime calls every 6 hours would add unnecessary load to public Finney nodes. Probing the <code>22</code> highest-emission and flagship inference/compute pools on L1 while using constant-product math (<code>100 / (taoIn + 100)</code>) on small long-tail pools captures exact protocol fees where liquidity concentrates without abusing shared RPC endpoints.</li>
+            <li><strong>Client-side policy receipts (<code>rcpt_oaw_*</code>) and pattern rules are pre-flight guardrails, not server-enforced billing locks or semantic firewalls.</strong> <code>deterministicPolicyDigest</code> uses synchronous dual-FNV-1a hashing so browser tabs and Node tests compute identical trace IDs in microseconds without key management; it is a reproducibility fingerprint, not a cryptographic signature. Likewise, <code>OAW-INJ-001..002</code> catch delimiter spoofing, BiDi obfuscation, and markdown query-string exfiltration, while plain-language social engineering still depends on capability boundaries: keeping cross-origin bridges strictly <code>effect: "read"</code>, <code>sly_data</code> deny-by-default, and <code>peer_policy</code> closed until visitor consent.</li>
+          </ol>
+          <p>Both artifacts — Finney Block <code>#9,661,977</code> in <code>snapshot.json</code> and the <code>7/7</code> <code>check_partner.mjs</code>-verified endpoints on <code>open-agentic-costguard</code> — run without servers or paid indexers, hhh. If you are routing agent workloads across decentralized GPU/inference subnets or wiring WebMCP and cross-origin manifests into static sites, how are you handling slippage redlines and untrusted peer context in your stack?</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/bittensor-subnet-cost-observatory" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/bittensor-subnet-cost-observatory</code></a> (MIT, Node 20 ESM, 0 npm deps, 310-line Substrate SCALE decoder + dTAO slippage &amp; SN64 TEE TCO + Streamable HTTP MCP) · <a href="https://xgbtxy.github.io/bittensor-subnet-cost-observatory/" target="_blank" rel="noopener noreferrer">Live Terminal</a> · <a href="https://xgbtxy.github.io/bittensor-subnet-cost-observatory/data/daily-brief.md" target="_blank" rel="noopener noreferrer">daily-brief.md</a></li>
+            <li><a href="https://github.com/xgbtxy/open-agentic-costguard" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/open-agentic-costguard</code></a> (MIT, Node 20 + Browser ESM, 0 npm deps, OAW MVP 0.3, WebMCP, NANDA &amp; Streamable HTTP MCP) · <a href="https://xgbtxy.github.io/open-agentic-costguard/" target="_blank" rel="noopener noreferrer">Live Workbench</a> · <a href="https://xgbtxy.github.io/open-agentic-costguard/agentic-manifest.json" target="_blank" rel="noopener noreferrer">agentic-manifest.json</a></li>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a> (MIT, <code>v2.100.0</code>, <code>776+</code> release downloads across <code>84</code> releases, Official MCP Registry <code>io.github.xgbtxy/ap</code>)</li>
+            <li><a href="hybrid-costguard-and-solana-observatory.html">Essay #13: Shipping Zero-Infra-Cost Agentic Tools: An 80/20 Hybrid LLM CostGuard MCP Server and a Static Solana Forensics Observatory</a></li>
+            <li><a href="three-mcp-registry-x402scan.html">Essay #12: One Namespace, Three MCP Shapes: Rust stdio, Base x402, and Solana x402 v2 on the Official Registry</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

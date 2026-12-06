@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.99.0 · 733+ downloads · 3 Official MCP Registry servers under io.github.xgbtxy/* · 10/10 zero-warning x402scan endpoints · 20 open directory submissions), zero-dependency Node 20 agentic tools, empirical benchmarks, upstream open-source fixes (93 merged PRs), and verified IETF RFC errata.</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.100.0 · 776+ downloads across 84 releases · 3 Official MCP Registry servers under io.github.xgbtxy/* · 10/10 zero-warning x402scan endpoints · 25 open directory submissions), zero-dependency Node 20 agentic tools, empirical benchmarks, upstream open-source fixes (93 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 09:50:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 12:15:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Decoding Bittensor L1 SCALE Without SDKs and Shipping a Zero-Backend Open Agentic CostGuard</title>
+      <link>https://xgbtxy.github.io/essays/bittensor-scale-and-open-agentic-costguard.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/bittensor-scale-and-open-agentic-costguard.html</guid>
+      <pubDate>Sun, 06 Dec 2026 12:15:00 GMT</pubDate>
+      <description>Inside two zero-dependency Node 20 systems: a byte-exact Subtensor Finney SCALE &amp; dTAO inference cost observatory (bittensor-subnet-cost-observatory) and a browser-callable Open Agentic Website (MVP 0.3, WebMCP &amp; Streamable HTTP MCP, open-agentic-costguard).</description>
+    </item>
     <item>
       <title>Shipping Zero-Infra-Cost Agentic Tools: An 80/20 Hybrid LLM CostGuard MCP Server and a Static Solana Forensics Observatory</title>
       <link>https://xgbtxy.github.io/essays/hybrid-costguard-and-solana-observatory.html</link>
