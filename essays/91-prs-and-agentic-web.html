@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What 91 Merged OSS PRs Taught Me About Rust, Go, and AI Agent Tooling | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Grounded notes from 91 merged external OSS PRs across Rust, Go, and AI agent tooling — verified links, 3 IETF RFC errata, and the parts I'm still unsure about.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/91-prs-and-agentic-web.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="What 91 Merged OSS PRs Taught Me About Rust, Go, and AI Agent Tooling">
+  <meta property="og:description" content="Grounded notes from 91 merged external OSS PRs across Rust, Go, and AI agent tooling — verified links, 3 IETF RFC errata, and the parts I'm still unsure about.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/91-prs-and-agentic-web.html">
+  <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="What 91 Merged OSS PRs Taught Me About Rust, Go, and AI Agent Tooling">
+  <meta name="twitter:description" content="Grounded notes from 91 merged external OSS PRs across Rust, Go, and AI agent tooling — verified links, 3 IETF RFC errata, and the parts I'm still unsure about.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "What 91 Merged OSS PRs Taught Me About Rust, Go, and AI Agent Tooling",
+    "description": "Grounded notes from 91 merged external OSS PRs across Rust, Go, and AI agent tooling — verified links, 3 IETF RFC errata, and the parts I'm still unsure about.",
+    "url": "https://xgbtxy.github.io/essays/91-prs-and-agentic-web.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/91-prs-and-agentic-web.html",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["opensource", "Rust", "Go", "AI agent tooling", "IETF RFC errata"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>91-prs-and-agentic-web</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-06</span>
+            <span class="badge">~5 min read</span>
+            <span class="badge">Open Source · Rust · Go · AI</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>What 91 Merged OSS PRs Taught Me About Rust, Go, and AI Agent Tooling</h1>
+          <p class="article-subtitle">Grounded notes from 91 merged external OSS PRs across Rust, Go, and AI agent tooling — verified links, 3 IETF RFC errata, and the parts I'm still unsure about.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>I have been sending patches to repositories I do not own for a while now. Not as a maintainer and not as a consultant — just someone who reads code, spots a rough edge or a spec mismatch, and tries to leave it a little cleaner than I found it.</p>
+          <p>At 91 merged external PRs across Rust, Go, Python, and spec repos, I wanted to write down what actually held up in review and what I am still unsure about. I am linking specific merges because vague "I contributed to open source" claims are cheap; if I mention a patch here, you can click through and read the diff yourself.</p>
+
+          <h2>The receipts</h2>
+          <p>A few recent and representative ones you can verify directly:</p>
+          <ul>
+            <li><strong><a href="https://github.com/apache/opendal/pull/9637" target="_blank" rel="noopener noreferrer">apache/opendal#9637</a></strong> (Rust) — <code>fix(services/fs): preserve configured root directory on root delete</code>. Filesystem boundary safety in a large storage abstraction with strong conventions.</li>
+            <li><strong><a href="https://github.com/valkey-io/valkey-go/pull/235" target="_blank" rel="noopener noreferrer">valkey-io/valkey-go#235</a></strong> (Go) — <code>fix(valkeylock): guard prefix and slot bounds in onInvalidations</code>. Guarding prefix and slot boundaries on lock invalidation paths.</li>
+            <li><strong><a href="https://github.com/srwiley/oksvg/pull/59" target="_blank" rel="noopener noreferrer">srwiley/oksvg#59</a></strong> (Go) — <code>Support uppercase E and explicit + exponents in SVG path numbers</code>. A small parser edge case where real-world SVG inputs disagree with hand-rolled number parsing.</li>
+            <li><strong><a href="https://github.com/grpc-ecosystem/grpc-gateway/pull/7735" target="_blank" rel="noopener noreferrer">grpc-ecosystem/grpc-gateway#7735</a></strong> (Go) — <code>fix(openapiv3): do not emit tags for services with no emitted HTTP operations</code>. Keeping generated OpenAPI v3 output honest when a gRPC service has no HTTP bindings.</li>
+            <li><strong><a href="https://github.com/cognizant-ai-labs/agentic-web/pull/152" target="_blank" rel="noopener noreferrer">cognizant-ai-labs/agentic-web#152</a></strong> (JavaScript/docs) — <code>Add Open Agentic Guard to agentic_websites.md</code>. A small ecosystem listing PR, worth mentioning alongside code patches like <strong><a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1487" target="_blank" rel="noopener noreferrer">modelcontextprotocol/rust-sdk#1487</a></strong> because the agentic-web surface is still being mapped in real time.</li>
+            <li><strong><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">xgbtxy/ap</a></strong> (<code>v2.96.2</code> tag had <code>361/361</code> tests passing; <code>v2.98.0</code> is now live) — my own pure-Rust agent toolkit, included here only because it is the one place I can inspect the full test and release story end to end.</li>
+            <li><strong>3 Verified IETF RFC errata</strong> — <a href="https://www.rfc-editor.org/errata/eid9311" target="_blank" rel="noopener noreferrer">EID 9311</a> (<code>RFC 9983 §4.2</code>), <a href="https://www.rfc-editor.org/errata/eid9330" target="_blank" rel="noopener noreferrer">EID 9330</a> (<code>RFC 10041 §4.2.5</code>), and <a href="https://www.rfc-editor.org/errata/eid9352" target="_blank" rel="noopener noreferrer">EID 9352</a> (<code>RFC 8995 §5.7</code>). Quietly the work I am proudest of, because there is no test runner to hide behind.</li>
+          </ul>
+
+          <h2>Lesson 1: Read the tests before you read the source</h2>
+          <p>Every repository has its own idea of what a "good" patch looks like. <code>opendal</code> cares deeply about preserving service invariants across backends. <code>grpc-gateway</code> cares about keeping generated artifacts deterministic and noise-free. <code>oksvg</code> cares about matching SVG path grammar without surprising existing callers.</p>
+          <p>The fastest way I have found to learn a maintainer's taste is to read the test suite before reading the implementation. Tests are maintainers telling you, in executable form, what they are afraid of breaking. Write your regression test in the exact style of the surrounding tests, and your PR usually gets reviewed instead of rewritten.</p>
+
+          <h2>Lesson 2: In Rust, "it compiles" is the start of the review</h2>
+          <p>The borrow checker eliminates a whole class of memory bugs, which makes it tempting to treat a green <code>cargo check</code> as a finished patch. It does not catch a <code>delete("/")</code> path that accidentally removes the configured root directory (<code>opendal#9637</code>), or an error path that drops context.</p>
+          <p>The most useful Rust review feedback I have received was almost never "this won't compile" — it was "this compiles, but it violates an invariant one layer up." Small, boring, explicit code with a targeted regression test beats clever trait gymnastics every time.</p>
+
+          <h2>Lesson 3: In Go, boundary guards and <code>-race</code> expose design assumptions</h2>
+          <p>Working across <code>valkey-go</code>, <code>oksvg</code>, and <code>grpc-gateway</code> reinforced two habits in Go: check slice/prefix bounds explicitly before indexing (<code>valkey-go#235</code>), and treat <code>go test -race</code> as a design review rather than a CI checkbox.</p>
+          <p>In parser and generator code (<code>oksvg#59</code>, <code>grpc-gateway#7735</code>), bugs usually hide at the edges of a specification — an uppercase <code>E</code> or explicit <code>+</code> in scientific notation, or a service that exists in <code>.proto</code> but emits zero HTTP operations. Adding a tiny table-driven test case for the exact spec corner is often more valuable than refactoring the surrounding loop.</p>
+
+          <h2>Lesson 4: Agent tooling needs the same discipline as security and parser code</h2>
+          <p>Between <code>xgbtxy/ap</code>, <code>modelcontextprotocol/rust-sdk#1487</code>, and tracking the <code>agentic-web</code> ecosystem (<code>#152</code>), the pattern I keep seeing is that coding and web agents fail <em>plausibly</em>. A compiler errors loudly; an agent will happily continue with a half-truncated log or an overly broad shell rewrite unless the tool boundary refuses it.</p>
+          <p>The patches that actually hold up in agent tooling are unglamorous: fail-closed input validation, explicit errors instead of silent fallbacks, and compact structured output so the model does not burn its context window guessing what happened. Treat every tool invocation like untrusted input, because in an autonomous loop, eventually it is.</p>
+
+          <h2>Lesson 5: RFC errata are the purest form of reading closely</h2>
+          <p>EID 9311, EID 9330, and EID 9352 are tiny. They are also the first things I point to when someone asks whether reading primary specifications still pays off.</p>
+          <p>Finding a verifiable erratum means reading a formal document closely enough — often with a small parser or schema check — to catch a real contradiction or syntax error that humans skim past. There is no CI green checkmark and no merge button; you just have to be right and show your work clearly enough for an Area Director to verify it.</p>
+
+          <h2>What I am unsure about</h2>
+          <p>I want to be candid about the limits of these notes:</p>
+          <ul>
+            <li><strong>"91 merged PRs" is a count, not a quality metric.</strong> Some of those merges were small, focused fixes or ecosystem docs (<code>agentic-web#152</code>); others were trickier parser, protocol, or concurrency bugs. Summing them into a single number flatters the headline, and I know it.</li>
+            <li><strong>Passing tests on my own repo (<code>361/361</code> at <code>v2.96.2</code>) only proves the tests I wrote pass.</strong> It does not prove I tested the right edge cases, and I have caught myself writing tests that mostly confirmed my own assumptions.</li>
+            <li><strong>Agent tooling conventions are moving faster than my lessons.</strong> Practices that feel solid in MCP and agentic-web repos today may look dated six months from now.</li>
+            <li><strong>I do not know how much of this generalizes.</strong> These are one engineer's notes from a specific set of public repositories. Different maintainers have different priorities, and when you are a guest in their repo, their conventions win.</li>
+          </ul>
+          <p>If you also spend time sending external patches to Rust, Go, or agent-tooling repos, I would genuinely like to hear where your experience differs — especially the parts where my takeaways are off.</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a> (MIT, pure-Rust agent toolkit)</li>
+            <li><a href="ap-mcp-registry-bundle.html">Essay #10: Shipping a Pure-Rust MCP Server Across the Official Registry, Glama, Docker, and a Plugin Bundle</a></li>
+            <li><a href="zero-fp-oss-and-ietf-errata.html">Essay #2: Why Zero-False-Positive Local Checks Earn Maintainer Trust</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

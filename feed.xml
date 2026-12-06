@@ -5,8 +5,22 @@
     <link>https://xgbtxy.github.io/</link>
     <description>Deterministic Rust coding-agent harnesses (Official MCP Registry io.github.xgbtxy/ap), empirical benchmarks, upstream open-source fixes (91 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 04:20:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 05:00:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Shipping a Pure-Rust MCP Server Across the Official Registry, Glama, Docker, and a Plugin Bundle</title>
+      <link>https://xgbtxy.github.io/essays/ap-mcp-registry-bundle.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/ap-mcp-registry-bundle.html</guid>
+      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
+      <description>What it actually took to package xgbtxy/ap (v2.96.2 -&gt; v2.98.0) for the Official MCP Registry via GitHub OIDC, Glama/Docker, and a strict Antigravity plugin bundle — including trade-offs and honest caveats.</description>
+    </item>
+    <item>
+      <title>What 91 Merged OSS PRs Taught Me About Rust, Go, and AI Agent Tooling</title>
+      <link>https://xgbtxy.github.io/essays/91-prs-and-agentic-web.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/91-prs-and-agentic-web.html</guid>
+      <pubDate>Sun, 06 Dec 2026 04:45:00 GMT</pubDate>
+      <description>Grounded notes from 91 merged external OSS PRs across Rust, Go, and AI agent tooling — verified links, 3 IETF RFC errata, and the parts I'm still unsure about.</description>
+    </item>
     <item>
       <title>Wiring HTTP 402 Paywalls Into MCP Servers on Cloudflare Workers (Base USDC + Solana USDC)</title>
       <link>https://xgbtxy.github.io/essays/x402-mcp-agent-economy.html</link>

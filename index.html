@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling</title>
-  <meta name="version" content="2.5">
+  <meta name="version" content="2.6">
   <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap (MIT, Official MCP Registry io.github.xgbtxy/ap), 91 merged upstream open-source PRs, and 3 Verified IETF RFC errata.">
   <link rel="canonical" href="https://xgbtxy.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yan Chen (xgbtxy)">
   <meta property="og:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta property="og:description" content="Maintainer of xgbtxy/ap v2.96.2 (MIT pure-Rust, Official MCP Registry io.github.xgbtxy/ap), FreeHand vs. ap Windows-native breakdown, 91 merged upstream PRs (Apache, CNCF, OCI, AI SDKs), 3 Verified IETF RFC errata, interactive Token Estimator &amp; ap sieve Playground.">
+  <meta property="og:description" content="Maintainer of xgbtxy/ap v2.98.0 (MIT pure-Rust, Official MCP Registry io.github.xgbtxy/ap), FreeHand vs. ap Windows-native breakdown, 91 merged upstream PRs (Apache, CNCF, OCI, AI SDKs), 3 Verified IETF RFC errata, interactive Token Estimator &amp; ap sieve Playground.">
   <meta property="og:url" content="https://xgbtxy.github.io/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@yan179539549809">
   <meta name="twitter:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta name="twitter:description" content="xgbtxy/ap v2.96.2 (MIT · Official MCP Registry io.github.xgbtxy/ap), 91 merged upstream PRs, 3 Verified IETF RFC errata, interactive Token Estimator &amp; ap sieve log-compression playground.">
+  <meta name="twitter:description" content="xgbtxy/ap v2.98.0 (MIT · Official MCP Registry io.github.xgbtxy/ap), 91 merged upstream PRs, 3 Verified IETF RFC errata, interactive Token Estimator &amp; ap sieve log-compression playground.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
@@ -45,7 +45,7 @@
         "codeRepository": "https://github.com/xgbtxy/ap",
         "programmingLanguage": "Rust",
         "license": "https://opensource.org/licenses/MIT",
-        "version": "2.96.2",
+        "version": "2.98.0",
         "description": "Single pure-Rust deterministic coding-agent CLI uniting 7 crates, 6 Tree-sitter grammars, embedded SQLite FTS5 log sieving, Hashline edits, and TTL file leases.",
         "author": { "@id": "https://xgbtxy.github.io/#person" }
       },
@@ -102,7 +102,7 @@
       <div class="container">
         <div class="status-pill">
           <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="hero_status">MIT · Pure Rust · ap v2.96.2 · Official MCP Registry (io.github.xgbtxy/ap)</span>
+          <span data-i18n="hero_status">MIT · Pure Rust · ap v2.98.0 · Official MCP Registry (io.github.xgbtxy/ap)</span>
         </div>
 
         <h1 data-i18n="hero_title">Yan Chen (xgbtxy)</h1>
@@ -144,7 +144,7 @@
 
         <div class="proof-strip">
           <div class="proof-cell">
-            <div class="proof-value emerald tabular">v2.96.2</div>
+            <div class="proof-value emerald tabular">v2.98.0</div>
             <div class="proof-label" data-i18n="proof_1_label">xgbtxy/ap · 7 crates · MIT</div>
           </div>
           <div class="proof-cell">
@@ -276,7 +276,7 @@
 
             <div class="code-card">
               <div class="code-head">
-                <span class="code-title" data-i18n="code_qs_title">ap v2.96.2 Quickstart (Direct CLI · Zero MCP Schema Overhead)</span>
+                <span class="code-title" data-i18n="code_qs_title">ap v2.98.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)</span>
                 <button type="button" class="copy-btn" data-copy-target="quickstart-code" data-orig-i18n="btn_copy" data-i18n="btn_copy">Copy</button>
               </div>
               <pre class="code-body" id="quickstart-code"><span class="c-comment"># 1. Map workspace symbols via Tree-sitter in milliseconds</span>
@@ -384,7 +384,7 @@
 
             <div class="code-card sieve-cli-card">
               <div class="code-head">
-                <span class="code-title" data-i18n="sieve_cli_title">Run Locally With ap v2.96.2</span>
+                <span class="code-title" data-i18n="sieve_cli_title">Run Locally With ap v2.98.0</span>
                 <button type="button" class="copy-btn" data-copy-target="sieve-cli-code" data-orig-i18n="btn_copy" data-i18n="btn_copy">Copy</button>
               </div>
               <pre class="code-body" id="sieve-cli-code"><span class="c-cmd">ap sieve run</span> -- cargo test</pre>
@@ -411,8 +411,41 @@
           <article class="essay-feature-card">
             <div class="essay-meta">
               <span class="badge emerald">2026-12-06</span>
+              <span class="badge">~5 min read</span>
+              <span class="badge">Essay #10 · New</span>
+              <span class="badge">MCP · Rust · Docker · Plugins</span>
+            </div>
+            <h3 class="essay-feature-title"><a href="essays/ap-mcp-registry-bundle.html">Shipping a Pure-Rust MCP Server Across the Official Registry, Glama, Docker, and a Plugin Bundle</a></h3>
+            <p class="essay-feature-sub">What it actually took to package xgbtxy/ap (v2.96.2 -&gt; v2.98.0) for the Official MCP Registry via GitHub OIDC, Glama/Docker, and a strict Antigravity plugin bundle — including trade-offs and honest caveats.</p>
+            <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="essays/ap-mcp-registry-bundle.html">Read Full Essay -&gt;</a>
+              <a class="pill-link" href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xgbtxy%2Fap/versions/latest" target="_blank" rel="noopener noreferrer">Official MCP Registry</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.98.0" target="_blank" rel="noopener noreferrer">ap v2.98.0 release</a>
+            </div></div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-06</span>
+              <span class="badge">~5 min read</span>
+              <span class="badge">Essay #9 · New</span>
+              <span class="badge">Open Source · Rust · Go · AI</span>
+            </div>
+            <h3 class="essay-feature-title"><a href="essays/91-prs-and-agentic-web.html">What 91 Merged OSS PRs Taught Me About Rust, Go, and AI Agent Tooling</a></h3>
+            <p class="essay-feature-sub">Grounded notes from 91 merged external OSS PRs across Rust, Go, and AI agent tooling — verified links, 3 IETF RFC errata, and the parts I'm still unsure about.</p>
+            <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="essays/91-prs-and-agentic-web.html">Read Full Essay -&gt;</a>
+              <a class="pill-link" href="https://github.com/apache/opendal/pull/9637" target="_blank" rel="noopener noreferrer">opendal#9637</a>
+              <a class="pill-link" href="https://github.com/valkey-io/valkey-go/pull/235" target="_blank" rel="noopener noreferrer">valkey-go#235</a>
+              <a class="pill-link" href="https://github.com/cognizant-ai-labs/agentic-web/pull/152" target="_blank" rel="noopener noreferrer">agentic-web#152</a>
+            </div></div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-06</span>
               <span class="badge">~4 min read</span>
-              <span class="badge">Essay #8 · New</span>
+              <span class="badge">Essay #8</span>
               <span class="badge">MCP · x402 · Cloudflare</span>
             </div>
             <h3 class="essay-feature-title"><a href="essays/x402-mcp-agent-economy.html">Wiring HTTP 402 Paywalls Into MCP Servers on Cloudflare Workers (Base USDC + Solana USDC)</a></h3>
@@ -641,7 +674,7 @@
         <article class="flagship-card">
           <div class="flagship-top">
             <div>
-              <h3 class="flagship-title">xgbtxy/ap <span class="mono">v2.96.2</span></h3>
+              <h3 class="flagship-title">xgbtxy/ap <span class="mono">v2.98.0</span></h3>
               <div class="badge-row">
                 <span class="badge emerald">MIT License</span>
                 <span class="badge emerald">Official MCP Registry · io.github.xgbtxy/ap</span>
@@ -653,7 +686,7 @@
             </div>
             <div class="action-links">
               <a class="action-pill" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">Repository -&gt;</a>
-              <a class="action-pill" href="https://github.com/xgbtxy/ap/releases/tag/v2.96.2" target="_blank" rel="noopener noreferrer">v2.96.2 Release -&gt;</a>
+              <a class="action-pill" href="https://github.com/xgbtxy/ap/releases/tag/v2.98.0" target="_blank" rel="noopener noreferrer">v2.98.0 Release -&gt;</a>
               <a class="action-pill" href="https://registry.modelcontextprotocol.io/v0/servers?search=xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry -&gt;</a>
               <a class="action-pill" href="https://github.com/ai-boost/awesome-harness-engineering/pull/579" target="_blank" rel="noopener noreferrer">awesome-harness-engineering#579 (Open) -&gt;</a>
               <a class="action-pill" href="https://github.com/toolleeo/awesome-cli-apps-in-a-csv/pull/767" target="_blank" rel="noopener noreferrer">awesome-cli-apps#767 (Open) -&gt;</a>

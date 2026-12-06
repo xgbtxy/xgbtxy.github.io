@@ -252,7 +252,7 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.96.2 · Official MCP Registry (io.github.xgbtxy/ap)",
+      hero_status: "MIT · Pure Rust · ap v2.98.0 · Official MCP Registry (io.github.xgbtxy/ap)",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
@@ -283,7 +283,7 @@
       bar_saved_lbl: "Estimated reduction",
       est_disclaimer:
         "Honest benchmark note: Estimates use empirical trace bounds (101,108 tool-call traces on xgbtxy/ap v2.94.0, 36.7%–83.3% token-waste reduction, 1.52x–2.36x speedup). Actual savings depend on repo size and task mix; run ap bench locally—including its negative controls—to measure your own repo.",
-      code_qs_title: "ap v2.96.2 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
+      code_qs_title: "ap v2.98.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
       btn_copy: "Copy",
       btn_copied: "Copied",
       btn_copy_addr: "Copy Address",
@@ -308,7 +308,7 @@
       sieve_bar_retained: "Digest retained",
       sieve_bar_saved: "Noise collapsed to FTS5",
       sieve_digest_title: "Sieved Digest Output (Verbatim Indexed in FTS5)",
-      sieve_cli_title: "Run Locally With ap v2.96.2",
+      sieve_cli_title: "Run Locally With ap v2.98.0",
       essays_kicker: "Engineering Notes · Long-Form",
       essays_title: "Featured Essays",
       essays_desc:
@@ -473,7 +473,7 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.96.2 · 官方 MCP Registry (io.github.xgbtxy/ap)",
+      hero_status: "MIT · 纯 Rust · ap v2.98.0 · 官方 MCP Registry (io.github.xgbtxy/ap)",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
@@ -504,7 +504,7 @@
       bar_saved_lbl: "预估压缩比例",
       est_disclaimer:
         "实测声明：以上估算基于 xgbtxy/ap v2.94.0 在 101,108 条工具调用轨迹上的实测区间（Token 浪费降低 36.7%–83.3%，端到端提速 1.52x–2.36x）。真实收益取决于仓库体量与任务结构，建议本地运行 ap bench（含负对照样本）验证你自己的代码库。",
-      code_qs_title: "ap v2.96.2 快速上手（直连 CLI · 零 MCP Schema 开销）",
+      code_qs_title: "ap v2.98.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
       btn_copy: "复制",
       btn_copied: "已复制",
       btn_copy_addr: "复制地址",
@@ -529,7 +529,7 @@
       sieve_bar_retained: "摘要保留占比",
       sieve_bar_saved: "噪声已折入 FTS5",
       sieve_digest_title: "压薄后摘要输出（原文全量索引至 FTS5）",
-      sieve_cli_title: "使用 ap v2.96.2 本地运行",
+      sieve_cli_title: "使用 ap v2.98.0 本地运行",
       essays_kicker: "深度工程笔记",
       essays_title: "精选工程长文",
       essays_desc:

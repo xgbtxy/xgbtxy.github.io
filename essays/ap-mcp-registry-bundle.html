@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipping a Pure-Rust MCP Server Across the Official Registry, Glama, Docker, and a Plugin Bundle | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="What it actually took to package xgbtxy/ap (v2.96.2 -> v2.98.0) for the Official MCP Registry via GitHub OIDC, Glama/Docker, and a strict Antigravity plugin bundle — including trade-offs and honest caveats.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/ap-mcp-registry-bundle.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Shipping a Pure-Rust MCP Server Across the Official Registry, Glama, Docker, and a Plugin Bundle">
+  <meta property="og:description" content="What it actually took to package xgbtxy/ap (v2.96.2 -> v2.98.0) for the Official MCP Registry via GitHub OIDC, Glama/Docker, and a strict Antigravity plugin bundle — including trade-offs and honest caveats.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/ap-mcp-registry-bundle.html">
+  <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Shipping a Pure-Rust MCP Server Across the Official Registry, Glama, Docker, and a Plugin Bundle">
+  <meta name="twitter:description" content="What it actually took to package xgbtxy/ap (v2.96.2 -> v2.98.0) for the Official MCP Registry via GitHub OIDC, Glama/Docker, and a strict Antigravity plugin bundle — including trade-offs and honest caveats.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Shipping a Pure-Rust MCP Server Across the Official Registry, Glama, Docker, and a Plugin Bundle",
+    "description": "What it actually took to package xgbtxy/ap (v2.96.2 -> v2.98.0) for the Official MCP Registry via GitHub OIDC, Glama/Docker, and a strict Antigravity plugin bundle — including trade-offs and honest caveats.",
+    "url": "https://xgbtxy.github.io/essays/ap-mcp-registry-bundle.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/ap-mcp-registry-bundle.html",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["MCP", "Official MCP Registry", "Glama", "Docker", "Rust", "Antigravity plugin"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>ap-mcp-registry-bundle</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-06</span>
+            <span class="badge">~5 min read</span>
+            <span class="badge">MCP · Rust · Docker · Plugins</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Shipping a Pure-Rust MCP Server Across the Official Registry, Glama, Docker, and a Plugin Bundle</h1>
+          <p class="article-subtitle">What it actually took to package xgbtxy/ap (v2.96.2 -&gt; v2.98.0) for the Official MCP Registry via GitHub OIDC, Glama/Docker, and a strict Antigravity plugin bundle — including trade-offs and honest caveats.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Writing an MCP server in Rust is the fun part. Packaging it so someone else can actually install, verify, and run it without cloning your repo or blindly trusting a <code>curl | sh</code> script is where most of the real friction lives.</p>
+          <p>Over the past few releases of <strong><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">xgbtxy/ap</a></strong> — starting with the <strong><code>v2.96.2</code></strong> milestone (<code>361/361</code> tests passing and <code>0</code> bundle validation findings) and continuing through <strong><code>v2.98.0</code></strong> — I wired up four distribution surfaces from the same single-binary Rust codebase:</p>
+          <ol>
+            <li>The <strong>Official MCP Registry</strong> (<code>io.github.xgbtxy/ap</code>) with five per-platform <code>.mcpb</code> bundles and GitHub OIDC publishing.</li>
+            <li><strong>Glama</strong> (<code>glama.json</code>) + a minimal non-root <strong>Docker</strong> image (<code>Dockerfile</code>).</li>
+            <li>A strict <strong>Antigravity plugin bundle</strong> (<code>.antigravity-plugin/plugin.json</code> + <code>plugin/</code>).</li>
+            <li>Pinned GitHub Release binaries with <code>SHA256SUMS</code>.</li>
+          </ol>
+          <p>Here is how the pieces fit together, the trade-offs I ran into, and the parts I am still unsure about.</p>
+
+          <h2>1. Official MCP Registry (<code>io.github.xgbtxy/ap</code>) without long-lived secrets</h2>
+          <p>You can query the live registry entry directly right now:</p>
+          <pre><code>curl -s https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xgbtxy%2Fap/versions/latest</code></pre>
+          <p>The registry manifest (<code>server.json</code>) targets schema <code>https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json</code> and declares five <code>mcpb</code> packages over <code>stdio</code> transport:</p>
+          <ul>
+            <li><code>ap-mcp-windows-x64.mcpb</code></li>
+            <li><code>ap-mcp-darwin-arm64.mcpb</code></li>
+            <li><code>ap-mcp-darwin-x64.mcpb</code></li>
+            <li><code>ap-mcp-linux-x64.mcpb</code></li>
+            <li><code>ap-mcp-linux-arm64.mcpb</code></li>
+          </ul>
+          <p>One detail that tripped me up early is the hash chicken-and-egg problem: <code>server.json</code> requires a <code>fileSha256</code> for every <code>.mcpb</code> archive, but you do not know the final archive hashes until CI finishes building the release artifacts.</p>
+          <p>The cleanest pattern I landed on in <code>.github/workflows/release.yml</code> was to keep placeholder zeros in the checked-in <code>server.json</code>, build all five <code>.mcpb</code> bundles via <code>scripts/make-mcpb.sh</code>, generate <code>SHA256SUMS</code>, and then have the <code>publish-mcp-registry</code> job stamp each real <code>fileSha256</code> into <code>server.json</code> right before publishing.</p>
+          <p>Publishing itself uses zero static registry API keys:</p>
+          <ol>
+            <li>Download <code>mcp-publisher</code> and verify its provenance against the GitHub Actions OIDC issuer (<code>https://token.actions.githubusercontent.com</code>).</li>
+            <li>Run <code>./mcp-publisher validate</code>.</li>
+            <li>Authenticate via <code>./mcp-publisher login github-oidc</code>.</li>
+            <li>Run <code>./mcp-publisher publish</code>.</li>
+          </ol>
+          <p>That means a GitHub tag release either produces verifiable checksums and publishes atomically, or fails closed before anything hits the registry.</p>
+
+          <h2>2. Glama + minimal non-root Docker packaging</h2>
+          <p>For Glama indexing and containerized MCP runners, the repo ships two small files:</p>
+          <ul>
+            <li><strong><code>glama.json</code></strong> pointing to <code>https://glama.ai/mcp/schemas/server.json</code> with <code>maintainers: ["xgbtxy"]</code>.</li>
+            <li><strong><code>Dockerfile</code></strong> using a two-stage build:
+              <ul>
+                <li>Stage 1 (<code>rust:1-slim-bookworm</code>): <code>cargo build --release --locked --bin ap</code>.</li>
+                <li>Stage 2 (<code>debian:bookworm-slim</code>): installs only <code>ca-certificates</code>, creates a non-root <code>appuser</code> (<code>uid 10001</code>), attaches <code>io.modelcontextprotocol.server.name="io.github.xgbtxy/ap"</code> plus standard OCI source/license labels, copies <code>/usr/local/bin/ap</code>, and sets <code>ENTRYPOINT ["/usr/local/bin/ap", "mcp"]</code>.</li>
+              </ul>
+            </li>
+          </ul>
+          <p>Locking <code>--locked</code> in the builder stage and running as <code>appuser</code> in a slim runtime image is boring, which is exactly what you want for a tool that touches someone else's workspace.</p>
+
+          <h2>3. Strict Antigravity plugin bundle (<code>.antigravity-plugin/</code> + <code>plugin/</code>)</h2>
+          <p>An MCP server binary alone does not teach a coding agent <em>when</em> to reach for AST reads or log compression instead of dumping a 2,000-line file into context. That is why the repo also ships a plugin bundle:</p>
+          <ul>
+            <li><strong><code>.antigravity-plugin/plugin.json</code></strong> and <strong><code>plugin/plugin.json</code></strong>: metadata, suggested prompts, and version alignment (<code>agent-primitives</code>).</li>
+            <li><strong><code>plugin/mcp_config.json</code></strong>: launches <code>ap mcp --profile core</code>.</li>
+            <li><strong><code>plugin/hooks.json</code></strong>: a lightweight <code>SessionStart</code> hook (<code>node ./scripts/session-boot.mjs</code>, <code>5s</code> timeout).</li>
+            <li><strong><code>plugin/rules/</code></strong> and <strong><code>plugin/skills/</code></strong>: concise usage guidance so the agent prefers structured primitives over raw full-file dumps.</li>
+          </ul>
+          <p>Notice <code>--profile core</code> in <code>plugin/mcp_config.json</code>. Even though <code>ap</code> implements 37 MCP tools across its 7 Rust crates (<code>atlas</code>, <code>splice</code>, <code>probe</code>, <code>sieve</code>, <code>guard</code>, <code>recall</code>, <code>baton</code>), exposing every single tool schema on every session wastes context tokens before the user even asks a question. Defaulting the plugin to <code>core</code> keeps the initial tool surface tight while letting users opt into the full set when they need it.</p>
+          <p>At <code>v2.96.2</code>, the full Rust suite ran <code>361/361</code> passing tests with <code>0</code> manifest/security findings across the bundle checks.</p>
+
+          <h2>Architectural trade-offs I actually felt</h2>
+          <ul>
+            <li><strong>Single-binary Rust (<code>stdio</code>) vs. Node/Python MCP servers</strong>: Users get zero runtime dependencies and fast startup, and <code>cargo build --locked</code> makes builds reproducible. The tax is mine: maintaining a 5-target cross-compile matrix and <code>.mcpb</code> packaging scripts in CI.</li>
+            <li><strong>Dynamic <code>fileSha256</code> stamping in CI vs. committed hashes</strong>: Avoids double-tagging releases, but anyone inspecting <code>server.json</code> directly on <code>main</code> sees placeholder zeros instead of the live release hashes (the live hashes live on the MCP Registry endpoint and in <code>SHA256SUMS</code> on GitHub Releases).</li>
+            <li><strong>Minimal Docker image vs. batteries-included container</strong>: Keeping the runtime image on <code>debian:bookworm-slim</code> with only <code>ca-certificates</code> keeps the image small and auditable, at the cost that headless browser (CDP) commands require a host or sidecar browser rather than a bundled Chromium inside the container.</li>
+            <li><strong>Profile-scoped tools (<code>--profile core</code>) vs. exposing all 37 tools</strong>: Better default token hygiene for agents, but a user who installs the plugin expecting every niche sub-tool immediately visible has to know profiles exist.</li>
+          </ul>
+
+          <h2>What I am unsure about</h2>
+          <ul>
+            <li><strong>Registry presence is not adoption.</strong> Getting <code>io.github.xgbtxy/ap</code> live on the Official MCP Registry and Glama makes installation cleaner and more verifiable, but <code>xgbtxy/ap</code> still has a tiny star count (<code>2</code> stars right now). Packaging removes friction; it does not create demand on its own.</li>
+            <li><strong>Four packaging surfaces create real maintenance drag.</strong> Keeping <code>server.json</code>, <code>glama.json</code>, <code>Dockerfile</code>, and <code>.antigravity-plugin/</code> + <code>plugin/</code> aligned across releases is fine when CI catches drift, and annoying whenever an upstream schema changes (<code>2025-12-11</code> will not be the last MCP schema revision).</li>
+            <li><strong><code>361/361</code> tests and <code>0</code> findings only validate what I thought to test.</strong> Cross-platform <code>stdio</code> quirks, corporate proxies, and Windows path edge cases still tend to show up only when someone outside my own setup tries the binary.</li>
+          </ul>
+          <p>If you are packaging an MCP server in Rust, Go, or TypeScript and have found a cleaner way to keep Registry manifests, Docker, and IDE plugin bundles in sync without duplicating metadata, I would genuinely love to compare notes.</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a> (MIT, v2.98.0)</li>
+            <li><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xgbtxy%2Fap/versions/latest" target="_blank" rel="noopener noreferrer">Official MCP Registry · <code>io.github.xgbtxy/ap</code></a></li>
+            <li><a href="https://glama.ai/mcp/servers?query=xgbtxy" target="_blank" rel="noopener noreferrer">Glama MCP Index</a></li>
+            <li><a href="91-prs-and-agentic-web.html">Essay #9: What 91 Merged OSS PRs Taught Me About Rust, Go, and AI Agent Tooling</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>
