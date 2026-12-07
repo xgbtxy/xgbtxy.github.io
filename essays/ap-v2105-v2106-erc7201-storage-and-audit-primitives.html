@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inter-Procedural Solidity CEI, ERC-7201 Storage Blind Spots, and Co-Read Audit Memory in Pure Rust (ap v2.105.0–v2.106.0) | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="C3 diamond super dispatch, using-for receiver type checks (-77.5% total CEI alerts on Lido core), ERC-7201 storage slot gaps, SQLite co-read recall, and gimli-rs/object#1044.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/ap-v2105-v2106-erc7201-storage-and-audit-primitives.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Inter-Procedural Solidity CEI, ERC-7201 Storage Blind Spots, and Co-Read Audit Memory in Pure Rust (ap v2.105.0–v2.106.0)">
+  <meta property="og:description" content="C3 diamond super dispatch, using-for receiver type checks (-77.5% total CEI alerts on Lido core), ERC-7201 storage slot gaps, SQLite co-read recall, and gimli-rs/object#1044.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/ap-v2105-v2106-erc7201-storage-and-audit-primitives.html">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Inter-Procedural Solidity CEI, ERC-7201 Storage Blind Spots, and Co-Read Audit Memory in Pure Rust (ap v2.105.0–v2.106.0)">
+  <meta name="twitter:description" content="C3 diamond super dispatch, using-for receiver type checks (-77.5% total CEI alerts on Lido core), ERC-7201 storage slot gaps, SQLite co-read recall, and gimli-rs/object#1044.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Inter-Procedural Solidity CEI, ERC-7201 Storage Blind Spots, and Co-Read Audit Memory in Pure Rust (ap v2.105.0–v2.106.0)",
+  "description": "C3 diamond super dispatch, using-for receiver type checks (-77.5% total CEI alerts on Lido core), ERC-7201 storage slot gaps, SQLite co-read recall, and gimli-rs/object#1044.",
+  "url": "https://xgbtxy.github.io/essays/ap-v2105-v2106-erc7201-storage-and-audit-primitives.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/ap-v2105-v2106-erc7201-storage-and-audit-primitives.html",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": [
+    "Rust",
+    "Solidity",
+    "Security",
+    "ERC-7201",
+    "CEI",
+    "MCP",
+    "SQLite",
+    "Lido",
+    "Open Source"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>ap-v2105-v2106-erc7201-storage-and-audit-primitives</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-07</span>
+            <span class="badge">~11 min read</span>
+            <span class="badge">Rust · Solidity · Security · ERC-7201 · MCP · ap v2.106.0</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Inter-Procedural Solidity CEI, ERC-7201 Storage Blind Spots, and Co-Read Audit Memory in Pure Rust (ap v2.105.0–v2.106.0)</h1>
+          <p class="article-subtitle">C3 diamond super dispatch, using-for receiver type checks (-77.5% total CEI alerts on Lido core), ERC-7201 storage slot gaps, SQLite co-read recall, and gimli-rs/object#1044.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Single-function Checks-Effects-Interactions (CEI) checks catch textbook <code>SimpleDAO</code> reentrancy and miss production vaults. Real Solidity and Vyper contracts rarely place <code>.call{value: amount}(&quot;&quot;)</code> two lines above <code>balances[msg.sender] -= amount</code> in one external function. Instead, <code>redeem</code> calls <code>super._hook</code> across a diamond hierarchy into an address library, while accounting mutates a <code>storage</code> pointer via <code>using Lib for Type</code> (or <code>0.8.13+</code> <code>using { PosLib.settle } for PosLib.Position</code>)—or inside an <strong>ERC-7201 namespaced storage struct</strong> (<code>assembly { $.slot := STORAGE_LOCATION }</code>).</p>
+
+          <p>Slither, Foundry invariants, and Halmos analyze compiled IR and runtime state once <code>solc</code> builds succeed. Coding agents and PR pre-flight checks stall <strong>before</strong> compilation on mixed-pragma trees (<code>0.4.24</code>–<code>0.8.25</code>), uncompiled branches, or polyglot repos.</p>
+
+          <p>In <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> <a href="https://github.com/xgbtxy/ap/releases/tag/v2.105.0" target="_blank" rel="noopener noreferrer"><code>v2.105.0</code></a> (<a href="https://github.com/xgbtxy/ap/commit/27cace826af26201ecf2f129897be77663dfe08f" target="_blank" rel="noopener noreferrer"><code>27cace8</code></a>) and <a href="https://github.com/xgbtxy/ap/releases/tag/v2.106.0" target="_blank" rel="noopener noreferrer"><code>v2.106.0</code></a> (<a href="https://github.com/xgbtxy/ap/commit/fbdeee3784afc7476f09c7d3de0a307e0fa6f68e" target="_blank" rel="noopener noreferrer"><code>fbdeee3</code></a>) (<code>157,685</code> Rust LOC, <code>93</code> <code>.rs</code> files, <code>438</code> <code>#[test]</code> functions, <code>90</code> releases), I extended <code>ap</code> from intra-function tracing (<code>v2.104.0</code>, <code>83a2705</code>) to depth-4 inter-procedural CEI, fixed three post-<code>v2.105.0</code> defects, added a <code>&lt;3 ms</code> bundled-SQLite co-read graph to <code>ap-recall</code>, and scanned <code>lidofinance/core@2bd5322</code> and <code>lidofinance/staking-modules@13d1861</code>. Below are the diffs, the <code>77.5%</code> total-alert reduction (<code>40 -&gt; 9</code>) on <code>lidofinance/core</code>, the remaining ERC-7201 blind spots, and an upstream empty-trie fix in <a href="https://github.com/gimli-rs/object/pull/1044" target="_blank" rel="noopener noreferrer"><code>gimli-rs/object#1044</code></a>.</p>
+
+          <h2>1. What Shipped in <code>v2.105.0</code> and <code>v2.106.0</code></h2>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Release &amp; Commit (GitHub <code>2026-12-07</code> UTC)</th>
+                  <th><code>git diff --numstat</code> &amp; File LOC</th>
+                  <th>Shipped Capabilities &amp; Fixes</th>
+                  <th>Assets (<code>11</code>/Tag · <code>1,077</code> Dls · <a href="https://github.com/xgbtxy/ap/releases/download/v2.106.0/SHA256SUMS" target="_blank" rel="noopener noreferrer"><code>SHA256SUMS</code></a>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><a href="https://github.com/xgbtxy/ap/releases/tag/v2.105.0" target="_blank" rel="noopener noreferrer"><code>v2.105.0</code></a></strong><br><code>27cace8</code> (<code>03:03Z</code>)<br>pkg <code>6a57f3e</code></td>
+                  <td><code>17</code> files (<code>+3,062 / -197</code>)<br><code>cross_contract.rs</code>: <code>+2,395 / -155</code> (<code>4,841 -&gt; 7,081</code>L)<br><code>src/audit.rs</code>: <code>+455 / -1</code></td>
+                  <td>Depth-4 (<code>256</code>-step, cycle-safe) inter-procedural CEI across Solidity (C3 <code>super.</code>, arity-checked overloads, <code>storage</code>-param helpers, <code>if</code>/<code>else</code> exclusivity, <code>STATICCALL</code> suppression, <code>nonReentrant</code>/mutex tags) &amp; Vyper (<code>@internal</code>, <code>@nonreentrant</code>); <code>ap audit --cross-contract</code>.</td>
+                  <td>CLI: <code>7.02–7.97 MB</code><br><code>.mcpb</code>: <code>7.03–7.97 MB</code><br><a href="https://github.com/xgbtxy/ap/releases/download/v2.105.0/SHA256SUMS" target="_blank" rel="noopener noreferrer"><code>SHA256SUMS</code></a> musl: <code>5c329b05db6cafc9...</code></td>
+                </tr>
+                <tr>
+                  <td><strong><a href="https://github.com/xgbtxy/ap/releases/tag/v2.106.0" target="_blank" rel="noopener noreferrer"><code>v2.106.0</code></a></strong><br><code>fbdeee3</code> (<code>04:31Z</code>)<br>pkg <code>cecc090</code></td>
+                  <td><code>20</code> files (<code>+2,531 / -223</code>)<br><code>cross_contract.rs</code>: <code>+755 / -66</code> (<code>7,081 -&gt; 7,770</code>L)<br><code>ap-recall/lib.rs</code>: <code>+1,358 / -44</code> (<code>5,816</code>L)<br><code>src/mcp.rs</code>: <code>+340 / -43</code> (<code>5,597</code>L)</td>
+                  <td>1) <code>SolUsingBinding</code> (<code>for Type</code>, <code>for *</code>, <code>{Lib.fn} global</code>) receiver/1st-param check (<code>40 -&gt; 9</code> total alerts on <code>lidofinance/core@2bd5322</code>).<br>2) <code>unguarded_only</code> corpus summary parity + Tool #38 <code>ap_audit</code> in <code>tools/list</code> (<code>35,877 B</code> tools / <code>35,921 B</code> RPC <code>&lt; 36,000 B</code>).<br>3) SQLite co-read graph (<code>[1.0, 0.5, 0.25]</code> decay, <code>--cue</code>, <code>--related</code>).</td>
+                  <td>CLI: <code>7.07–8.03 MB</code><br><code>.mcpb</code>: <code>7.07–8.03 MB</code><br>musl: <code>eac600e01f0508d7...</code><br>win64: <code>de23faddc19a891a...</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2. Depth-4 Inter-Procedural CEI and Solidity C3 Linearization (<code>v2.105.0</code>)</h2>
+
+          <p>In <code>v2.104.0</code> (<code>83a2705</code>), <code>ap atlas trace --cross-contract</code> ordered interactions against storage writes only within one function body, missing <code>redeemUnsafe</code> when <code>_payout</code> and <code>_burn</code> lived in separate internal helpers. <code>v2.105.0</code> (<code>27cace8</code>) summarizes each Solidity/Vyper function into <code>SolBodyEvent</code> records (<code>Interaction</code>, <code>StateWrite</code>, <code>StorageParamWrite { param_idx }</code>, <code>InternalCall</code>) with <code>if</code>/<code>else</code> branch tags (<code>Vec&lt;(usize, bool)&gt;</code>), expanding internal calls up to <code>MAX_INTERPROC_DEPTH = 4</code> (<code>crates/ap-atlas/src/cross_contract.rs</code>, <code>L11</code>, <code>256</code>-step cap, active-stack cycle guard):</p>
+
+          <ol>
+
+            <li><strong>Right-to-Left Solidity C3 Diamond Linearization (<code>compute_linearized_hierarchy</code>, <code>L2557–2648</code>)</strong>: Unlike Python (<code>class D(A, B)</code> prioritizing <code>A</code>), Solidity orders bases from base-most to most-derived. For <code>contract D is A, B</code> (e.g., <code>DiamondVault is BaseB, BaseC</code> where <code>A = BaseB</code>, <code>B = BaseC</code>, both inheriting <code>BaseA</code>), C3 merges <code>[L(B), L(A), [B, A]]</code> (<code>[L(BaseC), L(BaseB), [BaseC, BaseB]]</code>), yielding <strong><code>[DiamondVault, BaseC, BaseB, BaseA]</code></strong> rather than naive rightmost-DFS <code>[DiamondVault, BaseC, BaseA, BaseB]</code> (which misroutes <code>BaseC</code>'s <code>super._hook()</code> to no-op <code>BaseA._hook()</code>):
+<pre><code>// crates/ap-atlas/src/cross_contract.rs (exact lines L2590-L2627 inside c3_linearize L2577-L2632, commit 27cace8)
+if let Some(bases) = direct_bases.get(cur) {
+    if !bases.is_empty() {
+        // Solidity C3 searches most-derived-first: `contract D is A, B` merges [L(B), L(A), [B, A]]
+        let rev_bases: Vec&lt;String&gt; = bases.iter().rev().cloned().collect();
+        let mut seqs: Vec&lt;Vec&lt;String&gt;&gt; = Vec::with_capacity(rev_bases.len() + 1);
+        for b in &amp;rev_bases {
+            let lin = c3_linearize(b, direct_bases, memo, visiting)?;
+            seqs.push(lin);
+        }
+        seqs.push(rev_bases);
+
+        while seqs.iter().any(|s| !s.is_empty()) {
+            let mut chosen: Option&lt;String&gt; = None;
+            for s in &amp;seqs {
+                if let Some(head) = s.first() {
+                    let in_any_tail = seqs
+                        .iter()
+                        .any(|other| other.len() &gt; 1 &amp;&amp; other[1..].iter().any(|x| x == head));
+                    if !in_any_tail {
+                        chosen = Some(head.clone());
+                        break;
+                    }
+                }
+            }
+            let Some(head) = chosen else {
+                visiting.remove(cur);
+                return None;
+            };
+            if !res.contains(&amp;head) {
+                res.push(head.clone());
+            }
+            for s in &amp;mut seqs {
+                if s.first().map(String::as_str) == Some(head.as_str()) {
+                    s.remove(0);
+                }
+            }
+        }
+    }
+}</code></pre></li>
+
+            <li><strong>Storage-Pointer Alias Propagation (<code>StorageParamWrite</code>)</strong>: Passing <code>PosLib.Position storage pos = positions[msg.sender];</code> into <code>pos.settle(amt)</code> (<code>Position storage self</code>) maps <code>StorageParamWrite { param_idx: 0 }</code> (<code>expand_sol_fn_recursive</code>, <code>L2907–3059</code>) back to <code>DiamondVault.positions</code>. <code>src/audit.rs</code> (<code>L2633–2741</code>) wraps this in <code>ap audit --cross-contract [PATH] [--contract &lt;name&gt;] [--symbol &lt;fn&gt;] [--depth &lt;N&gt;] [--unguarded-only] [--json]</code>, ranking <code>(unguarded_inter_proc, unguarded_intra_proc, guarded)</code> with <code>smart_contracts_detected: false</code> (<code>0</code> findings) on non-contract repos.</li>
+
+          </ol>
+
+          <h2>3. Three Defects Fixed Between <code>v2.105.0</code> and <code>v2.106.0</code></h2>
+
+          <p>Running <code>v2.105.0</code> against mixed-pragma Solidity repositories exposed three defects, fixed <code>88</code> minutes later in <code>v2.106.0</code> (<code>fbdeee3</code>):</p>
+
+          <h3>Defect 1: Untyped <code>using Lib for ...</code> Cross-Pollution (<code>40 -&gt; 9</code> Alerts on <code>lidofinance/core</code>)</h3>
+
+          <p>In <code>v2.105.0</code>, <code>using</code> directives stored bare library names (<code>Vec&lt;String&gt;</code>), matching <code>x.dispatch()</code> by name and arity without validating <code>x</code>'s static type against <code>for &lt;Type&gt;</code> or the callee's first parameter (<code>for *</code> could bind <code>address</code> receivers to <code>uint256</code> helpers, and <code>using { PosLib.settle } for PosLib.Position</code> lacked function-list filtering). <code>v2.106.0</code> (<code>cross_contract.rs</code>, <code>+755 / -66</code> lines, <code>7,081 -&gt; 7,770</code> LOC) adds <code>SolUsingBinding</code> (<code>L215–219</code>), parses <code>for *</code>, <code>global</code>, and <code>{Lib.fn, freeFn}</code> lists (<code>L1146–1251</code>), and checks receiver compatibility (<code>L1300–1355</code>) across <code>uint</code> -&gt; <code>uint256</code>, <code>mapping(K =&gt; V)</code> subscripts, arrays, <code>address payable</code> widening, library-scoped structs (<code>PosLib.Position</code> vs. <code>Position</code>), and C3 subtyping (<code>using SafeERC20 for IERC20</code>). In <code>fixtures/UsingAndDiamond.sol</code> (<code>36</code> lines; <code>// L4</code> and <code>// L8</code> mark the 1-based JSON witness lines):</p>
+
+<pre><code>pragma solidity ^0.8.20;
+library UintExt { function dispatch(uint256 x) internal pure returns (uint256) { return x + 1; } }
+library AddressExt {
+    function dispatch(address to, uint256 amt) internal { (bool ok, ) = to.call{value: amt}(&quot;&quot;); require(ok); } // L4
+}
+library PosLib {
+    struct Position { uint256 debt; }
+    function settle(Position storage self, uint256 paid) internal { self.debt -= paid; } // L8
+}
+using { PosLib.settle } for PosLib.Position;
+
+contract BaseA { function _hook(address to, uint256 amt) internal virtual {} }
+contract BaseB is BaseA {
+    function _hook(address to, uint256 amt) internal virtual override { AddressExt.dispatch(to, amt); }
+}
+contract BaseC is BaseA {
+    function _hook(address to, uint256 amt) internal virtual override { super._hook(to, amt); }
+}
+contract DiamondVault is BaseB, BaseC {
+    using UintExt for uint256;
+    using AddressExt for address;
+    mapping(address =&gt; uint256) public credits;
+    mapping(address =&gt; PosLib.Position) internal positions;
+    modifier nonReentrant() { _; }
+    function _hook(address to, uint256 amt) internal override(BaseB, BaseC) { super._hook(to, amt); }
+    function safeUintDispatch(uint amt) external { amt.dispatch(); credits[msg.sender] += amt; }
+    function redeemDiamondUnsafe(uint256 amt) external {
+        _hook(msg.sender, amt);
+        PosLib.Position storage pos = positions[msg.sender];
+        pos.settle(amt);
+    }
+    function redeemDiamondGuarded(uint256 amt) external nonReentrant {
+        _hook(msg.sender, amt);
+        credits[msg.sender] -= amt;
+    }
+}</code></pre>
+
+          <p>Running <code>ap 2.106.0</code> (<code>2.9 ms</code>, zero <code>solc</code>) verifies all three entrypoints: <code>safeUintDispatch(uint)</code> binds <code>UintExt.dispatch(uint256)</code> (<code>0</code> alerts); <code>redeemDiamondUnsafe</code> emits the <code>5</code>-node (<code>4</code>-edge) C3 + <code>storage</code>-pointer witness from <code>L4</code> to <code>L8</code>; and <code>summary.total_cei_hazards</code> (<code>2</code>), <code>guarded_cei_hazards</code> (<code>1</code>), and <code>unguarded_cei_hazards</code> (<code>1</code>) preserve <strong>pre-filter corpus totals</strong> while <code>summary.emitted_findings</code> (<code>1</code>) reflects the post-<code>--unguarded-only</code> <code>findings</code> array length (omitting <code>--unguarded-only</code> also emits <code>CEI-002</code> on <code>redeemDiamondGuarded</code> with <code>&quot;severity&quot;: &quot;guarded&quot;</code>):</p>
+
+<pre><code>$ ap audit --cross-contract fixtures --unguarded-only --json
+{
+  &quot;depth&quot;: 4,
+  &quot;ecosystems&quot;: [&quot;solidity&quot;],
+  &quot;elapsed_ms&quot;: 2.9,
+  &quot;findings&quot;: [
+    {
+      &quot;contract&quot;: &quot;DiamondVault&quot;,
+      &quot;file&quot;: &quot;UsingAndDiamond.sol&quot;,
+      &quot;fn&quot;: &quot;redeemDiamondUnsafe&quot;,
+      &quot;id&quot;: &quot;CEI-001&quot;,
+      &quot;inter_procedural&quot;: true,
+      &quot;interaction_chain&quot;: [
+        &quot;redeemDiamondUnsafe&quot;, &quot;_hook&quot;, &quot;BaseC._hook&quot;, &quot;BaseB._hook&quot;, &quot;AddressExt.dispatch&quot;
+      ],
+      &quot;interaction_expr&quot;: &quot;to.call{value: amt}(\&quot;\&quot;)&quot;,
+      &quot;interaction_line&quot;: 4,
+      &quot;kind&quot;: &quot;inter_procedural_cei&quot;,
+      &quot;reentrancy_guarded&quot;: false,
+      &quot;severity&quot;: &quot;high&quot;,
+      &quot;state_var&quot;: &quot;positions&quot;,
+      &quot;state_write_chain&quot;: [&quot;redeemDiamondUnsafe&quot;, &quot;PosLib.settle&quot;],
+      &quot;state_write_line&quot;: 8,
+      &quot;witness_path&quot;: &quot;redeemDiamondUnsafe -&gt; _hook -&gt; BaseC._hook -&gt; BaseB._hook -&gt; AddressExt.dispatch [ext-call @ UsingAndDiamond.sol:L4] ; redeemDiamondUnsafe -&gt; PosLib.settle [state-write positions @ UsingAndDiamond.sol:L8]&quot;
+    }
+  ],
+  &quot;mode&quot;: &quot;cross_contract&quot;,
+  &quot;ok&quot;: true,
+  &quot;root&quot;: &quot;fixtures&quot;,
+  &quot;scanned_files&quot;: 1,
+  &quot;summary&quot;: {
+    &quot;emitted_findings&quot;: 1,
+    &quot;guarded_cei_hazards&quot;: 1,
+    &quot;inter_procedural_cei_hazards&quot;: 2,
+    &quot;total_cei_hazards&quot;: 2,
+    &quot;unguarded_cei_hazards&quot;: 1,
+    &quot;unguarded_inter_procedural_cei_hazards&quot;: 1
+  },
+  &quot;unguarded_only&quot;: true
+}</code></pre>
+
+          <p>On <code>lidofinance/core/contracts@2bd5322</code> (<code>159</code> <code>.sol</code> files, <code>2,162</code> functions across Solidity <code>0.4.24</code>–<code>0.8.25</code>), diffing <code>v2.105.0</code> vs. <code>v2.106.0</code> JSON outputs shows total CEI alerts dropped <strong><code>77.5%</code> (<code>40 -&gt; 9</code>, inter-procedural <code>37 -&gt; 6</code>, <code>cross-calls</code> <code>888 -&gt; 815</code>)</strong>. Diffing the <code>31</code> removed alerts by <code>interaction_expr</code> and contract shows every one came from multi-<code>using</code> contracts—such as <code>0.8.9/WithdrawalQueueERC721.sol</code> (<code>L34–38</code>, pairing <code>using Address for address;</code> alongside <code>Strings for uint256</code>, <code>EnumerableSet for EnumerableSet.UintSet</code>, and <code>UnstructuredStorage for bytes32</code>)—where non-<code>address</code> receiver calls previously cross-bound into <code>Address</code> external-call helpers, leaving non-<code>using</code> call sites untouched (<code>9</code> residual alerts: <code>6</code> <code>0.4.24</code> <code>LidoTemplate</code> deploy calls + <code>3</code> <code>LimitsList</code> file-struct alerts).</p>
+
+          <h3>Defect 2: <code>unguarded_only</code> Summary Parity and Tool #38 (<code>ap_audit</code>) Under <code>36,000 B</code></h3>
+
+          <p>In <code>v2.105.0</code>, <code>ap_trace(cross_contract=true, unguarded_only=true)</code> filtered <code>cei_hazards</code> before computing totals (<code>src/mcp.rs:L5429–5441</code>), and hid <code>ap_audit</code> behind <code>ap_call(&quot;ap_audit&quot;)</code>. <code>v2.106.0</code> (<code>src/mcp.rs:L754–774</code>) promotes <code>ap_audit</code> to <strong>Tool #38</strong> in <code>mcp_tools_schema()</code> while tightening tool descriptions: serialized <code>result.tools</code> measures <strong><code>35,877</code> UTF-8 bytes</strong> (<code>123 B</code> below <code>assert!(... &lt; 36_000)</code> at <code>tests/integration_primitives.rs:L12554</code> in the <code>16,779</code>-line CLI/MCP suite), and the full JSON-RPC <code>tools/list</code> line measures <strong><code>35,921</code> UTF-8 bytes</strong> (<code>79 B</code> headroom).</p>
+
+          <h3>Capability 3: Bundled-SQLite Co-Read Associative Memory Graph (<code>ap-recall</code>, <code>+1,358 / -44</code> LOC)</h3>
+
+          <p>Keyword FTS5 search (<code>ap recall match</code>) only retrieves rules sharing lexical tokens with a query, missing structurally coupled checks (such as C3 diamond collisions or <code>using-for</code> storage writes when querying <code>&quot;erc7201 STORAGE_LOCATION&quot;</code>). <code>v2.106.0</code> adds <code>recall_transitions(from_id, to_id, weight, updated_at)</code>, <code>recall_session_reads(seq, session_key, rule_id, accessed_at)</code>, and <code>--cue</code> (<code>--when</code>) FTS5 hints to <code>crates/ap-recall/src/lib.rs</code> (<code>5,816</code> LOC, bundled SQLite WAL). Each <code>record_session_access</code> (<code>L1653–1742</code>, <code>BEGIN IMMEDIATE</code>) updates directed edges from the 3 most recent distinct session reads using <code>CO_READ_DECAY_WEIGHTS = [1.0, 0.5, 0.25]</code> (<code>L16</code>), pruning <code>&lt; 0.05</code> edges on <code>link</code>/<code>unlink</code>, while <code>query_related_rules</code> (<code>L1883–1968</code>) excludes primary <code>seed_ids</code> (<code>t.to_id NOT IN (...)</code>):</p>
+
+<pre><code>$ ap recall query &quot;erc7201 STORAGE_LOCATION&quot; --store recall_demo.db --related --json
+{
+  &quot;elapsed_ms&quot;: 2.13,
+  &quot;matches&quot;: [
+    {
+      &quot;id&quot;: &quot;8b2182c070&quot;,
+      &quot;scope&quot;: &quot;erc7201,solidity&quot;,
+      &quot;score&quot;: 3.15,
+      &quot;cue&quot;: &quot;When auditing Solidity assembly { $.slot := STORAGE_LOCATION }&quot;,
+      &quot;rule&quot;: &quot;Verify keccak256(abi.encode(uint256(keccak256(bytes(id))) - 1)) &amp; ~bytes32(uint256(0xff)) alignment mask&quot;
+    },
+    {
+      &quot;id&quot;: &quot;d22babe4e4&quot;,
+      &quot;scope&quot;: &quot;erc7201,solidity&quot;,
+      &quot;score&quot;: 0.54,
+      &quot;cue&quot;: &quot;When contract state vars count is 0 in upgradeable routers&quot;,
+      &quot;rule&quot;: &quot;Inspect internal pure returns (State storage $) library slot helpers like SRStorage.getRouterState()&quot;
+    }
+  ],
+  &quot;related&quot;: [
+    {
+      &quot;id&quot;: &quot;df752088d3&quot;,
+      &quot;from_id&quot;: &quot;8b2182c070&quot;,
+      &quot;weight&quot;: 1.0,
+      &quot;scope&quot;: &quot;cei,solidity&quot;,
+      &quot;cue&quot;: &quot;When tracing super._hook across multi-base Solidity inheritance&quot;,
+      &quot;rule&quot;: &quot;Solidity C3 linearizes right-to-left [D, C, B, A]; super in C dispatches to B, not A&quot;
+    },
+    {
+      &quot;id&quot;: &quot;95d02b016c&quot;,
+      &quot;from_id&quot;: &quot;8b2182c070&quot;,
+      &quot;weight&quot;: 0.5,
+      &quot;scope&quot;: &quot;cei,solidity&quot;,
+      &quot;cue&quot;: &quot;When resolving receiver.fn() under using Lib for Type or for *&quot;,
+      &quot;rule&quot;: &quot;Validate receiver static type against both using-for target and library 1st parameter&quot;
+    }
+  ]
+}</code></pre>
+
+          <h2>4. Baseline Evaluation on Lido v3 &amp; CSM: The ERC-7201 Blind Spot</h2>
+
+          <p>I ran single-pass scans with <code>ap v2.105.0</code> and <code>ap v2.106.0</code> using identical flags (<code>ap audit --cross-contract &lt;scope&gt; --json</code>, default <code>--depth 4</code>, without <code>--unguarded-only</code>) on <code>lidofinance/core@2bd5322</code> and <code>lidofinance/staking-modules@13d1861</code>:</p>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Pinned Lido Target Scope</th>
+                  <th style="text-align: right;"><code>.sol</code> Files</th>
+                  <th style="text-align: right;">Contracts / Ifaces / Libs</th>
+                  <th style="text-align: right;">Functions / Cross-Calls (<code>v2.106.0</code>)</th>
+                  <th style="text-align: right;">State Vars Mapped</th>
+                  <th style="text-align: right;">CEI Alerts (<code>v2.105.0</code> -&gt; <code>v2.106.0</code>)</th>
+                  <th style="text-align: right;">Local <code>v2.106.0</code> <code>elapsed_ms</code></th>
+                  <th>Empirical Finding / Remaining Gap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>lidofinance/core/contracts</code> (<code>@ 2bd5322</code>)</td>
+                  <td style="text-align: right;"><code>159</code></td>
+                  <td style="text-align: right;"><code>85 / 129 / 39</code></td>
+                  <td style="text-align: right;"><code>2,162 / 815</code></td>
+                  <td style="text-align: right;"><code>75</code> non-ERC7201</td>
+                  <td style="text-align: right;"><strong><code>40 -&gt; 9</code></strong> (<code>-77.5%</code>)</td>
+                  <td style="text-align: right;"><code>237.8 ms</code></td>
+                  <td><code>0</code> alerts on <code>0.8.25/vaults/*</code>; <code>31</code> <code>using-for</code> FPs removed; <code>9</code> remain (<code>6</code> <code>LidoTemplate</code> + <code>3</code> <code>LimitsList</code> FPs).</td>
+                </tr>
+                <tr>
+                  <td><code>core/contracts/0.8.25/vaults</code> <em>(isolated 20-file scan)</em></td>
+                  <td style="text-align: right;"><code>20</code></td>
+                  <td style="text-align: right;"><code>12 / 5 / 5</code></td>
+                  <td style="text-align: right;"><code>402 / 88</code></td>
+                  <td style="text-align: right;"><strong><code>8</code></strong> non-ERC7201 / <strong><code>0</code></strong> ERC-7201</td>
+                  <td style="text-align: right;"><code>1 -&gt; 1</code> (<code>VaultFactory:L87</code>)</td>
+                  <td style="text-align: right;"><code>51.9 ms</code></td>
+                  <td>Isolated scan (<code>ILidoLocator.sol</code> out of scope -&gt; <code>1</code> <code>VaultFactory.sol:L87</code> chained-<code>view</code> FP); <code>VaultHub</code> &amp; <code>StakingVault</code> map <strong><code>0</code></strong> ERC-7201 vars.</td>
+                </tr>
+                <tr>
+                  <td><code>core/contracts/0.8.25/sr</code> <em>(isolated 6-file scan)</em></td>
+                  <td style="text-align: right;"><code>6</code></td>
+                  <td style="text-align: right;"><code>1 / 3 / 3</code></td>
+                  <td style="text-align: right;"><code>142 / 109</code></td>
+                  <td style="text-align: right;"><strong><code>0</code></strong> (<code>SRStorage</code>)</td>
+                  <td style="text-align: right;"><code>0 -&gt; 0</code></td>
+                  <td style="text-align: right;"><code>28.7 ms</code></td>
+                  <td><code>StakingRouter.sol</code> (<code>1,191</code>L) routes all state via <code>SRStorage.getRouterState()</code>, mapping <code>0</code> state vars.</td>
+                </tr>
+                <tr>
+                  <td><code>lidofinance/staking-modules/src</code> (<strong>CSM</strong> <code>@ 13d1861</code>)</td>
+                  <td style="text-align: right;"><code>107</code></td>
+                  <td style="text-align: right;"><code>34 / 49 / 26</code></td>
+                  <td style="text-align: right;"><code>1,330 / 319</code></td>
+                  <td style="text-align: right;"><code>71</code> non-ERC7201</td>
+                  <td style="text-align: right;"><code>2 -&gt; 2</code> (<code>Ejector:L131</code>)</td>
+                  <td style="text-align: right;"><code>123.8 ms</code></td>
+                  <td><code>CSModule.sol</code> uses <code>erc7201:CSModule</code>; both alerts (<code>Ejector.sol:L131</code> -&gt; <code>L137</code>) are cross-repo chained <code>view</code> FPs.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Three static-analysis limitations follow directly from those scans:</p>
+
+          <ol>
+
+            <li><strong>ERC-7201 Namespaced Storage and Library-Wrapped Slots (<code>0</code> Mapped Vars in <code>VaultHub</code>, <code>StakingVault</code>, and <code>StakingRouter</code>)</strong>: In <code>0.8.25/vaults</code>, all <code>8</code> mapped mutable variables reside on <code>NodeOperatorFee</code>, <code>Dashboard</code>, <code>Permissions</code>, and <code>VaultFactory</code>. <code>VaultHub.sol</code>, <code>StakingVault.sol</code>, <code>CSModule.sol</code>, and <code>SRStorage.sol</code> store protocol state in structs loaded from constant <code>keccak256</code> slots in inline assembly—which <code>ap</code>'s <code>tree-sitter-solidity 1.2.13</code> grammar already parses:
+<pre><code>// $ ap read core/contracts/0.8.25/vaults/VaultHub.sol --symbol _storage
+// ## function VaultHub._storage [L1547-L1551]
+function _storage() internal pure returns (Storage storage $) {
+    assembly {
+        $.slot := STORAGE_LOCATION
+    }
+}
+
+// $ ap read core/contracts/0.8.25/sr/SRStorage.sol --symbol getRouterState
+// ## function SRStorage.getRouterState [L19-L24]
+function getRouterState() internal pure returns (RouterState storage $) {
+    bytes32 _position = ROUTER_STORAGE_POSITION;
+    assembly (&quot;memory-safe&quot;) {
+        $.slot := _position
+    }
+}</code></pre>
+              <p>Closing this gap requires: (a) binding <code>internal pure returns (&lt;Struct&gt; storage $)</code> helpers whose <code>assembly</code> block assigns <code>$.slot</code> so member mutations enter the depth-4 R/W table; and (b) checking <code>@custom:storage-location erc7201:&lt;id&gt;</code> constants against <code>keccak256(abi.encode(uint256(keccak256(bytes(id))) - 1)) &amp; ~bytes32(uint256(0xff))</code> for missing <code>~0xff</code> masks, C3/proxy collisions, EIP-1967 (<code>0x3608...</code>/<code>0xa3f0...</code>) overlaps, and EIP-1153 <code>tstore</code>/<code>tload</code> clashes.</p></li>
+
+            <li><strong>Subtree Interface Boundaries, Chained <code>view</code> Getters, and Pre-<code>UsingLibs</code> File-Level Structs</strong>: <code>VaultFactory.sol:L87</code> (<code>locator.vaultHub()</code>) fires <code>1</code> alert on isolated <code>0.8.25/vaults</code> (<code>20</code> files) and <code>0</code> on full <code>core/contracts</code> (<code>159</code> files) once <code>common/interfaces/ILidoLocator.sol</code> enters scope and proves <code>vaultHub()</code> is <code>external view</code>. Across repos (<code>Ejector.sol:L131</code> chaining <code>MODULE.LIDO_LOCATOR().stakingRouter()</code>), unresolved two-hop getters still over-approximate as non-<code>view</code>. Separately, <code>OracleReportSanityChecker.sol</code>'s <code>3</code> alerts (<code>CEI-004..006</code> at <code>L1378</code>, <code>_newLimitsList.packAccountingCore()</code>) come from Pass 1 (<code>parse_solidity_file_pass1</code>, <code>cross_contract.rs:L811–835</code>) indexing <code>struct_enum_names</code> only inside <code>contract</code>/<code>library</code>/<code>interface</code> bodies—missing file-level <code>struct LimitsList</code> (<code>L58</code>) so <code>analyze_sol_call</code> (<code>L2269</code>) emits an <code>Interaction</code> before reaching <code>SolInternalCallKind::UsingLibs</code> (<code>L2418</code>).</li>
+
+            <li><strong>Explicit Soundness Boundary</strong>: An AST static gate complements—and never replaces—Slither, Foundry invariants, Halmos proofs, or <code>diffyscan</code>. Chains deeper than <code>MAX_INTERPROC_DEPTH = 4</code>, runtime <code>delegatecall</code> targets, cross-protocol read-only reentrancy outside the scanned tree, and off-chain oracle/rounding math remain outside AST guarantees.</li>
+
+          </ol>
+
+          <h2>5. The Same Empty-Boundary Invariant Upstream: <code>gimli-rs/object#1044</code></h2>
+
+          <p>The boundary rule behind <code>smart_contracts_detected: false</code>—<em>valid empty input returns empty success, whereas truncated non-empty input fails closed</em>—appeared in binary parsing the same morning in <a href="https://github.com/gimli-rs/object/pull/1044" target="_blank" rel="noopener noreferrer"><code>gimli-rs/object#1044</code></a> (merged <code>2026-12-07T06:39:06Z</code>, commit <a href="https://github.com/gimli-rs/object/commit/e5c2a7c0af64976305ba2691b276c59106dd0e39" target="_blank" rel="noopener noreferrer"><code>e5c2a7c</code></a>, <a href="https://github.com/gimli-rs/object/blob/e5c2a7c0af64976305ba2691b276c59106dd0e39/src/read/macho/exports_trie.rs#L114-L191" target="_blank" rel="noopener noreferrer"><code>src/read/macho/exports_trie.rs#L114-L191</code></a>; <code>+20 / -4</code> total = <code>+1/-1</code>, <code>+1/-1</code>, and <code>+2/-2</code> across three <code>NodeIterator</code> hunks plus <code>+16/-0</code> for <code>empty_trie</code> and <code>truncated_root</code> unit tests at <code>L321–336</code>; <code>97</code>th merged upstream PR across <code>59</code> repos).</p>
+
+          <p>In Mach-O (<code>&lt;mach-o/loader.h&gt;</code>), zero-export binaries set <code>datasize = 0</code> on <code>LC_DYLD_EXPORTS_TRIE</code> or <code>export_size = 0</code> on <code>LC_DYLD_INFO</code>/<code>LC_DYLD_INFO_ONLY</code>, passing <code>&amp;[]</code> to <code>ExportsTrieIterator::new(&amp;[])</code>. Previously, <code>NodeIterator</code> set <code>first: true</code> unconditionally, calling <code>self.push_node(0)?</code> on <code>&amp;[]</code> and returning <code>Err(Error(&quot;Invalid exports trie terminal size&quot;))</code>:</p>
+
+<pre><code>// gimli-rs/object src/read/macho/exports_trie.rs (PR #1044, commit e5c2a7c)
+// L114-L120: struct field renamed from `first: bool` to `need_root: bool`
+struct NodeIterator&lt;&#x27;data&gt; {
+    data: &amp;&#x27;data [u8],
+    need_root: bool,
+    stack: Vec&lt;Frame&lt;&#x27;data&gt;&gt;,
+    name_buf: Vec&lt;u8&gt;,
+}
+
+// L122-L131: NodeIterator::new
+    pub(super) fn new(data: &amp;&#x27;data [u8]) -&gt; Self {
+        NodeIterator {
+            data,
+            need_root: !data.is_empty(), // Empty trie is valid.
+            stack: Vec::new(),
+            name_buf: Vec::new(),
+        }
+    }
+
+// L179-L191: NodeIterator::parse_node
+    fn parse_node(&amp;mut self) -&gt; Result&lt;Option&lt;Option&lt;ExportSymbol&lt;&#x27;data&gt;&gt;&gt;&gt; {
+        if self.need_root {
+            self.need_root = false;
+            // The root node is at offset 0.
+            return Ok(Some(self.push_node(0)?));
+        }
+        loop {
+            let Some(frame) = self.stack.last_mut() else {
+                return Ok(None);
+            };</code></pre>
+
+          <p>When <code>data</code> is <code>&amp;[]</code>, <code>need_root</code> is <code>false</code> and <code>self.stack</code> is empty, yielding <code>Ok(None)</code> idempotently—matching LLVM's <code>MachOObjectFile::exports</code> (<code>if (Trie.empty()) Start.moveToEnd();</code>) and sibling Mach-O iterators. On non-empty truncated slices (<code>&amp;[0x00]</code>, <code>&amp;[0x80]</code>, <code>&amp;[0x01]</code>), <code>need_root</code> clears to <code>false</code>, <code>self.push_node(0)?</code> returns <code>Err</code> before pushing a <code>Frame</code>, and subsequent <code>.next()</code> calls fuse to <code>Ok(None)</code>.</p>
+
+          <h2>6. Reproducing Locally</h2>
+
+          <p><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> <code>v2.106.0</code> (MIT) ships statically linked standalone binaries (<code>SHA256SUMS</code>, bundling SQLite and Tree-sitter grammars with zero external runtime libraries), five <code>.mcpb</code> bundles, Scoop/Homebrew formulas, and <code>ghcr.io/xgbtxy/ap:2.106.0</code> (<code>io.github.xgbtxy/ap</code>):</p>
+
+<pre><code># 1) Fetch pinned Lido v3 full commit SHA and run cross-contract CEI + AST symbol checks:
+git init core &amp;&amp; git -C core fetch --depth 1 https://github.com/lidofinance/core.git 2bd532298d85cdf520169fdc0c5fb0cc9baf03c3 &amp;&amp; git -C core checkout FETCH_HEAD
+ap audit --cross-contract core/contracts --json
+ap read core/contracts/0.8.25/vaults/VaultHub.sol --symbol _storage
+
+# 2) Seed SQLite vault (IDs = SHA256(&quot;{norm_scope}::{norm_section}::{norm_trig}::{norm_rule}&quot;)[..10], ap-recall/src/lib.rs:L1440-1447):
+ap recall add --store recall_demo.db --triggers &quot;erc7201 storage_location slot&quot; --scope &quot;erc7201,solidity&quot; \
+  --cue &quot;When auditing Solidity assembly { $.slot := STORAGE_LOCATION }&quot; \
+  --rule &quot;Verify keccak256(abi.encode(uint256(keccak256(bytes(id))) - 1)) &amp; ~bytes32(uint256(0xff)) alignment mask&quot;
+ap recall add --store recall_demo.db --triggers &quot;c3 diamond super override&quot; --scope &quot;cei,solidity&quot; \
+  --cue &quot;When tracing super._hook across multi-base Solidity inheritance&quot; \
+  --rule &quot;Solidity C3 linearizes right-to-left [D, C, B, A]; super in C dispatches to B, not A&quot;
+ap recall get 8b2182c070 --store recall_demo.db --session lido-audit-1 --json
+ap recall get df752088d3 --store recall_demo.db --session lido-audit-1 --json
+ap recall query &quot;erc7201 STORAGE_LOCATION&quot; --store recall_demo.db --related --json</code></pre>
+
+          <p>Next up are binding ERC-7201 <code>$.slot</code> and <code>SRStorage.getRouterState()</code> writes in <code>cross_contract.rs</code>, pure-Rust EIP-7201 <code>keccak256</code> and C3/proxy collision checks, file-level Solidity <code>struct</code>/<code>enum</code> indexing in <code>parse_solidity_file_pass1</code>, and OASIS SARIF 2.1.0 output.</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> (<a href="https://github.com/xgbtxy/ap/releases/tag/v2.106.0" target="_blank" rel="noopener noreferrer"><code>v2.106.0</code></a> · <a href="https://github.com/xgbtxy/ap/releases/tag/v2.105.0" target="_blank" rel="noopener noreferrer"><code>v2.105.0</code></a> · <a href="https://github.com/xgbtxy/ap/blob/v2.106.0/crates/ap-atlas/src/cross_contract.rs" target="_blank" rel="noopener noreferrer"><code>cross_contract.rs</code></a> · <a href="https://github.com/xgbtxy/ap/releases/download/v2.106.0/SHA256SUMS" target="_blank" rel="noopener noreferrer"><code>SHA256SUMS</code></a>)</li>
+            <li><a href="https://github.com/gimli-rs/object/pull/1044" target="_blank" rel="noopener noreferrer"><code>gimli-rs/object#1044</code></a> (merged empty Mach-O exports trie fix, <code>97</code>th merged external PR across <code>59</code> repos)</li>
+            <li><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.xgbtxy&amp;version=latest" target="_blank" rel="noopener noreferrer">Official MCP Registry (<code>13x io.github.xgbtxy/*</code>)</a> · <a href="ap-v2104-cross-contract-cei-audit.html">Essay #19: Deterministic Cross-Contract CEI &amp; Reentrancy Surface Analysis in Pure Rust (<code>ap v2.104.0</code>)</a></li>
+            <li><a href="four-x402-mcp-workers-cloudflare-edge.html">Essay #21: Four Stateless x402 v2 MCP Servers on Cloudflare Workers</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>
