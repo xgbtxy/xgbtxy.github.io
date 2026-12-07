@@ -1,0 +1,58 @@
+# Yan Chen (xgbtxy) — Deterministic Rust & MCP Tooling
+
+> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives (`xgbtxy/ap`), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers, 97 merged upstream open-source PRs across 59 public repositories, 3 officially Verified IETF RFC errata, and 23 canonical engineering essays.
+
+- Homepage: https://xgbtxy.github.io/
+- GitHub Profile: https://github.com/xgbtxy
+- ORCID: https://orcid.org/0009-0003-3963-6428
+- RSS Feed: https://xgbtxy.github.io/feed.xml
+- Funding Manifest (FLOSS/fund v1.1.0): https://xgbtxy.github.io/.well-known/funding.json
+- Sponsor / Support: https://github.com/sponsors/xgbtxy · https://xgbtxy.github.io/tip.html
+
+## Flagship Open-Source Toolkit (`xgbtxy/ap` v2.107.0, MIT, Pure Rust)
+
+- Repository: https://github.com/xgbtxy/ap
+- Latest Release (`v2.107.0`): https://github.com/xgbtxy/ap/releases/tag/v2.107.0
+- Official MCP Registry: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy
+- Glama Inspector: https://glama.ai/mcp/servers/xgbtxy/ap
+- One-Command Install:
+  - Homebrew (macOS/Linux): `brew install xgbtxy/ap/ap`
+  - Scoop (Windows): `scoop bucket add ap https://github.com/xgbtxy/ap && scoop install ap`
+  - Docker OCI (`linux/amd64`, `linux/arm64`): `docker run --rm -i ghcr.io/xgbtxy/ap:2.107.0 mcp --profile scoped`
+- Key Capabilities:
+  - 10-language AST navigation & symbol splicing (`atlas`, `splice`, Hashline edits)
+  - 38 stdio MCP tools with fail-closed 6-tool `scoped` (`7,609 B`, `-78.8%`), read-only 6-tool `audit` (`7,573 B`, `-78.9%`), `core` (`10,907 B`, `-69.6%`), and `deferred` (`1,462 B`, `-95.9%`) profiles + canonical `prefix_sha256` cache pinning
+  - Deterministic CI/test log compression (`sieve`), 6-gate verification & mutation testing (`guard`, `probe`)
+  - Bounded depth-4 inter-procedural Solidity/Vyper CEI static auditing with right-to-left C3 diamond linearization & typed `using-for` validation (`ap audit --cross-contract`)
+  - Embedded SQLite FTS5 co-read associative memory (`recall`) and 100% local zero-network `ap usage` prompt-cache hit-rate ledger (`<95%` cache-leak flags)
+
+## Ecosystem Repositories (All MIT, Zero-Dependency)
+
+- [xgbtxy/ap-harness-lite](https://github.com/xgbtxy/ap-harness-lite): Companion deterministic harness templates, FTS5 sieve recipes, and offline token-waste auditor
+- [xgbtxy/cf-x402-mcp](https://github.com/xgbtxy/cf-x402-mcp): Stateless Cloudflare Workers MCP suite with Base-USDC x402 v2 micropayments (Glama Grade A)
+- [xgbtxy/base-stock-sentinel-mcp](https://github.com/xgbtxy/base-stock-sentinel-mcp): Base B20 tokenized equities due-diligence & DEX slippage MCP Worker
+- [xgbtxy/coingecko-longtail-agent](https://github.com/xgbtxy/coingecko-longtail-agent): Solana long-tail exit-liquidity & Memo attestation MCP Worker
+- [xgbtxy/solana-perps-pred-sentinel](https://github.com/xgbtxy/solana-perps-pred-sentinel): Read-only Solana perpetuals funding/basis & Polymarket CLOB divergence Worker
+- [xgbtxy/open-agentic-costguard](https://github.com/xgbtxy/open-agentic-costguard): 12-model 80/20 hybrid LLM router, 10-rule prompt-injection/budget guard & Streamable HTTP MCP (Railway 1-Click)
+- [xgbtxy/pi-solohost-costguard](https://github.com/xgbtxy/pi-solohost-costguard): Multi-arch GHCR Docker container for self-hosted AI CostGuard & MCP
+- [xgbtxy/agent-attribution-radar](https://github.com/xgbtxy/agent-attribution-radar): Zero-network 5-class AI agent behavioral attribution & linear SHAP `.mcpb` bundle
+- [xgbtxy/fiber-ai-meter](https://github.com/xgbtxy/fiber-ai-meter): HTTP 402 pay-as-you-go AI API gateway & `.mcpb` bundle over Nervos CKB Fiber
+- [xgbtxy/ton-omniston-ai-guard](https://github.com/xgbtxy/ton-omniston-ai-guard): Keyless pre-signature STON.fi Omniston RFQ risk guard & TON Jetton auditor
+- [xgbtxy/x402-endpoint-auditor-actor](https://github.com/xgbtxy/x402-endpoint-auditor-actor): OpenAPI 3.x, HTTP 402 (x402 v2) & MCP JSON-RPC security auditor
+- [xgbtxy/bittensor-subnet-cost-observatory](https://github.com/xgbtxy/bittensor-subnet-cost-observatory): Zero-SDK Subtensor Finney L1 SCALE binary decoder & dTAO cost observatory
+
+## Verified Open-Source & Standards Track Record
+
+- 97 officially merged upstream external PRs across 59 public repositories (Apache DataFusion/OpenDAL/Arrow/Spark/Beam/Calcite, CNCF Prometheus/CoreDNS/NATS/go-tuf, Microsoft ONNX Runtime, HuggingFace Transformers, ModelContextProtocol Rust SDK, gimli-rs/object, Redis, Biome, Black, etc.)
+- 3 officially Verified IETF RFC Technical Errata:
+  - RFC 9983 §4.2 (EID 9311): https://www.rfc-editor.org/errata/eid9311
+  - RFC 10041 §4.2.5 (EID 9330): https://www.rfc-editor.org/errata/eid9330
+  - RFC 8995 §5.7 (EID 9352): https://www.rfc-editor.org/errata/eid9352
+
+## Latest Canonical Engineering Essays
+
+- [Essay #23 — Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.107.0](https://xgbtxy.github.io/essays/ap-v2107-scoped-mcp-profiles-and-local-usage.html)
+- [Essay #22 — Inter-Procedural Solidity CEI, ERC-7201 Storage Blind Spots, and Co-Read Audit Memory in Pure Rust (ap v2.105.0–v2.106.0)](https://xgbtxy.github.io/essays/ap-v2105-v2106-erc7201-storage-and-audit-primitives.html)
+- [Essay #21 — Four Stateless x402 v2 MCP Servers on Cloudflare Workers](https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html)
+- [Essay #20 — Packaging Four Zero-Dependency .mcpb Agent Bundles](https://xgbtxy.github.io/essays/four-zero-dep-mcpb-bundles.html)
+- [Full Archive of 23 Essays](https://xgbtxy.github.io/essays/)

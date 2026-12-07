@@ -6,7 +6,7 @@
     "role": "maintainer",
     "name": "Yan Chen (xgbtxy)",
     "email": "xgbtxy@users.noreply.github.com",
-    "description": "Independent Rust and AI tooling builder maintaining MIT-licensed deterministic coding-agent primitives (xgbtxy/ap), four Official MCP Registry servers under io.github.xgbtxy/*, and zero-dependency agentic web tools, alongside 93 merged upstream open-source PRs and 3 Verified IETF RFC errata.",
+    "description": "Independent Rust and AI tooling builder maintaining MIT-licensed deterministic coding-agent primitives (xgbtxy/ap v2.107.0), 13 Official MCP Registry servers under io.github.xgbtxy/*, 4 live Cloudflare x402 v2 MCP Workers, and zero-dependency agentic safety tools, alongside 97 merged upstream open-source PRs across 59 repos and 3 Verified IETF RFC errata.",
     "webpageUrl": {
       "url": "https://xgbtxy.github.io/"
     }
@@ -15,7 +15,7 @@
     {
       "guid": "ap",
       "name": "xgbtxy/ap",
-      "description": "Single pure-Rust deterministic coding-agent CLI (v2.100.0, 786+ release downloads across 84 releases) uniting 7 crates (atlas, splice, probe, sieve, guard, recall, baton), 6 Tree-sitter grammars, embedded SQLite FTS5 log sieving, Hashline edits, TTL file leases, and 37 MCP tools published on the Official MCP Registry (io.github.xgbtxy/ap).",
+      "description": "Single pure-Rust deterministic coding-agent CLI and MCP server (v2.107.0, 91 releases, 436+ tests, Homebrew Tap & Scoop Bucket) uniting 7 crates, 10 AST languages, depth-4 inter-procedural Solidity/Vyper CEI audit, SQLite FTS5 log sieving & co-read recall memory, local zero-network ap usage, and 38 MCP tools with fail-closed 6-tool scoped/audit profiles (-78.8%/-78.9% schema bytes) on Official MCP Registry (io.github.xgbtxy/ap).",
       "webpageUrl": {
         "url": "https://xgbtxy.github.io/"
       },
@@ -30,15 +30,36 @@
         "artificial-intelligence",
         "programming",
         "software-engineering",
+        "security"
+      ]
+    },
+    {
+      "guid": "open-agentic-costguard",
+      "name": "xgbtxy/open-agentic-costguard",
+      "description": "Zero-dependency Node.js 20 self-hosted AI FinOps workbench, 12-model 80/20 hybrid LLM router, 10-rule deterministic prompt-injection & budget redline guard, and Streamable HTTP MCP server with multi-stage non-root Docker & Railway 1-Click support.",
+      "webpageUrl": {
+        "url": "https://xgbtxy.github.io/open-agentic-costguard/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/xgbtxy/open-agentic-costguard"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "developer-tools",
+        "artificial-intelligence",
+        "security",
+        "cloud",
         "productivity"
       ]
     },
     {
       "guid": "cf-x402-mcp",
       "name": "xgbtxy/cf-x402-mcp",
-      "description": "Stateless Streamable HTTP MCP server on Cloudflare Workers (v0.4.0, Glama Grade A, 61/61 Vitest checks) exposing 7 tools including an SSRF-guarded x402_endpoint_audit scanner and Base USDC x402 v2 payment verification (io.github.xgbtxy/cf-x402-mcp).",
+      "description": "Stateless Streamable HTTP MCP server on Cloudflare Workers (v0.4.2, Glama Grade A) exposing SSRF-guarded x402 endpoint auditing, CI log sieving, and Base USDC x402 v2 payment verification (io.github.xgbtxy/cf-x402-mcp).",
       "webpageUrl": {
-        "url": "https://xgbtxy.github.io/essays/three-x402-mcp-workers-and-base-equities.html"
+        "url": "https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html"
       },
       "repositoryUrl": {
         "url": "https://github.com/xgbtxy/cf-x402-mcp"
@@ -57,9 +78,9 @@
     {
       "guid": "coingecko-longtail-agent",
       "name": "xgbtxy/coingecko-longtail-agent",
-      "description": "Read-only Solana long-tail pool due-diligence MCP server on Cloudflare Workers (v0.3.0, Glama Grade B, 43/43 Vitest checks) with 3-tier Jupiter USDC exit-liquidity curves, multi-token comparison matrix, unsigned Solana Memo v2 SHA-256 attestations, and Solana USDC x402 v2 settlement (io.github.xgbtxy/coingecko-longtail-agent).",
+      "description": "Read-only Solana long-tail pool due-diligence MCP server on Cloudflare Workers (v0.3.2, Glama Grade B) with 3-tier Jupiter USDC exit-liquidity curves, unsigned Solana Memo v2 SHA-256 attestations, and Solana USDC x402 v2 settlement (io.github.xgbtxy/coingecko-longtail-agent).",
       "webpageUrl": {
-        "url": "https://xgbtxy.github.io/essays/three-x402-mcp-workers-and-base-equities.html"
+        "url": "https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html"
       },
       "repositoryUrl": {
         "url": "https://github.com/xgbtxy/coingecko-longtail-agent"
@@ -78,9 +99,9 @@
     {
       "guid": "base-stock-sentinel-mcp",
       "name": "xgbtxy/base-stock-sentinel-mcp",
-      "description": "Keyless Coinbase Base B20 tokenized US equities MCP server on Cloudflare Workers (v0.1.0, 27/27 Vitest checks) combining corporate-action multiplier drift detection across 100 equities with GeckoTerminal Base DEX pool spread, slippage routing, and Base USDC x402 v2 tools (io.github.xgbtxy/base-stock-sentinel-mcp).",
+      "description": "Keyless Base B20 tokenized US equities MCP server on Cloudflare Workers (v0.3.0) combining corporate-action multiplier drift detection across 478 paginated equities with Base DEX pool spread, slippage routing, and Base USDC x402 v2 tools (io.github.xgbtxy/base-stock-sentinel-mcp).",
       "webpageUrl": {
-        "url": "https://xgbtxy.github.io/essays/three-x402-mcp-workers-and-base-equities.html"
+        "url": "https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html"
       },
       "repositoryUrl": {
         "url": "https://github.com/xgbtxy/base-stock-sentinel-mcp"
@@ -150,7 +171,7 @@
         "guid": "monthly-maintenance",
         "status": "active",
         "name": "Monthly Open-Source Maintenance",
-        "description": "Covers CI validation, cross-platform binary packaging, and issue triage for xgbtxy/ap and four Official MCP Registry servers.",
+        "description": "Covers CI validation, cross-platform binary packaging, and issue triage for xgbtxy/ap and 13 Official MCP Registry servers.",
         "amount": 250,
         "currency": "USD",
         "frequency": "monthly",
