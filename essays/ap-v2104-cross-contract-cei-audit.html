@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deterministic Cross-Contract CEI &amp; Reentrancy Surface Analysis in Pure Rust (ap v2.104.0) | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="How ap v2.104.0 traces cross-contract callgraphs, interface implementations, storage aliases, and CEI hazards in milliseconds — and what still needs Foundry.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/ap-v2104-cross-contract-cei-audit.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Deterministic Cross-Contract CEI &amp; Reentrancy Surface Analysis in Pure Rust (ap v2.104.0)">
+  <meta property="og:description" content="How ap v2.104.0 traces cross-contract callgraphs, interface implementations, storage aliases, and CEI hazards in milliseconds — and what still needs Foundry.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/ap-v2104-cross-contract-cei-audit.html">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Deterministic Cross-Contract CEI &amp; Reentrancy Surface Analysis in Pure Rust (ap v2.104.0)">
+  <meta name="twitter:description" content="How ap v2.104.0 traces cross-contract callgraphs, interface implementations, storage aliases, and CEI hazards in milliseconds — and what still needs Foundry.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Deterministic Cross-Contract CEI & Reentrancy Surface Analysis in Pure Rust (ap v2.104.0)",
+  "description": "How ap v2.104.0 traces cross-contract callgraphs, interface implementations, storage aliases, and CEI hazards in milliseconds \u2014 and what still needs Foundry.",
+  "url": "https://xgbtxy.github.io/essays/ap-v2104-cross-contract-cei-audit.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/ap-v2104-cross-contract-cei-audit.html",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": [
+    "Rust",
+    "Solidity",
+    "Vyper",
+    "Move",
+    "Solana Anchor",
+    "Security",
+    "CEI",
+    "Reentrancy",
+    "Foundry",
+    "MCP",
+    "Static Analysis",
+    "xgbtxy/ap"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>ap-v2104-cross-contract-cei-audit</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-07</span>
+            <span class="badge">~11 min read</span>
+            <span class="badge">Rust · Solidity · Security · MCP · ap v2.104.0</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Deterministic Cross-Contract CEI &amp; Reentrancy Surface Analysis in Pure Rust (ap v2.104.0)</h1>
+          <p class="article-subtitle">How ap v2.104.0 traces cross-contract callgraphs, interface implementations, storage aliases, and CEI hazards in milliseconds — and what still needs Foundry.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Single-file static scanners catch textbook single-function reentrancy (<code>msg.sender.call{value: x}(&quot;&quot;)</code> followed two lines later by <code>balances[msg.sender] = 0</code>), then go blind as soon as a protocol splits across files and interfaces. In real smart-contract repositories, a router calls <code>vault.deposit(...)</code> through an <code>IVault</code> state variable, a margin engine prices collateral via an explicit <code>IVault(pool).sharePrice()</code> cast, a reward distributor mutates state through a local <code>Account storage acc = accounts[msg.sender]</code> pointer alias, and a <code>nonReentrant</code> withdrawal updates <code>totalManaged</code> <em>after</em> sending ETH — blocking direct re-entry into <code>ShareVault</code> while leaving <code>totalManaged</code> stale for external <code>view</code> callers.</p>
+
+          <p>At the same time, coding agents and human auditors triaging an unfamiliar repository hit friction when callgraph tools require matching <code>solc</code> compiler versions, Node/Python virtual environments, or downloaded dependencies before emitting a single edge.</p>
+
+          <p>In <strong><a href="https://github.com/xgbtxy/ap/releases/tag/v2.104.0" target="_blank" rel="noopener noreferrer">xgbtxy/ap <code>v2.104.0</code></a></strong> (commit <a href="https://github.com/xgbtxy/ap/commit/83a2705a5b25952130b7740537dcc2578b8b9123" target="_blank" rel="noopener noreferrer"><code>83a2705a5b</code></a>, Scoop/Homebrew checksum sync <code>3394c2a300</code>), I shipped <code>+5,082 / -52</code> lines across <code>18</code> files (<code>+4,841 / -0</code> in the new zero-external-runtime analyzer <code>crates/ap-atlas/src/cross_contract.rs</code>, plus <code>+241 / -52</code> across <code>17</code> files wiring CLI flags in <code>crates/ap-atlas/src/lib.rs</code> <code>+64/-8</code>, MCP schema/dispatch/tests in <code>src/mcp.rs</code> <code>+125/-9</code>, <code>trace.rs</code> <code>+4</code>, <code>main.rs</code> <code>+6/-1</code>, and <code>v2.104.0</code> release/plugin manifests), adding <code>ap atlas trace [ROOT] --cross-contract</code> and MCP <code>ap_trace(cross_contract=true)</code> to our single-binary Rust toolkit.</p>
+
+          <p>Live state as of <code>2026-12-07</code> (<code>MIT</code>, Rust <code>1.80</code>): <code>xgbtxy/ap</code> compiles <code>10</code> native AST languages, <code>37</code> stdio MCP tools, and <strong><code>427</code> Rust <code>#[test]</code> unit and integration tests</strong> (<code>+11</code> added in <code>v2.104.0</code>; <code>430</code> raw <code>#[test]</code> attributes including <code>3</code> Move <code>#[test] fun</code> fixtures) into standalone archives and <code>.mcpb</code> bundles between <strong><code>6.63 MB</code> and <code>7.53 MB</code></strong>, active at <code>2.104.0</code> on the <a href="https://registry.modelcontextprotocol.io/v0/servers/io.github.xgbtxy%2Fap/versions/latest" target="_blank" rel="noopener noreferrer">Official MCP Registry</a> (<code>ghcr.io/xgbtxy/ap:2.104.0</code>, with <a href="https://github.com/docker/mcp-registry/pull/8343" target="_blank" rel="noopener noreferrer"><code>docker/mcp-registry#8343</code></a> open for review). Across <strong><code>88</code> GitHub releases</strong>, its prebuilt binaries and <code>.mcpb</code> bundles have reached <strong><code>964+</code> all-time GitHub release downloads</strong> (<code>33</code> on <code>v2.104.0</code>, <code>50</code> on <code>v2.103.0</code>, <code>41</code> on <code>v2.102.0</code>), sitting at <strong><code>2</code> stars and <code>1</code> fork</strong> alongside <strong><code>95</code> merged external upstream pull requests across <code>58</code> repositories</strong> (<code>91</code> code/parser/concurrency/storage/spec fixes plus <code>4</code> directory listings) and <strong><code>3</code> Verified IETF RFC errata</strong> (<code>EID 9311</code>, <code>EID 9330</code>, <code>EID 9352</code>).</p>
+
+          <p>Below is how the pure-Rust two-pass Tree-sitter engine resolves cross-contract callgraphs, storage pointer aliases, and Checks-Effects-Interactions (CEI) hazards in single-digit milliseconds, a runnable 3-file CLI and JSON walkthrough, and an honest look at where static AST analysis stops — including two <code>tree-sitter-solidity 1.2.13</code> grammar traps I caught while building the test case for this essay.</p>
+
+          <h2>1. From Per-File Surface Axes (<code>v2.103.0</code>) to Multi-File Graph Analysis (<code>v2.104.0</code>)</h2>
+
+          <p>In <a href="ap-v2103-ten-language-ast-and-zero-fp-surfaces.html">Essay #18</a>, <code>ap atlas surface</code> (<code>v2.103.0</code>) solved a <strong>per-file classification</strong> problem: gating <code>39</code> security-surface axes across C/C++, Solidity, Vyper, Move, and Solana/Anchor so ordinary Rust/Python/TypeScript repositories emit zero domain false positives.</p>
+
+          <p>Cross-contract reentrancy and shared-state auditing is a <strong>multi-file graph</strong> problem. Answering <em>&quot;what can happen during this external call?&quot;</em> requires joining four relations across the workspace:</p>
+
+          <ol>
+            <li><strong>Interface-to-implementation closure (<code>interface_impls</code>)</strong>: mapping <code>interface IVault</code> or <code>abstract contract BaseStrategy</code> to every concrete implementing contract in the workspace.</li>
+            <li><strong>Typed external call edges (<code>cross_calls</code>)</strong>: connecting <code>vault.deposit(...)</code> (<code>state_var_call</code>) and <code>IVault(pool).sharePrice()</code> (<code>interface_cast</code>) to resolved concrete implementations while separating internal <code>super.</code>/<code>Base.</code>/pure <code>library</code> calls from external interactions.</li>
+            <li><strong>Mutable storage footprints (<code>shared_storage</code>)</strong>: computing per-function read/write sets over contract and inherited state variables while excluding <code>constant</code>/<code>immutable</code> declarations, respecting parameter/local shadowing, and resolving local <code>storage</code> pointer aliases.</li>
+            <li><strong>Execution-ordered CEI &amp; callback surfaces (<code>cei_hazards</code>, <code>callbacks</code>)</strong>: pairing external interactions with downstream state writes in the same function body and surfacing callback entrypoints (<code>receive</code>, <code>fallback</code>, <code>onERC721Received</code>, <code>onERC1155Received</code>, <code>uniswapV3SwapCallback</code>, <code>executeOperation</code>, <code>onFlashLoan</code>, etc.).</li>
+          </ol>
+
+          <p><code>collect_candidates</code> (<code>crates/ap-atlas/src/cross_contract.rs</code>, lines <code>385–456</code>) walks the workspace respecting <code>.gitignore</code>, skips build/dependency trees (<code>node_modules</code>, <code>target</code>, <code>out</code>, <code>forge-cache</code>, <code>artifacts</code>), and routes candidate files across four gated smart-contract frontends — running single-threaded up to <code>16</code> files and spawning a bounded <code>std::thread::scope</code> worker pool (<code>available_parallelism().min(8)</code>, lines <code>3485–3513</code>) on larger workspaces with zero external thread-pool crates:</p>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead><tr><th>Ecosystem</th><th>Candidate Gate</th><th>Cross-Contract, Storage &amp; CEI Primitives Extracted</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Solidity</strong></td><td><code>.sol</code> (<code>tree-sitter-solidity = &quot;1.2.13&quot;</code>)</td><td>2-pass <code>contract</code>/<code>abstract contract</code>/<code>interface</code>/<code>library</code> graph, transitive <code>bases</code> &amp; <code>interface_impls</code>, 8 call kinds, <code>storage</code> pointer aliases, <code>nonReentrant</code>-classified CEI hazards, 25 callback/hook names</td></tr>
+                <tr><td><strong>Vyper</strong></td><td><code>.vy</code>, <code>.vyi</code> (zero-dep structural parser)</td><td><code>interface</code> / <code>implements:</code> / <code>uses:</code> / <code>initializes:</code>, <code>extcall</code> / <code>staticcall</code> / <code>raw_call</code>, <code>self.&lt;slot&gt;</code> R/W sets, <code>@nonreentrant</code>-aware CEI (suppressing <code>18</code> standard ERC-20/4626/oracle view getters via <code>is_vyper_readonly_view_method</code>, L276–298)</td></tr>
+                <tr><td><strong>Move (Sui &amp; Aptos)</strong></td><td><code>.move</code> (zero-dep lexer)</td><td><code>module addr::name</code>, <code>use</code> alias table, cross-module <code>alias::fn(...)</code> edges, <code>has key</code> / <code>has store</code> struct resources, <code>borrow_global_mut</code> / <code>move_to</code> / <code>move_from</code> mutations</td></tr>
+                <tr><td><strong>Solana / Anchor</strong></td><td><code>.rs</code> <strong>only</strong> when <code>is_anchor_rust_file</code> (L2817–2910) confirms live Anchor/Solana crate paths or AST <code>#[program]</code> / <code>#[derive(...Accounts...)]</code> outside comments, strings, and <code>#[cfg(test)]</code></td><td><code>#[program]</code> modules, <code>#[derive(Accounts)]</code> contexts, <code>#[account(mut)]</code> account fields, <code>#[account]</code> state structs, CPI edges (<code>CpiContext::new*</code>, <code>::cpi::</code>, <code>invoke</code>, <code>invoke_signed</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>On an ordinary polyglot repository containing <code>.ts</code>, <code>.py</code>, <code>.go</code>, <code>.cpp</code>, and non-Anchor <code>.rs</code> files (<code>tests::ordinary_polyglot_repo_zero_fp_and_cli_integration</code>, lines <code>4676–4726</code>) — or on <code>xgbtxy/ap</code>'s own <code>200</code>-file Rust repository (<code>93</code> <code>.rs</code> files, <code>0</code> <code>.sol</code>/<code>.vy</code>/<code>.move</code> files) — <code>ap atlas trace . --cross-contract</code> records <code>scanned_files: 0</code> and <code>0</code> false-positive edges or hazards.</p>
+
+          <h2>2. Two-Pass Solidity Resolution Without <code>solc</code></h2>
+
+          <p>Without invoking <code>solc</code> to build a full semantic AST, a single-pass alphabetical file walk fails whenever <code>MarginRouter.sol</code> calls <code>vault.deposit(assets)</code> before <code>ShareVault.sol</code> (<code>contract ShareVault is IVault</code>) has been parsed. <code>cross_contract.rs</code> solves this in two deterministic passes:</p>
+
+          <ol>
+            <li><strong>Pass 1 — Structural Header &amp; Cast Harvest (<code>parse_solidity_file_pass1</code>, lines <code>462–607</code>)</strong>: Each <code>.sol</code> file is parsed once with <code>tree-sitter-solidity</code> to extract top-level <code>contract_declaration</code>, <code>abstract_contract_declaration</code>, <code>interface_declaration</code>, and <code>library_declaration</code> nodes, direct <code>inheritance_specifier</code> ancestors, <code>using Lib for ...</code> directives, contract-local <code>struct</code>/<code>enum</code> type names (<code>struct_enum_names</code>, so <code>Account(...)</code> struct literals are never mistaken for contract casts), explicit <code>IFoo(addr).bar(...)</code> cast targets (<code>collect_sol_cast_targets</code>, lines <code>609–677</code>), and mutable state variables (<code>extract_sol_state_var</code>, lines <code>679–737</code>, which stops scanning qualifiers at <code>=</code> and drops <code>constant</code> and <code>immutable</code> declarations).</li>
+            <li><strong>Global Inheritance Closure &amp; Concrete-Base Guard (<code>compute_transitive_bases</code>, lines <code>3447–3473</code>, &amp; <code>analyze_cross_contract</code>, lines <code>3542–3580</code>)</strong>: Before inspecting function bodies, <code>compute_transitive_bases</code> runs a cycle-safe <code>VecDeque</code> BFS over <code>direct_bases</code>. When populating <code>interface_impls</code>, a naive analyzer that maps <em>every</em> base <code>B</code> of <code>contract Widget is B</code> into <code>interface_impls[B]</code> falsely treats concrete storage mixins (<code>contract Item { uint256 public id; }</code>) as interfaces. Lines <code>3555–3574</code> check <code>all_contract_kinds</code> first and fall back to <code>explicit_cast_targets</code> only for external interfaces imported from outside the workspace (such as <code>IERC20</code> in <code>IERC20(token).transfer(...)</code>):</li>
+          </ol>
+
+<pre><code>// crates/ap-atlas/src/cross_contract.rs (v2.104.0, lines 3555-3574, verbatim)
+for sc in &amp;sol_contracts {
+    if sc.node.kind == &quot;interface&quot; {
+        continue;
+    }
+    if let Some(tb) = transitive_bases.get(&amp;sc.node.name) {
+        for base in tb {
+            let base_is_iface = match all_contract_kinds.get(base).map(String::as_str) {
+                Some(&quot;interface&quot; | &quot;vyper_interface&quot; | &quot;abstract contract&quot;) =&gt; true,
+                Some(_) =&gt; false,
+                None =&gt; explicit_cast_targets.contains(base),
+            };
+            if base_is_iface {
+                interface_impls_set
+                    .entry(base.clone())
+                    .or_default()
+                    .insert(sc.node.name.clone());
+            }
+        }
+    }
+}</code></pre>
+
+          <h2>3. Pass 2: Call Classification, Storage Pointer Aliasing, and CEI Ordering</h2>
+
+          <p>With <code>transitive_bases</code> and <code>interface_impls</code> finalized, <code>analyze_solidity_pass2</code> (<code>lines 1582–1855</code>) merges each contract's own and inherited mutable state variables into <code>eff_sv</code>, seeds function <code>parameter</code> names and types into <code>local_vars</code> / <code>local_var_types</code> so parameters cleanly shadow state variables of the same name, and checks <code>modifier_invocation</code> nodes against <code>is_reentrancy_modifier</code> (<code>lines 264–274</code>, which strips module/base prefixes via <code>rsplit(&#x27;.&#x27;)</code> so both <code>nonReentrant</code> and qualified <code>ReentrancyGuard.nonReentrant</code> set <code>has_reentrancy_guard = true</code>).</p>
+
+          <p>During the AST walk of each <code>function_body</code> (<code>walk_sol_body</code>, <code>lines 920–1201</code>), three details prevent the most common static-analysis false positives and false negatives:</p>
+
+          <h3>A. Resolving Local <code>storage</code> Pointer Aliases (<code>lines 835–848</code> &amp; <code>1023–1045</code>)</h3>
+
+          <p>Solidity functions frequently bind a storage reference (<code>Account storage acc = accounts[msg.sender];</code>), make an external call, and then mutate <code>acc.rewardDebt = 0</code> or <code>delete acc.shares</code>. If <code>acc</code> is recorded only as a local variable, <code>acc</code> shadows or hides the write to <code>accounts</code> and the CEI violation disappears. When <code>variable_declaration</code> contains the <code>storage</code> keyword, <code>walk_sol_body</code> peels the initializer's root identifier via <code>extract_root_ident</code> (<code>lines 813–833</code>, unwrapping nested subscript and member accesses) and records <code>storage_aliases.insert(&quot;acc&quot;, &quot;accounts&quot;)</code> <em>before</em> inserting <code>&quot;acc&quot;</code> into <code>local_vars</code>:</p>
+
+<pre><code>// crates/ap-atlas/src/cross_contract.rs (v2.104.0, lines 835-848, verbatim)
+fn resolve_state_var_name(
+    ident: &amp;str,
+    state_vars: &amp;HashMap&lt;String, String&gt;,
+    local_vars: &amp;HashSet&lt;String&gt;,
+    storage_aliases: &amp;HashMap&lt;String, String&gt;,
+) -&gt; Option&lt;String&gt; {
+    if let Some(aliased) = storage_aliases.get(ident) {
+        return Some(aliased.clone());
+    }
+    if !local_vars.contains(ident) &amp;&amp; state_vars.contains_key(ident) {
+        return Some(ident.to_string());
+    }
+    None
+}</code></pre>
+
+          <p>Because <code>resolve_state_var_name</code> checks <code>storage_aliases</code> before the <code>!local_vars.contains(ident)</code> shadow guard, every subsequent <code>=</code>, <code>+=</code>/<code>-=</code>, <code>++</code>/<code>--</code>, <code>delete</code>, <code>.push(...)</code>, or <code>.pop()</code> on <code>acc</code> attributes its <code>StateWrite</code> event directly to <code>accounts</code>.</p>
+
+          <h3>B. Separating Graph Calls from Reentrancy-Capable Interactions (<code>analyze_sol_call</code>, <code>lines 1203–1548</code>)</h3>
+
+          <p>Not every cross-contract or qualified call transfers control to an untrusted external address:</p>
+
+          <ul>
+            <li><strong>Pure graph edges (no <code>Interaction</code> event)</strong>: <code>.staticcall(...)</code> (<code>L1270</code>, read-only EVM <code>STATICCALL</code> opcode), <code>super.fn(...)</code> (<code>super_call</code>, <code>L1285–1303</code>), <code>BaseContract.fn(...)</code> (<code>base_call</code>, <code>L1307–1320</code>), and internal <code>Library.fn(...)</code> calls (<code>library_call</code>, <code>L1323–1349</code>) when <code>fn</code> is not an external transfer wrapper (e.g., <code>MathLib.mulDiv(a, 2, 1)</code>). Calling <code>MathLib.mulDiv</code> and <code>BasePool._settle</code> before updating <code>positions[msg.sender].amount</code> records both <code>library_call</code> and <code>base_call</code> edges in <code>cross_calls</code> while emitting <strong><code>0</code> false-positive CEI hazards</strong> (<code>tests::solidity_storage_pointer_alias_base_call_and_library_distinction</code>, <code>L4604–4673</code>).</li>
+            <li><strong>External <code>Interaction</code> events</strong>: Low-level <code>.call</code> / <code>.delegatecall</code> / <code>.callcode</code>, <code>payable(x).transfer</code> / <code>.send</code>, <code>this.fn(...)</code> external self-calls, <code>IFoo(addr).fn(...)</code> (<code>interface_cast</code>, unless <code>IFoo</code> is a known <code>library</code> calling a non-transfer helper), typed contract/interface calls (<code>vault.deposit(...)</code>), and <code>SafeERC20</code> transfer wrappers (<code>safeTransfer</code>, <code>safeTransferFrom</code>, <code>sendValue</code>, <code>functionCall</code>, <code>functionCallWithValue</code>) push <code>SolBodyEventKind::Interaction</code> with their source line and byte offset.</li>
+          </ul>
+
+          <h3>C. Why <code>[GUARDED]</code> CEI Inversions Stay in the Report (<code>lines 1799–1835</code>)</h3>
+
+          <p>For every non-<code>view</code>, non-<code>pure</code> function, <code>analyze_solidity_pass2</code> pairs each <code>StateWrite</code> (<code>wev</code>) with any earlier <code>Interaction</code> (<code>iev.byte_pos &lt; wev.byte_pos</code>) on a non-mutually-exclusive control-flow path. Unguarded functions receive <code>severity: &quot;high&quot;</code> (<code>[HIGH/UNGUARDED]</code>, sorted to the top of the report at <code>L3646–3652</code>). Functions carrying <code>nonReentrant</code> receive <code>severity: &quot;guarded&quot;</code> (<code>[GUARDED]</code>) rather than being suppressed. A contract-local mutex prevents re-entering <code>ShareVault</code>'s own <code>nonReentrant</code> methods, yet any external <code>MarginRouter</code> or lending pool calling an unguarded <code>view</code> getter (<code>ShareVault.sharePrice()</code>) during that mid-withdrawal callback still reads stale storage (<strong>cross-contract read-only reentrancy</strong>).</p>
+
+          <h2>4. Runnable <code>6.8 ms</code> Walkthrough: Interface Resolution, Alias CEI &amp; Read-Only Topology</h2>
+
+          <p>Consider a compact, synthetic 3-file workspace (<code>./synth-vault</code>, <code>76</code> lines total across <code>interfaces/IVault.sol</code>, <code>contracts/ShareVault.sol</code>, and <code>contracts/MarginRouter.sol</code>):</p>
+
+          <p><strong><code>interfaces/IVault.sol</code></strong>:</p>
+
+<pre><code>// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+interface IVault {
+    function deposit(uint256 assets) external payable returns (uint256);
+    function withdraw(uint256 shares) external;
+    function sharePrice() external view returns (uint256);
+}</code></pre>
+
+          <p><strong><code>contracts/ShareVault.sol</code></strong>:</p>
+
+<pre><code>// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import &quot;../interfaces/IVault.sol&quot;;
+
+contract ShareVault is IVault {
+    uint256 public constant FEE_BPS = 10;
+    struct Account { uint256 shares; uint256 rewardDebt; }
+
+    mapping(address =&gt; Account) public accounts;
+    uint256 public totalManaged;
+    uint256 private _locked;
+
+    modifier nonReentrant() {
+        require(_locked == 0, &quot;locked&quot;);
+        _locked = 1;
+        _;
+        _locked = 0;
+    }
+
+    receive() external payable {}
+
+    function deposit(uint256 assets) external payable override returns (uint256) {
+        accounts[msg.sender].shares += assets;
+        totalManaged += assets;
+        return assets;
+    }
+
+    function withdraw(uint256 shares) external override nonReentrant {
+        accounts[msg.sender].shares -= shares;
+        (bool ok, ) = msg.sender.call{value: shares}(&quot;&quot;);
+        require(ok, &quot;send failed&quot;);
+        totalManaged -= shares;
+    }
+
+    function claimReward(address to, uint256 bonus) external {
+        Account storage acc = accounts[msg.sender];
+        (bool ok, ) = to.call{value: bonus}(&quot;&quot;);
+        require(ok, &quot;reward failed&quot;);
+        acc.rewardDebt = 0;
+    }
+
+    function sharePrice() external view override returns (uint256) {
+        return totalManaged + 1e18;
+    }
+}</code></pre>
+
+          <p><strong><code>contracts/MarginRouter.sol</code></strong>:</p>
+
+<pre><code>// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import &quot;../interfaces/IVault.sol&quot;;
+
+contract MarginRouter {
+    IVault public vault;
+    mapping(address =&gt; uint256) public collateral;
+
+    constructor(address _vault) {
+        vault = IVault(_vault);
+    }
+
+    function openPosition(uint256 assets) external payable {
+        collateral[msg.sender] += assets;
+        vault.deposit{value: assets}(assets);
+    }
+
+    function checkHealth(address pool, address user) external view returns (uint256) {
+        return IVault(pool).sharePrice() * collateral[user];
+    }
+}</code></pre>
+
+          <p>Running an unscoped full-workspace Markdown pass with <code>ap 2.104.0</code> directly on <code>./synth-vault</code> (zero <code>foundry.toml</code>, zero <code>solc</code>, warm file cache) maps the full 3-file graph in <strong><code>6.8 ms</code></strong>:</p>
+
+<pre><code>$ ap atlas trace ./synth-vault --cross-contract
+# CROSS-CONTRACT TRACE `./synth-vault` (solidity | 3 files | 6.8ms)
+Summary: 2 contracts, 1 interfaces, 0 libraries, 11 functions, 5 mutable state vars | 4 cross-calls | 2 CEI hazards (1 unguarded) | 1 callbacks
+
+## CEI Reentrancy Hazards
+- [HIGH/UNGUARDED] `ShareVault.claimReward` (contracts/ShareVault.sol:L38 -&gt; L40) writes `accounts` after `to.call{value: bonus}(&quot;&quot;)`
+- [GUARDED] `ShareVault.withdraw` (contracts/ShareVault.sol:L31 -&gt; L33) writes `totalManaged` after `msg.sender.call{value: shares}(&quot;&quot;)`
+
+## Interface -&gt; Implementations
+- `IVault` -&gt; ShareVault
+
+## Cross-Contract Call Graph
+- `MarginRouter.openPosition` (contracts/MarginRouter.sol:16) --(state_var_call)--&gt; `IVault.deposit` [impls: ShareVault]
+- `MarginRouter.checkHealth` (contracts/MarginRouter.sol:20) --(interface_cast)--&gt; `IVault.sharePrice` [impls: ShareVault]
+- `ShareVault.withdraw` (contracts/ShareVault.sol:31) --(low_level_call)--&gt; `&lt;low_level&gt;.call`
+- `ShareVault.claimReward` (contracts/ShareVault.sol:38) --(low_level_call)--&gt; `&lt;low_level&gt;.call`
+
+## Storage State Map
+- `ShareVault.accounts` (`mapping(address =&gt; Account)` @ contracts/ShareVault.sol:10) | W:[ShareVault.deposit, ShareVault.withdraw, ShareVault.claimReward] R:[ShareVault.deposit, ShareVault.withdraw, ShareVault.claimReward]
+- `ShareVault.totalManaged` (`uint256` @ contracts/ShareVault.sol:11) | W:[ShareVault.deposit, ShareVault.withdraw] R:[ShareVault.deposit, ShareVault.withdraw, ShareVault.sharePrice]
+- `MarginRouter.collateral` (`mapping(address =&gt; uint256)` @ contracts/MarginRouter.sol:8) | W:[MarginRouter.openPosition] R:[MarginRouter.openPosition, MarginRouter.checkHealth]
+- `MarginRouter.vault` (`IVault` @ contracts/MarginRouter.sol:7) | W:[MarginRouter.constructor] R:[MarginRouter.openPosition]
+
+## Callback &amp; Hook Entrypoints
+- `ShareVault.receive` (receive, unguarded) @ contracts/ShareVault.sol:21</code></pre>
+
+          <p>Every count in that <code>Summary</code> line ties directly to the AST rules in Sections 2–3:</p>
+
+          <ul>
+            <li><strong><code>11</code> functions</strong>: <code>3</code> interface declarations on <code>IVault</code> + <code>5</code> callable definitions on <code>ShareVault</code> (<code>receive</code>, <code>deposit</code>, <code>withdraw</code>, <code>claimReward</code>, <code>sharePrice</code>; <code>modifier nonReentrant</code> is a <code>modifier_definition</code> rather than a function) + <code>3</code> on <code>MarginRouter</code> (<code>constructor</code>, <code>openPosition</code>, <code>checkHealth</code>).</li>
+            <li><strong><code>5</code> mutable state vars vs. <code>4</code> <code>Storage State Map</code> entries</strong>: <code>FEE_BPS</code> (<code>constant</code>) is excluded, leaving <code>3</code> mutable slots on <code>ShareVault</code> (<code>accounts</code>, <code>totalManaged</code>, <code>_locked</code>) and <code>2</code> on <code>MarginRouter</code> (<code>vault</code>, <code>collateral</code>). Because <code>analyze_solidity_pass2</code> (<code>L1666–1670</code>) walks function, constructor, and fallback/receive bodies rather than <code>modifier_definition</code> bodies, <code>_locked</code> has zero function-body readers or writers and is filtered out of <code>Storage State Map</code> by <code>build_shared_storage</code> (<code>L3757</code>).</li>
+            <li><strong>Two distinct reentrancy patterns surfaced together</strong>:
+              <ol>
+                <li><code>ShareVault.claimReward</code> (<code>[HIGH/UNGUARDED]</code>, <code>L38 -&gt; L40</code>) catches <code>acc.rewardDebt = 0</code> writing to <code>accounts</code> through the <code>Account storage acc</code> alias <em>after</em> <code>to.call{value: bonus}(&quot;&quot;)</code>.</li>
+                <li>Combining <code>[GUARDED] ShareVault.withdraw</code> (<code>L31 -&gt; L33</code>, writing <code>totalManaged</code> after <code>msg.sender.call</code>), <code>Storage State Map</code> (<code>totalManaged</code> read by <code>ShareVault.sharePrice</code>), and <code>Cross-Contract Call Graph</code> (<code>MarginRouter.checkHealth --(interface_cast)--&gt; IVault.sharePrice [impls: ShareVault]</code>) highlights the exact read-only reentrancy triangle across the two contracts.</li>
+              </ol>
+            </li>
+          </ul>
+
+          <p>When an MCP coding agent wants a focused slice rather than the entire workspace report, <code>apply_subgraph_filter</code> (<code>lines 3798–3980</code>) runs an <code>O(V + E)</code> bidirectional BFS clamped to <code>--depth</code> (<code>1..=64</code>), slicing contracts, functions, edges, storage slots, and hazards down to the target neighborhood (accessible identically via <code>ap_trace(path=&quot;./synth-vault&quot;, cross_contract=true, contract=&quot;ShareVault&quot;, symbol=&quot;claimReward&quot;, depth=1)</code>). A separate warm CLI invocation scoped to <code>--contract ShareVault --symbol claimReward --depth 1 --json</code> completes in <strong><code>6.4 ms</code></strong> (compared with <code>6.8 ms</code> for the unscoped full-workspace Markdown pass above):</p>
+
+<pre><code>$ ap atlas trace ./synth-vault --cross-contract --contract ShareVault --symbol claimReward --depth 1 --json
+{
+  &quot;root&quot;: &quot;./synth-vault&quot;,
+  &quot;elapsed_ms&quot;: 6.4,
+  &quot;scanned_files&quot;: 3,
+  &quot;ecosystems&quot;: [&quot;solidity&quot;],
+  &quot;filter_contract&quot;: &quot;ShareVault&quot;,
+  &quot;filter_symbol&quot;: &quot;claimReward&quot;,
+  &quot;depth&quot;: 1,
+  &quot;interface_impls&quot;: { &quot;IVault&quot;: [&quot;ShareVault&quot;] },
+  &quot;cross_calls&quot;: [
+    {
+      &quot;from_contract&quot;: &quot;ShareVault&quot;,
+      &quot;from_fn&quot;: &quot;claimReward&quot;,
+      &quot;from_file&quot;: &quot;contracts/ShareVault.sol&quot;,
+      &quot;line&quot;: 38,
+      &quot;call_kind&quot;: &quot;low_level_call&quot;,
+      &quot;target_contract&quot;: &quot;&lt;low_level&gt;&quot;,
+      &quot;target_fn&quot;: &quot;call&quot;,
+      &quot;expr&quot;: &quot;to.call{value: bonus}(\&quot;\&quot;)&quot;
+    }
+  ],
+  &quot;cei_hazards&quot;: [
+    {
+      &quot;contract&quot;: &quot;ShareVault&quot;,
+      &quot;fn&quot;: &quot;claimReward&quot;,
+      &quot;file&quot;: &quot;contracts/ShareVault.sol&quot;,
+      &quot;interaction_line&quot;: 38,
+      &quot;interaction_expr&quot;: &quot;to.call{value: bonus}(\&quot;\&quot;)&quot;,
+      &quot;state_write_line&quot;: 40,
+      &quot;state_var&quot;: &quot;accounts&quot;,
+      &quot;has_reentrancy_guard&quot;: false,
+      &quot;severity&quot;: &quot;high&quot;,
+      &quot;ecosystem&quot;: &quot;solidity&quot;
+    }
+  ],
+  &quot;summary&quot;: {
+    &quot;total_contracts&quot;: 1,
+    &quot;total_interfaces&quot;: 0,
+    &quot;total_libraries&quot;: 0,
+    &quot;total_functions&quot;: 1,
+    &quot;total_state_vars&quot;: 3,
+    &quot;total_cross_calls&quot;: 1,
+    &quot;total_cei_hazards&quot;: 1,
+    &quot;unguarded_cei_hazards&quot;: 1,
+    &quot;total_callbacks&quot;: 1,
+    &quot;total_shared_storage&quot;: 2
+  }
+}</code></pre>
+
+          <p><em>(In the JSON block above, single-element arrays were compacted onto one line and <code>contracts</code>, <code>shared_storage</code>, and <code>callbacks</code> were elided for readability; <code>summary</code> reflects the untouched CLI output.)</em></p>
+
+          <h2>5. Honest Trade-Offs: Static AST vs. Foundry Fork Tests &amp; Two Grammar Traps Caught Testing This Post</h2>
+
+          <p>A sub-50ms Tree-sitter callgraph and CEI tracer is a fast <strong>triage map</strong>, not a substitute for an EVM execution engine or economic proof. Being explicit about what static AST analysis can and cannot prove saves everyone wasted review cycles:</p>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead><tr><th>Dimension</th><th>Caught Reliably by <code>ap atlas trace --cross-contract</code> (<code>&lt;10–50 ms</code>, 0 deps)</th><th>Requires <code>solc</code> / Foundry Fork Tests (<code>forge test --fork-url</code>) &amp; Economic Invariants</th></tr></thead>
+              <tbody>
+                <tr><td><strong>State-write ordering</strong></td><td>Direct state writes and local <code>storage</code>-pointer alias mutations occurring after external calls inside the same function body</td><td>State writes delegated one hop deeper into an unqualified internal helper (<code>_debitShares(...)</code>, where <code>callee.kind() == &quot;identifier&quot;</code> at <code>L1204</code>, appearing in <code>SharedStorageSlot.writers</code> rather than <code>cei_hazards</code>)</td></tr>
+                <tr><td><strong>Dispatch &amp; storage layout</strong></td><td>Static inheritance, <code>IVault</code> -&gt; <code>ShareVault</code> workspace bindings, <code>using Lib</code>, and explicit <code>IFoo(addr)</code> casts</td><td>Runtime EIP-1967 / UUPS / Beacon / Diamond proxy slots, <code>assembly { sstore(...) }</code> inline Yul blocks, and mutations or external calls inside custom <code>modifier</code> bodies</td></tr>
+                <tr><td><strong>Runtime reachability &amp; economics</strong></td><td>Structural ingredients of classic &amp; read-only reentrancy (<code>[HIGH/UNGUARDED]</code> vs. <code>[GUARDED]</code> writes + shared <code>view</code> readers + callback entrypoints)</td><td>Whether an external token actually implements ERC-777/ERC-1155 hooks (vs. canonical <code>USDC</code>/<code>WETH9</code>), whether flash-loan fees exceed any gain, or whether stale <code>totalManaged</code> shifts collateral value across a real liquidation threshold</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>While testing <code>./synth-vault</code> against <code>JoranHonig/tree-sitter-solidity = &quot;1.2.13&quot;</code> for this essay, checking the output counts also surfaced <strong>two concrete upstream C-grammar quirks</strong> that currently cause subtle blind spots in <code>v2.104.0</code> (both queued for <code>v2.104.1</code>):</p>
+
+          <ol>
+            <li><strong>Nested <code>field(&quot;else&quot;, optional(seq(&#x27;else&#x27;, field(&quot;body&quot;, $.statement))))</code> in <code>tree-sitter-solidity 1.2.13</code></strong>: In <code>cross_contract.rs</code> (<code>lines 944–946</code>), <code>walk_sol_body</code> looks up an <code>if_statement</code>'s <code>else</code> branch via <code>node.child_by_field_name(&quot;else&quot;).or_else(|| node.named_child(2))</code> so <code>branches_mutually_exclusive</code> (<code>lines 779–788</code>) can suppress false CEI hits across <code>if / else</code> arms. Because <code>tree-sitter-solidity 1.2.13</code>'s <code>grammar.js</code> nests an inner <code>field(&quot;body&quot;, $.statement)</code> inside <code>field(&quot;else&quot;, optional(seq(&#x27;else&#x27;, field(&quot;body&quot;, $.statement))))</code>, <code>child_by_field_name(&quot;else&quot;)</code> does <em>not</em> return <code>None</code> — it returns <code>Some</code> bound to the bare <code>&#x27;else&#x27;</code> keyword leaf token (which has <code>0</code> children), preventing <code>.or_else(|| node.named_child(2))</code> from ever reaching the second <code>&quot;body&quot;</code> statement! As a consequence, <code>v2.104.0</code> silently skips walking Solidity <code>else</code> blocks (<code>tests::solidity_if_else_mutually_exclusive_no_false_cei</code> at <code>L4334</code> passed without exercising the <code>else</code> arm as intended, because <code>count += 1</code> inside <code>else</code> was never visited rather than being filtered by <code>branches_mutually_exclusive</code>). Checking <code>else_node.kind() == &quot;else&quot;</code> and advancing to <code>named_child(2)</code> fixes both storage tracking and real <code>if / else</code> exclusivity.</li>
+            <li><strong><code>member_expression</code> static precedence <code>0</code> (<code>prec.dynamic(1)</code>) on the RHS of binary operators</strong>: In <code>MarginRouter.checkHealth</code>, I originally wrote <code>return collateral[user] * IVault(pool).sharePrice();</code> and noticed <code>IVault.sharePrice</code> vanished from <code>cross_calls</code> while <code>IVault(pool).sharePrice() * collateral[user]</code> worked. Inspecting <code>tree-sitter-solidity 1.2.13</code>'s <code>grammar.js</code> showed why: <code>member_expression</code> uses <code>prec.dynamic(1, ...)</code> with static precedence <code>0</code>, lower than <code>PREC.TIMES = 10</code> and <code>PREC.PLUS = 9</code>. Without parentheses on the right-hand operand, the parser groups <code>(collateral[user] * IVault(pool))</code> as a <code>binary_expression</code> <em>inside</em> <code>member_expression.object</code>, so <code>unwrap_sol_callee(obj)</code> (<code>L1281</code>) sees <code>&quot;binary_expression&quot;</code> instead of <code>&quot;call_expression&quot;</code> and drops the cast edge. Peeling rightmost <code>binary_expression</code> <code>right</code> operands when unwrapping <code>member_expression.object</code> recovers the true receiver cleanly.</li>
+          </ol>
+
+          <p>That two-stage workflow — mapping cross-contract callgraphs and storage aliases locally with <code>ap</code> (<code>6.8 ms</code> unscoped Markdown / <code>6.4 ms</code> scoped JSON on <code>synth-vault</code>), then verifying candidate <code>[HIGH/UNGUARDED]</code> or read-only <code>[GUARDED]</code> paths under Foundry fork tests and invariant suites — keeps static triage deterministic while leaving dynamic state and economic proofs to Foundry.</p>
+
+          <p>Full MIT source (<code>crates/ap-atlas/src/cross_contract.rs</code>), all <code>427</code> Rust <code>#[test]</code> functions (<code>430</code> raw <code>#[test]</code> attributes), and prebuilt <code>v2.104.0</code> binaries and <code>.mcpb</code> bundles are at <strong><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">github.com/xgbtxy/ap</a></strong>. If you run <code>ap atlas trace --cross-contract</code> on a Solidity, Vyper, Move, or Anchor repo and spot another parser or call-resolution edge case, open a minimal 20-line reproducer issue on GitHub so we can add a regression test.</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a> (MIT, <code>427</code> Rust / <code>430</code> raw <code>#[test]</code>, <code>37</code> stdio MCP tools, <code>88</code> releases, <code>964+</code> downloads) · <a href="https://github.com/xgbtxy/ap/releases/tag/v2.104.0" target="_blank" rel="noopener noreferrer">Release <code>v2.104.0</code></a> · <a href="https://github.com/xgbtxy/ap/blob/v2.104.0/crates/ap-atlas/src/cross_contract.rs" target="_blank" rel="noopener noreferrer"><code>cross_contract.rs</code></a></li>
+            <li><a href="https://registry.modelcontextprotocol.io/v0/servers/io.github.xgbtxy%2Fap/versions/latest" target="_blank" rel="noopener noreferrer">Official MCP Registry (<code>io.github.xgbtxy/ap</code>)</a> · <a href="https://github.com/docker/mcp-registry/pull/8343" target="_blank" rel="noopener noreferrer"><code>docker/mcp-registry#8343</code></a></li>
+            <li><a href="four-zero-dep-mcpb-bundles.html">Essay #20: Packaging Four Zero-Dependency .mcpb Agent Bundles</a></li>
+            <li><a href="ap-v2103-ten-language-ast-and-zero-fp-surfaces.html">Essay #18: Scaling a Single-Binary Rust MCP Server to 10 AST Languages (ap v2.103.0)</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling</title>
-  <meta name="version" content="3.5">
+  <meta name="version" content="3.5.1">
   <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.104.0 (MIT, 964+ downloads across 88 releases, 427 Rust tests, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 95 merged upstream open-source PRs, 101+ open directory PRs, 20 technical essays, and 3 Verified IETF RFC errata.">
   <link rel="canonical" href="https://xgbtxy.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
@@ -429,14 +429,14 @@
           <article class="essay-feature-card">
             <div class="essay-meta">
               <span class="badge emerald">2026-12-07</span>
-              <span class="badge">~10 min read</span>
+              <span class="badge">~11 min read</span>
               <span class="badge">Essay #19 · New</span>
               <span class="badge">Rust · Solidity · Security · MCP · ap v2.104.0</span>
             </div>
-            <h3 class="essay-feature-title"><a href="essays/ap-v2104-cross-contract-cei-rust.html">Zero-Dependency Cross-Contract CEI Tracing in Pure Rust: Inside ap v2.104.0</a></h3>
-            <p class="essay-feature-sub">How ap v2.104.0 (427 Rust tests, 964+ downloads across 88 releases) traces cross-contract call graphs, transitive interface implementations, storage pointer aliases, and branch-aware CEI hazards in sub-50ms pure Rust across Solidity, Vyper, Move, and Solana/Anchor.</p>
+            <h3 class="essay-feature-title"><a href="essays/ap-v2104-cross-contract-cei-audit.html">Deterministic Cross-Contract CEI &amp; Reentrancy Surface Analysis in Pure Rust (ap v2.104.0)</a></h3>
+            <p class="essay-feature-sub">How ap v2.104.0 (427 Rust / 430 raw #[test], 964+ downloads across 88 releases) traces cross-contract callgraphs, interface implementations, storage pointer aliases, and CEI hazards in 6.8 ms — plus two tree-sitter-solidity 1.2.13 grammar traps and what still needs Foundry.</p>
             <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
-              <a class="pill-link primary" href="essays/ap-v2104-cross-contract-cei-rust.html">Read Full Essay -&gt;</a>
+              <a class="pill-link primary" href="essays/ap-v2104-cross-contract-cei-audit.html">Read Full Essay -&gt;</a>
               <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.104.0" target="_blank" rel="noopener noreferrer">ap v2.104.0</a>
               <a class="pill-link" href="https://github.com/xgbtxy/ap/blob/v2.104.0/crates/ap-atlas/src/cross_contract.rs" target="_blank" rel="noopener noreferrer">cross_contract.rs</a>
               <a class="pill-link" href="https://registry.modelcontextprotocol.io/v0/servers/io.github.xgbtxy%2Fap/versions/latest" target="_blank" rel="noopener noreferrer">Official MCP Registry</a>
@@ -865,7 +865,7 @@
               <a class="action-pill" href="https://github.com/docker/mcp-registry/pull/8343" target="_blank" rel="noopener noreferrer">docker/mcp-registry#8343 (Open) -&gt;</a>
               <a class="action-pill" href="https://github.com/xgbtxy/.github" target="_blank" rel="noopener noreferrer">xgbtxy/.github (100% Health) -&gt;</a>
               <a class="action-pill" href="essays/four-zero-dep-mcpb-bundles.html">Essay #20 4x .mcpb Bundles -&gt;</a>
-              <a class="action-pill" href="essays/ap-v2104-cross-contract-cei-rust.html">Essay #19 Cross-Contract CEI -&gt;</a>
+              <a class="action-pill" href="essays/ap-v2104-cross-contract-cei-audit.html">Essay #19 Cross-Contract CEI -&gt;</a>
               <a class="action-pill" href="essays/ap-v2103-ten-language-ast-and-zero-fp-surfaces.html">Essay #18 10-Lang AST -&gt;</a>
               <a class="action-pill" href="essays/95-merged-prs-anti-slop-verification.html">Essay #17 Anti-Slop -&gt;</a>
               <a class="action-pill" href="essays/ap-v2101-docker-mcp-and-oss-distribution.html">Essay #16 Teardown -&gt;</a>

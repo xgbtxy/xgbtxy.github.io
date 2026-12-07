@@ -5,7 +5,7 @@
     <link>https://xgbtxy.github.io/</link>
     <description>Deterministic Rust coding-agent harnesses (ap v2.104.0 · 964+ downloads across 88 releases · 10 AST languages · cross-contract CEI tracer · 100% community health via xgbtxy/.github · 13 Official MCP Registry servers under io.github.xgbtxy/* · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints · 101+ open directory PRs), zero-dependency Node 20 .mcpb agent bundles, empirical benchmarks, upstream open-source fixes (95 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 02:35:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 02:50:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Packaging Four Zero-Dependency .mcpb Agent Bundles: Attribution Radar, Fiber AI Metering, TON DeFi Guard, and Solana Perps Funding Guard</title>
@@ -15,11 +15,11 @@
       <description>Engineering teardown of four 17.1-36.9 KiB zero-dependency Node 20 .mcpb MCP bundles (agent-attribution-radar, fiber-ai-meter, ton-omniston-ai-guard, solana-perps-funding-guard): manifest v0.2 anatomy, 2 MiB stdio framing, read-only security boundaries, 86 node:test checks, and honest tradeoffs.</description>
     </item>
     <item>
-      <title>Zero-Dependency Cross-Contract CEI Tracing in Pure Rust: Inside ap v2.104.0</title>
-      <link>https://xgbtxy.github.io/essays/ap-v2104-cross-contract-cei-rust.html</link>
-      <guid isPermaLink="true">https://xgbtxy.github.io/essays/ap-v2104-cross-contract-cei-rust.html</guid>
+      <title>Deterministic Cross-Contract CEI &amp; Reentrancy Surface Analysis in Pure Rust (ap v2.104.0)</title>
+      <link>https://xgbtxy.github.io/essays/ap-v2104-cross-contract-cei-audit.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/ap-v2104-cross-contract-cei-audit.html</guid>
       <pubDate>Mon, 07 Dec 2026 02:20:00 GMT</pubDate>
-      <description>How xgbtxy/ap v2.104.0 (427 Rust tests, 964+ downloads across 88 releases) traces cross-contract call graphs, transitive interface implementations, storage pointer aliases, and branch-aware CEI hazards in sub-50ms pure Rust across Solidity, Vyper, Move, and Solana/Anchor.</description>
+      <description>How xgbtxy/ap v2.104.0 (427 Rust / 430 raw #[test], 964+ downloads across 88 releases) traces cross-contract callgraphs, interface implementations, storage pointer aliases, and CEI hazards in 6.8 ms — plus two tree-sitter-solidity 1.2.13 grammar traps and what still needs Foundry.</description>
     </item>
     <item>
       <title>Scaling a Single-Binary Rust MCP Server to 10 AST Languages Without False-Positive Security Noise (ap v2.103.0)</title>
