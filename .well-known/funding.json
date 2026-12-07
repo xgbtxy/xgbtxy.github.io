@@ -6,7 +6,7 @@
     "role": "maintainer",
     "name": "Yan Chen (xgbtxy)",
     "email": "xgbtxy@users.noreply.github.com",
-    "description": "Independent Rust and AI tooling builder maintaining MIT-licensed deterministic coding-agent primitives (xgbtxy/ap v2.107.0), 13 Official MCP Registry servers under io.github.xgbtxy/*, 4 live Cloudflare x402 v2 MCP Workers, and zero-dependency agentic safety tools, alongside 97 merged upstream open-source PRs across 59 repos and 3 Verified IETF RFC errata.",
+    "description": "Independent Rust and AI tooling builder maintaining MIT-licensed deterministic coding-agent primitives (xgbtxy/ap v2.107.0, 1,179+ downloads), 13 Official MCP Registry servers under io.github.xgbtxy/*, 4 live Cloudflare x402 v2 MCP Workers, and zero-dependency agentic verification tools, alongside 98 merged external PRs across 60 repos (88 core + 10 directory) and 18 Verified IETF RFC technical errata (106 core PR/IETF artifacts).",
     "webpageUrl": {
       "url": "https://xgbtxy.github.io/"
     }
@@ -135,6 +135,26 @@
         "artificial-intelligence",
         "devops",
         "documentation"
+      ]
+    },
+    {
+      "guid": "delphi-evidence-miner",
+      "name": "xgbtxy/delphi-evidence-miner",
+      "description": "Zero-private-key verifiable evidence-mining agent for Gensyn x Delphi prediction markets (@gensyn-ai/gensyn-delphi-sdk v2.6.2) with atomic opposing-direction locks, deterministic SHA-256 idempotency, and primary-source URL probes.",
+      "webpageUrl": {
+        "url": "https://xgbtxy.github.io/essays/verifiable-agent-pow-delphi-x402-ap.html"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/xgbtxy/delphi-evidence-miner"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "artificial-intelligence",
+        "developer-tools",
+        "analytics",
+        "security"
       ]
     }
   ],

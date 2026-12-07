@@ -273,16 +273,16 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.107.0 (1,170+ dls · 91 rels) · 13 Official MCP Registry · 4 Live x402 Workers · 24 Essays",
+      hero_status: "MIT · Pure Rust · ap v2.107.0 (1,179+ dls · 91 rels) · 13 MCP Registry · 4 x402 Workers · 98 PRs · 18 IETF · 25 Essays",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
-      proof_1_label: "xgbtxy/ap · 1,170+ downloads (91 releases) · 100% health",
-      proof_2_label: "Officially merged external PRs (59 repos)",
-      proof_3_label: "Official MCP Registry · 4 live CF x402 v2 Workers · 3 IETF RFCs",
+      proof_1_label: "xgbtxy/ap · 1,179+ downloads (91 releases) · 100% health",
+      proof_2_label: "Merged external PRs (60 repos · 88 core + 10 dir)",
+      proof_3_label: "18 Verified IETF errata · 13 MCP Registry · 4 x402 Workers",
       proof_4_label: "Technical essays · 6 isolated 1080p demos",
       est_kicker: "Interactive Benchmark Calculator",
       est_title: "ap Context-Waste & Token-Savings Estimator",
@@ -371,7 +371,7 @@
       flagship_desc:
         "Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) & Move (.move) analyzers, depth-4 inter-procedural Solidity/Vyper CEI tracing (C3 super dispatch + typed using-for), embedded SQLite FTS5 sieve + co-read recall graph, 38 stdio MCP tools, 438 Rust tests, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.",
       x402_stack_desc:
-        "Four stateless Streamable HTTP MCP Workers on Cloudflare: cf-x402-mcp v0.4.2 (Base USDC, 69 tests, 4.8 KB secret compaction), coingecko-longtail-agent v0.3.2 (Solana USDC, 57 tests), base-stock-sentinel-mcp v0.3.0 (478 Base B20 equities, 37 tests), and solana-perps-pred-sentinel v0.1.0 (8 perps + 299 pred markets, 42 tests) — alongside io.github.xgbtxy/ap and 4 zero-dep .mcpb bundles.",
+        "Four stateless Streamable HTTP MCP Workers on Cloudflare: cf-x402-mcp v0.4.2 (Base USDC, 69 tests, 4.8 KB secret compaction), coingecko-longtail-agent v0.3.2 (Solana USDC, Analyst Pro live, 57 tests), base-stock-sentinel-mcp v0.3.0 (478 Base B20 equities, 37 tests), and solana-perps-pred-sentinel v0.2.0 (Solana L1 Anchor JLP/Drift verifier + pre-trade guard, 50 tests) — alongside io.github.xgbtxy/ap, delphi-evidence-miner, and 4 zero-dep .mcpb bundles.",
       oag_desc:
         "Guardrail and deterministic verification layer for open agentic web workflows, with live interactive demo and upstream integration PR.",
       fcg_desc:
@@ -389,7 +389,9 @@
       bss_desc:
         "Stateless Cloudflare Worker MCP server (5 tools + free GET /api/catalog, 37/37 Vitest) across 478 paginated Coinbase Base B20 tokenized US equities: corporate-action multiplier != 1 drift radar (incl. SNDKc 8x), GeckoTerminal + DexScreener fallback, Base USDC x402 v2 settlement, and KKT/TWAP routing.",
       spps_desc:
-        "Stateless Cloudflare Worker MCP server (5 tools, 42/42 Vitest) scanning 8 Solana perp pairs and 299 Polymarket prediction markets with canonical CLOB orderbook normalization, 5-step pre-/verify batch/arg gating, Solana USDC x402 v2 settlement, and unsigned Memo v2 decision digests.",
+        "Stateless Cloudflare Worker MCP server (6 paid tools + free catalog, 50/50 Vitest) decoding Jupiter JLP Pool & 6 Custody accounts on Solana Mainnet-Beta L1, pre-trade leverage risk guard, Polymarket CLOB orderbook audit, Solana USDC x402 v2 settlement, and unsigned Memo v2 digests.",
+      dem_desc:
+        "Zero-private-key verifiable evidence-mining agent for Gensyn x Delphi prediction markets (15 markets, 13 judged, positive standing yield) with atomic opposing-direction locks, deterministic SHA-256 idempotency, and primary-source URL reachability checks.",
       aar_desc:
         "Zero-dependency Node 20 MCP bundle (4 stdio tools, 0 network calls) for 5-class AI agent behavioral attribution, exact closed-form linear SHAP forensics, and prefix-by-prefix rogue early warning (io.github.xgbtxy/agent-attribution-radar).",
       fam_desc:
@@ -402,8 +404,9 @@
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
       chip_shield: "content-hashed anchors + TTL file leases",
-      sub_prs: "97 Officially Merged Mainline Upstream PRs (59 Repos)",
+      sub_prs: "98 Officially Merged External GitHub PRs (60 Repos · 88 Core + 10 Dir)",
       recent_prs_label: "Fresh Verified Merges · 2026-12-03 / 12-07",
+      pr_otel_9691_desc: "Preserve comma byte count on duplicate key overwrite in baggage.Parse",
       pr_gimli_1044_desc: "Allow empty Mach-O exports trie in NodeIterator while rejecting truncated root",
       pr_okhosting_100_desc: "Add Agent Primitives (ap) to AI-powered security tools",
       pr_tensorblock_8171_desc: "Add cf-x402-mcp to Developer Productivity & Utilities",
@@ -426,7 +429,7 @@
       eco_cncf_title: "CNCF, OCI & Cloud-Native",
       eco_ai_title: "AI Runtimes, Agent SDKs & Data",
       eco_core_title: "Core Runtimes, HTTP, Codecs & Specs",
-      sub_rfc: "3 Officially Verified IETF RFC Technical Errata (0 Held · 0 Rejected)",
+      sub_rfc: "18 Officially Verified IETF RFC Technical Errata (0 Rejected · 4 Area Directors)",
       rfc_1_note: "Verified technical erratum on RFC 9983 Section 4.2.",
       rfc_2_note: "Verified technical erratum on RFC 10041 Section 4.2.5.",
       rfc_3_note: "Verified CDDL syntax erratum on RFC 8995 Section 5.7 (OPS Area).",
@@ -548,9 +551,9 @@
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
-      proof_1_label: "xgbtxy/ap · 1,170+ 累计下载 (91 版本) · 100% 社区健康度",
-      proof_2_label: "主流开源社区官方主线合并（59 个仓库）",
-      proof_3_label: "13 大官方 MCP Registry · 4 个在线 CF x402 Worker · 3 条 IETF 勘误",
+      proof_1_label: "xgbtxy/ap · 1,179+ 累计下载 (91 版本) · 100% 社区健康度",
+      proof_2_label: "GitHub 外部合并 PR（60 个仓库 · 88 核心 + 10 目录）",
+      proof_3_label: "18 条 IETF 官方勘误 · 13 官方 MCP · 4 在线 x402 Worker",
       proof_4_label: "深度工程长文 · 6 期 1080p 纯净演示",
       est_kicker: "交互式基准估算器",
       est_title: "ap 上下文浪费与 Token 节省估算器",
@@ -639,7 +642,7 @@
       flagship_desc:
         "纯 Rust 单二进制工具箱，集成 7 个核心 crate（atlas、splice、probe、sieve、guard、recall、baton）、8 套内置 Tree-sitter 语法解析器（C/C++20/Go/JS/Py/Rust/Solidity/TS）+ 原生 Vyper（.vy/.vyi）与 Move（.move）分析器、深度 4 跨过程 Solidity/Vyper CEI 追踪（C3 super 分发与类型化 using-for）、嵌入式 SQLite FTS5 压薄与共读关联记忆图、38 个 stdio MCP 工具、438 个 Rust 测试、5 平台 .mcpb + 多架构 GHCR OCI 双分发，并借 xgbtxy/.github 达成 100% 社区健康度。",
       x402_stack_desc:
-        "4 个在线 Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.2（Base USDC，69 测试，4.8 KB Secret 压缩）、coingecko-longtail-agent v0.3.2（Solana USDC，57 测试）、base-stock-sentinel-mcp v0.3.0（478 只 Base B20 美股，37 测试）与 solana-perps-pred-sentinel v0.1.0（8 永续 + 299 预测市场，42 测试），同属 13 个官方 MCP Registry 矩阵。",
+        "4 个在线 Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.2（Base USDC，69 测试）、coingecko-longtail-agent v0.3.2（Solana USDC，已接 CoinGecko Analyst Pro）、base-stock-sentinel-mcp v0.3.0（478 只 Base B20 美股）与 solana-perps-pred-sentinel v0.2.0（Solana L1 Anchor JLP/Drift 解码与杠杆风控，50 测试），联动 delphi-evidence-miner 与 13 个官方 MCP Registry 服务。",
       oag_desc:
         "面向开放 Agentic Web 工作流的护栏与确定性验证层，提供在线交互演示及主线集成 PR。",
       fcg_desc:
@@ -657,7 +660,9 @@
       bss_desc:
         "无状态 Cloudflare Workers MCP 服务（5 个工具 + 免费 GET /api/catalog，37/37 Vitest），分页覆盖 478 只 Coinbase Base B20 代币化美股：公司行为 multiplier != 1 漂移雷达（含 SNDKc 8x）、GeckoTerminal + DexScreener 回退、Base USDC x402 v2 结算及 KKT/TWAP 路由。",
       spps_desc:
-        "无状态 Cloudflare Workers MCP 服务（5 个工具，42/42 Vitest），扫描 8 个 Solana 永续合约与 299 个 Polymarket 预测市场，内置 CLOB 盘口规范化、5 步预校验防浪费、Solana USDC x402 v2 结算及无签名 Memo v2 摘要。",
+        "无状态 Cloudflare Workers MCP 服务（6 个付费工具 + 免费目录，50/50 Vitest），直连 Solana 主网解码 Jupiter JLP 金库与 6 托管账户，内置开仓前杠杆风控守卫、Polymarket 盘口审计、Solana USDC x402 v2 结算及无签名 Memo v2 摘要。",
+      dem_desc:
+        "零私钥 Gensyn × Delphi 预测市场可验证证据挖掘代理（15 市场/13 获评、正收益 standing），内置原子级反双投锁、确定性 SHA-256 幂等键与一手权威信源探活校验。",
       aar_desc:
         "零依赖 Node 20 MCP 桌面包（17.1 KiB，4 个 stdio 工具，0 网络请求），提供 5 类 AI 代理行为归因、闭式线性 SHAP 取证与前缀级越权早期预警（io.github.xgbtxy/agent-attribution-radar）。",
       fam_desc:
@@ -670,8 +675,9 @@
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
       chip_shield: "内容哈希锚点 + TTL 文件租约",
-      sub_prs: "97 个主流开源社区官方主线合并 PR（59 个仓库）",
+      sub_prs: "98 个外部合并 GitHub PR（60 个仓库 · 88 核心技术修复 + 10 目录）",
       recent_prs_label: "最新核验合并 · 2026-12-03 / 12-07",
+      pr_otel_9691_desc: "修复 baggage.Parse 重复键覆盖时保留逗号字节计数",
       pr_gimli_1044_desc: "修复 Mach-O NodeIterator 接受合法空 exports trie 同时拦截截断根节点",
       pr_okhosting_100_desc: "将 Agent Primitives (ap) 合入 AI 驱动安全工具目录",
       pr_tensorblock_8171_desc: "将 cf-x402-mcp 合入 Developer Productivity & Utilities 目录",
@@ -694,7 +700,7 @@
       eco_cncf_title: "CNCF、OCI 与云原生生态",
       eco_ai_title: "AI 运行时、Agent SDK 与数据引擎",
       eco_core_title: "基础运行时、HTTP、编解码与规范",
-      sub_rfc: "3 条 IETF 官方 Verified 技术勘误（0 Held · 0 Rejected）",
+      sub_rfc: "18 条 IETF 官方 Verified 技术勘误（0 Rejected · 4 位领域主席）",
       rfc_1_note: "RFC 9983 §4.2 官方确认技术勘误。",
       rfc_2_note: "RFC 10041 §4.2.5 官方确认技术勘误。",
       rfc_3_note: "RFC 8995 §5.7 CDDL 规范勘误（OPS 领域主席 Verified）。",

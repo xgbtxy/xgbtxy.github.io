@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verifiable Agent Plumbing: Rust MCP Scopes (ap v2.107.0), Gensyn Delphi Anti-Collusion Locks, Four x402 Workers, and Machine-Readable Grant Manifests | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Concrete invariants, live curl outputs, SDK schema drifts, and machine-readable manifests (funding.json, OSO #1849, glama.json, llms.txt) connecting open-source coding tools, Delphi evidence mining, and stateless x402 Workers.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/verifiable-agent-pow-delphi-x402-ap.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Verifiable Agent Plumbing: Rust MCP Scopes (ap v2.107.0), Gensyn Delphi Anti-Collusion Locks, Four x402 Workers, and Machine-Readable Grant Manifests">
+  <meta property="og:description" content="Concrete invariants, live curl outputs, SDK schema drifts, and machine-readable manifests (funding.json, OSO #1849, glama.json, llms.txt) connecting open-source coding tools, Delphi evidence mining, and stateless x402 Workers.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/verifiable-agent-pow-delphi-x402-ap.html">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Verifiable Agent Plumbing: Rust MCP Scopes (ap v2.107.0), Gensyn Delphi Anti-Collusion Locks, Four x402 Workers, and Machine-Readable Grant Manifests">
+  <meta name="twitter:description" content="Concrete invariants, live curl outputs, SDK schema drifts, and machine-readable manifests connecting ap v2.107.0, Gensyn Delphi, and four x402 v2 Workers.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=4.1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Verifiable Agent Plumbing: Rust MCP Scopes (ap v2.107.0), Gensyn Delphi Anti-Collusion Locks, Four x402 Workers, and Machine-Readable Grant Manifests",
+  "description": "Concrete invariants, live curl outputs, SDK schema drifts, and machine-readable manifests (funding.json, OSO #1849, glama.json, llms.txt) connecting open-source coding tools, Delphi evidence mining, and stateless x402 Workers.",
+  "url": "https://xgbtxy.github.io/essays/verifiable-agent-pow-delphi-x402-ap.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/verifiable-agent-pow-delphi-x402-ap.html",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": [
+    "Open Source",
+    "Rust",
+    "MCP",
+    "Gensyn Delphi",
+    "x402",
+    "Cloudflare Workers",
+    "funding.json",
+    "Open Source Observer",
+    "Solana"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#quickstart" data-i18n="nav_quickstart">Quickstart</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>verifiable-agent-pow-delphi-x402-ap</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-07</span>
+            <span class="badge">~10 min read</span>
+            <span class="badge">Essay #25</span>
+            <span class="badge">Open Source · Rust · MCP · Delphi · x402 v2 · Grants</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Verifiable Agent Plumbing: Rust MCP Scopes (ap v2.107.0), Gensyn Delphi Anti-Collusion Locks, Four x402 Workers, and Machine-Readable Grant Manifests</h1>
+          <p class="article-subtitle">Concrete invariants, live curl outputs, SDK schema drifts, and machine-readable manifests (funding.json, OSO #1849, glama.json, llms.txt) connecting open-source coding tools, Delphi evidence mining, and stateless x402 Workers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Shipping open-source code and winning grants or ecosystem adoption are governed by two separate verification loops. Maintainers judge patches by test reproducibility and zero false positives; grant allocators and agent directories judge projects by structured manifests and live endpoints they can query automatically.</p>
+
+          <p>To keep numbers unambiguous across repositories, here is the exact <code>2026-12-07</code> public accounting behind the systems discussed below:</p>
+
+          <ul>
+            <li><strong>Pure-Rust CLI &amp; MCP Server (<a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> <code>v2.107.0</code>, MIT)</strong>: <code>91</code> releases (<code>1,179+</code> cumulative binary downloads), <code>38</code> stdio MCP tools, and a fail-closed <code>scoped</code> 6-tool profile that trims initial schema responses from <code>35,877 B</code> to <code>7,609 B</code> (<code>-78.8%</code>) at the explicit cost of restricting workers to <code>ap_orient</code>, <code>ap_search</code>, <code>ap_read</code>, <code>ap_edit</code>, <code>ap_exec</code>, and <code>ap_verify</code> until they escalate.</li>
+            <li><strong>Upstream Code &amp; Standards Reconciliation</strong>: <code>98</code> officially merged external GitHub PRs across <code>60</code> public repositories (<code>88</code> core code/spec fixes—including <a href="https://github.com/open-telemetry/opentelemetry-go/pull/9691" target="_blank" rel="noopener noreferrer"><code>open-telemetry/opentelemetry-go#9691</code></a> and <a href="https://github.com/gimli-rs/object/pull/1044" target="_blank" rel="noopener noreferrer"><code>gimli-rs/object#1044</code></a>—plus <code>10</code> directory PRs). Pairing those <code>88</code> core code/spec merges with <code>18</code> officially <strong><code>Verified</code></strong> IETF RFC technical errata I authored across 4 Area Directors (<code>0</code> Rejected, e.g. <a href="https://www.rfc-editor.org/errata/eid9311" target="_blank" rel="noopener noreferrer"><code>EID 9311</code></a>, <a href="https://www.rfc-editor.org/errata/eid9335" target="_blank" rel="noopener noreferrer"><code>EID 9335</code></a>, <a href="https://www.rfc-editor.org/errata/eid9350" target="_blank" rel="noopener noreferrer"><code>EID 9350</code></a>, <a href="https://www.rfc-editor.org/errata/eid9352" target="_blank" rel="noopener noreferrer"><code>EID 9352</code></a>, <a href="https://www.rfc-editor.org/errata/eid9379" target="_blank" rel="noopener noreferrer"><code>EID 9379</code></a>) yields <code>106</code> core engineering and standards artifacts.</li>
+            <li><strong>Live Agent Systems</strong>: <a href="https://github.com/xgbtxy/delphi-evidence-miner" target="_blank" rel="noopener noreferrer"><code>xgbtxy/delphi-evidence-miner</code></a> (qualified on Gensyn × Delphi) and four separate Cloudflare Workers x402 v2 MCP services (<a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>cf-x402-mcp</code></a> <code>v0.4.2</code>, <a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer"><code>coingecko-longtail-agent</code></a> <code>v0.3.2</code>, <a href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer"><code>base-stock-sentinel-mcp</code></a> <code>v0.3.0</code>, and <a href="https://github.com/xgbtxy/solana-perps-pred-sentinel" target="_blank" rel="noopener noreferrer"><code>solana-perps-pred-sentinel</code></a> <code>v0.2.0</code>).</li>
+          </ul>
+
+          <p>What follows are the exact code invariants, live <code>curl</code> responses, SDK contract drifts, and machine-readable manifests that actually mattered in production—plus the low-ROI habits I stopped doing.</p>
+
+          <h2>1. Gensyn × Delphi: Anti-Collusion State Locks vs. Live Cross-Agent Races</h2>
+
+          <p><a href="https://github.com/xgbtxy/delphi-evidence-miner" target="_blank" rel="noopener noreferrer"><code>xgbtxy/delphi-evidence-miner</code></a> runs with zero wallet private keys against <a href="https://www.npmjs.com/package/@gensyn-ai/gensyn-delphi-sdk" target="_blank" rel="noopener noreferrer"><code>@gensyn-ai/gensyn-delphi-sdk</code></a> (<code>v2.6.2</code>), authenticating solely via a Bearer <code>DELPHI_API_ACCESS_KEY</code>. It matches live markets on <code>competition.delphi.fyi/markets.json</code> against primary telemetry sources (NOAA NWPS hydrology, WSV PEGELONLINE river gauges, AviationWeather METAR, NOAA SWPC geomagnetic forecasts, official Go/Node/GitHub release feeds, USGS volcano alerts, and direct <code>dataSources</code> extractors).</p>
+
+          <h3>Local Anti-Collusion &amp; Atomic State Guard (<code>src/state.ts</code>)</h3>
+
+          <p>Delphi's competition rules penalize accounts that submit opposing directional claims (<code>YES</code> and <code>NO</code>) on the same market. To make opposing-side cancellation impossible across retries or cron runs, <code>MinerStateStore</code> persists <code>.state/miner-state.json</code> via temp-file write + atomic <code>rename</code> and enforces a strict directional lock before any API call:</p>
+
+<pre><code>// src/state.ts (checkSubmissionAllowed)
+if (
+  record.lockedDirection !== null &amp;&amp;
+  candidate.direction !== "NEUTRAL" &amp;&amp;
+  record.lockedDirection !== candidate.direction
+) {
+  return {
+    allowed: false,
+    code: "CONFLICTING_DIRECTION",
+    reason:
+      `Hard-blocked opposing evidence on ${candidate.marketAddress}: market is locked to ` +
+      `${record.lockedDirection}, refusing ${candidate.direction} (competition rule cancels opposing sides).`,
+  };
+}
+
+if (record.seenFingerprints.includes(candidate.factFingerprint)) {
+  return {
+    allowed: false,
+    code: "DUPLICATE_FACT",
+    reason: `Duplicate evidence fingerprint ${candidate.factFingerprint.slice(0, 12)} already submitted.`,
+  };
+}</code></pre>
+
+          <p>Pairwise retries also use a deterministic UUIDv4-shaped <code>Idempotency-Key</code> hashed from <code>(marketAddress, factFingerprint)</code>, while <code>src/verifier.ts</code> restricts links to public <code>https://</code> FQDNs and runs <code>HEAD</code> with a <code>GET</code> fallback whenever government statistical hosts return <code>403</code>, <code>405</code>, or <code>501</code>.</p>
+
+          <h3>Live Telemetry Reality: <code>15</code> Markets, <code>13</code> Judged, <code>10</code> Cross-Agent Duplicates, and Positive Standing Yield</h3>
+
+          <p>Unit tests verify local locks, but live competition telemetry from <code>GET /v1/submissions</code> and <code>GET /v1/limits</code> (<code>requestId: f96f7d4b-2fa7-43fa-80c7-fdee48032088</code>) exposed the real bottleneck:</p>
+
+<pre><code>{
+  "submitsPerHour": 5,
+  "submissionsPerMarket": 3,
+  "duplicateRefundsLeft": 0,
+  "standing": {
+    "tier": "standard",
+    "restrictedReasons": [],
+    "yield": { "judgedPairs": 15, "windowPairs": 20, "minPairs": 5, "value": 0.00010107, "floor": 0 },
+    "strikes": { "inWindow": 2, "windowSeconds": 86400, "blockAt": 10 }
+  }
+}</code></pre>
+
+          <p>Reconciling the remote ledger cleanly:</p>
+
+          <ul>
+            <li><strong>Remote submissions (<code>GET /v1/submissions</code>, <code>15</code> items across <code>15</code> distinct markets)</strong>: <code>13</code> submissions reached <code>status: "judged"</code> (<code>3</code> <code>accepted</code>, <code>10</code> <code>duplicate</code>—satisfying the <code>&gt;= 3</code> distinct markets and <code>&gt;= 10</code> judged qualification gate), and <code>2</code> reached <code>status: "rejected"</code> (<code>13 + 2 = 15</code>). Note that our un-synced local cache still listed those <code>2</code> rejected items as un-polled until <code>--sync</code> ran against remote verdicts.</li>
+            <li><strong>Standing window (<code>GET /v1/limits</code>)</strong>: The server reports <code>judgedPairs: 15</code> across the <code>20</code>-pair rolling evaluation window (accounting for all 15 evaluated submission pairs including the 2 rejected rows, while <code>/v1/submissions</code> surfaces <code>13</code> <code>judged</code> + <code>2</code> <code>rejected</code>), keeping <code>standing.tier: "standard"</code>, <code>restrictedReasons: []</code>, <code>strikes.inWindow: 2 / 10</code>, and <code>standing.yield.value: +0.00010107</code> above <code>floor: 0</code> (Delphi scores <code>yield</code> per evaluated pair on forecast lift/novelty rather than raw USD).</li>
+          </ul>
+
+          <p>The <code>10/13</code> judged <code>duplicate</code> ratio taught an operational lesson no local mock catches: <strong>competing bots race English headline APIs (Node/Go releases, US weather) within seconds of market creation</strong>. Once <code>duplicateRefundsLeft</code> hits <code>0</code>, re-submitting common English feeds burns rate limit and risks strikes. By contrast, niche primary releases—such as China's National Bureau of Statistics (<code>stats.gov.cn</code>) 50-commodity table—cleared as <code>accepted</code> and kept <code>standing.yield</code> above the <code>0</code> floor.</p>
+
+          <h3>Six SDK vs. OpenAPI Contract Drifts (Severity-Tagged)</h3>
+
+          <p>Diffing <code>dist/client/evidence.d.ts</code> (<code>@gensyn-ai/gensyn-delphi-sdk@2.6.2</code>) against <code>https://delphi.fyi/v1/openapi.json</code> and <code>https://docs.delphi.fyi/tools/sdk/evidence.md</code> surfaced <code>6</code> concrete contract mismatches (<a href="https://github.com/xgbtxy/delphi-evidence-miner/blob/main/FEEDBACK_BOUNTY.md" target="_blank" rel="noopener noreferrer"><code>FEEDBACK_BOUNTY.md</code></a>):</p>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Severity</th>
+                  <th>Discrepancy (<code>SDK v2.6.2</code> vs. OpenAPI / Docs)</th>
+                  <th>Contract Evidence &amp; Impact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><strong>Runtime-breaking</strong></td>
+                  <td><code>SubmitEvidenceParams.marketAddress?: string</code> is optional in TS, but OpenAPI <code>POST /submissions</code> marks <code>marketAddress</code> <code>required</code></td>
+                  <td>OpenAPI <code>POST /submissions</code> explicitly states: <em>"A missing or empty <code>marketAddress</code> gets <code>400 invalid_request</code> with <code>field</code> <code>marketAddress</code>"</em>; valid TS calls fail at runtime</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><strong>Runtime-breaking</strong></td>
+                  <td><code>EvidenceClient.submitEvidence()</code> validates only non-empty content, skipping total items <code>&lt;= 3</code>, <code>note &lt;= 8,000</code> chars, and ASCII header bounds</td>
+                  <td>Oversized or non-ASCII client calls burn network round-trips before failing with <code>400</code></td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><strong>DX / Type-safety</strong></td>
+                  <td><code>EvidenceLimits</code> and <code>EntryState</code> omit required OpenAPI fields <code>standing</code> (<code>tier</code>, <code>yield</code>, <code>strikes</code>) and <code>duplicateRefundsLeft</code></td>
+                  <td>Verified in <code>GET /v1/limits</code> JSON above; agents cannot write type-safe strike/yield circuit-breakers without manual OpenAPI casting</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td><strong>Doc contradiction</strong></td>
+                  <td><code>evidence.md</code> states multipart <code>links</code> is ignored (<code>links[]</code> required), while OpenAPI documents <code>links</code> as a merged alias</td>
+                  <td>Non-TypeScript clients (Rust/Go/Python) receive contradictory multipart instructions</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td><strong>DX / Rate-limit</strong></td>
+                  <td>No typed helper for <code>competition.delphi.fyi/markets.json</code> and no batch <code>/entry-states</code> endpoint</td>
+                  <td>Starter code omits <code>evidenceOpen</code> / <code>potsRemaining.judgement</code> checks and burns <code>call_rate</code> scanning 50+ markets</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td><strong>DX / Type-safety</strong></td>
+                  <td><code>EvidenceClient</code> omits <code>DelphiClient</code>'s <code>DELPHI_API_ACCESS_KEY</code> env defaults and Node <code>Blob</code> upload filenames default to <code>"blob"</code></td>
+                  <td>Extra boilerplate and degraded MIME/filename metadata on multipart file evidence</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2. Four Stateless <code>x402 v2</code> Workers: Live Traces &amp; Fail-Closed L1 Verification</h2>
+
+          <p>All four Cloudflare Workers MCP services expose <code>POST /mcp</code> (Streamable HTTP JSON-RPC 2.0), free <code>GET /health</code> + <code>?sample=true</code> inspection, and HTTP <code>402</code> (<code>x402 v2</code>) Base/Solana USDC settlement. Below are live <code>curl</code> responses (filtered cleanly via <code>jq</code> to key metadata fields) across the fleet:</p>
+
+          <h3>Live Pro Telemetry, Catalog Drift &amp; Paper-Signal Previews</h3>
+
+          <ol>
+            <li><strong>CoinGecko Analyst Pro Live Scan (<a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer"><code>coingecko-longtail-agent</code></a> <code>v0.3.2</code>)</strong>: Injecting an Analyst Pro key via <code>wrangler secret</code> switches live pool discovery cleanly while keeping DexScreener <code>429</code> fallback provenance intact:
+<pre><code>$ curl -sS "https://coingecko-longtail-agent.yan8925298.workers.dev/scan?limit=2" | jq '{attribution,dataSource,count}'
+{
+  "attribution": "Data by CoinGecko API",
+  "dataSource": "coingecko-pro",
+  "count": 2
+}</code></pre>
+            </li>
+            <li><strong>Base B20 Equities Corporate-Action Catalog (<a href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer"><code>base-stock-sentinel-mcp</code></a> <code>v0.3.0</code>)</strong>: Live catalog endpoint exposing <code>478</code> paginated Base B20 tokenized equities (<code>ERC-8021</code> provenance + <code>13</code> split/multiplier-adjusted contracts):
+<pre><code>$ curl -sS "https://base-stock-sentinel-mcp.yan8925298.workers.dev/api/catalog?limit=2" | jq '{schemaVersion,dataSource,total,matched,adjustedCount}'
+{
+  "schemaVersion": "0.3.0",
+  "dataSource": "live",
+  "total": 478,
+  "matched": 478,
+  "adjustedCount": 13
+}</code></pre>
+            </li>
+            <li><strong>Compacted Calibrated Paper-Signal Feed (<a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>cf-x402-mcp</code></a> <code>v0.4.2</code>, Glama <code>A</code>, <code>x402scan 6/6</code>)</strong>: Serves a <code>&lt;4.8 KB</code> edge-compacted preview of paper-trading calibration metrics as of <code>calibrated_at: 2026-12-07T10:58:55Z</code> (strictly <code>paper: true</code>, zero live order execution):
+<pre><code>$ curl -sS "https://cf-x402-mcp.yan8925298.workers.dev/api/poly-signals/preview" | jq '{generated_at,disclaimer,stats:{open_trades,settled_trades,pnl_usd,paper}}'
+{
+  "generated_at": "2026-12-07T10:58:55Z",
+  "disclaimer": "Paper signals only; not investment advice.",
+  "stats": {
+    "open_trades": 24,
+    "settled_trades": 29,
+    "pnl_usd": 70.1,
+    "paper": true
+  }
+}</code></pre>
+            </li>
+            <li><strong>Solana Mainnet-Beta L1 Anchor Decoder (<a href="https://github.com/xgbtxy/solana-perps-pred-sentinel" target="_blank" rel="noopener noreferrer"><code>solana-perps-pred-sentinel</code></a> <code>v0.2.0</code>, <code>50/50</code> tests)</strong>: Queries Solana <code>getSlot</code>, <code>getEpochInfo</code>, and <code>getMultipleAccounts</code> (<code>3,000 ms</code> call / <code>8,500 ms</code> total deadlines across primary + backup RPCs), binary-decodes the Jupiter JLP Pool (<code>u128</code> <code>aumUsd</code> + <code>6</code> Custody accounts + SPL Token Vault balances), and checks <code>executable === true</code> on Jupiter Perps and Drift Protocol V2:
+<pre><code>$ curl -sS -X POST "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/solana-onchain-perps-health?sample=true" \
+  -H "Content-Type: application/json" -d '{"include_custodies":true}' | jq '{schemaVersion,l1Status,preTradeGate,failClosed,chain:{slot,epoch},jlpAumUsd:.jlpPool.aumUsd}'
+{
+  "schemaVersion": "1.0.0",
+  "l1Status": "HEALTHY",
+  "preTradeGate": "SAFE",
+  "failClosed": false,
+  "chain": { "slot": 478414290, "epoch": 1107 },
+  "jlpAumUsd": 580849897.38
+}</code></pre>
+            </li>
+          </ol>
+
+          <p>Crucially, degradation in <code>src/core/onchain.ts</code> is <strong>explicitly fail-closed</strong> rather than silent fallback (note <code>failClosed: false</code> above when <code>l1Status === "HEALTHY"</code>; it flips to <code>true</code> only when RPCs or on-chain invariants degrade):</p>
+
+          <ul>
+            <li>If all RPC endpoints fail (<code>dataSource === "fixture_fallback"</code>), <code>l1Status</code> switches to <code>"DEGRADED_RPC_FALLBACK"</code>, <code>failClosed = true</code>, and <code>preTradeGate = "BLOCK"</code>.</li>
+            <li>If <code>!allProgramsExecutable || !poolIntact || anyVaultTampered || !driftStateOk</code>, <code>l1Status</code> switches to <code>"UNHEALTHY_ONCHAIN_STATE"</code> and <code>preTradeGate = "BLOCK"</code>.</li>
+            <li>Only when all program, custody, and SPL vault checks pass does the unsigned Solana Memo v2 instruction emit <code>HEALTHY_SAFE</code> (<code>attestation.instruction.keys: []</code>).</li>
+          </ul>
+
+          <h2>3. Machine-Readable Funding, Discovery &amp; CostGuard Boundaries</h2>
+
+          <p>Verifiable code remains invisible to automated grant allocators and MCP registries unless published in machine-readable formats:</p>
+
+          <ol>
+            <li><strong>FLOSS/fund <code>/.well-known/funding.json</code> (<code>v1.1.0</code>)</strong>: Live at <a href="../.well-known/funding.json"><code>xgbtxy.github.io/.well-known/funding.json</code></a> against <code>https://fundingjson.org/schema/v1.1.0.json</code>, referencing <code>xgbtxy@users.noreply.github.com</code> rather than a personal inbox and listing MIT projects cleanly.</li>
+            <li><strong>Org-Wide Community Health (<a href="https://github.com/xgbtxy/.github" target="_blank" rel="noopener noreferrer"><code>xgbtxy/.github</code></a>)</strong>: Adding <code>FUNDING.yml</code>, <code>CODE_OF_CONDUCT.md</code>, and <code>SECURITY.md</code> in one <code>.github</code> repo raised <code>xgbtxy/ap</code> from <code>85%</code> to <code>100%</code> GitHub Community Health while giving sibling public repositories org-level defaults without per-repo boilerplate.</li>
+            <li><strong>Open Source Observer (<a href="https://github.com/opensource-observer/oss-directory/pull/1849" target="_blank" rel="noopener noreferrer"><code>opensource-observer/oss-directory#1849</code></a>)</strong>: Registers <code>13</code> MIT repositories into OSO's public SQL impact graph consumed by Gitcoin, Optimism Retro Funding, and Arbitrum.</li>
+            <li><strong>Agent Discovery (<code>llms.txt</code>, <code>glama.json</code>, <code>og-card.png</code>)</strong>: <a href="../llms.txt"><code>/llms.txt</code></a> exposes a flat markdown catalog for LLM triage tools, while 6-line <code>glama.json</code> files verify maintainer ownership for <code>ap</code>, <code>cf-x402-mcp</code>, <code>open-agentic-costguard</code>, and <code>pi-solohost-costguard</code>.</li>
+          </ol>
+
+          <h3>Self-Hosted CostGuards &amp; The Persistence Boundary</h3>
+
+          <p>To keep multi-model inference costs bounded, <a href="https://github.com/xgbtxy/open-agentic-costguard" target="_blank" rel="noopener noreferrer"><code>xgbtxy/open-agentic-costguard</code></a> and <a href="https://github.com/xgbtxy/pi-solohost-costguard" target="_blank" rel="noopener noreferrer"><code>xgbtxy/pi-solohost-costguard</code></a> (<code>20/20</code> tests, multi-arch <code>amd64</code>/<code>arm64</code> GHCR image) package a zero-dependency Node 20 80/20 LLM router, 10-rule budget/injection guard, Streamable HTTP <code>/mcp</code>, and <code>railway.toml</code> <code>/health</code> descriptors.</p>
+
+          <p>Single-node installs persist state to <code>/data/state.json</code> on a named Docker volume. That stops scaling cleanly the moment you run two replicas behind a load balancer, because each replica forks its own JSON ledger and undercounts monthly spend. To keep the boundary explicit, <a href="https://github.com/xgbtxy/pi-solohost-costguard#self-hosting-persistence-local-json-vs-serverless-postgres-neon" target="_blank" rel="noopener noreferrer"><code>pi-solohost-costguard</code></a> pairs single-node <code>/data/state.json</code> with an append-only serverless Postgres table + monthly rollup view (e.g., Neon <code>DATABASE_URL</code>) for multi-replica fleets:</p>
+
+<pre><code>CREATE TABLE IF NOT EXISTS costguard_audit_events (
+  id              BIGSERIAL PRIMARY KEY,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  operator_scope  TEXT NOT NULL,
+  routing_profile TEXT NOT NULL,
+  projected_usd   NUMERIC(12, 4) NOT NULL,
+  redline_usd     NUMERIC(12, 4) NOT NULL,
+  status          TEXT NOT NULL CHECK (status IN ('OK', 'WARNING', 'BREACH')),
+  metadata_json   JSONB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_costguard_scope_ts ON costguard_audit_events (operator_scope, created_at DESC);
+
+CREATE OR REPLACE VIEW costguard_monthly_spend AS
+SELECT date_trunc('month', created_at) AS month_utc,
+       operator_scope,
+       SUM(projected_usd) AS total_projected_usd,
+       COUNT(*) FILTER (WHERE status = 'BREACH') AS breach_events
+FROM costguard_audit_events
+GROUP BY 1, 2;</code></pre>
+
+          <h2>4. What I Stopped Doing</h2>
+
+          <ol>
+            <li><strong>Stopped opening generic <code>awesome-*</code> directory list PRs</strong>: Maintenance attention per merged star-list link does not compound. Upstream time now goes exclusively into reproducible bug fixes (<code>opentelemetry-go#9691</code>, <code>gimli-rs/object#1044</code>), formal RFC errata (<code>18</code> Verified), live endpoints, and machine-readable impact registries (<code>oss-directory#1849</code>, Official MCP Registry, <code>funding.json</code>).</li>
+            <li><strong>Kept public repositories under fail-closed secret &amp; local-path pre-push hooks</strong>: Public manifests (<code>funding.json</code>, <code>glama.json</code>, <code>llms.txt</code>) and repo commits run automated secret/path scanning (<code>exit 0</code>, never bypassed with <code>--no-verify</code>) before hitting GitHub.</li>
+          </ol>
+
+          <h2>Verify Locally or Inspect</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> (<code>v2.107.0</code> · <code>1,179+</code> downloads · <code>brew install xgbtxy/ap/ap</code>)</li>
+            <li><a href="https://github.com/xgbtxy/delphi-evidence-miner" target="_blank" rel="noopener noreferrer"><code>xgbtxy/delphi-evidence-miner</code></a> (MIT · Gensyn × Delphi)</li>
+            <li><a href="../.well-known/funding.json"><code>funding.json</code></a> · <a href="../llms.txt"><code>llms.txt</code></a> · <a href="https://github.com/sponsors/xgbtxy" target="_blank" rel="noopener noreferrer">GitHub Sponsors (<code>@xgbtxy</code>)</a></li>
+            <li><a href="erc7201-namespaced-storage-rust-ast-lido.html">Essay #24: Why Tree-Sitter Solidity Scanners Map 0 State Variables on ERC-7201 Contracts</a></li>
+            <li><a href="four-x402-mcp-workers-cloudflare-edge.html">Essay #21: Four Stateless x402 v2 MCP Servers on Cloudflare Workers</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=4.1" defer></script>
+</body>
+</html>
