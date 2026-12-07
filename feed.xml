@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.104.0 · 964+ downloads across 88 releases · 10 AST languages · cross-contract CEI tracer · 100% community health via xgbtxy/.github · 13 Official MCP Registry servers under io.github.xgbtxy/* · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints · 101+ open directory PRs), zero-dependency Node 20 .mcpb agent bundles, empirical benchmarks, upstream open-source fixes (95 merged PRs), and verified IETF RFC errata.</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.105.0 · 969+ downloads across 89 releases · 10 AST languages · cross-contract CEI tracer · 100% community health via xgbtxy/.github · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints · 114+ open directory PRs), zero-dependency Node 20 .mcpb agent bundles, 21 technical essays, empirical benchmarks, upstream open-source fixes (96 merged PRs across 59 repos), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 02:50:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 03:55:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Four Stateless x402 v2 MCP Servers on Cloudflare Workers: HTTP 402 Paywalls, Edge Compaction, and Honest Calibration</title>
+      <link>https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html</guid>
+      <pubDate>Mon, 07 Dec 2026 03:50:00 GMT</pubDate>
+      <description>Architecture, verbatim live curl HTTP 402 traces, 4.8 KB Worker secret compaction (-76.7%), 478 paginated Base B20 equities, Polymarket CLOB orderbook normalization, and honest paper-trading calibration across four Base and Solana USDC MCP Workers (cf-x402-mcp v0.4.2, coingecko-longtail-agent v0.3.2, base-stock-sentinel-mcp v0.3.0, solana-perps-pred-sentinel v0.1.0; 205 Vitest tests).</description>
+    </item>
     <item>
       <title>Packaging Four Zero-Dependency .mcpb Agent Bundles: Attribution Radar, Fiber AI Metering, TON DeFi Guard, and Solana Perps Funding Guard</title>
       <link>https://xgbtxy.github.io/essays/four-zero-dep-mcpb-bundles.html</link>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four Stateless x402 v2 MCP Servers on Cloudflare Workers: HTTP 402 Paywalls, Edge Compaction, and Honest Calibration | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Architecture, live curl HTTP 402 traces, 4.8 KB Worker secret compaction, and commit-history trade-offs across four Base and Solana USDC MCP servers.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Four Stateless x402 v2 MCP Servers on Cloudflare Workers: HTTP 402 Paywalls, Edge Compaction, and Honest Calibration">
+  <meta property="og:description" content="Architecture, live curl HTTP 402 traces, 4.8 KB Worker secret compaction, and commit-history trade-offs across four Base and Solana USDC MCP servers.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Four Stateless x402 v2 MCP Servers on Cloudflare Workers: HTTP 402 Paywalls, Edge Compaction, and Honest Calibration">
+  <meta name="twitter:description" content="Architecture, live curl HTTP 402 traces, 4.8 KB Worker secret compaction, and commit-history trade-offs across four Base and Solana USDC MCP servers.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Four Stateless x402 v2 MCP Servers on Cloudflare Workers: HTTP 402 Paywalls, Edge Compaction, and Honest Calibration",
+  "description": "Architecture, live curl HTTP 402 traces, 4.8 KB Worker secret compaction, and commit-history trade-offs across four Base and Solana USDC MCP servers.",
+  "url": "https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": [
+    "MCP",
+    "x402",
+    "Cloudflare Workers",
+    "TypeScript",
+    "HTTP 402",
+    "Base USDC",
+    "Solana USDC",
+    "Polymarket",
+    "Open Source"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>four-x402-mcp-workers-cloudflare-edge</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-07</span>
+            <span class="badge">~10 min read</span>
+            <span class="badge">MCP · x402 v2 · Cloudflare Workers · TypeScript · Base &amp; Solana</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Four Stateless x402 v2 MCP Servers on Cloudflare Workers: HTTP 402 Paywalls, Edge Compaction, and Honest Calibration</h1>
+          <p class="article-subtitle">Architecture, live curl HTTP 402 traces, 4.8 KB Worker secret compaction, and commit-history trade-offs across four Base and Solana USDC MCP servers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Traditional API billing breaks when callers are ephemeral agents. Accounts, OAuth, KYC, static API secrets, and monthly plans assume a human in the loop. Card rails fail on unit economics too: a <code>$0.30 + 2.9%</code> fee floor makes a <code>$0.01</code> log-sieve or liquidity check thirty times costlier in fees than the compute.</p>
+
+          <p>Pairing <strong>Streamable HTTP MCP</strong> (<code>POST /mcp</code>, JSON-RPC 2.0) with <strong>HTTP <code>402 Payment Required</code> (<code>x402 v2</code>)</strong> removes accounts and API keys. An agent discovers a server via <code>/.well-known/x402</code>, <code>/openapi.json</code>, <code>/llms.txt</code>, or the Official MCP Registry, inspects schemas free via <code>tools/list</code> or <code>?sample=true</code>, gets a <code>PAYMENT-REQUIRED</code> header on paid calls, signs an exact USDC authorization on Base (<code>eip155:8453</code>) or Solana (<code>solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp</code>), and retries with <code>PAYMENT-SIGNATURE</code>.</p>
+
+          <p>I recently shipped <strong>four Cloudflare Workers x402 v2 MCP servers</strong> (<code>19,498</code> lines of TypeScript/ESM and <code>205</code> Vitest tests across <code>20</code> MCP tools—<code>14</code> paid + <code>6</code> free—plus <code>1</code> paid REST dossier), bringing <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.xgbtxy&amp;version=latest" target="_blank" rel="noopener noreferrer"><code>io.github.xgbtxy/*</code></a> on the Official MCP Registry to <strong><code>13</code> active servers</strong> (alongside <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> <code>v2.105.0</code>, at <code>1,001</code> release downloads across <code>89</code> releases). Below are the live endpoints, captured <code>curl</code> traces, three commit-history bugs, and remaining sharp edges.</p>
+
+          <h2>1. When to Gate with HTTP 402 vs. Ship Free Local <code>stdio</code></h2>
+
+          <p>Not every agent tool belongs behind a network paywall. Querying <code>registry.modelcontextprotocol.io/v0.1/servers?search=io.github.xgbtxy&amp;version=latest</code> returns <code>13</code> active servers: <code>8</code> local <code>stdio</code> <code>.mcpb</code> / <code>oci</code> packages (<code>ap</code>, <code>ton-omniston-ai-guard</code>, <code>fiber-ai-meter</code>, <code>solana-perps-funding-guard</code>, <code>agent-attribution-radar</code>, <code>bittensor-subnet-cost-observatory</code>, <code>open-agentic-costguard</code>, <code>pi-solohost-costguard</code>), <code>4</code> remote <code>streamable-http</code> Workers, and <code>1</code> hybrid entry (<code>tokenradar</code> <code>2.1.1</code>) declaring both <code>.mcpb</code> and <code>remotes</code>.</p>
+
+          <p><a href="https://github.com/xgbtxy/ton-omniston-ai-guard" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ton-omniston-ai-guard</code></a> (<code>v1.1.0</code>, <code>6531a408112d</code>, <code>4,291</code> LOC, <code>39/39</code> <code>node --test</code> assertions, <code>0</code> npm deps) clarified that split: as a <strong>pre-signature safety brake</strong> auditing STON.fi Omniston and <code>swap.coffee</code> RFQ quotes for unknown Jettons, cross-decimal fee bugs (<code>2cbea045a3d8</code>), and mint/freeze authorities right before signing, gating it behind network micropayments would risk unfunded or offline agents skipping safety checks. Pre-signature guards belong over local <code>stdio</code> at <code>$0</code>, whereas remote <code>x402 v2</code> Workers fit rate-limited market APIs, paginated catalogs, and refreshed edge state:</p>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Service &amp; Public Repo (<code>MIT</code>)</th>
+                  <th>Live Worker / GitHub <code>HEAD</code></th>
+                  <th>MCP Registry (<code>io.github.xgbtxy/*</code>) &amp; <code>x402scan</code></th>
+                  <th>Settlement Rail &amp; Public <code>payTo</code></th>
+                  <th>Surface (<code>20</code> MCP Tools + <code>1</code> Paid REST, <code>205</code> Vitest Tests)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong><a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>xgbtxy/cf-x402-mcp</code></a></strong><br><code>cf-x402-mcp.yan8925298.workers.dev</code></td>
+                  <td><code>v0.4.2</code><br><code>1aed89f0c4ed</code></td>
+                  <td>Registry <code>0.4.1</code><br><a href="https://www.x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec" target="_blank" rel="noopener noreferrer"><code>x402scan</code> <code>9b24c611...</code></a> (<code>200</code>)</td>
+                  <td>Base <code>eip155:8453</code> USDC (<code>0x833589...02913</code>)<br><code>0xdd816c...9be6c9</code> (<code>4</code> tools <code>@ $0.01</code>, <code>2</code> <code>@ $0.02</code>)</td>
+                  <td><code>7</code> MCP tools (<code>6</code> paid + free <code>sample_tools</code>), paper-signal preview, <code>5,151</code> LOC, <code>69</code> tests</td>
+                </tr>
+                <tr>
+                  <td><strong><a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer"><code>xgbtxy/coingecko-longtail-agent</code></a></strong><br><code>coingecko-longtail-agent.yan8925298.workers.dev</code></td>
+                  <td><code>v0.3.2</code><br><code>1f77f17dc45d</code></td>
+                  <td>Registry <code>0.3.1</code><br><a href="https://www.x402scan.com/server/c5162bc1-30f4-453e-b328-d7b69f2c8319" target="_blank" rel="noopener noreferrer"><code>x402scan</code> <code>c5162bc1...</code></a> (<code>200</code>)</td>
+                  <td>Solana <code>solana:5eykt4Us...</code> USDC (<code>EPjFWdd5...Dt1v</code>)<br><code>BZzBzvG7...YP1k3</code> (<code>$0.02</code> <code>GET /premium/analyze</code>)</td>
+                  <td><code>3</code> free MCP tools + <code>1</code> paid REST dossier, Memo v2, <code>0</code> runtime deps, <code>3,625</code> LOC, <code>57</code> tests</td>
+                </tr>
+                <tr>
+                  <td><strong><a href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer"><code>xgbtxy/base-stock-sentinel-mcp</code></a></strong><br><code>base-stock-sentinel-mcp.yan8925298.workers.dev</code></td>
+                  <td><code>v0.3.0</code><br><code>be8c681eeb43</code></td>
+                  <td>Registry <code>0.2.0</code><br>OpenAPI 3.1 <code>x-payment-info</code></td>
+                  <td>Base <code>eip155:8453</code> USDC (<code>0x833589...02913</code>)<br><code>0xdd816c...9be6c9</code> (<code>3</code> tools <code>@ $0.01</code>, <code>1</code> <code>@ $0.02</code>)</td>
+                  <td><code>5</code> MCP tools (<code>4</code> paid + free <code>sample_tools</code>), <code>478</code> B20 equities, KKT/TWAP, <code>5,531</code> LOC, <code>37</code> tests</td>
+                </tr>
+                <tr>
+                  <td><strong><a href="https://github.com/xgbtxy/solana-perps-pred-sentinel" target="_blank" rel="noopener noreferrer"><code>xgbtxy/solana-perps-pred-sentinel</code></a></strong><br><code>solana-perps-pred-sentinel.yan8925298.workers.dev</code></td>
+                  <td><code>v0.1.0</code><br><code>85a54134edee</code></td>
+                  <td>Registry <code>0.1.0</code><br>OpenAPI 3.1 <code>x-payment-info</code></td>
+                  <td>Solana <code>solana:5eykt4Us...</code> USDC (<code>EPjFWdd5...Dt1v</code>)<br><code>BZzBzvG7...YP1k3</code> (<code>2</code> tools <code>@ $0.01</code>, <code>2</code> <code>@ $0.02</code>)</td>
+                  <td><code>5</code> MCP tools (<code>4</code> paid + free <code>sample_tools</code>), <code>8</code> perps + <code>299</code> pred markets, <code>5,191</code> LOC, <code>42</code> tests</td>
+                </tr>
+                <tr>
+                  <td><em>Contrast (free local <code>stdio</code>)</em>:<br><strong><a href="https://github.com/xgbtxy/ton-omniston-ai-guard" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ton-omniston-ai-guard</code></a></strong></td>
+                  <td><code>v1.1.0</code><br><code>6531a408112d</code></td>
+                  <td>Registry <code>1.1.0</code><br><code>.mcpb</code> (<code>1fc48b32...</code>)</td>
+                  <td><code>$0</code> local <code>stdio</code> (zero network paywall)</td>
+                  <td><code>5</code> <code>stdio</code> tools (Omniston + <code>swap.coffee</code> RFQ guard), <code>4,291</code> LOC, <code>39</code> <code>node --test</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Every Worker is <strong>non-custodial, with zero private keys and zero signing logic</strong>: analytical routes run read-only market and RPC queries, <code>wrangler.jsonc</code> stores only public <code>payTo</code> addresses, and x402 verification plus settlement are delegated to the configured facilitator (<code>POST /verify</code> and <code>POST /settle</code>). Both Solana sentinels also emit an <strong>unsigned Solana Memo Program v2</strong> (<code>MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr</code>, <code>keys: []</code>) SHA-256 <code>decisionDigest</code> instruction for optional onchain anchoring.</p>
+
+          <h2>2. Live HTTP 402 Wire Challenges &amp; Free Discovery Probes</h2>
+
+          <p>Because Cloudflare's <code>agents</code> SDK (<code>^0.35.0</code> in <code>cf-x402-mcp/package.json</code>) ships an x402 client (<code>agents/x402</code>) without a server-side <code>withX402</code> wrapper for <code>WebStandardStreamableHTTPServerTransport</code>, each Worker implements a Web-Standard (<code>fetch</code> / <code>btoa</code> / <code>atob</code> / <code>BigInt</code>) x402 v2 paywall in <code>src/x402.ts</code> (<code>105</code> lines in <code>cf-x402-mcp</code>, <code>126</code> in <code>base-stock-sentinel-mcp</code>, <code>150</code> in <code>solana-perps-pred-sentinel</code>, <code>204</code> in <code>coingecko-longtail-agent</code>), converting USD decimals into 6-decimal atomic USDC strings via <code>BigInt</code> (<code>&quot;0.01&quot; -&gt; &quot;10000&quot;</code>, <code>&quot;0.02&quot; -&gt; &quot;20000&quot;</code>).</p>
+
+          <p>Captured <code>curl.exe -sS -i</code> probes on <code>2026-12-07</code> (<code>03:14–03:17 UTC</code>, Cloudflare <code>NRT</code>; <code>Report-To</code>/<code>Nel</code> headers omitted, <code>PAYMENT-REQUIRED</code> untruncated) show both sides of the contract. Free discovery routes (<code>GET /health</code>, <code>GET /.well-known/x402</code>, <code>POST /mcp</code> <code>tools/list</code>, <code>GET /api/poly-signals/preview</code>) return <code>HTTP 200</code> without credentials:</p>
+
+<pre><code>$ curl -sS -i https://cf-x402-mcp.yan8925298.workers.dev/health
+HTTP/1.1 200 OK
+Date: Mon, 07 Dec 2026 03:14:20 GMT
+Content-Type: application/json
+Content-Length: 305
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Headers: Content-Type, Accept, Mcp-Session-Id, PAYMENT-SIGNATURE, X-PAYMENT
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE, Mcp-Session-Id
+CF-RAY: a6605c0b9d4d635d-NRT
+
+{&quot;name&quot;:&quot;cf-x402-mcp&quot;,&quot;version&quot;:&quot;0.4.2&quot;,&quot;mcp&quot;:&quot;/mcp&quot;,&quot;openapi&quot;:&quot;/openapi.json&quot;,&quot;preview&quot;:&quot;/api/poly-signals/preview&quot;,&quot;prices_usdc&quot;:{&quot;ci_log_sieve&quot;:&quot;0.01&quot;,&quot;repo_sec_triage&quot;:&quot;0.02&quot;,&quot;market_edge_feed&quot;:&quot;0.01&quot;,&quot;web_md_distill&quot;:&quot;0.01&quot;,&quot;llm_cost_router&quot;:&quot;0.01&quot;,&quot;x402_endpoint_audit&quot;:&quot;0.02&quot;},&quot;free_dry_run&quot;:false}</code></pre>
+
+          <p>Calling a paid MCP <code>tools/call</code> (<code>market_edge_feed</code>, <code>$0.01</code> = <code>&quot;10000&quot;</code> Base USDC) or paid Solana route (<code>POST /api/perps-funding-radar</code>, <code>$0.01</code> = <code>&quot;10000&quot;</code> SPL USDC) unpaid returns <code>HTTP 402</code>, whose Base64 <code>PAYMENT-REQUIRED</code> header decodes identically to the JSON body:</p>
+
+<pre><code>$ curl -sS -i -X POST https://cf-x402-mcp.yan8925298.workers.dev/mcp \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;Accept: application/json, text/event-stream&quot; \
+  -d '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;market_edge_feed&quot;,&quot;arguments&quot;:{&quot;limit&quot;:3}}}'
+HTTP/1.1 402 Payment Required
+Date: Mon, 07 Dec 2026 03:17:17 GMT
+Content-Type: application/json
+Content-Length: 545
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE, Mcp-Session-Id
+PAYMENT-REQUIRED: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJwYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9jZi14NDAyLW1jcC55YW44OTI1Mjk4LndvcmtlcnMuZGV2L21jcCIsImRlc2NyaXB0aW9uIjoiY2YteDQwMi1tY3AgdG9vbCBtYXJrZXRfZWRnZV9mZWVkIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzIiwiYW1vdW50IjoiMTAwMDAiLCJhc3NldCI6IjB4ODMzNTg5ZkNENmVEYjZFMDhmNGM3QzMyRDRmNzFiNTRiZEEwMjkxMyIsInBheVRvIjoiMHhkZDgxNmM4NGUzNGUxYTRkMjg0ODBkZGQ3NTEyMjRhYmMxOWJlNmM5IiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJyZXNvdXJjZSI6Imh0dHBzOi8vY2YteDQwMi1tY3AueWFuODkyNTI5OC53b3JrZXJzLmRldi9tY3AiLCJkZXNjcmlwdGlvbiI6ImNmLXg0MDItbWNwIHRvb2wgbWFya2V0X2VkZ2VfZmVlZCIsImV4dHJhIjp7Im5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19XX0=
+CF-RAY: a660605dddddc1d6-NRT
+
+{&quot;x402Version&quot;:2,&quot;error&quot;:&quot;payment required&quot;,&quot;resource&quot;:{&quot;url&quot;:&quot;https://cf-x402-mcp.yan8925298.workers.dev/mcp&quot;,&quot;description&quot;:&quot;cf-x402-mcp tool market_edge_feed&quot;,&quot;mimeType&quot;:&quot;application/json&quot;},&quot;accepts&quot;:[{&quot;scheme&quot;:&quot;exact&quot;,&quot;network&quot;:&quot;eip155:8453&quot;,&quot;amount&quot;:&quot;10000&quot;,&quot;asset&quot;:&quot;0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&quot;,&quot;payTo&quot;:&quot;0xdd816c84e34e1a4d28480ddd751224abc19be6c9&quot;,&quot;maxTimeoutSeconds&quot;:60,&quot;resource&quot;:&quot;https://cf-x402-mcp.yan8925298.workers.dev/mcp&quot;,&quot;description&quot;:&quot;cf-x402-mcp tool market_edge_feed&quot;,&quot;extra&quot;:{&quot;name&quot;:&quot;USD Coin&quot;,&quot;version&quot;:&quot;2&quot;}}]}</code></pre>
+
+<pre><code>$ curl -sS -i -X POST https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/perps-funding-radar \
+  -H &quot;Content-Type: application/json&quot; -d '{}'
+HTTP/1.1 402 Payment Required
+Date: Mon, 07 Dec 2026 03:17:15 GMT
+Content-Type: application/json
+Content-Length: 696
+Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE, Mcp-Session-Id
+PAYMENT-REQUIRED: eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJwYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9zb2xhbmEtcGVycHMtcHJlZC1zZW50aW5lbC55YW44OTI1Mjk4LndvcmtlcnMuZGV2L2FwaS9wZXJwcy1mdW5kaW5nLXJhZGFyIiwiZGVzY3JpcHRpb24iOiJzb2xhbmEtcGVycHMtcHJlZC1zZW50aW5lbCB0b29sIHBlcnBzX2Z1bmRpbmdfcmFkYXIiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoic29sYW5hOjVleWt0NFVzRnY4UDhOSmRUUkVwWTF2enFLcVpLdmRwIiwiYW1vdW50IjoiMTAwMDAiLCJhc3NldCI6IkVQakZXZGQ1QXVmcVNTcWVNMnFOMXh6eWJhcEM4RzR3RUdHa1p3eVREdDF2IiwicGF5VG8iOiJCWnpCenZHNzFwc1NLVzlHSG92RVF2ZGhvRjZoUk5WSmU2eVdFeWpZUDFrMyIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwicmVzb3VyY2UiOiJodHRwczovL3NvbGFuYS1wZXJwcy1wcmVkLXNlbnRpbmVsLnlhbjg5MjUyOTgud29ya2Vycy5kZXYvYXBpL3BlcnBzLWZ1bmRpbmctcmFkYXIiLCJkZXNjcmlwdGlvbiI6InNvbGFuYS1wZXJwcy1wcmVkLXNlbnRpbmVsIHRvb2wgcGVycHNfZnVuZGluZ19yYWRhciIsImV4dHJhIjp7Im5hbWUiOiJVU0QgQ29pbiIsImRlY2ltYWxzIjo2LCJ2ZXJzaW9uIjoiMiJ9fV19
+CF-RAY: a660605118723b3c-NRT
+
+{&quot;x402Version&quot;:2,&quot;error&quot;:&quot;payment required&quot;,&quot;resource&quot;:{&quot;url&quot;:&quot;https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/perps-funding-radar&quot;,&quot;description&quot;:&quot;solana-perps-pred-sentinel tool perps_funding_radar&quot;,&quot;mimeType&quot;:&quot;application/json&quot;},&quot;accepts&quot;:[{&quot;scheme&quot;:&quot;exact&quot;,&quot;network&quot;:&quot;solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp&quot;,&quot;amount&quot;:&quot;10000&quot;,&quot;asset&quot;:&quot;EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&quot;,&quot;payTo&quot;:&quot;BZzBzvG71psSKW9GHovEQvdhoF6hRNVJe6yWEyjYP1k3&quot;,&quot;maxTimeoutSeconds&quot;:60,&quot;resource&quot;:&quot;https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/perps-funding-radar&quot;,&quot;description&quot;:&quot;solana-perps-pred-sentinel tool perps_funding_radar&quot;,&quot;extra&quot;:{&quot;name&quot;:&quot;USD Coin&quot;,&quot;decimals&quot;:6,&quot;version&quot;:&quot;2&quot;}}]}</code></pre>
+
+          <h2>3. Three Engineering Gotchas from Commit History</h2>
+
+          <h3>Gotcha 1: Selective <code>/mcp</code> Paywalling, CORS Exposure, and Subrequest Gate Ordering</h3>
+
+          <p>Putting a blanket <code>402</code> gate on <code>POST /mcp</code> breaks Streamable HTTP MCP. Clients first send <code>initialize</code>, <code>notifications/initialized</code> (<code>id === undefined</code>, requiring empty-body <code>HTTP 202 Accepted</code> per the <code>2025-06-18</code> spec, fixed in <code>coingecko-longtail-agent</code> <code>fc9a98da3226</code> <code>src/app.ts</code> <code>L801–803</code>), <code>ping</code>, and <code>tools/list</code>, while directory scanners (Official MCP Registry, Glama, <code>x402scan</code>) probe <code>/mcp</code> unauthenticated to score schemas and <code>readOnlyHint</code> annotations (<code>4b5e0faa9a31</code>). Browser x402 wallets also lose <code>PAYMENT-REQUIRED</code> and <code>PAYMENT-RESPONSE</code> across origins unless <code>Access-Control-Expose-Headers</code> whitelists both (<code>cf-x402-mcp/src/index.ts</code>, <code>L53–58</code>).</p>
+
+          <p><code>paidToolOf</code> (<code>cf-x402-mcp/src/index.ts</code>, <code>L35–51</code>) inspects cloned JSON-RPC bodies and gates only <code>method === &quot;tools/call&quot;</code> requests with a valid <code>id</code>, a paid tool name, and <code>sample !== true</code>. At <code>HEAD</code> (<code>1aed89f0c4ed</code>), <code>cf-x402-mcp</code> (<code>L426–441</code>) still calls <code>gatePayment()</code> (<code>POST ${FACILITATOR_URL}/verify</code> at <code>L428</code>) before rejecting multi-item batches (<code>parsed.length &gt; 1</code> at <code>L430</code>) or bad tool arguments. In <code>solana-perps-pred-sentinel</code> (<code>src/index.ts</code>, <code>L701–746</code>, added in <code>2626160b3010</code>, unchanged at <code>HEAD</code> <code>85a54134edee</code>), we reordered all five checks so batches and invalid args fail at <code>0</code> facilitator subrequests, while <code>shouldSettleMcpResponse</code> (<code>mcpResponseSucceeded</code> in <code>cf-x402-mcp</code> <code>L302–323</code>) skips <code>/settle</code> if <code>result.isError === true</code>:</p>
+
+<pre><code>// solana-perps-pred-sentinel/src/index.ts (L701-746, commit 2626160b3010 / HEAD 85a54134edee)
+  const tool = paidToolOf(parsed);
+  if (tool &amp;&amp; !isFreeDryRun(env)) {
+    const reqSpec = buildRequirements(env, PRICES[tool], request.url, `${SERVICE_NAME} tool ${tool}`);
+
+    // 1. Unpaid MCP paid-tool call (single or batch) -&gt; 402 before validation
+    if (!hasPaymentHeader(request.headers)) {
+      return paymentRequiredResponse(reqSpec);
+    }
+
+    // 2. Paid JSON-RPC batch -&gt; fail-closed 400 -32600 with zero /verify &amp; zero /settle
+    if (Array.isArray(parsed) &amp;&amp; parsed.length &gt; 1) {
+      return Response.json(
+        {
+          jsonrpc: &quot;2.0&quot;,
+          error: { code: -32600, message: &quot;Paid tools/call cannot be batched; send one request per payment&quot; },
+          id: null,
+        },
+        { status: 400 },
+      );
+    }
+
+    // 3. Malformed payment header -&gt; 402
+    if (!readPaymentHeader(request.headers)) {
+      return paymentRequiredResponse(reqSpec, &quot;missing or malformed payment header&quot;);
+    }
+
+    // 4. Validate single paid tool arguments BEFORE calling facilitator /verify
+    const singleCall = (Array.isArray(parsed) ? parsed[0] : parsed) as RpcCall;
+    try {
+      validatePaidToolArgs(tool, singleCall.params?.arguments ?? {});
+    } catch (err) {
+      return Response.json(
+        {
+          jsonrpc: &quot;2.0&quot;,
+          error: { code: -32602, message: err instanceof Error ? err.message : String(err) },
+          id: singleCall.id ?? null,
+        },
+        { status: 400 },
+      );
+    }
+
+    // 5. Facilitator /verify
+    const v = await verifyPayment(env, request.headers, reqSpec, fetcher);
+    if (!v.ok) return paymentRequiredResponse(reqSpec, v.error);
+    settle = v.settle;
+  }</code></pre>
+
+          <h3>Gotcha 2: Compressing Multi-KB Calibration Snapshots Inside Cloudflare Workers' <code>5 KB</code> Secret Cap</h3>
+
+          <p>To serve <code>market_edge_feed</code> and <code>GET /api/poly-signals/preview</code> on <code>cf-x402-mcp</code> with zero KV/R2 round-trips, the Worker reads its snapshot from an encrypted <code>SIGNALS_JSON</code> environment secret (<code>source: &quot;binding&quot;</code>). Cloudflare Workers enforces a <code>5 KB</code> per-secret limit (<code>MAX_SECRET_BYTES = 4800</code> safety cap in <code>scripts/sync-signals.mjs</code>, <code>L7</code>).</p>
+
+          <p>As the upstream weather and prediction-market paper-trading calibration feed (<code>signals_public.json</code>) expanded—adding nested METAR band histograms, monotonicity closest-pair arrays, lag telemetry, and <code>20</code> signal rows repeating <code>strategy</code>, <code>side</code>, <code>date</code>, and <code>status</code> strings—raw JSON outgrew the <code>4,800</code>-byte cap (<code>20,341</code> bytes on the <code>20</code>-signal expanded schema fixture in <code>test/poly-signals.test.ts</code>, <code>L288–392</code>). In <code>v0.4.1</code> (<code>4b5e0faa9a31</code>) and <code>v0.4.2</code> (<code>1aed89f0c4ed</code>), <code>scripts/sync-signals.mjs</code> compacted that <code>20,341</code>-byte fixture to <strong><code>4,737</code> ASCII bytes (<code>-76.7%</code>, keeping <code>20/20</code> signals with <code>63 B</code> headroom)</strong> by hoisting dominant column values into <code>_d</code> (<code>{&quot;side&quot;:&quot;NO&quot;,&quot;date&quot;:&quot;2026-12-08&quot;,&quot;status&quot;:&quot;watchlist_candidate&quot;}</code>), pruning zero-bucket bands (<code>compactStats</code>), escaping non-ASCII (<code>escapeAsciiJson</code>, <code>L12–14</code>), and checking <code>.wrangler/signals.sha256</code>. At read time, <code>normalizeSignals</code> (<code>src/core/marketEdge.ts</code>, <code>L27–71</code>) backfills omitted fields while preserving explicit per-row overrides:</p>
+
+<pre><code>// cf-x402-mcp/src/core/marketEdge.ts (L27-71, HEAD commit 1aed89f0c4ed)
+export function normalizeSignals(data: unknown, source: SignalsFile[&quot;source&quot;]): SignalsFile | null {
+  if (!data || typeof data !== &quot;object&quot;) return null;
+  const d = data as Record&lt;string, unknown&gt;;
+  const arr = Array.isArray(d) ? d : d.signals;
+  if (!Array.isArray(arr)) return null;
+  const stats =
+    d.stats &amp;&amp; typeof d.stats === &quot;object&quot; &amp;&amp; !Array.isArray(d.stats)
+      ? (d.stats as Record&lt;string, unknown&gt;)
+      : undefined;
+  const wireDefaults =
+    d._d &amp;&amp; typeof d._d === &quot;object&quot; &amp;&amp; !Array.isArray(d._d)
+      ? (d._d as Record&lt;string, unknown&gt;)
+      : undefined;
+  const pickStr = (v: unknown) =&gt; (typeof v === &quot;string&quot; &amp;&amp; v ? v : undefined);
+  const defaultStrategy = pickStr(stats?.default_strategy) || pickStr(wireDefaults?.strategy);
+  const defaultSide = pickStr(wireDefaults?.side);
+  const defaultDate = pickStr(wireDefaults?.date);
+  const defaultStatus = pickStr(wireDefaults?.status);
+  const signals = arr
+    .filter(
+      (s): s is Signal =&gt;
+        !!s &amp;&amp;
+        typeof s === &quot;object&quot; &amp;&amp;
+        !Array.isArray(s) &amp;&amp;
+        typeof (s as Signal).market === &quot;string&quot; &amp;&amp;
+        typeof (s as Signal).edge === &quot;number&quot; &amp;&amp;
+        Number.isFinite((s as Signal).edge),
+    )
+    .map((s) =&gt; {
+      const patch: Record&lt;string, unknown&gt; = {};
+      if (defaultSide &amp;&amp; !pickStr(s.side)) patch.side = defaultSide;
+      if (defaultDate &amp;&amp; !pickStr(s.date)) patch.date = defaultDate;
+      if (defaultStatus &amp;&amp; !pickStr(s.status)) patch.status = defaultStatus;
+      if (defaultStrategy &amp;&amp; !pickStr(s.strategy)) patch.strategy = defaultStrategy;
+      return Object.keys(patch).length &gt; 0 ? ({ ...s, ...patch } as Signal) : s;
+    });
+  const latestTs = signals.map((s) =&gt; (typeof s.ts === &quot;string&quot; ? s.ts : &quot;&quot;)).filter(Boolean).sort().pop();
+  return {
+    generated_at: typeof d.generated_at === &quot;string&quot; ? d.generated_at : (latestTs || new Date(0).toISOString()),
+    ...(typeof d.disclaimer === &quot;string&quot; ? { disclaimer: d.disclaimer } : {}),
+    ...(stats ? { stats } : {}),
+    signals,
+    source,
+  };
+}</code></pre>
+
+          <h3>Gotcha 3: Paginated B20 Equity Drift (<code>SNDKc</code> <code>multiplier = 8</code>), Keyless <code>429</code> Fallbacks, and Inverted CLOB Books</h3>
+
+          <p>Three upstream market-data traps surfaced across the sentinels:</p>
+
+          <ol>
+            <li><strong>Paginated B20 Equities &amp; Multiplier Drift (<code>base-stock-sentinel-mcp</code> <code>be8c681eeb43</code>)</strong>: Coinbase's <code>/v1/tokenized-stocks</code> API paginates via <code>next_page_token</code>, and our <code>v0.1.0</code> fixture held a stale <code>AAPLc</code> address (fixed in <code>be8c681eeb43</code> to <code>0xb200000000000000000000C2e324d24d7eEcd1fb</code>). <code>fetchAllCoinbaseTokens</code> (<code>src/core/coinbase.ts</code>, <code>L171–220</code>) walks up to <code>MAX_CATALOG_PAGES = 20</code> with a <code>seenPageTokens</code> cycle guard and <code>5</code>-minute <code>caches.default</code> TTL, indexing <strong><code>478</code> Base B20 equities</strong> (<code>13</code> adjusted). Under <code>multiplierDriftBps = (multiplier - 1) * 10,000</code>, <code>SNDKc</code> sits at <code>multiplier = 8</code> (<code>1</code> token = <code>8</code> shares, <code>70,000 bps</code> / <code>+700%</code> drift), so raw <code>dexPrice</code> overstates per-share price by <code>8x</code> (<code>+700%</code>) unless divided by <code>multiplier</code>.</li>
+            <li><strong>Keyless <code>HTTP 429</code> Fallbacks (<code>coingecko-longtail-agent</code> <code>1f77f17dc45d</code> &amp; <code>base-stock-sentinel-mcp</code> <code>be8c681eeb43</code>)</strong>: When keyless GeckoTerminal routes hit <code>HTTP 429</code>, both Workers pair <code>caches.default</code> (<code>60 s</code> / <code>300 s</code> TTL) with live <strong>DexScreener</strong> fallback (<code>chainId === &quot;base&quot;</code> exact-address match on Base; paired with Jupiter <code>$500 / $2,500 / $10,000</code> quote probes on Solana) and explicit <code>dataSource</code> / <code>fallbackNotice</code> fields instead of static fixtures.</li>
+            <li><strong>Polymarket CLOB Wire-Order Inversion (<code>solana-perps-pred-sentinel</code> <code>2626160b3010</code> / <code>HEAD</code> <code>85a54134edee</code>)</strong>: Live <code>https://clob.polymarket.com/book</code> responses list bids ascending and asks descending—on <code>will-satoshi-move-any-bitcoin-in-2026</code> (<code>2026-12-07</code>, <code>41</code> bids, <code>126</code> asks), <code>bids[0]</code> is <code>0.001</code> (<code>bids[40]</code> = <code>0.041</code>) and <code>asks[0]</code> is <code>0.999</code> (<code>asks[125]</code> = <code>0.046</code>). Reading <code>[0]</code> turns a <code>0.5</code>-cent (<code>0.041 / 0.046</code>) spread into <code>99.8</code> cents (<code>0.001 / 0.999</code>), so <code>normalizeOrderbookLevels</code> (<code>src/core/prediction.ts</code>, <code>L97–111</code>) sorts canonically first:</li>
+          </ol>
+
+<pre><code>// solana-perps-pred-sentinel/src/core/prediction.ts (L97-111, commit 2626160b3010 / HEAD 85a54134edee)
+/** Sorts bids descending (best highest bid first) and asks ascending (best lowest ask first). */
+export function normalizeOrderbookLevels(
+  rawBids: Array&lt;{ price: number; sizeShares: number }&gt;,
+  rawAsks: Array&lt;{ price: number; sizeShares: number }&gt;,
+): { bids: OrderbookLevel[]; asks: OrderbookLevel[] } {
+  const bids = rawBids
+    .filter((b) =&gt; Number.isFinite(b.price) &amp;&amp; b.price &gt; 0 &amp;&amp; b.price &lt; 1 &amp;&amp; Number.isFinite(b.sizeShares) &amp;&amp; b.sizeShares &gt; 0)
+    .sort((a, b) =&gt; b.price - a.price);
+
+  const asks = rawAsks
+    .filter((a) =&gt; Number.isFinite(a.price) &amp;&amp; a.price &gt; 0 &amp;&amp; a.price &lt; 1 &amp;&amp; Number.isFinite(a.sizeShares) &amp;&amp; a.sizeShares &gt; 0)
+    .sort((a, b) =&gt; a.price - b.price);
+
+  return { bids, asks };
+}</code></pre>
+
+          <h2>4. Honest Scope, Calibration Limits &amp; Remaining Sharp Edges</h2>
+
+          <ol>
+            <li><strong>Strictly Paper-Trading Calibration (<code>$0</code> Live Capital Risk)</strong>: Every metric on <code>cf-x402-mcp</code>'s <code>GET /api/poly-signals/preview</code> and <code>market_edge_feed</code> comes from a <strong>paper-trading calibration feed (<code>paper: true</code>, <code>$0</code> live capital risk, zero custody, public recipient address only, not investment advice)</strong>. In the live <code>2026-12-07T03:10:53Z</code> snapshot (<code>total_available: 20</code> signals; <code>880</code> METAR markets / <code>80</code> events and <code>1,937</code> monotonicity markets / <code>462</code> events scanned; <code>1,164</code> converged lag samples at <code>560.75</code>-minute / <code>9.35</code>-hour median lag), the paper ledger shows <code>25</code> settled paper trades across <code>11</code> events (toward a <code>50</code>-market validation gate), <code>25</code> open paper trades (<code>18</code> events, <code>$78.49</code> model EV), <code>+$69.70</code> paper PnL (<code>13.94%</code> paper ROI), and <code>$143.56</code> max paper drawdown. Held-out test calibration (<code>default_sigma_c: 0.9</code>) beat market baseline (<code>brier_model_test: 0.06856</code> vs. <code>brier_market_test: 0.07347</code>), whereas on the <code>25</code>-trade live settled sample <code>brier_model</code> (<code>0.20476</code>) trails <code>brier_market</code> (<code>0.17706</code>)—so the feed stays strictly in paper-calibration mode.</li>
+            <li><strong>Post-<code>/verify</code> Settlement Strictness Gap</strong>: In <code>coingecko-longtail-agent</code> <code>v0.3.2</code> (<code>1f77f17dc45d</code>, <code>src/app.ts</code> <code>L772–778</code>), <code>/premium/analyze</code> is fail-closed on <code>/settle</code>: if facilitator <code>/settle</code> fails after <code>/verify</code> passes, <code>settlementFailedResponse</code> withholds the dossier with <code>HTTP 402</code>. In <code>cf-x402-mcp</code> (<code>src/index.ts</code> <code>L325–332</code>), <code>base-stock-sentinel-mcp</code>, and <code>solana-perps-pred-sentinel</code>, <code>attachSettlement</code> still treats <code>/settle</code> as best-effort receipt attachment (<code>if (!r) return res;</code>); backporting fail-closed <code>/settle</code> (plus the 5-step pre-<code>/verify</code> batch check into <code>cf-x402-mcp</code>) is next.</li>
+            <li><strong>Facilitator RTT, Registry Tag Lag &amp; Cold-Start Demand</strong>: External <code>/verify</code> + <code>/settle</code> (<code>https://x402.org/facilitator</code> by default) adds two HTTP round-trips per paid call. Because <code>publish-mcp.yml</code> runs only on <code>v*</code> tags, untagged <code>main</code> commits on three Workers currently lead their latest Official MCP Registry entries (<code>0.4.2</code> vs. <code>0.4.1</code> on <code>cf-x402-mcp</code>, <code>0.3.2</code> vs. <code>0.3.1</code> on <code>coingecko-longtail-agent</code>, <code>0.3.0</code> vs. <code>0.2.0</code> on <code>base-stock-sentinel-mcp</code>, while <code>solana-perps-pred-sentinel</code> matches at <code>0.1.0</code>). Finally, x402 buyer demand is early: <code>?sample=true</code>, <code>/llms.txt</code>, <code>/.well-known/x402</code>, <code>x402scan</code>, and Registry metadata solve technical discovery, not instant paid volume.</li>
+          </ol>
+
+          <p>All five MIT repos (<a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>cf-x402-mcp</code></a>, <a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer"><code>coingecko-longtail-agent</code></a>, <a href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer"><code>base-stock-sentinel-mcp</code></a>, <a href="https://github.com/xgbtxy/solana-perps-pred-sentinel" target="_blank" rel="noopener noreferrer"><code>solana-perps-pred-sentinel</code></a>, <a href="https://github.com/xgbtxy/ton-omniston-ai-guard" target="_blank" rel="noopener noreferrer"><code>ton-omniston-ai-guard</code></a>) support <code>?sample=true</code> and MCP clients—happy to compare notes.</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer"><code>xgbtxy/cf-x402-mcp</code></a> (<a href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Worker</a> · <a href="https://www.x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec" target="_blank" rel="noopener noreferrer"><code>x402scan</code></a>) · <a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer"><code>xgbtxy/coingecko-longtail-agent</code></a> (<a href="https://coingecko-longtail-agent.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Worker</a> · <a href="https://www.x402scan.com/server/c5162bc1-30f4-453e-b328-d7b69f2c8319" target="_blank" rel="noopener noreferrer"><code>x402scan</code></a>)</li>
+            <li><a href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer"><code>xgbtxy/base-stock-sentinel-mcp</code></a> (<a href="https://base-stock-sentinel-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Worker</a>) · <a href="https://github.com/xgbtxy/solana-perps-pred-sentinel" target="_blank" rel="noopener noreferrer"><code>xgbtxy/solana-perps-pred-sentinel</code></a> (<a href="https://solana-perps-pred-sentinel.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Worker</a>)</li>
+            <li><a href="https://github.com/xgbtxy/ton-omniston-ai-guard" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ton-omniston-ai-guard</code></a> (<code>v1.1.0</code> free local <code>stdio</code> contrast) · <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.xgbtxy&amp;version=latest" target="_blank" rel="noopener noreferrer">Official MCP Registry (<code>13x io.github.xgbtxy/*</code>)</a></li>
+            <li><a href="four-zero-dep-mcpb-bundles.html">Essay #20: Packaging Four Zero-Dependency .mcpb Agent Bundles</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>
