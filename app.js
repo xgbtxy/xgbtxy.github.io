@@ -244,6 +244,14 @@
 
   var I18N = {
     en: {
+      nav_x402: "x402 Store",
+      store_kicker: "Live x402 v2 Agent Store · $0 Sample -> $0.01–$0.02 USDC",
+      store_title: "Live Paid MCP Endpoints & Browserless Actors",
+      store_desc: "No signup, no API key. Inspect output schemas free via ?sample=true (or live /scan & /api/catalog), wire Streamable HTTP /mcp into Claude/Cursor, or settle per call in Base / Solana USDC.",
+      store_workers_title: "1. Live Endpoints & MIT Actor Repos",
+      store_mcp_title: "2. Wire Streamable HTTP /mcp (Claude / Cursor)",
+      store_curl_title: "3. Test Free ($0) in 10 Seconds via curl",
+      store_cta_guide: "60-Second Quickstart Guide ->",
       nav_ecosystem: "Ecosystem",
       eco_kicker: "MIT Open-Source Portfolio · 26 Indexed Repos",
       eco_title: "Open-Source Tool & MCP Ecosystem",
@@ -515,6 +523,14 @@
       toast_copied: "Copied to clipboard"
     },
     zh: {
+      nav_x402: "x402 商店",
+      store_kicker: "在线 x402 v2 付费 MCP 商店 · $0 免费试跑 -> $0.01–$0.02 USDC",
+      store_title: "即插即用付费 MCP 端点与无浏览器 Actor 商店",
+      store_desc: "无需注册、无需 API Key。先用 ?sample=true 或免费路径（/scan、/api/catalog）零成本验证结构，再直连 /mcp 或按次支付 Base / Solana USDC。",
+      store_workers_title: "1. 在线生产端点与开源 Actor 仓库",
+      store_mcp_title: "2. 一键接入 Claude / Cursor (Streamable HTTP /mcp)",
+      store_curl_title: "3. 10 秒免费 curl 实测 ($0)",
+      store_cta_guide: "60 秒接入与实战教程 ->",
       nav_ecosystem: "开源矩阵",
       eco_kicker: "MIT 开源项目全家桶 · 26 仓全量索引",
       eco_title: "开源工具与 MCP 生态矩阵",

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect Claude, Cursor, or curl to 4 Live x402 MCP Servers in 60 Seconds | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="A copy-paste quickstart for four live x402 v2 MCP endpoints on Cloudflare Workers: $0 ?sample=true schema discovery, HTTP 402 USDC pay-per-call, and two MIT browserless Apify Actor repositories.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/try-x402-mcp-and-apify-actors-in-60s.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Connect Claude, Cursor, or curl to 4 Live x402 MCP Servers in 60 Seconds">
+  <meta property="og:description" content="Copy-paste mcpServers JSON, $0 ?sample=true curl commands, HTTP 402 USDC pay-per-call flow, and two browserless Apify PPE Actor repos.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/try-x402-mcp-and-apify-actors-in-60s.html">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Connect Claude, Cursor, or curl to 4 Live x402 MCP Servers in 60 Seconds">
+  <meta name="twitter:description" content="No signup, no API key: $0 ?sample=true schema discovery, Streamable HTTP /mcp, and Base/Solana USDC pay-per-call.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=4.2">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Connect Claude, Cursor, or curl to 4 Live x402 MCP Servers in 60 Seconds",
+  "description": "A copy-paste quickstart for four live x402 v2 MCP endpoints on Cloudflare Workers: $0 ?sample=true schema discovery, HTTP 402 USDC pay-per-call, and two MIT browserless Apify Actor repositories.",
+  "url": "https://xgbtxy.github.io/essays/try-x402-mcp-and-apify-actors-in-60s.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/try-x402-mcp-and-apify-actors-in-60s.html",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": ["MCP", "x402", "Cloudflare Workers", "Apify", "Solana", "Base USDC"]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html#x402-store" data-i18n="nav_x402">x402 Store</a>
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#quickstart" data-i18n="nav_quickstart">Quickstart</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>try-x402-mcp-and-apify-actors-in-60s</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-07</span>
+            <span class="badge">~4 min read</span>
+            <span class="badge">Essay #26 · Quickstart</span>
+            <span class="badge">MCP · x402 v2 · Cloudflare · Apify</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Connect Claude, Cursor, or curl to 4 Live x402 MCP Servers in 60 Seconds</h1>
+          <p class="article-subtitle">No account signup and no static API keys: inspect response schemas free via <code>?sample=true</code> or live free endpoints, wire Streamable HTTP <code>/mcp</code> into your client, and pay <code>$0.01–$0.02</code> per live call in Base or Solana USDC.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <h2>What Is Live Right Now</h2>
+          <p>Four stateless Streamable HTTP MCP servers are live on Cloudflare Workers. Each server exposes deterministic free paths (<code>?sample=true</code> fixtures or live free endpoints like <code>/scan</code> and <code>/api/catalog</code>) so both humans and agents can verify output shapes before paying <code>$0.01–$0.02</code> USDC via HTTP <code>402</code> (<code>x402 v2</code>).</p>
+
+          <div class="table-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Server</th>
+                <th>Settlement Rail</th>
+                <th>Paid Price</th>
+                <th>Free Path ($0)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer"><code>cf-x402-mcp v0.4.2</code></a></td>
+                <td>Base USDC (<code>eip155:8453</code>)</td>
+                <td><code>$0.01–$0.02</code></td>
+                <td><code>?sample=true</code>, <code>/api/poly-signals/preview</code>, browser Playground</td>
+              </tr>
+              <tr>
+                <td><a href="https://coingecko-longtail-agent.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer"><code>coingecko-longtail-agent v0.3.2</code></a></td>
+                <td>Solana USDC (<code>solana:5eykt4Us...</code>)</td>
+                <td><code>$0.02</code> (<code>/premium/analyze</code>)</td>
+                <td>Live <code>/scan</code>, <code>/analyze</code>, <code>/compare</code>, <code>/mcp</code> (<code>?demo=1</code> offline)</td>
+              </tr>
+              <tr>
+                <td><a href="https://base-stock-sentinel-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer"><code>base-stock-sentinel-mcp v0.3.0</code></a></td>
+                <td>Base USDC (<code>eip155:8453</code>)</td>
+                <td><code>$0.01–$0.02</code></td>
+                <td>Live <code>/api/catalog</code> (478 Base B20 stocks), <code>?sample=true</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://solana-perps-pred-sentinel.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer"><code>solana-perps-pred-sentinel v0.2.0</code></a></td>
+                <td>Solana USDC (<code>solana:5eykt4Us...</code>)</td>
+                <td><code>$0.01–$0.02</code></td>
+                <td><code>?sample=true</code>, <code>/api/catalog</code>, interactive Terminal</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+
+          <h2>Step 1: Verify Any Endpoint in 30 Seconds with <code>curl</code></h2>
+          <p>Test the x402/MCP compliance auditor with its deterministic offline sample (<code>$0</code>, returns a <code>0–100</code> score and <code>A–F</code> grade):</p>
+<pre><code>curl -s -X POST "https://cf-x402-mcp.yan8925298.workers.dev/api/x402-endpoint-audit?sample=true" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://demo-api.x402.dev"}'
+# {"url":"https://demo-api.x402.dev","score":90,"grade":"A","x402_version":2,...}</code></pre>
+
+          <p>Query live Solana long-tail pool discovery powered by CoinGecko Analyst Pro (<code>Data by CoinGecko API</code>, free route):</p>
+<pre><code>curl -s "https://coingecko-longtail-agent.yan8925298.workers.dev/scan?limit=2"
+# {"attribution":"Data by CoinGecko API","dataSource":"coingecko-pro","count":2,...}</code></pre>
+
+          <p>Run the Solana pre-trade JLP/Drift leverage risk guard (<code>SAFE / CAUTION / BLOCK</code>) or the Base B20 tokenized-equity KKT/TWAP split planner:</p>
+<pre><code>curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-risk?symbol=SOL-PERP&amp;side=LONG&amp;leverage=5&amp;sample=true"
+# {"schemaVersion":"1.0.0","market":{"symbol":"SOL-PERP","venue":"Drift Protocol"},...}
+
+curl -s -X POST "https://base-stock-sentinel-mcp.yan8925298.workers.dev/api/stock-execution-plan?sample=true" \
+  -H "Content-Type: application/json" \
+  -d '{"query":"GOOGLc","clip_usd":25000,"max_slippage_bps":150}'
+# {"schemaVersion":"0.3.0","executionRegime":"TWAP_REQUIRED",...}</code></pre>
+
+          <h2>Step 2: What Dropping <code>?sample=true</code> Returns (HTTP <code>402</code>)</h2>
+          <p>Without <code>?sample=true</code> (or <code>"sample": true</code> in MCP <code>tools/call</code>), paid tools return <code>HTTP 402 Payment Required</code> with a Base64-encoded <code>PAYMENT-REQUIRED</code> header declaring <code>x402Version: 2</code>, CAIP-2 network ID, official Circle USDC asset address, atomic 6-decimal amount (<code>"10000"</code> = <code>$0.01</code>), and public <code>payTo</code> recipient. An x402 client signs the payment authorization, retries with <code>PAYMENT-SIGNATURE</code>, and receives the full result alongside a <code>PAYMENT-RESPONSE</code> settlement receipt.</p>
+
+          <h2>Step 3: Connect Claude Desktop, Claude Code, or Cursor</h2>
+          <p>All four servers implement Streamable HTTP MCP at <code>POST /mcp</code> (with free <code>initialize</code> and <code>tools/list</code> discovery):</p>
+<pre><code>{
+  "mcpServers": {
+    "cf-x402-mcp": {
+      "type": "http",
+      "url": "https://cf-x402-mcp.yan8925298.workers.dev/mcp"
+    },
+    "coingecko-longtail-agent": {
+      "type": "http",
+      "url": "https://coingecko-longtail-agent.yan8925298.workers.dev/mcp"
+    },
+    "base-stock-sentinel-mcp": {
+      "type": "http",
+      "url": "https://base-stock-sentinel-mcp.yan8925298.workers.dev/mcp"
+    },
+    "solana-perps-pred-sentinel": {
+      "type": "http",
+      "url": "https://solana-perps-pred-sentinel.yan8925298.workers.dev/mcp"
+    }
+  }
+}</code></pre>
+
+          <h2>What Each Tool in <code>cf-x402-mcp</code> Does</h2>
+          <ul>
+            <li><code>ci_log_sieve</code> (<code>$0.01</code>): Collapses noisy CI/build output down to root cause, failing steps/tests, and deduplicated stack traces.</li>
+            <li><code>repo_sec_triage</code> (<code>$0.02</code>): Runs static security triage on pasted code, diffs, or manifests with secret redaction.</li>
+            <li><code>web_md_distill</code> (<code>$0.01</code>): Strips boilerplate HTML into clean LLM-ready Markdown, headings, and links (SSRF-guarded).</li>
+            <li><code>x402_endpoint_audit</code> (<code>$0.02</code>): Audits public x402/MCP origins for <code>/.well-known/x402</code>, <code>/openapi.json</code>, <code>/llms.txt</code>, HTTP <code>402</code> headers, and MCP handshake readiness.</li>
+            <li><code>llm_cost_router</code> (<code>$0.01</code>): Ranks 12 official LLM APIs, models 80/20 routing savings, and flags zero-cost credit tiers.</li>
+            <li><code>market_edge_feed</code> (<code>$0.01</code>) &amp; free <code>sample_tools</code>: Calibrated paper-signal preview and tool discovery.</li>
+          </ul>
+
+          <h2>Two Browserless Apify PPE Actor Repositories (Honest Status)</h2>
+          <p>If you prefer running document distillation or endpoint auditing inside Apify workflows (<code>mcp.apify.com</code>) or self-hosting via Docker, both browserless 128–512 MB Node Actors are MIT open source on GitHub:</p>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/agent-docs-distiller-actor" target="_blank" rel="noopener noreferrer"><code>xgbtxy/agent-docs-distiller-actor</code></a> — HTML to clean Markdown, JSON tables, <code>llms.txt</code> / OpenAPI discovery, and single-file <code>LLMS_FULL.md</code> RAG bundles (PPE model: <code>$0.002</code> start + <code>$0.005</code>/page + <code>$0.01</code>/spec).</li>
+            <li><a href="https://github.com/xgbtxy/x402-endpoint-auditor-actor" target="_blank" rel="noopener noreferrer"><code>xgbtxy/x402-endpoint-auditor-actor</code></a> — Zero-spend compliance auditor for HTTP <code>402</code>, CAIP-2 USDC headers, OpenAPI 3.x, and MCP readiness (PPE model: <code>$0.002</code> start + <code>$0.005</code>/manifest + <code>$0.02</code>/endpoint).</li>
+          </ul>
+          <p><strong>Honest deployment note</strong>: Public Apify Store publication for both Actors is pending author payout activation, so there are no Store listing URLs yet. You can run both repositories directly from GitHub, or call the live equivalents (<code>web_md_distill</code> and <code>x402_endpoint_audit</code>) right now on <a href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer"><code>cf-x402-mcp</code></a>.</p>
+
+          <h2>Known Limits &amp; Non-Custodial Scope</h2>
+          <ul>
+            <li>Paid settlement relies on the configured x402 facilitator (<code>/verify</code> and <code>/settle</code>). If a facilitator experiences downtime, paid calls fail closed while <code>?sample=true</code> and free discovery routes stay online.</li>
+            <li>All four Workers and two Actors are 100% read-only: they hold zero private keys, execute zero trades, and output heuristic analytics—not financial, trading, or investment advice.</li>
+            <li>On <code>cf-x402-mcp</code>, <code>base-stock-sentinel-mcp</code>, and <code>solana-perps-pred-sentinel</code>, <code>?sample=true</code> returns deterministic built-in sample responses (not live target lookups) so callers can validate schemas for <code>$0</code> before spending USDC.</li>
+          </ul>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html#x402-store">&lt;- Live x402 Store Hub</a>
+              <a class="pill-link" href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Open cf-x402-mcp Playground -&gt;</a>
+              <a class="pill-link" href="https://coingecko-longtail-agent.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Open CoinGecko Sentinel -&gt;</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=4.2" defer></script>
+</body>
+</html>

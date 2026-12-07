@@ -1690,6 +1690,23 @@ input[type="range"]::-moz-range-thumb {
   margin: 18px 0 22px;
 }
 
+.article-prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-well);
+}
+
+.article-prose pre code {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 0.88em;
+}
+
 .article-prose .code-body code {
   padding: 0;
   border: none;
@@ -2010,6 +2027,9 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 10px;
   padding: 14px 16px;
   margin-bottom: 12px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 .qs-cmd-box pre {
   margin: 0;
@@ -2097,4 +2117,54 @@ input[type="range"]::-moz-range-thumb {
 }
 @media (max-width: 860px) {
   .qs-grid { grid-template-columns: minmax(0, 1fr); }
+  .badge { white-space: normal; max-width: 100%; }
+}
+
+/* x402 Agent Store Conversion Hub */
+.store-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.store-item {
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.store-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.store-item-head strong {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+.store-price {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-emerald-dim);
+  border: 1px solid var(--accent-emerald-border);
+  color: var(--accent-emerald);
+}
+.store-item p {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+.store-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }

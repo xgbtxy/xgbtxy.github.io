@@ -3,6 +3,8 @@
 > Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives (`xgbtxy/ap`, `v2.107.0`, `1,179+` downloads), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers, Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 98 merged external GitHub PRs across 60 public repositories (88 core + 10 directory), 18 officially Verified IETF RFC technical errata (106 core PR/IETF artifacts), and 25 canonical engineering essays.
 
 - Homepage: https://xgbtxy.github.io/
+- Live x402 Agent Store: https://xgbtxy.github.io/#x402-store
+- 60-Second MCP & x402 Quickstart: https://xgbtxy.github.io/essays/try-x402-mcp-and-apify-actors-in-60s.html
 - GitHub Profile: https://github.com/xgbtxy
 - ORCID: https://orcid.org/0009-0003-3963-6428
 - RSS Feed: https://xgbtxy.github.io/feed.xml
@@ -54,6 +56,7 @@
 
 ## Latest Canonical Engineering Essays
 
+- [Essay #26 — Connect Claude, Cursor, or curl to 4 Live x402 MCP Servers in 60 Seconds](https://xgbtxy.github.io/essays/try-x402-mcp-and-apify-actors-in-60s.html)
 - [Essay #25 — Verifiable Agent Plumbing: Rust MCP Scopes (ap v2.107.0), Gensyn Delphi Anti-Collusion Locks, Four x402 Workers, and Machine-Readable Grant Manifests](https://xgbtxy.github.io/essays/verifiable-agent-pow-delphi-x402-ap.html)
 - [Essay #24 — Why Tree-Sitter Solidity Scanners Map 0 State Variables on ERC-7201 Contracts (Benchmark & Pure-Rust AST Fix on Lido v3)](https://xgbtxy.github.io/essays/erc7201-namespaced-storage-rust-ast-lido.html)
 - [Essay #23 — Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.107.0](https://xgbtxy.github.io/essays/ap-v2107-scoped-mcp-profiles-and-local-usage.html)

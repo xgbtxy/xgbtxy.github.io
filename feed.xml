@@ -5,8 +5,15 @@
     <link>https://xgbtxy.github.io/</link>
     <description>Deterministic Rust coding-agent harnesses (ap v2.107.0 · 1,179+ downloads across 91 releases · 10 AST languages · depth-4 inter-procedural CEI tracer · SQLite co-read recall memory · 38 stdio MCP tools · 438 tests · 100% community health via xgbtxy/.github · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · Gensyn x Delphi evidence mining · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints), zero-dependency Node 20 .mcpb agent bundles, 25 technical essays, empirical benchmarks, upstream open-source fixes (98 merged external PRs across 60 repos), and 18 Verified IETF RFC technical errata (106 core PR/IETF artifacts).</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 12:25:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 14:15:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Connect Claude, Cursor, or curl to 4 Live x402 MCP Servers in 60 Seconds</title>
+      <link>https://xgbtxy.github.io/essays/try-x402-mcp-and-apify-actors-in-60s.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/try-x402-mcp-and-apify-actors-in-60s.html</guid>
+      <pubDate>Mon, 07 Dec 2026 14:15:00 GMT</pubDate>
+      <description>Copy-paste mcpServers JSON, runnable $0 ?sample=true and /scan curl commands, HTTP 402 Base/Solana USDC settlement flow, and two MIT browserless Apify PPE Actor repositories.</description>
+    </item>
     <item>
       <title>Verifiable Agent Plumbing: Rust MCP Scopes (ap v2.107.0), Gensyn Delphi Anti-Collusion Locks, Four x402 Workers, and Machine-Readable Grant Manifests</title>
       <link>https://xgbtxy.github.io/essays/verifiable-agent-pow-delphi-x402-ap.html</link>

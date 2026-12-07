@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling</title>
-  <meta name="version" content="4.1">
+  <meta name="version" content="4.2">
   <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.107.0 (MIT, 1,179+ downloads across 91 releases, 438 Rust tests, 38 stdio MCP tools, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, Gensyn x Delphi evidence mining, docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 98 merged external PRs across 60 repos (88 core + 10 directory), 25 technical essays, and 18 Verified IETF RFC errata (106 core PR/IETF artifacts).">
   <link rel="canonical" href="https://xgbtxy.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
   <meta name="twitter:description" content="xgbtxy/ap v2.107.0 (MIT · 1,179+ downloads across 91 releases · 38 MCP tools · 100% health), 13 Official MCP Registry servers, 4 live Cloudflare x402 v2 Workers, Gensyn x Delphi evidence mining, 98 merged external PRs (60 repos), 25 essays, and 18 Verified IETF RFC errata.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=4.1">
+  <link rel="stylesheet" href="styles.css?v=4.2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -86,6 +86,7 @@
       </div>
       <div class="nav-wrap">
         <nav class="site-nav" aria-label="Primary">
+          <a href="#x402-store" data-i18n="nav_x402">x402 Store</a>
           <a href="#quickstart" data-i18n="nav_quickstart">Quickstart</a>
           <a href="#estimator" data-i18n="nav_estimator">Estimator</a>
           <a href="#sieve" data-i18n="nav_sieve">Sieve Demo</a>
@@ -122,7 +123,8 @@
         </blockquote>
 
         <div class="link-pills">
-          <a class="pill-link primary" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">
+          <a class="pill-link primary" href="#x402-store" data-i18n="nav_x402">Live x402 Store</a>
+          <a class="pill-link" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
             <span>github.com/xgbtxy/ap</span>
           </a>
@@ -165,6 +167,131 @@
           <div class="proof-cell">
             <div class="proof-value tabular">25 Essays</div>
             <div class="proof-label" data-i18n="proof_4_label">Technical essays · 6 isolated 1080p demos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="x402-store">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="store_kicker">Live x402 v2 Agent Store · $0 Sample -&gt; $0.01–$0.02 USDC</span>
+            <h2 data-i18n="store_title">Live Paid MCP Endpoints &amp; Browserless Actors</h2>
+            <p class="section-desc" data-i18n="store_desc">
+              No signup, no API key. Inspect output schemas free via ?sample=true (or live /scan &amp; /api/catalog), wire Streamable HTTP /mcp into Claude/Cursor, or settle per call in Base / Solana USDC.
+            </p>
+          </div>
+          <a class="pill-link primary" href="essays/try-x402-mcp-and-apify-actors-in-60s.html" data-i18n="store_cta_guide">60-Second Quickstart Guide -&gt;</a>
+        </div>
+
+        <div class="qs-grid">
+          <div class="panel">
+            <h3 class="panel-title" data-i18n="store_workers_title">1. Live Endpoints &amp; MIT Actor Repos</h3>
+            <div class="store-list">
+              <div class="store-item">
+                <div class="store-item-head">
+                  <strong>cf-x402-mcp v0.4.2</strong>
+                  <span class="store-price">Base USDC · $0.01–$0.02 · ?sample=true $0</span>
+                </div>
+                <p>6 developer &amp; ops tools: <code>ci_log_sieve</code>, <code>web_md_distill</code>, <code>x402_endpoint_audit</code>, <code>repo_sec_triage</code>, <code>llm_cost_router</code>, <code>market_edge_feed</code>.</p>
+                <div class="store-links">
+                  <a class="action-pill" href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Playground -&gt;</a>
+                  <a class="action-pill" href="https://www.x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec" target="_blank" rel="noopener noreferrer">x402scan 6/6</a>
+                  <a class="action-pill" href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
+
+              <div class="store-item">
+                <div class="store-item-head">
+                  <strong>coingecko-longtail-agent v0.3.2</strong>
+                  <span class="store-price">Solana USDC · Free /scan + $0.02 /premium</span>
+                </div>
+                <p>CoinGecko Pro Solana pool discovery, SPL mint/holder checks, 3-tier Jupiter USDC exit curves ($500/$2.5K/$10K) &amp; unsigned Memo v2.</p>
+                <div class="store-links">
+                  <a class="action-pill" href="https://coingecko-longtail-agent.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Terminal -&gt;</a>
+                  <a class="action-pill" href="https://www.x402scan.com/server/c5162bc1-30f4-453e-b328-d7b69f2c8319" target="_blank" rel="noopener noreferrer">x402scan 4/4</a>
+                  <a class="action-pill" href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
+
+              <div class="store-item">
+                <div class="store-item-head">
+                  <strong>base-stock-sentinel-mcp v0.3.0</strong>
+                  <span class="store-price">Base USDC · $0.01–$0.02 · Free /api/catalog</span>
+                </div>
+                <p>478 Coinbase Base B20 tokenized stocks: multiplier drift radar (incl. SNDKc 8x), KKT multi-pool DEX split &amp; TWAP planner.</p>
+                <div class="store-links">
+                  <a class="action-pill" href="https://base-stock-sentinel-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Terminal -&gt;</a>
+                  <a class="action-pill" href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
+
+              <div class="store-item">
+                <div class="store-item-head">
+                  <strong>solana-perps-pred-sentinel v0.2.0</strong>
+                  <span class="store-price">Solana USDC · $0.01–$0.02 · ?sample=true $0</span>
+                </div>
+                <p>Solana L1 Anchor binary decoder for Jupiter JLP Pool + Drift V2, pre-trade leverage risk guard (SAFE/CAUTION/BLOCK) &amp; Polymarket depth audit.</p>
+                <div class="store-links">
+                  <a class="action-pill" href="https://solana-perps-pred-sentinel.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Terminal -&gt;</a>
+                  <a class="action-pill" href="https://github.com/xgbtxy/solana-perps-pred-sentinel" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
+
+              <div class="store-item">
+                <div class="store-item-head">
+                  <strong>2 MIT Apify PPE Actors (Self-Host Ready)</strong>
+                  <span class="store-price">Store Listing Pending Payout</span>
+                </div>
+                <p>Browserless 128–512 MB Node Actors for docs RAG distillation &amp; x402/MCP compliance audits. Need instant hosted runs now? Call <code>web_md_distill</code> &amp; <code>x402_endpoint_audit</code> on <code>cf-x402-mcp</code>.</p>
+                <div class="store-links">
+                  <a class="action-pill" href="https://github.com/xgbtxy/agent-docs-distiller-actor" target="_blank" rel="noopener noreferrer">agent-docs-distiller</a>
+                  <a class="action-pill" href="https://github.com/xgbtxy/x402-endpoint-auditor-actor" target="_blank" rel="noopener noreferrer">x402-endpoint-auditor</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title" data-i18n="store_mcp_title">2. Wire Streamable HTTP /mcp (Claude / Cursor)</h3>
+            <div class="qs-cmd-box">
+              <button type="button" class="qs-copy-btn" data-copy-target="store-mcp-json" data-i18n="qs_copy">Copy</button>
+              <pre><code id="store-mcp-json">{
+  "mcpServers": {
+    "cf-x402-mcp": {
+      "type": "http",
+      "url": "https://cf-x402-mcp.yan8925298.workers.dev/mcp"
+    },
+    "coingecko-longtail": {
+      "type": "http",
+      "url": "https://coingecko-longtail-agent.yan8925298.workers.dev/mcp"
+    },
+    "base-stock-sentinel": {
+      "type": "http",
+      "url": "https://base-stock-sentinel-mcp.yan8925298.workers.dev/mcp"
+    },
+    "solana-perps": {
+      "type": "http",
+      "url": "https://solana-perps-pred-sentinel.yan8925298.workers.dev/mcp"
+    }
+  }
+}</code></pre>
+            </div>
+
+            <h3 class="panel-title" style="margin-top: 18px;" data-i18n="store_curl_title">3. Test Free ($0) in 10 Seconds via curl</h3>
+            <div class="qs-cmd-box">
+              <button type="button" class="qs-copy-btn" data-copy-target="store-curl-cmd" data-i18n="qs_copy">Copy</button>
+              <pre><code id="store-curl-cmd"># 1. Audit any x402 / MCP endpoint (0-100 score, free sample)
+curl -s -X POST "https://cf-x402-mcp.yan8925298.workers.dev/api/x402-endpoint-audit?sample=true" -H "Content-Type: application/json" -d '{"url":"https://demo-api.x402.dev"}'
+
+# 2. Live CoinGecko Pro Solana long-tail scan (free)
+curl -s "https://coingecko-longtail-agent.yan8925298.workers.dev/scan?limit=2"
+
+# 3. Pre-trade Drift SOL-PERP risk guard (free sample)
+curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-risk?symbol=SOL-PERP&amp;side=LONG&amp;leverage=5&amp;sample=true"</code></pre>
+            </div>
+            <p class="qs-note">Read-only analytics, zero private keys, deterministic <code>?sample=true</code> shapes before any USDC settlement.</p>
           </div>
         </div>
       </div>
@@ -518,7 +645,7 @@
               <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">cf-x402-mcp</a><span class="eco-lang">TS · CF Worker</span></div>
               <p class="eco-desc" data-eco-en="Stateless Cloudflare Workers MCP suite with Base-USDC x402 v2 micropayments: CI log sieve, endpoint security auditor, and token estimator (Glama Grade A)." data-eco-zh="无状态 Cloudflare Workers 付费 MCP 套件（Base-USDC x402 v2）：提供 CI 日志压缩、端点审计与成本估算（Glama A 级）。">Stateless Cloudflare Workers MCP suite with Base-USDC x402 v2 micropayments: CI log sieve, endpoint security auditor, and token estimator (Glama Grade A).</p>
             </div>
-            <div class="eco-links"><a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://glama.ai/mcp/servers/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">Glama</a> · <a href="essays/four-x402-mcp-workers-cloudflare-edge.html">Essay #21</a></div>
+            <div class="eco-links"><a href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Playground</a> · <a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://glama.ai/mcp/servers/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">Glama</a> · <a href="essays/try-x402-mcp-and-apify-actors-in-60s.html">60s Guide</a></div>
           </article>
 
           <article class="eco-card" data-eco-cats="x402">
@@ -526,7 +653,7 @@
               <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer">base-stock-sentinel-mcp</a><span class="eco-lang">TS · CF Worker</span></div>
               <p class="eco-desc" data-eco-en="Base B20 tokenized equities due-diligence, multiplier drift &amp; DEX slippage MCP server covering 478 paginated equities over x402 v2." data-eco-zh="Base 链上 B20 代币化股票尽调、乘数漂移与 DEX 滑点 MCP 服务，支持 478 只标的与 x402 v2 计费。">Base B20 tokenized equities due-diligence, multiplier drift &amp; DEX slippage MCP server covering 478 paginated equities over x402 v2.</p>
             </div>
-            <div class="eco-links"><a href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="essays/four-x402-mcp-workers-cloudflare-edge.html">Essay #21</a></div>
+            <div class="eco-links"><a href="https://base-stock-sentinel-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Terminal</a> · <a href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="essays/four-x402-mcp-workers-cloudflare-edge.html">Essay #21</a></div>
           </article>
 
           <article class="eco-card" data-eco-cats="x402">
@@ -1926,6 +2053,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=4.1" defer></script>
+  <script src="app.js?v=4.2" defer></script>
 </body>
 </html>
