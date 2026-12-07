@@ -244,6 +244,16 @@
 
   var I18N = {
     en: {
+      nav_ecosystem: "Ecosystem",
+      eco_kicker: "MIT Open-Source Portfolio · 26 Indexed Repos",
+      eco_title: "Open-Source Tool & MCP Ecosystem",
+      eco_desc: "Filter flagship zero-dependency MIT repositories across pure-Rust agent primitives, Cloudflare x402 v2 MCP Workers, deterministic AI FinOps/safety guards, and keyless DeFi forensics.",
+      eco_all_repos: "All 26 Public Repos ->",
+      eco_cat_all: "All (12)",
+      eco_cat_rust: "Rust & MCP (3)",
+      eco_cat_x402: "Cloudflare x402 (3)",
+      eco_cat_safety: "AI Safety & FinOps (3)",
+      eco_cat_defi: "DeFi & Chain Guards (3)",
       nav_quickstart: "Quickstart",
       qs_kicker: "30-Second Setup · ap v2.107.0",
       qs_title: "One-Command Install & Scoped MCP Profile Explorer",
@@ -502,6 +512,16 @@
       toast_copied: "Copied to clipboard"
     },
     zh: {
+      nav_ecosystem: "开源矩阵",
+      eco_kicker: "MIT 开源项目全家桶 · 26 仓全量索引",
+      eco_title: "开源工具与 MCP 生态矩阵",
+      eco_desc: "按类别筛选核心零依赖 MIT 开源项目：纯 Rust 编程代理工具链、Cloudflare x402 v2 付费 MCP、AI 成本安全守卫与无私钥链上风控。",
+      eco_all_repos: "查看全部 26 个公仓 ->",
+      eco_cat_all: "全部 (12)",
+      eco_cat_rust: "Rust 与 MCP (3)",
+      eco_cat_x402: "Cloudflare x402 (3)",
+      eco_cat_safety: "AI 安全与成本 (3)",
+      eco_cat_defi: "DeFi 与链上守卫 (3)",
       nav_quickstart: "一键安装",
       qs_kicker: "30 秒上手 · ap v2.107.0",
       qs_title: "一键安装与精简 MCP 档位交互对比",
@@ -1164,7 +1184,6 @@
       );
     }
     updateSievePlayground();
-    updateQuickstart();
   }
 
   function updateEstimator() {
@@ -1273,6 +1292,8 @@
 
     updateEstimator();
     updateSievePlayground();
+    updateQuickstart();
+    updateEcosystem();
   }
 
 
@@ -1373,6 +1394,23 @@
     }
   }
 
+
+  function updateEcosystem() {
+    var cat = state.ecoCat || "all";
+    var cards = document.querySelectorAll(".eco-card[data-eco-cats]");
+    for (var i = 0; i < cards.length; i++) {
+      var cats = (cards[i].getAttribute("data-eco-cats") || "").split(" ");
+      var show = cat === "all" || cats.indexOf(cat) !== -1;
+      if (show) cards[i].removeAttribute("hidden");
+      else cards[i].setAttribute("hidden", "");
+      var descEl = cards[i].querySelector(".eco-desc");
+      if (descEl) {
+        var txt = descEl.getAttribute(state.lang === "zh" ? "data-eco-zh" : "data-eco-en");
+        if (txt) descEl.textContent = txt;
+      }
+    }
+  }
+
   function bindControls() {
     var langBtns = document.querySelectorAll(".lang-btn");
     for (var i = 0; i < langBtns.length; i++) {
@@ -1458,6 +1496,18 @@
           qsProfBtns[k].setAttribute("aria-pressed", qsProfBtns[k] === this ? "true" : "false");
         }
         updateQuickstart();
+      });
+    }
+
+
+    var ecoBtns = document.querySelectorAll("[data-eco-cat]");
+    for (var ei = 0; ei < ecoBtns.length; ei++) {
+      ecoBtns[ei].addEventListener("click", function () {
+        state.ecoCat = this.getAttribute("data-eco-cat");
+        for (var k = 0; k < ecoBtns.length; k++) {
+          ecoBtns[k].setAttribute("aria-pressed", ecoBtns[k] === this ? "true" : "false");
+        }
+        updateEcosystem();
       });
     }
 

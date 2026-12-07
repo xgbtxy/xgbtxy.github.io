@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling</title>
-  <meta name="version" content="3.8">
+  <meta name="version" content="3.9">
   <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.107.0 (MIT, 1,135+ downloads across 91 releases, 438 Rust tests, 38 stdio MCP tools, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 97 merged upstream open-source PRs across 59 repos, 130+ open directory PRs, 23 technical essays, and 3 Verified IETF RFC errata.">
   <link rel="canonical" href="https://xgbtxy.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
@@ -18,7 +18,7 @@
   <meta name="twitter:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
   <meta name="twitter:description" content="xgbtxy/ap v2.107.0 (MIT · 1,135+ downloads across 91 releases · 38 MCP tools · 100% health), 13 Official MCP Registry servers, 4 live Cloudflare x402 v2 Workers, 97 merged upstream PRs (59 repos), 23 technical essays, and 3 Verified IETF RFC errata.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3.9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -84,6 +84,7 @@
           <a href="#quickstart" data-i18n="nav_quickstart">Quickstart</a>
           <a href="#estimator" data-i18n="nav_estimator">Estimator</a>
           <a href="#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="#ecosystem" data-i18n="nav_ecosystem">Ecosystem</a>
           <a href="essays/index.html" data-i18n="nav_essays">Essays</a>
           <a href="#record" data-i18n="nav_record">Track Record</a>
           <a href="#demos" data-i18n="nav_demos">Demos</a>
@@ -457,6 +458,127 @@
               <pre class="code-body" id="sieve-cli-code"><span class="c-cmd">ap sieve run</span> -- cargo test</pre>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ecosystem">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="eco_kicker">MIT Open-Source Portfolio · 26 Indexed Repos</span>
+            <h2 data-i18n="eco_title">Open-Source Tool &amp; MCP Ecosystem</h2>
+            <p class="section-desc" data-i18n="eco_desc">
+              Filter flagship zero-dependency MIT repositories across pure-Rust agent primitives, Cloudflare x402 v2 MCP Workers, deterministic AI FinOps/safety guards, and keyless DeFi forensics.
+            </p>
+          </div>
+          <a class="pill-link" href="https://github.com/xgbtxy?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="eco_all_repos">All 26 Public Repos -&gt;</a>
+        </div>
+
+        <div class="eco-filters" role="group" aria-label="Filter repositories">
+          <button type="button" class="qs-tab" data-eco-cat="all" aria-pressed="true" data-i18n="eco_cat_all">All (12)</button>
+          <button type="button" class="qs-tab" data-eco-cat="rust-mcp" aria-pressed="false" data-i18n="eco_cat_rust">Rust &amp; MCP (3)</button>
+          <button type="button" class="qs-tab" data-eco-cat="x402" aria-pressed="false" data-i18n="eco_cat_x402">Cloudflare x402 (3)</button>
+          <button type="button" class="qs-tab" data-eco-cat="safety" aria-pressed="false" data-i18n="eco_cat_safety">AI Safety &amp; FinOps (3)</button>
+          <button type="button" class="qs-tab" data-eco-cat="defi" aria-pressed="false" data-i18n="eco_cat_defi">DeFi &amp; Chain Guards (3)</button>
+        </div>
+
+        <div class="eco-grid" id="eco-grid">
+          <article class="eco-card" data-eco-cats="rust-mcp">
+            <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">xgbtxy/ap</a><span class="eco-lang">Rust · v2.107.0</span></div>
+              <p class="eco-desc" data-eco-en="Single-binary coding-agent primitive toolkit &amp; 38-tool MCP server with 6-tool scoped/audit profiles (-78.8%), 10-language AST slicing, cross-contract CEI audit, SQLite co-read recall &amp; local ap usage." data-eco-zh="纯 Rust 单文件编程代理工具箱与 38 工具 MCP 服务：含 6 工具精简/只读审计档（省 78.8%）、10 语言 AST 切片、跨合约 CEI 审计、SQLite 记忆图与纯本地 ap usage。">Single-binary coding-agent primitive toolkit &amp; 38-tool MCP server with 6-tool scoped/audit profiles (-78.8%), 10-language AST slicing, cross-contract CEI audit, SQLite co-read recall &amp; local ap usage.</p>
+            </div>
+            <div class="eco-links"><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://glama.ai/mcp/servers/xgbtxy/ap" target="_blank" rel="noopener noreferrer">Glama</a> · <a href="https://github.com/xgbtxy/ap/releases/tag/v2.107.0" target="_blank" rel="noopener noreferrer">Releases</a></div>
+          </article>
+
+          <article class="eco-card" data-eco-cats="rust-mcp">
+            <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/ap-harness-lite" target="_blank" rel="noopener noreferrer">ap-harness-lite</a><span class="eco-lang">Python · MIT</span></div>
+              <p class="eco-desc" data-eco-en="Reproducible companion harness templates: FTS5 sieve recipes, Task-DAG validator, Hashline edit &amp; file-lease checks, and offline token-waste auditor." data-eco-zh="配套极简代理脚手架：含 FTS5 日志压缩配方、任务 DAG 校验、Hashline 锚点编辑与离线 Token 浪费审计脚本。">Reproducible companion harness templates: FTS5 sieve recipes, Task-DAG validator, Hashline edit &amp; file-lease checks, and offline token-waste auditor.</p>
+            </div>
+            <div class="eco-links"><a href="https://github.com/xgbtxy/ap-harness-lite" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="#kit">Lite Kit</a></div>
+          </article>
+
+          <article class="eco-card" data-eco-cats="rust-mcp safety">
+            <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/fiber-ai-meter" target="_blank" rel="noopener noreferrer">fiber-ai-meter</a><span class="eco-lang">Node 20 · .mcpb</span></div>
+              <p class="eco-desc" data-eco-en="Zero-dependency 20.7 KiB .mcpb bundle &amp; HTTP 402 pay-as-you-go AI API gateway metered over Nervos CKB Fiber Network." data-eco-zh="零依赖 20.7 KiB .mcpb 插件与 HTTP 402 按次计费 AI 网关，接入 Nervos CKB Fiber 闪电网络。">Zero-dependency 20.7 KiB .mcpb bundle &amp; HTTP 402 pay-as-you-go AI API gateway metered over Nervos CKB Fiber Network.</p>
+            </div>
+            <div class="eco-links"><a href="https://github.com/xgbtxy/fiber-ai-meter" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="essays/four-zero-dep-mcpb-bundles.html">Essay #20</a></div>
+          </article>
+
+          <article class="eco-card" data-eco-cats="x402">
+            <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">cf-x402-mcp</a><span class="eco-lang">TS · CF Worker</span></div>
+              <p class="eco-desc" data-eco-en="Stateless Cloudflare Workers MCP suite with Base-USDC x402 v2 micropayments: CI log sieve, endpoint security auditor, and token estimator (Glama Grade A)." data-eco-zh="无状态 Cloudflare Workers 付费 MCP 套件（Base-USDC x402 v2）：提供 CI 日志压缩、端点审计与成本估算（Glama A 级）。">Stateless Cloudflare Workers MCP suite with Base-USDC x402 v2 micropayments: CI log sieve, endpoint security auditor, and token estimator (Glama Grade A).</p>
+            </div>
+            <div class="eco-links"><a href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://glama.ai/mcp/servers/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">Glama</a> · <a href="essays/four-x402-mcp-workers-cloudflare-edge.html">Essay #21</a></div>
+          </article>
+
+          <article class="eco-card" data-eco-cats="x402">
+            <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer">base-stock-sentinel-mcp</a><span class="eco-lang">TS · CF Worker</span></div>
+              <p class="eco-desc" data-eco-en="Base B20 tokenized equities due-diligence, multiplier drift &amp; DEX slippage MCP server covering 478 paginated equities over x402 v2." data-eco-zh="Base 链上 B20 代币化股票尽调、乘数漂移与 DEX 滑点 MCP 服务，支持 478 只标的与 x402 v2 计费。">Base B20 tokenized equities due-diligence, multiplier drift &amp; DEX slippage MCP server covering 478 paginated equities over x402 v2.</p>
+            </div>
+            <div class="eco-links"><a href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="essays/four-x402-mcp-workers-cloudflare-edge.html">Essay #21</a></div>
+          </article>
+
+          <article class="eco-card" data-eco-cats="x402">
+            <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/x402-endpoint-auditor-actor" target="_blank" rel="noopener noreferrer">x402-endpoint-auditor</a><span class="eco-lang">TS · Apify PPE</span></div>
+              <p class="eco-desc" data-eco-en="Pay-Per-Event security auditor validating HTTP 402 (x402 v2) payment negotiation headers, OpenAPI 3.x specs, and MCP JSON-RPC servers." data-eco-zh="按次计费 API 安全审计器：自动核验 HTTP 402 (x402 v2) 支付头、OpenAPI 3.x 规范与 MCP JSON-RPC 端点。">Pay-Per-Event security auditor validating HTTP 402 (x402 v2) payment negotiation headers, OpenAPI 3.x specs, and MCP JSON-RPC servers.</p>
+            </div>
+            <div class="eco-links"><a href="https://github.com/xgbtxy/x402-endpoint-auditor-actor" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="essays/x402-v030-and-apify-actors.html">Essay #11</a></div>
+          </article>
+
+          <article class="eco-card" data-eco-cats="safety">
+            <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/open-agentic-costguard" target="_blank" rel="noopener noreferrer">open-agentic-costguard</a><span class="eco-lang">Node 20 · Railway</span></div>
+              <p class="eco-desc" data-eco-en="Zero-dependency 12-model 80/20 hybrid LLM router, 10-rule deterministic prompt-injection &amp; budget redline guard, and Streamable HTTP MCP server." data-eco-zh="零依赖 12 模型 80/20 混合路由、10 条确定性提示注入/预算红线守卫与 Streamable HTTP MCP 服务，支持 Railway 一键部署。">Zero-dependency 12-model 80/20 hybrid LLM router, 10-rule deterministic prompt-injection &amp; budget redline guard, and Streamable HTTP MCP server.</p>
+            </div>
+            <div class="eco-links"><a href="https://github.com/xgbtxy/open-agentic-costguard" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://xgbtxy.github.io/open-agentic-costguard/" target="_blank" rel="noopener noreferrer">Live App</a></div>
+          </article>
+
+          <article class="eco-card" data-eco-cats="safety">
+            <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/pi-solohost-costguard" target="_blank" rel="noopener noreferrer">pi-solohost-costguard</a><span class="eco-lang">Docker · GHCR</span></div>
+              <p class="eco-desc" data-eco-en="Self-hosted multi-arch (amd64/arm64) AI CostGuard, hybrid LLM router &amp; Streamable HTTP MCP container ready for Railway or Pi SoloHost." data-eco-zh="自托管多架构（amd64/arm64）AI 成本守卫与 MCP 容器镜像，开箱即用支持 Railway 与个人主机。">Self-hosted multi-arch (amd64/arm64) AI CostGuard, hybrid LLM router &amp; Streamable HTTP MCP container ready for Railway or Pi SoloHost.</p>
+            </div>
+            <div class="eco-links"><a href="https://github.com/xgbtxy/pi-solohost-costguard" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://xgbtxy.github.io/pi-solohost-costguard/" target="_blank" rel="noopener noreferrer">Docs</a></div>
+          </article>
+
+          <article class="eco-card" data-eco-cats="safety">
+            <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/agent-attribution-radar" target="_blank" rel="noopener noreferrer">agent-attribution-radar</a><span class="eco-lang">Node 20 · .mcpb</span></div>
+              <p class="eco-desc" data-eco-en="Zero-dependency 5-class AI agent behavioral attribution &amp; exact linear SHAP forensics engine (17.1 KiB .mcpb, 0 network calls)." data-eco-zh="零依赖 5 分类 AI 代理异常行为归因与精确线性 SHAP 取证引擎（17.1 KiB .mcpb，全程零联网）。">Zero-dependency 5-class AI agent behavioral attribution &amp; exact linear SHAP forensics engine (17.1 KiB .mcpb, 0 network calls).</p>
+            </div>
+            <div class="eco-links"><a href="https://github.com/xgbtxy/agent-attribution-radar" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="essays/four-zero-dep-mcpb-bundles.html">Essay #20</a></div>
+          </article>
+
+          <article class="eco-card" data-eco-cats="defi">
+            <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/ton-omniston-ai-guard" target="_blank" rel="noopener noreferrer">ton-omniston-ai-guard</a><span class="eco-lang">JS · TON .mcpb</span></div>
+              <p class="eco-desc" data-eco-en="Keyless pre-signature STON.fi Omniston RFQ risk guard and TON Jetton contract auditor packaged as a zero-dep MCP server." data-eco-zh="无私钥签名前 STON.fi Omniston 报价风险守卫与 TON Jetton 合约审计器，零依赖 MCP 封装。">Keyless pre-signature STON.fi Omniston RFQ risk guard and TON Jetton contract auditor packaged as a zero-dep MCP server.</p>
+            </div>
+            <div class="eco-links"><a href="https://github.com/xgbtxy/ton-omniston-ai-guard" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="essays/four-zero-dep-mcpb-bundles.html">Essay #20</a></div>
+          </article>
+
+          <article class="eco-card" data-eco-cats="defi">
+            <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/solana-perps-pred-sentinel" target="_blank" rel="noopener noreferrer">solana-perps-pred-sentinel</a><span class="eco-lang">TS · Solana</span></div>
+              <p class="eco-desc" data-eco-en="Read-only Solana perpetuals funding/basis radar and Polymarket CLOB orderbook divergence sentinel on Cloudflare Workers." data-eco-zh="只读 Solana 永续合约资金费率/基差雷达与预测市场盘口偏离哨兵，部署在 Cloudflare Workers。">Read-only Solana perpetuals funding/basis radar and Polymarket CLOB orderbook divergence sentinel on Cloudflare Workers.</p>
+            </div>
+            <div class="eco-links"><a href="https://github.com/xgbtxy/solana-perps-pred-sentinel" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="essays/four-x402-mcp-workers-cloudflare-edge.html">Essay #21</a></div>
+          </article>
+
+          <article class="eco-card" data-eco-cats="defi">
+            <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/bittensor-subnet-cost-observatory" target="_blank" rel="noopener noreferrer">bittensor-subnet-cost</a><span class="eco-lang">Node 20 · SCALE</span></div>
+              <p class="eco-desc" data-eco-en="Zero-SDK Subtensor Finney L1 SCALE binary decoder &amp; dTAO subnet AMM slippage / inference cost observatory." data-eco-zh="零 SDK 纯手工 Subtensor Finney L1 SCALE 解码器与 Bittensor dTAO 子网滑点/推理成本观测站。">Zero-SDK Subtensor Finney L1 SCALE binary decoder &amp; dTAO subnet AMM slippage / inference cost observatory.</p>
+            </div>
+            <div class="eco-links"><a href="https://github.com/xgbtxy/bittensor-subnet-cost-observatory" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="essays/bittensor-scale-and-open-agentic-costguard.html">Essay #13</a></div>
+          </article>
         </div>
       </div>
     </section>
@@ -1700,7 +1822,8 @@
             Open to small contract work on deterministic agent tooling &amp; Rust CLI harnesses — open a GitHub Issue or DM on X.
           </p>
           <div class="action-links">
-            <a href="essays/index.html" data-i18n="nav_essays">Essays</a>
+            <a href="#ecosystem" data-i18n="nav_ecosystem">Ecosystem</a>
+          <a href="essays/index.html" data-i18n="nav_essays">Essays</a>
             <a href="feed.xml">RSS Feed</a>
             <a href="https://dev.to/xgbtxy" target="_blank" rel="noopener noreferrer">Dev.to -&gt;</a>
             <a href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer">GitHub Issues -&gt;</a>
@@ -1717,6 +1840,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=3.9" defer></script>
 </body>
 </html>
