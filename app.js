@@ -252,14 +252,14 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.104.0 (929+ dls) · 4 Official MCP Registry · docker/mcp-registry#8343 · 73+ Open PRs",
+      hero_status: "MIT · Pure Rust · ap v2.104.0 (964+ dls) · 13 Official MCP Registry · docker/mcp-registry#8343 · 101+ Open PRs",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
-      proof_1_label: "xgbtxy/ap · 929+ downloads (88 releases) · 100% health",
+      proof_1_label: "xgbtxy/ap · 964+ downloads (88 releases) · 100% health",
       proof_2_label: "Officially merged upstream PRs",
       proof_3_label: "Official IETF RFC errata · 0 rejected",
       proof_4_label: "1080p isolated terminal runs",
@@ -348,9 +348,9 @@
       rec_desc:
         "Every item below maps to a public repository, merged upstream pull request, or authoritative standards record.",
       flagship_desc:
-        "Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) & Move (.move) analyzers, embedded SQLite FTS5, 37 stdio MCP tools, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.",
+        "Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) & Move (.move) analyzers, zero-dep cross-contract CEI hazard tracing, embedded SQLite FTS5, 37 stdio MCP tools, 427 Rust tests, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.",
       x402_stack_desc:
-        "Stateless Streamable HTTP MCP servers on Cloudflare Workers: cf-x402-mcp v0.4.0 (Base USDC, Glama Grade A, 6/6 x402scan, 61/61 Vitest), coingecko-longtail-agent v0.3.0 (Solana USDC, Glama Grade B, 4/4 x402scan, 43/43 Vitest), and base-stock-sentinel-mcp v0.1.0 (Base B20 equities, 27/27 Vitest) — alongside local Rust stdio io.github.xgbtxy/ap.",
+        "Stateless Streamable HTTP MCP servers on Cloudflare Workers: cf-x402-mcp v0.4.0 (Base USDC, Glama Grade A, 6/6 x402scan, 61/61 Vitest), coingecko-longtail-agent v0.3.0 (Solana USDC, Glama Grade B, 4/4 x402scan, 43/43 Vitest), and base-stock-sentinel-mcp v0.1.0 (Base B20 equities, 27/27 Vitest) — alongside local Rust stdio io.github.xgbtxy/ap and 4 zero-dep Node 20 .mcpb bundles.",
       oag_desc:
         "Guardrail and deterministic verification layer for open agentic web workflows, with live interactive demo and upstream integration PR.",
       fcg_desc:
@@ -367,6 +367,14 @@
         "Client-side Open Agentic Website (OAW MVP 0.3, W3C WebMCP, NANDA, replay-guarded MessageChannel bridge & Streamable HTTP MCP) passing check_partner.mjs 7/7 with 0 errors, plus 12-model CostGuard & x402 vs. Stripe engine.",
       bss_desc:
         "Stateless Cloudflare Worker MCP server (4 tools + free GET /api/catalog, 27/27 Vitest) across 100 keyless Coinbase Base B20 tokenized US equities: corporate-action multiplier != 1 drift radar, GeckoTerminal DEX spread & $1k/$10k/$50k slippage routing, Base USDC x402 v2 settlement, and SHA-256 decision digests.",
+      aar_desc:
+        "Zero-dependency Node 20 MCP bundle (4 stdio tools, 0 network calls) for 5-class AI agent behavioral attribution, exact closed-form linear SHAP forensics, and prefix-by-prefix rogue early warning (io.github.xgbtxy/agent-attribution-radar).",
+      fam_desc:
+        "Zero-dependency Node 20 HTTP 402 pay-as-you-go LLM metering gateway & MCP bundle (4 stdio tools) with constant-time SHA-256 HTLC preimage verification over Nervos Fiber Network P2P channels (CKB Shannons & USDI · io.github.xgbtxy/fiber-ai-meter).",
+      toag_desc:
+        "Zero-key pre-signature risk guard for @ston-fi/omniston-sdk RFQ quotes, TON Jetton authority auditor, and STON.fi constant-product pool depth scanner (4 stdio tools, SHA-256 receipts · io.github.xgbtxy/ton-omniston-ai-guard).",
+      spfg_desc:
+        "Keyless Solana Mainnet-Beta L1 JLP vault byte decoder, perpetual funding/basis squeeze scorer across 172 live contracts, and Polymarket Gamma cross-market event-divergence guard (4 stdio tools · io.github.xgbtxy/solana-perps-funding-guard).",
       chip_audit: "cached ap audit (10.03s -> 416ms)",
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
@@ -488,14 +496,14 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.104.0 (929+ 下载) · 4 大官方 MCP Registry · docker/mcp-registry#8343 · 73+ 个开放目录 PR",
+      hero_status: "MIT · 纯 Rust · ap v2.104.0 (964+ 下载) · 13 大官方 MCP Registry · docker/mcp-registry#8343 · 101+ 个开放目录 PR",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
-      proof_1_label: "xgbtxy/ap · 929+ 累计下载 (88 版本) · 100% 社区健康度",
+      proof_1_label: "xgbtxy/ap · 964+ 累计下载 (88 版本) · 100% 社区健康度",
       proof_2_label: "主流开源社区官方主线合并",
       proof_3_label: "IETF 官方 Verified 勘误 · 0 驳回",
       proof_4_label: "1080p 纯净终端实录演示",
@@ -584,9 +592,9 @@
       rec_desc:
         "以下每项记录均对应公开代码仓库、主线合并 PR 或权威标准组织官方条目。",
       flagship_desc:
-        "纯 Rust 单二进制工具箱，集成 7 个核心 crate（atlas、splice、probe、sieve、guard、recall、baton）、7 套内置 Tree-sitter 语法解析器（C/Go/JS/Py/Rust/Solidity/TS）+ 原生 Vyper（.vy/.vyi）分析器、嵌入式 SQLite FTS5、37 个 stdio MCP 工具、5 平台 .mcpb + 多架构 GHCR OCI 双分发，并借 xgbtxy/.github 达成 100% 社区健康度。",
+        "纯 Rust 单二进制工具箱，集成 7 个核心 crate（atlas、splice、probe、sieve、guard、recall、baton）、8 套内置 Tree-sitter 语法解析器（C/C++20/Go/JS/Py/Rust/Solidity/TS）+ 原生 Vyper（.vy/.vyi）与 Move（.move）分析器、零依赖跨合约 CEI 风险追踪、嵌入式 SQLite FTS5、37 个 stdio MCP 工具、427 个 Rust 测试、5 平台 .mcpb + 多架构 GHCR OCI 双分发，并借 xgbtxy/.github 达成 100% 社区健康度。",
       x402_stack_desc:
-        "Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.0（Base USDC，Glama A 级，x402scan 6/6，61/61 Vitest）、coingecko-longtail-agent v0.3.0（Solana USDC，Glama B 级，x402scan 4/4，43/43 Vitest）与 base-stock-sentinel-mcp v0.1.0（Base B20 代币化美股，27/27 Vitest），与本地纯 Rust stdio 服务 io.github.xgbtxy/ap 同属官方 MCP Registry 命名空间。",
+        "Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.0（Base USDC，Glama A 级，x402scan 6/6，61/61 Vitest）、coingecko-longtail-agent v0.3.0（Solana USDC，Glama B 级，x402scan 4/4，43/43 Vitest）与 base-stock-sentinel-mcp v0.1.0（Base B20 代币化美股，27/27 Vitest），与本地纯 Rust stdio 服务 io.github.xgbtxy/ap 及 4 个零依赖 Node 20 .mcpb 包同属 13 个官方 MCP Registry 服务矩阵。",
       oag_desc:
         "面向开放 Agentic Web 工作流的护栏与确定性验证层，提供在线交互演示及主线集成 PR。",
       fcg_desc:
@@ -603,6 +611,14 @@
         "零后端开放 Agentic 网站（OAW MVP 0.3、W3C WebMCP、NANDA、防重放 MessageChannel 桥接与 Streamable HTTP MCP），7/7 通过 check_partner.mjs 零报错，内置 12 模型 CostGuard 与 x402/Stripe 单位经济引擎。",
       bss_desc:
         "无状态 Cloudflare Workers MCP 服务（4 个工具 + 免费 GET /api/catalog，27/27 Vitest），覆盖 100 只免密钥 Coinbase Base B20 代币化美股：公司行为 multiplier != 1 漂移雷达、GeckoTerminal Base DEX 价差与 $1k/$10k/$50k 滑点路由、Base USDC x402 v2 结算及 SHA-256 决策摘要。",
+      aar_desc:
+        "零依赖 Node 20 MCP 桌面包（17.1 KiB，4 个 stdio 工具，0 网络请求），提供 5 类 AI 代理行为归因、闭式线性 SHAP 取证与前缀级越权早期预警（io.github.xgbtxy/agent-attribution-radar）。",
+      fam_desc:
+        "零依赖 Node 20 HTTP 402 按次计费 LLM 网关与 MCP 包（20.7 KiB，4 个 stdio 工具），基于 Nervos Fiber P2P 通道实现恒定时间 SHA-256 HTLC 原像校验（CKB Shannons 与 USDI · io.github.xgbtxy/fiber-ai-meter）。",
+      toag_desc:
+        "免私钥 TON 签名前风险护栏（36.9 KiB，4 个 stdio 工具），覆盖 @ston-fi/omniston-sdk RFQ 报价审计、TON Jetton 权限检查与 STON.fi 恒定乘积池深度评估（io.github.xgbtxy/ton-omniston-ai-guard）。",
+      spfg_desc:
+        "免密钥 Solana 主网 L1 JLP 金库字节解码器（27.9 KiB，4 个 stdio 工具），支持 172 个永续合约资金费率/基差挤压评分及 Polymarket Gamma 跨市场事件背离预警（io.github.xgbtxy/solana-perps-funding-guard）。",
       chip_audit: "热缓存 ap audit（10.03s -> 416ms）",
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",

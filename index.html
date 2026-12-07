@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling</title>
-  <meta name="version" content="3.4">
-  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.104.0 (MIT, 929+ downloads across 88 releases, 100% community health), 4 Official MCP Registry servers (io.github.xgbtxy/*), docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 95 merged upstream open-source PRs, 73+ open directory PRs, and 3 Verified IETF RFC errata.">
+  <meta name="version" content="3.5">
+  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.104.0 (MIT, 964+ downloads across 88 releases, 427 Rust tests, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 95 merged upstream open-source PRs, 101+ open directory PRs, 20 technical essays, and 3 Verified IETF RFC errata.">
   <link rel="canonical" href="https://xgbtxy.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yan Chen (xgbtxy)">
   <meta property="og:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta property="og:description" content="Maintainer of xgbtxy/ap v2.104.0 (MIT pure-Rust, 929+ downloads across 88 releases, 100% community health), 4 Official MCP Registry servers (io.github.xgbtxy/*), docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 95 merged upstream PRs (Apache, CNCF, OCI, Rust, AI SDKs), 73+ open directory PRs, and 3 Verified IETF RFC errata.">
+  <meta property="og:description" content="Maintainer of xgbtxy/ap v2.104.0 (MIT pure-Rust, 964+ downloads across 88 releases, cross-contract CEI tracer, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 95 merged upstream PRs, 101+ open directory PRs, and 3 Verified IETF RFC errata.">
   <meta property="og:url" content="https://xgbtxy.github.io/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@yan179539549809">
   <meta name="twitter:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta name="twitter:description" content="xgbtxy/ap v2.104.0 (MIT · 929+ downloads across 88 releases · 100% health), 4 Official MCP Registry servers, docker/mcp-registry#8343, 10/10 x402scan, 95 merged upstream PRs, 73+ open directory PRs, and 3 Verified IETF RFC errata.">
+  <meta name="twitter:description" content="xgbtxy/ap v2.104.0 (MIT · 964+ downloads across 88 releases · 100% health), 13 Official MCP Registry servers, docker/mcp-registry#8343, 10/10 x402scan, 95 merged upstream PRs, 101+ open directory PRs, and 3 Verified IETF RFC errata.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
@@ -29,7 +29,7 @@
         "name": "Yan Chen",
         "alternateName": "xgbtxy",
         "url": "https://xgbtxy.github.io/",
-        "description": "Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.104.0 (MIT, 929+ downloads across 88 releases, 100% community health), 4 Official MCP Registry servers (io.github.xgbtxy/*), docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 95 merged upstream open-source PRs, 73+ open directory PRs, and 3 officially Verified IETF RFC errata.",
+        "description": "Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.104.0 (MIT, 964+ downloads across 88 releases, 427 Rust tests, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 95 merged upstream open-source PRs, 101+ open directory PRs, 20 technical essays, and 3 officially Verified IETF RFC errata.",
         "sameAs": [
           "https://github.com/xgbtxy",
           "https://x.com/yan179539549809",
@@ -46,7 +46,7 @@
         "programmingLanguage": "Rust",
         "license": "https://opensource.org/licenses/MIT",
         "version": "2.104.0",
-        "description": "Single pure-Rust deterministic coding-agent CLI uniting 7 core crates, 8 Tree-sitter grammars + native Vyper & Move analyzers (10 AST languages), embedded SQLite FTS5 log sieving, Hashline edits, TTL file leases, and dual mcpb + multi-arch GHCR OCI MCP distribution.",
+        "description": "Single pure-Rust deterministic coding-agent CLI uniting 7 core crates, 8 Tree-sitter grammars + native Vyper & Move analyzers (10 AST languages), zero-dep cross-contract CEI tracer, embedded SQLite FTS5 log sieving, Hashline edits, TTL file leases, and dual mcpb + multi-arch GHCR OCI MCP distribution.",
         "author": { "@id": "https://xgbtxy.github.io/#person" }
       },
       {
@@ -102,7 +102,7 @@
       <div class="container">
         <div class="status-pill">
           <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="hero_status">MIT · Pure Rust · ap v2.104.0 (929+ dls) · 4 Official MCP Registry · docker/mcp-registry#8343 · 73+ Open PRs</span>
+          <span data-i18n="hero_status">MIT · Pure Rust · ap v2.104.0 (964+ dls) · 13 Official MCP Registry · docker/mcp-registry#8343 · 101+ Open PRs</span>
         </div>
 
         <h1 data-i18n="hero_title">Yan Chen (xgbtxy)</h1>
@@ -120,7 +120,7 @@
             <span>github.com/xgbtxy/ap</span>
           </a>
           <a class="pill-link" href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">
-            <span class="mono">MCP Registry · 4x io.github.xgbtxy/*</span>
+            <span class="mono">MCP Registry · 13x io.github.xgbtxy/*</span>
           </a>
           <a class="pill-link" href="essays/deterministic-harness.html">
             <span data-i18n="hero_pill_essay">Flagship Essay</span>
@@ -145,7 +145,7 @@
         <div class="proof-strip">
           <div class="proof-cell">
             <div class="proof-value emerald tabular">v2.104.0</div>
-            <div class="proof-label" data-i18n="proof_1_label">xgbtxy/ap · 929+ downloads (88 releases) · 100% health</div>
+            <div class="proof-label" data-i18n="proof_1_label">xgbtxy/ap · 964+ downloads (88 releases) · 100% health</div>
           </div>
           <div class="proof-cell">
             <div class="proof-value tabular">95 PRs</div>
@@ -411,8 +411,43 @@
           <article class="essay-feature-card">
             <div class="essay-meta">
               <span class="badge emerald">2026-12-07</span>
+              <span class="badge">~9 min read</span>
+              <span class="badge">Essay #20 · New</span>
+              <span class="badge">MCP · .mcpb · Node 20 · AI Security · DeFi Guards</span>
+            </div>
+            <h3 class="essay-feature-title"><a href="essays/four-zero-dep-mcpb-bundles.html">Packaging Four Zero-Dependency .mcpb Agent Bundles: Attribution Radar, Fiber AI Metering, TON DeFi Guard, and Solana Perps Funding Guard</a></h3>
+            <p class="essay-feature-sub">Engineering teardown of four 17.1–36.9 KiB zero-dependency Node 20 .mcpb MCP bundles (16 stdio tools, 86 node:test checks, 102.71 KiB combined): manifest v0.2 anatomy, 2 MiB stdio framing, read-only security boundaries, and honest tradeoffs.</p>
+            <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="essays/four-zero-dep-mcpb-bundles.html">Read Full Essay -&gt;</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/agent-attribution-radar" target="_blank" rel="noopener noreferrer">agent-attribution-radar</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/fiber-ai-meter" target="_blank" rel="noopener noreferrer">fiber-ai-meter</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ton-omniston-ai-guard" target="_blank" rel="noopener noreferrer">ton-omniston-ai-guard</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/solana-perps-funding-guard" target="_blank" rel="noopener noreferrer">solana-perps-funding-guard</a>
+            </div></div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-07</span>
               <span class="badge">~10 min read</span>
-              <span class="badge">Essay #18 · New</span>
+              <span class="badge">Essay #19 · New</span>
+              <span class="badge">Rust · Solidity · Security · MCP · ap v2.104.0</span>
+            </div>
+            <h3 class="essay-feature-title"><a href="essays/ap-v2104-cross-contract-cei-rust.html">Zero-Dependency Cross-Contract CEI Tracing in Pure Rust: Inside ap v2.104.0</a></h3>
+            <p class="essay-feature-sub">How ap v2.104.0 (427 Rust tests, 964+ downloads across 88 releases) traces cross-contract call graphs, transitive interface implementations, storage pointer aliases, and branch-aware CEI hazards in sub-50ms pure Rust across Solidity, Vyper, Move, and Solana/Anchor.</p>
+            <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="essays/ap-v2104-cross-contract-cei-rust.html">Read Full Essay -&gt;</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.104.0" target="_blank" rel="noopener noreferrer">ap v2.104.0</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap/blob/v2.104.0/crates/ap-atlas/src/cross_contract.rs" target="_blank" rel="noopener noreferrer">cross_contract.rs</a>
+              <a class="pill-link" href="https://registry.modelcontextprotocol.io/v0/servers/io.github.xgbtxy%2Fap/versions/latest" target="_blank" rel="noopener noreferrer">Official MCP Registry</a>
+            </div></div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-07</span>
+              <span class="badge">~10 min read</span>
+              <span class="badge">Essay #18</span>
               <span class="badge">Rust · Compilers · Security · MCP · ap v2.103.0</span>
             </div>
             <h3 class="essay-feature-title"><a href="essays/ap-v2103-ten-language-ast-and-zero-fp-surfaces.html">Scaling a Single-Binary Rust MCP Server to 10 AST Languages Without False-Positive Security Noise (ap v2.103.0)</a></h3>
@@ -813,12 +848,12 @@
               <h3 class="flagship-title">xgbtxy/ap <span class="mono">v2.104.0</span></h3>
               <div class="badge-row">
                 <span class="badge emerald">MIT License</span>
-                <span class="badge emerald">929+ Release Downloads (88 Releases)</span>
+                <span class="badge emerald">964+ Release Downloads (88 Releases)</span>
                 <span class="badge emerald">100% Community Health (xgbtxy/.github)</span>
-                <span class="badge emerald">4x Official MCP Registry · io.github.xgbtxy/*</span>
-                <span class="badge emerald">73+ Open Directory PRs · docker/mcp-registry#8343</span>
-                <span class="badge">Pure Rust · 10-Crate Workspace</span>
-                <span class="badge">10 AST Languages (8 Tree-sitter + Vyper/Move)</span>
+                <span class="badge emerald">13x Official MCP Registry · io.github.xgbtxy/*</span>
+                <span class="badge emerald">101+ Open Directory PRs · docker/mcp-registry#8343</span>
+                <span class="badge">Pure Rust · 10-Crate Workspace · 427 Tests</span>
+                <span class="badge">10 AST Languages + Cross-Contract CEI Tracer</span>
                 <span class="badge">SQLite FTS5</span>
                 <span class="badge">Dual .mcpb + Multi-Arch GHCR OCI</span>
               </div>
@@ -826,9 +861,11 @@
             <div class="action-links">
               <a class="action-pill" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">Repository -&gt;</a>
               <a class="action-pill" href="https://github.com/xgbtxy/ap/releases/tag/v2.104.0" target="_blank" rel="noopener noreferrer">v2.104.0 Release -&gt;</a>
-              <a class="action-pill" href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry (4x) -&gt;</a>
+              <a class="action-pill" href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry (13x) -&gt;</a>
               <a class="action-pill" href="https://github.com/docker/mcp-registry/pull/8343" target="_blank" rel="noopener noreferrer">docker/mcp-registry#8343 (Open) -&gt;</a>
               <a class="action-pill" href="https://github.com/xgbtxy/.github" target="_blank" rel="noopener noreferrer">xgbtxy/.github (100% Health) -&gt;</a>
+              <a class="action-pill" href="essays/four-zero-dep-mcpb-bundles.html">Essay #20 4x .mcpb Bundles -&gt;</a>
+              <a class="action-pill" href="essays/ap-v2104-cross-contract-cei-rust.html">Essay #19 Cross-Contract CEI -&gt;</a>
               <a class="action-pill" href="essays/ap-v2103-ten-language-ast-and-zero-fp-surfaces.html">Essay #18 10-Lang AST -&gt;</a>
               <a class="action-pill" href="essays/95-merged-prs-anti-slop-verification.html">Essay #17 Anti-Slop -&gt;</a>
               <a class="action-pill" href="essays/ap-v2101-docker-mcp-and-oss-distribution.html">Essay #16 Teardown -&gt;</a>
@@ -841,7 +878,7 @@
           </div>
 
           <p class="section-desc" style="max-width: none; margin-top: 0;" data-i18n="flagship_desc">
-            Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) & Move (.move) analyzers, embedded SQLite FTS5, 37 stdio MCP tools, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.
+            Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) &amp; Move (.move) analyzers, zero-dep cross-contract CEI hazard tracing, embedded SQLite FTS5, 37 stdio MCP tools, 427 Rust tests, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.
           </p>
 
           <div class="metric-chips">
@@ -868,13 +905,13 @@
           <article class="card">
             <div class="card-head">
               <h3>x402 MCP Stack · 10/10 x402scan</h3>
-              <span class="badge emerald">4x MCP Registry · Glama Grade A/B</span>
+              <span class="badge emerald">13x MCP Registry · Glama Grade A/B</span>
             </div>
             <p class="section-desc" style="margin: 0 0 12px; font-size: 14px;" data-i18n="x402_stack_desc">
-              Stateless Streamable HTTP MCP servers on Cloudflare Workers: cf-x402-mcp v0.4.0 (Base USDC, Glama Grade A, 6/6 x402scan, 61/61 Vitest), coingecko-longtail-agent v0.3.0 (Solana USDC, Glama Grade B, 4/4 x402scan, 43/43 Vitest), and base-stock-sentinel-mcp v0.1.0 (Base B20 equities, 27/27 Vitest) — alongside local Rust stdio io.github.xgbtxy/ap.
+              Stateless Streamable HTTP MCP servers on Cloudflare Workers: cf-x402-mcp v0.4.0 (Base USDC, Glama Grade A, 6/6 x402scan, 61/61 Vitest), coingecko-longtail-agent v0.3.0 (Solana USDC, Glama Grade B, 4/4 x402scan, 43/43 Vitest), and base-stock-sentinel-mcp v0.1.0 (Base B20 equities, 27/27 Vitest) — alongside local Rust stdio io.github.xgbtxy/ap and 4 zero-dep Node 20 .mcpb bundles.
             </p>
             <div class="action-links">
-              <a class="action-pill" href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry (4x) -&gt;</a>
+              <a class="action-pill" href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry (13x) -&gt;</a>
               <a class="action-pill" href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">cf-x402-mcp v0.4.0 (Glama A) -&gt;</a>
               <a class="action-pill" href="https://www.x402scan.com/server/9b24c611-587b-49f1-940c-c8c93b4b8bec" target="_blank" rel="noopener noreferrer">x402scan Base 6/6 -&gt;</a>
               <a class="action-pill" href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer">coingecko-longtail-agent v0.3.0 (Glama B) -&gt;</a>
@@ -1000,6 +1037,70 @@
               <a class="action-pill" href="https://base-stock-sentinel-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Live Terminal -&gt;</a>
               <a class="action-pill" href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry -&gt;</a>
               <a class="action-pill" href="essays/three-x402-mcp-workers-and-base-equities.html">Essay #15 Teardown -&gt;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>xgbtxy/agent-attribution-radar</h3>
+              <span class="badge emerald">v1.0.0 · 17.1 KiB .mcpb · 23 Tests</span>
+            </div>
+            <p class="section-desc" style="margin: 0 0 12px; font-size: 14px;" data-i18n="aar_desc">
+              Zero-dependency Node 20 MCP bundle (4 stdio tools, 0 network calls) for 5-class AI agent behavioral attribution, exact closed-form linear SHAP forensics, and prefix-by-prefix rogue early warning (io.github.xgbtxy/agent-attribution-radar).
+            </p>
+            <div class="action-links">
+              <a class="action-pill" href="https://github.com/xgbtxy/agent-attribution-radar" target="_blank" rel="noopener noreferrer">Repository -&gt;</a>
+              <a class="action-pill" href="https://xgbtxy.github.io/agent-attribution-radar/" target="_blank" rel="noopener noreferrer">Live Terminal -&gt;</a>
+              <a class="action-pill" href="https://github.com/xgbtxy/agent-attribution-radar/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0 .mcpb -&gt;</a>
+              <a class="action-pill" href="essays/four-zero-dep-mcpb-bundles.html">Essay #20 Teardown -&gt;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>xgbtxy/fiber-ai-meter</h3>
+              <span class="badge emerald">v1.0.0 · 20.7 KiB .mcpb · 24 Tests</span>
+            </div>
+            <p class="section-desc" style="margin: 0 0 12px; font-size: 14px;" data-i18n="fam_desc">
+              Zero-dependency Node 20 HTTP 402 pay-as-you-go LLM metering gateway &amp; MCP bundle (4 stdio tools) with constant-time SHA-256 HTLC preimage verification over Nervos Fiber Network P2P channels (CKB Shannons &amp; USDI · io.github.xgbtxy/fiber-ai-meter).
+            </p>
+            <div class="action-links">
+              <a class="action-pill" href="https://github.com/xgbtxy/fiber-ai-meter" target="_blank" rel="noopener noreferrer">Repository -&gt;</a>
+              <a class="action-pill" href="https://xgbtxy.github.io/fiber-ai-meter/" target="_blank" rel="noopener noreferrer">Live Terminal -&gt;</a>
+              <a class="action-pill" href="https://github.com/xgbtxy/fiber-ai-meter/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0 .mcpb -&gt;</a>
+              <a class="action-pill" href="essays/four-zero-dep-mcpb-bundles.html">Essay #20 Teardown -&gt;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>xgbtxy/ton-omniston-ai-guard</h3>
+              <span class="badge emerald">v1.0.0 · 36.9 KiB .mcpb · 22 Tests</span>
+            </div>
+            <p class="section-desc" style="margin: 0 0 12px; font-size: 14px;" data-i18n="toag_desc">
+              Zero-key pre-signature risk guard for @ston-fi/omniston-sdk RFQ quotes, TON Jetton authority auditor, and STON.fi constant-product pool depth scanner (4 stdio tools, SHA-256 receipts · io.github.xgbtxy/ton-omniston-ai-guard).
+            </p>
+            <div class="action-links">
+              <a class="action-pill" href="https://github.com/xgbtxy/ton-omniston-ai-guard" target="_blank" rel="noopener noreferrer">Repository -&gt;</a>
+              <a class="action-pill" href="https://xgbtxy.github.io/ton-omniston-ai-guard/" target="_blank" rel="noopener noreferrer">Live Terminal -&gt;</a>
+              <a class="action-pill" href="https://github.com/xgbtxy/ton-omniston-ai-guard/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0 .mcpb -&gt;</a>
+              <a class="action-pill" href="essays/four-zero-dep-mcpb-bundles.html">Essay #20 Teardown -&gt;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>xgbtxy/solana-perps-funding-guard</h3>
+              <span class="badge emerald">v1.0.0 · 27.9 KiB .mcpb · 17 Tests</span>
+            </div>
+            <p class="section-desc" style="margin: 0 0 12px; font-size: 14px;" data-i18n="spfg_desc">
+              Keyless Solana Mainnet-Beta L1 JLP vault byte decoder, perpetual funding/basis squeeze scorer across 172 live contracts, and Polymarket Gamma cross-market event-divergence guard (4 stdio tools · io.github.xgbtxy/solana-perps-funding-guard).
+            </p>
+            <div class="action-links">
+              <a class="action-pill" href="https://github.com/xgbtxy/solana-perps-funding-guard" target="_blank" rel="noopener noreferrer">Repository -&gt;</a>
+              <a class="action-pill" href="https://xgbtxy.github.io/solana-perps-funding-guard/" target="_blank" rel="noopener noreferrer">Live Terminal -&gt;</a>
+              <a class="action-pill" href="https://github.com/xgbtxy/solana-perps-funding-guard/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0 .mcpb -&gt;</a>
+              <a class="action-pill" href="essays/four-zero-dep-mcpb-bundles.html">Essay #20 Teardown -&gt;</a>
             </div>
           </article>
         </div>

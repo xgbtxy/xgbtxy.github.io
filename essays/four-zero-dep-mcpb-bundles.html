@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Packaging Four Zero-Dependency .mcpb Agent Bundles: Attribution Radar, Fiber AI Metering, TON DeFi Guard, and Solana Perps Funding Guard | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Engineering teardown of four 17.1–36.9 KiB zero-dependency Node 20 .mcpb MCP bundles: manifest v0.2 anatomy, 2 MiB stdio framing, read-only security boundaries, and honest tradeoffs.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/four-zero-dep-mcpb-bundles.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Packaging Four Zero-Dependency .mcpb Agent Bundles: Attribution Radar, Fiber AI Metering, TON DeFi Guard, and Solana Perps Funding Guard">
+  <meta property="og:description" content="Engineering teardown of four 17.1–36.9 KiB zero-dependency Node 20 .mcpb MCP bundles: manifest v0.2 anatomy, 2 MiB stdio framing, read-only security boundaries, and honest tradeoffs.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/four-zero-dep-mcpb-bundles.html">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Packaging Four Zero-Dependency .mcpb Agent Bundles: Attribution Radar, Fiber AI Metering, TON DeFi Guard, and Solana Perps Funding Guard">
+  <meta name="twitter:description" content="Engineering teardown of four 17.1–36.9 KiB zero-dependency Node 20 .mcpb MCP bundles: manifest v0.2 anatomy, 2 MiB stdio framing, read-only security boundaries, and honest tradeoffs.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Packaging Four Zero-Dependency .mcpb Agent Bundles: Attribution Radar, Fiber AI Metering, TON DeFi Guard, and Solana Perps Funding Guard",
+  "description": "Engineering teardown of four 17.1\u201336.9 KiB zero-dependency Node 20 .mcpb MCP bundles: manifest v0.2 anatomy, 2 MiB stdio framing, read-only security boundaries, and honest tradeoffs.",
+  "url": "https://xgbtxy.github.io/essays/four-zero-dep-mcpb-bundles.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/four-zero-dep-mcpb-bundles.html",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": [
+    "MCP",
+    "mcpb",
+    "Node.js",
+    "AI Agents",
+    "Security",
+    "SHAP",
+    "HTTP 402",
+    "Nervos Fiber",
+    "TON",
+    "Solana",
+    "Open Source"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>four-zero-dep-mcpb-bundles</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-07</span>
+            <span class="badge">~9 min read</span>
+            <span class="badge">MCP · .mcpb · Node 20 · AI Security · DeFi Guards</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Packaging Four Zero-Dependency .mcpb Agent Bundles: Attribution Radar, Fiber AI Metering, TON DeFi Guard, and Solana Perps Funding Guard</h1>
+          <p class="article-subtitle">Engineering teardown of four 17.1–36.9 KiB zero-dependency Node 20 .mcpb MCP bundles: manifest v0.2 anatomy, 2 MiB stdio framing, read-only security boundaries, and honest tradeoffs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Desktop MCP servers gain weight fast: 300 lines of policy or telemetry logic pull in an HTTP wrapper, a schema validator, an RPC SDK, and <code>@modelcontextprotocol/sdk</code>, leaving a <code>.mcpb</code> archive with 40 MB of <code>node_modules/</code> for code that mostly parses JSON and runs arithmetic.</p>
+
+          <p>Node <code>&gt;=20.0.0</code> already includes <code>fetch</code>, <code>AbortController</code>, <code>node:crypto</code>, <code>Buffer</code>, and <code>node:test</code>, while public chain RPCs speak plain JSON-RPC over HTTPS. That makes it practical to ship small, single-purpose agent tools without heavy dependencies.</p>
+
+          <p>On <code>2026-12-07</code>, I packaged and published four standalone Node <code>&gt;=20.0.0</code> ESM repositories as <code>v1.0.0</code> <code>.mcpb</code> desktop bundles on GitHub Releases and the <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry</a>, paired with four static <code>HTTP 200</code> web terminals on GitHub Pages. Across all four bundles, there are <strong><code>0</code> external npm dependencies</strong>, <strong><code>16</code> JSON-RPC 2.0 <code>stdio</code> tools</strong>, <strong><code>86</code> <code>node:test</code> checks</strong>, and a combined <code>.mcpb</code> footprint of <strong><code>105,176</code> bytes (<code>102.71 KiB</code>)</strong>:</p>
+
+          <ol>
+            <li><strong><a href="https://github.com/xgbtxy/agent-attribution-radar" target="_blank" rel="noopener noreferrer">xgbtxy/agent-attribution-radar</a></strong> (<a href="https://xgbtxy.github.io/agent-attribution-radar/" target="_blank" rel="noopener noreferrer">live terminal</a>, <a href="https://github.com/xgbtxy/agent-attribution-radar/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>v1.0.0</code> release</a>) — <code>5</code>-class behavioral attribution, exact linear-model SHAP forensics, and prefix-by-prefix rogue early warning over MCP JSON-RPC and HTTP session telemetry.</li>
+            <li><strong><a href="https://github.com/xgbtxy/fiber-ai-meter" target="_blank" rel="noopener noreferrer">xgbtxy/fiber-ai-meter</a></strong> (<a href="https://xgbtxy.github.io/fiber-ai-meter/" target="_blank" rel="noopener noreferrer">live terminal</a>, <a href="https://github.com/xgbtxy/fiber-ai-meter/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>v1.0.0</code> release</a>) — HTTP <code>402 Payment Required</code> pay-as-you-go LLM metering and constant-time SHA-256 HTLC preimage verification over Nervos Fiber Network P2P channels (<code>CKB</code> Shannons and <code>USDI</code>).</li>
+            <li><strong><a href="https://github.com/xgbtxy/ton-omniston-ai-guard" target="_blank" rel="noopener noreferrer">xgbtxy/ton-omniston-ai-guard</a></strong> (<a href="https://xgbtxy.github.io/ton-omniston-ai-guard/" target="_blank" rel="noopener noreferrer">live terminal</a>, <a href="https://github.com/xgbtxy/ton-omniston-ai-guard/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>v1.0.0</code> release</a>) — pre-signature risk guard for <code>@ston-fi/omniston-sdk</code> RFQ <code>Quote</code> objects, TON Jetton authority auditor, and STON.fi constant-product pool depth scanner.</li>
+            <li><strong><a href="https://github.com/xgbtxy/solana-perps-funding-guard" target="_blank" rel="noopener noreferrer">xgbtxy/solana-perps-funding-guard</a></strong> (<a href="https://xgbtxy.github.io/solana-perps-funding-guard/" target="_blank" rel="noopener noreferrer">live terminal</a>, <a href="https://github.com/xgbtxy/solana-perps-funding-guard/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>v1.0.0</code> release</a>) — read-only Solana Mainnet-Beta L1 JLP vault decoder, perpetual funding/basis squeeze scorer across <code>172</code> live contracts, and Polymarket Gamma cross-market event-divergence guard.</li>
+          </ol>
+
+          <p>Below is how the four <code>.mcpb</code> bundles are structured, why each stays keyless and read-only, the math and binary parsers inside them, and three rough edges caught while reviewing all four side by side.</p>
+
+          <h2>1. Four Domains, One <code>102.71 KiB</code> Packaging Footprint</h2>
+
+          <p>Compiled binaries earn their size when they embed native parsers and storage — like our pure-Rust <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> CLI (<code>v2.104.0</code>, <code>37</code> <code>stdio</code> tools, five <code>6.5–7.4 MB</code> <code>.mcpb</code> archives). Policy evaluators, HTLC receipt verifiers, and pre-trade DeFi guards only need <code>fetch</code>, <code>AbortController</code>, <code>Buffer</code>, and <code>node:crypto</code>.</p>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead><tr><th>Bundle (<code>v1.0.0</code>, MIT)</th><th><code>.mcpb</code> Size &amp; Files</th><th>Registry ID &amp; <code>fileSha256</code> Prefix</th><th><code>stdio</code> Tools &amp; Tests</th><th>Data / Snapshot Cadence</th><th>Secret &amp; Key Boundary</th></tr></thead>
+              <tbody>
+                <tr><td><strong><code>agent-attribution-radar</code></strong></td><td><code>17,524 B</code> (<code>17.11 KiB</code>, <code>6</code> files)</td><td><code>io.github.xgbtxy/agent-attribution-radar</code> (<code>fb67f88a…</code>)</td><td><code>4</code> tools · <code>23</code> tests</td><td>Offline benchmark (<code>n/a</code> cron; <code>seed=20261207</code> / <code>99991</code>)</td><td>Pure in-memory trace math; <code>0</code> network calls in MCP</td></tr>
+                <tr><td><strong><code>fiber-ai-meter</code></strong></td><td><code>21,212 B</code> (<code>20.71 KiB</code>, <code>9</code> files)</td><td><code>io.github.xgbtxy/fiber-ai-meter</code> (<code>ca17ae6f…</code>)</td><td><code>4</code> tools · <code>24</code> tests</td><td>Daily <code>06:17 UTC</code> CKB Pudge RPC (<code>testnet.ckbapp.dev</code>)</td><td>SHA-256 HTLC preimage check; <code>0</code> wallet or LLM API keys</td></tr>
+                <tr><td><strong><code>ton-omniston-ai-guard</code></strong></td><td><code>37,830 B</code> (<code>36.94 KiB</code>, <code>7</code> files)</td><td><code>io.github.xgbtxy/ton-omniston-ai-guard</code> (<code>a2854c7c…</code>)</td><td><code>4</code> tools · <code>22</code> tests</td><td>Daily <code>06:15 UTC</code> STON.fi + TonAPI/TonCenter cron</td><td>Read-only quote/Jetton audit; <code>0</code> TON mnemonics</td></tr>
+                <tr><td><strong><code>solana-perps-funding-guard</code></strong></td><td><code>28,610 B</code> (<code>27.94 KiB</code>, <code>8</code> files)</td><td><code>io.github.xgbtxy/solana-perps-funding-guard</code> (<code>41c1a124…</code>)</td><td><code>4</code> tools · <code>17</code> tests</td><td>Daily <code>06:00 UTC</code> Solana Mainnet RPC + CoinGecko + Polymarket</td><td>Keyless L1 account read; <code>0</code> Solana keypairs</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Omitting <code>&quot;dependencies&quot;</code> in <code>package.json</code> eliminates <code>node_modules/</code> from the zip. <code>agent-attribution-radar-mcp.mcpb</code> (<code>17,524 B</code>) packs six text files: <code>manifest.json</code> (<code>1,773 B</code>), <code>package.json</code> (<code>880 B</code>), <code>LICENSE</code> (<code>1,063 B</code>), <code>README.md</code> (<code>3,441 B</code>), <code>bin/mcp-server.mjs</code> (<code>9,250 B</code>), and <code>src/attribution.mjs</code> (<code>34,908 B</code> uncompressed, <code>10,287 B</code> deflated). Even the two bundles embedding market snapshots (<code>134,376 B</code> of TON pools/Jettons and <code>151,756 B</code> of Solana L1/perps data) deflate to <code>36.94 KiB</code> and <code>27.94 KiB</code>.</p>
+
+          <h2>2. <code>.mcpb</code> Manifest <code>v0.2</code>, Passwordless OIDC, and <code>2 MiB</code> Stdio Framing</h2>
+
+          <p>Every bundle pairs two root metadata files: <code>manifest.json</code> for desktop MCP hosts extracting the <code>.mcpb</code> zip, and <code>server.json</code> (<code>2025-12-11</code> schema) for the Official MCP Registry. Here is the server and runtime block from <a href="https://github.com/xgbtxy/agent-attribution-radar/blob/main/manifest.json" target="_blank" rel="noopener noreferrer"><code>xgbtxy/agent-attribution-radar/manifest.json</code></a>:</p>
+
+<pre><code>{
+  &quot;manifest_version&quot;: &quot;0.2&quot;,
+  &quot;name&quot;: &quot;agent-attribution-radar-mcp&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;license&quot;: &quot;MIT&quot;,
+  &quot;server&quot;: {
+    &quot;type&quot;: &quot;node&quot;,
+    &quot;entry_point&quot;: &quot;bin/mcp-server.mjs&quot;,
+    &quot;mcp_config&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;${__dirname}/bin/mcp-server.mjs&quot;]
+    }
+  },
+  &quot;compatibility&quot;: {
+    &quot;platforms&quot;: [&quot;darwin&quot;, &quot;win32&quot;, &quot;linux&quot;],
+    &quot;runtimes&quot;: { &quot;node&quot;: &quot;&gt;=20.0.0&quot; }
+  }
+}</code></pre>
+
+          <p>Because <code>${__dirname}</code> resolves to the extracted bundle path and pure ESM uses zero native <code>.node</code> addons, one OS-agnostic <code>.mcpb</code> zip covers macOS, Windows, and Linux. <code>server.json</code> pins <code>&quot;registryType&quot;: &quot;mcpb&quot;</code> with the GitHub Release URL and 64-hex <code>fileSha256</code>, while <code>.github/workflows/publish-mcp.yml</code> (<code>20</code> lines) logs into <code>mcp-publisher v1.8.1</code> via short-lived GitHub OIDC (<code>id-token: write</code>) with zero stored registry tokens.</p>
+
+          <p>Dropping <code>@modelcontextprotocol/sdk</code> meant writing a compact JSON-RPC 2.0 <code>stdio</code> loop (<code>initialize</code>, <code>notifications/initialized</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>) with explicit memory bounds: all four servers enforce a <strong><code>2 MiB</code> (<code>2,097,152</code>-byte)</strong> ceiling (<code>MAX_FRAME_BYTES</code> / <code>MAX_BUFFER_BYTES</code>), rejecting oversized <code>Content-Length</code> frames or runaway lines and resetting the buffer cleanly.</p>
+
+          <h2>3. Behavioral Attribution and Off-Chain HTLC Metering</h2>
+
+          <h3><code>agent-attribution-radar</code>: Linear SHAP and prefix-level early warning</h3>
+
+          <p>Security logs from MCP gateways look different depending on who drives the session. In <a href="https://github.com/xgbtxy/agent-attribution-radar/blob/main/src/attribution.mjs" target="_blank" rel="noopener noreferrer"><code>src/attribution.mjs</code></a>, <code>extractSessionFeatures</code> condenses raw event streams (bounded to <code>MAX_SESSION_EVENTS = 5000</code> and <code>4,096</code> characters per event text field) into <code>10</code> normalized features: <code>iat_log_mean</code>, <code>iat_cv</code>, <code>iat_entropy</code>, sub-<code>150ms</code> <code>concurrency_burst</code>, fast <code>&lt;600ms</code> <code>retry_recovery_rate</code>, bigram <code>call_graph_regularity</code>, <code>header_automation_score</code>, <code>privilege_escalation_score</code>, <code>prompt_injection_signal</code>, and <code>budget_drift_ratio</code>.</p>
+
+          <p>Rather than shipping opaque neural weights requiring Python and ONNX runtimes, <code>src/attribution.mjs</code> fits an L2-regularized multinomial logistic regression classifier across five actor classes (<code>HUMAN_INTERACTIVE</code>, <code>HUMAN_COPILOT</code>, <code>AUTONOMOUS_SINGLE_AGENT</code>, <code>COORDINATED_SWARM</code>, and <code>ROGUE_INJECTED_AGENT</code>). Because log-odds are linear in standardized features <code>xStd[j]</code>, per-feature SHAP contributions for both the predicted class and the rogue class have an exact closed form with zero Monte Carlo sampling:</p>
+
+<pre><code>// src/attribution.mjs: exact linear-model SHAP contributions
+for (let j = 0; j &lt; FEATURE_NAMES.length; j++) {
+  const fname = FEATURE_NAMES[j];
+  predictedShap[fname] = round4(model.weights[bestIdx][j] * xStd[j]);
+  rogueShap[fname] = round4(model.weights[rogueIdx][j] * xStd[j]);
+}</code></pre>
+
+          <p><code>detectRogueEarlyWarning</code> scans session prefixes <code>k = 1..N</code> (<code>threshold = 0.42</code> default) to measure how many steps <em>before</em> completion an injected or scope-escalating agent triggers an alert. On seeded synthetic telemetry traces (<code>generateSyntheticDataset</code>, fitting strictly on <code>trainSeed=20261207</code> <code>n=300</code> and evaluating zero-leakage on unseen <code>testSeed=99991</code> <code>n=500</code>, <code>100</code> per class, under <code>adversarialJitter=true</code> and <code>jitterLevel=0.25</code> with browser User-Agent spoofing and timing delays), the held-out synthetic benchmark reaches <strong><code>92.84%</code> Macro-F1</strong> (<code>97.58%</code> clean), <strong><code>96.37%</code> rogue F1</strong> (<code>100.0%</code> precision, <code>93.0%</code> recall), <strong><code>92.0%</code> rogue detection by step 5</strong> (<code>mean first alert step 3.68</code>, <code>10.62</code> steps of mean lead time), <strong><code>0.0%</code> (<code>0/400</code>) non-rogue false alerts</strong>, and <code>0.0902</code> 10-bin Expected Calibration Error.</p>
+
+          <h3><code>fiber-ai-meter</code>: Sub-cent LLM billing over Nervos Fiber HTLCs</h3>
+
+          <p>Metering individual LLM calls highlights why payment rail fixed costs dominate micro-transactions. In <a href="https://github.com/xgbtxy/fiber-ai-meter/blob/main/src/models.mjs" target="_blank" rel="noopener noreferrer"><code>src/models.mjs</code></a>, <code>comparePaymentRails</code> models a <code>500</code>-call agent session at <code>$0.002</code> per call (<code>$1.00</code> gross volume):</p>
+
+          <ul>
+            <li><strong>Stripe standard cards (<code>2.9% + $0.30</code>/charge)</strong>: <code>$0.300058</code> per call, or <strong><code>$150.029</code> across <code>500</code> calls</strong> on <code>$1.00</code> gross volume (<strong><code>15,002.9%</code></strong> effective fee — unworkable without prepaid balances).</li>
+            <li><strong>Per-call L2 on-chain settlement (<code>~$0.0006</code> gas + facilitator per call)</strong>: <code>$0.30</code> across <code>500</code> calls (<strong><code>30.0%</code></strong> effective fee, <code>~2,000ms</code> finality).</li>
+            <li><strong>Nervos Fiber P2P payment channel</strong>: one <code>$0.0004</code> CKB L1 channel open/close for the session plus <code>$0.0001</code> (<code>1 bps</code> of <code>$1.00</code>) off-chain routing = <strong><code>$0.0005</code> session total across <code>500</code> calls</strong> (<strong><code>0.05%</code></strong> of the <code>$1.00</code> session, <code>~45ms</code> HTLC finality) in native <strong>CKB Shannons</strong> (<code>10^8</code>/CKB) or <strong>USDI</strong> (<code>10^6</code> micro-USDI RGB++/UDT).</li>
+          </ul>
+
+          <p>When an unpaid request hits <code>MeterGateway</code> (<code>src/meter-gateway.mjs</code>), it checks per-call (<code>$0.25</code> default) and per-session (<code>$2.00</code> default) spend ceilings (<code>403 BUDGET_CALL_EXCEEDED</code> / <code>BUDGET_SESSION_EXCEEDED</code>), issues an HTTP <code>402</code> challenge (<code>invoiceExpirySec = 300</code>), and verifies HTLC preimages in constant time (<code>src/fiber-rpc.mjs</code>) before recording <code>payment_hash</code> and <code>payment_preimage</code> in bounded anti-replay maps (<code>409 REPLAY_DETECTED</code>):</p>
+
+<pre><code>export function verifyPreimage(preimageHex, expectedPaymentHashHex) {
+  if (!preimageHex || !expectedPaymentHashHex) return false;
+  const normPre = String(preimageHex).trim().toLowerCase();
+  const normHash = String(expectedPaymentHashHex).trim().toLowerCase();
+  if (!/^0x[0-9a-f]{64}$/.test(normPre) || !/^0x[0-9a-f]{64}$/.test(normHash)) {
+    return false;
+  }
+  const computed = sha256Hex(normPre).toLowerCase();
+  const a = Buffer.from(computed.slice(2), &#x27;hex&#x27;);
+  const b = Buffer.from(normHash.slice(2), &#x27;hex&#x27;);
+  return a.length === b.length &amp;&amp; crypto.timingSafeEqual(a, b);
+}</code></pre>
+
+          <h2>4. Zero-Key Pre-Signature DeFi Guards on TON and Solana</h2>
+
+          <p>Giving an autonomous agent direct signing authority inside the same process that ingests untrusted market quotes collapses policy and custody into one failure domain. Both DeFi bundles enforce a <strong>zero-private-key boundary</strong>: they evaluate public RPC state and unsigned quotes, return deterministic <code>SAFE</code> / <code>WARN</code> (<code>CAUTION</code>) / <code>BLOCK</code> verdicts, and never touch mnemonics or signing endpoints.</p>
+
+          <h3><code>ton-omniston-ai-guard</code>: Pre-signature RFQ checks and canonical receipts</h3>
+
+          <p>On TON, <a href="https://github.com/xgbtxy/ton-omniston-ai-guard/blob/main/src/guard.mjs" target="_blank" rel="noopener noreferrer"><code>src/guard.mjs</code></a> evaluates <code>@ston-fi/omniston-sdk</code> RFQ <code>Quote</code> objects (<code>evaluateOmnistonQuote</code>) across seven check groups before a wallet signs:</p>
+
+          <ol>
+            <li><strong>Quote structure &amp; positive units</strong> (<code>bidAddress !== askAddress</code>, <code>bidUnits &gt; 0</code>, <code>askUnits &gt; 0</code>).</li>
+            <li><strong>Slippage tolerance</strong>: <code>&gt;150 bps</code> <code>WARN</code>, <code>&gt;300 bps</code> <code>BLOCK</code>.</li>
+            <li><strong>Route spread vs. reference mid-price</strong>: <code>&gt;80 bps</code> <code>WARN</code>, <code>&gt;250 bps</code> <code>BLOCK</code>.</li>
+            <li><strong>Quote deadline &amp; age</strong>: expired <code>tradeStartDeadline</code> or age <code>&gt;300s</code> <code>BLOCK</code> (<code>&gt;90s</code> <code>WARN</code>).</li>
+            <li><strong>Combined protocol + referrer fee burden</strong>: <code>&gt;150 bps</code> <code>WARN</code>, <code>&gt;400 bps</code> <code>BLOCK</code>.</li>
+            <li><strong>Underlying STON.fi pool depth</strong>: <code>&lt;$25k</code> TVL or <code>&gt;100 bps</code> constant-product impact <code>WARN</code>; <code>&lt;$5k</code> TVL, <code>&gt;350 bps</code> impact, or trade <code>&gt;15%</code> of pool TVL <code>BLOCK</code>.</li>
+            <li><strong>Jetton authority hygiene (<code>auditJetton</code>)</strong>: distinguishes <code>CANONICAL_MINTABLE_ALLOWLIST</code> institutional tokens (<code>USDt</code>, <code>tsTON</code>, <code>stTON</code>, <code>USDe</code>) from unverified <code>mintable=true</code> Jettons with active non-null admin addresses (<code>BLOCK</code>).</li>
+          </ol>
+
+          <p>Every evaluation returns <code>allowSignature: verdict === &#x27;SAFE&#x27;</code> plus a key-sorted <code>stableStringify</code> SHA-256 receipt (<code>ton-omniston-ai-guard/receipt/v1</code>). Its daily <code>06:15 UTC</code> snapshot (<code>docs/data/snapshot.json</code>, guarded against upstream degradation if <code>&lt;30</code> pools or <code>&lt;15</code> Jettons return) samples the top <code>120</code> STON.fi pools (<code>$14.65M</code> TVL, covering <code>~85.3%</code> of <code>$17.18M</code> total DEX TVL across <code>51,366</code> pools) and <code>45</code> audited Jettons (<code>33 SAFE</code>, <code>7 WARN</code>, <code>5 BLOCK</code>).</p>
+
+          <h3><code>solana-perps-funding-guard</code>: Raw Anchor byte decoding + Polymarket divergence</h3>
+
+          <p>Pulling <code>@solana/web3.js</code> and <code>@coral-xyz/anchor</code> into a bundle blows past zero-dependency limits immediately. Instead, <a href="https://github.com/xgbtxy/solana-perps-funding-guard/blob/main/scripts/collect.mjs" target="_blank" rel="noopener noreferrer"><code>scripts/collect.mjs</code></a> calls Solana Mainnet-Beta <code>getMultipleAccounts</code> (<code>encoding: &quot;base64&quot;</code>) directly and decodes Jupiter Perps' JLP Pool (<code>5BUwFW4nRbftYTDMbgxykoFWqWHPzahFSNAaaaJtVKsq</code>) plus its <code>6</code> custody SPL vaults from verified little-endian byte offsets using a 14-line <code>BigInt</code> Base58 encoder:</p>
+
+<pre><code>const aumLo = poolBuf.readBigUInt64LE(afterCustodies);
+const aumHi = poolBuf.readBigUInt64LE(afterCustodies + 8);
+const aumUsdRaw = aumLo + (aumHi &lt;&lt; 64n);
+const aumUsd = Number((Number(aumUsdRaw) / 1e6).toFixed(2));</code></pre>
+
+          <p>At <code>$580.85M</code> (<code>aumUsdRaw ≈ 5.81×10¹⁴</code> micro-USD, <code>15.5×</code> below <code>Number.MAX_SAFE_INTEGER = 9.01×10¹⁵</code>), <code>Number(aumUsdRaw)</code> preserves exact cents; if pool AUM ever crossed <code>$9.01B</code>, integer <code>BigInt</code> quotient/remainder scaling (<code>aumUsdRaw / 1_000_000n</code>) would be required before casting. In the <code>2026-12-07T01:00:14Z</code> snapshot (slot <code>478,392,949</code>, epoch <code>1107</code>), it verified <strong><code>$580.85M</code></strong> in JLP Pool AUM across <code>6</code> custodies alongside <code>172</code> live Solana perpetual pairs on Pacifica and GMX Perpetuals V2 Solana (<code>$178.00M</code> OI, <code>$513.78M</code> 24h volume; <code>0 BLOCK</code>, <code>21 CAUTION</code>, <code>151 SAFE</code>). <a href="https://github.com/xgbtxy/solana-perps-funding-guard/blob/main/lib/guard.mjs" target="_blank" rel="noopener noreferrer"><code>lib/guard.mjs</code></a> scores each contract <code>0–100</code> across annualized funding crowding (<code>0–45</code>, <code>8h rate × 1095</code>), mark-vs-index basis (<code>0–30</code>), OI/spread fragility (<code>0–15</code>), and sticky <code>OI / 24h Vol</code> turnover (<code>0–10</code>), then cross-checks perp posture against <code>12</code> live Polymarket Gamma contracts (<code>comparePredictionHedge</code>).</p>
+
+          <h2>5. Honest Tradeoffs and Three Rough Edges Caught in Review</h2>
+
+          <p>Shipping four <code>17.1–36.9 KiB</code> <code>.mcpb</code> bundles with zero external packages keeps installs fast and supply-chain surface minimal, with three concrete boundaries:</p>
+
+          <ol>
+            <li><strong>Bundled <code>.mcpb</code> snapshot age vs. live RPC refresh.</strong> Extracting <code>ton-omniston-ai-guard-mcp.mcpb</code> or <code>solana-perps-funding-guard-mcp.mcpb</code> yields release-time <code>docs/data/snapshot.json</code> until refreshed via the repo collectors (<code>06:00</code>, <code>06:15</code>, and <code>06:17 UTC</code> GitHub Actions crons with fail-closed <code>validateSnapshot()</code> checks), <code>PERPS_GUARD_SNAPSHOT</code>, or <code>liveLookup: true</code> in <code>ton_jetton_risk_audit</code>. Caching also differs: <code>ton-omniston-ai-guard</code> memoizes <code>cachedSnapshot</code> in memory on first read, while <code>solana-perps-funding-guard</code> re-reads <code>snapshot.json</code> per <code>tools/call</code> so local collector updates appear without restarting the MCP child process.</li>
+            <li><strong>An asymmetric <code>stdio</code> framing quirk in <code>fiber-ai-meter</code>.</strong> Reviewing all four JSON-RPC <code>stdio</code> loops side by side surfaced an inconsistency: <code>agent-attribution-radar</code>, <code>ton-omniston-ai-guard</code>, and <code>solana-perps-funding-guard</code> mirror inbound <code>Content-Length</code> vs. NDJSON framing on <code>stdout</code>, whereas <a href="https://github.com/xgbtxy/fiber-ai-meter/blob/main/bin/mcp-server.mjs" target="_blank" rel="noopener noreferrer"><code>fiber-ai-meter/bin/mcp-server.mjs</code></a> (lines <code>82–84</code>, <code>228–256</code>) parses <em>both</em> modes on <code>stdin</code> yet always writes newline-delimited JSON on <code>stdout</code>. Current MCP <code>2024-11-05</code> <code>stdio</code> hosts speak NDJSON natively, though an older LSP-framed harness expecting <code>Content-Length</code> replies would stall — a 6-line symmetry fix queued for <code>v1.0.1</code>.</li>
+            <li><strong>Synthetic traces, dual-mode <code>pudge-sim</code>, and partial binary decoding.</strong> <code>agent-attribution-radar</code>'s <code>92.84%</code> adversarial Macro-F1 comes from seeded synthetic traces (<code>generateSyntheticDataset</code>), so production gateways still need threshold calibration against real traffic. In <code>fiber-ai-meter</code>, CKB Pudge Testnet RPC telemetry (<code>tipBlockNumber: 23,303,723</code>) and <code>crypto.timingSafeEqual</code> HTLC verification are live, while <code>FiberRpcClient</code> defaults to <code>pudge-sim</code> mode (with a metered completion stub) when <code>FIBER_RPC_URL</code> is unset so all <code>24</code> tests run offline without faucet funds or LLM keys. Similarly, <code>solana-perps-funding-guard</code> decodes only verified JLP header and SPL vault offsets (<code>amount</code> at byte <code>64</code>) rather than guessing undocumented fee-curve bytes.</li>
+          </ol>
+
+          <p>All four bundles run directly on Node 20 built-ins and a 55-line <code>manifest.json</code> with no <code>npm install</code> step. If you are packaging local <code>.mcpb</code> servers or putting pre-signature guardrails in front of tool-calling agents, how are you handling the split between bundled offline snapshots and live RPC calls?</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/agent-attribution-radar" target="_blank" rel="noopener noreferrer"><code>xgbtxy/agent-attribution-radar</code></a> (<a href="https://xgbtxy.github.io/agent-attribution-radar/" target="_blank" rel="noopener noreferrer">Live Terminal</a> · <a href="https://github.com/xgbtxy/agent-attribution-radar/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>v1.0.0</code></a>) · <a href="https://github.com/xgbtxy/fiber-ai-meter" target="_blank" rel="noopener noreferrer"><code>xgbtxy/fiber-ai-meter</code></a> (<a href="https://xgbtxy.github.io/fiber-ai-meter/" target="_blank" rel="noopener noreferrer">Live Terminal</a> · <a href="https://github.com/xgbtxy/fiber-ai-meter/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>v1.0.0</code></a>)</li>
+            <li><a href="https://github.com/xgbtxy/ton-omniston-ai-guard" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ton-omniston-ai-guard</code></a> (<a href="https://xgbtxy.github.io/ton-omniston-ai-guard/" target="_blank" rel="noopener noreferrer">Live Terminal</a> · <a href="https://github.com/xgbtxy/ton-omniston-ai-guard/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>v1.0.0</code></a>) · <a href="https://github.com/xgbtxy/solana-perps-funding-guard" target="_blank" rel="noopener noreferrer"><code>xgbtxy/solana-perps-funding-guard</code></a> (<a href="https://xgbtxy.github.io/solana-perps-funding-guard/" target="_blank" rel="noopener noreferrer">Live Terminal</a> · <a href="https://github.com/xgbtxy/solana-perps-funding-guard/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>v1.0.0</code></a>)</li>
+            <li><a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry (<code>io.github.xgbtxy/*</code>)</a></li>
+            <li><a href="ap-v2104-cross-contract-cei-rust.html">Essay #19: Zero-Dependency Cross-Contract CEI Tracing in Pure Rust (ap v2.104.0)</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>
