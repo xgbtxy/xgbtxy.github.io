@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.107.0 · 1,179+ downloads across 91 releases · 10 AST languages · depth-4 inter-procedural CEI tracer · SQLite co-read recall memory · 38 stdio MCP tools · 438 tests · 100% community health via xgbtxy/.github · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · Gensyn x Delphi evidence mining · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints), zero-dependency Node 20 .mcpb agent bundles, 25 technical essays, empirical benchmarks, upstream open-source fixes (98 merged external PRs across 60 repos), and 18 Verified IETF RFC technical errata (106 core PR/IETF artifacts).</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.107.0 · 1,179+ downloads across 91 releases · 10 AST languages · depth-4 inter-procedural CEI tracer · SQLite co-read recall memory · 38 stdio MCP tools · 438 tests · 100% community health via xgbtxy/.github · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers incl. coingecko-longtail-agent v0.5.0 · 2 MIT Standby MCP Pay-Per-Event Actors · Gensyn x Delphi evidence mining · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints), zero-dependency Node 20 .mcpb agent bundles, 27 technical essays, empirical benchmarks, upstream open-source fixes (102 merged external PRs across 63 repos), and 18 Verified IETF RFC technical errata (108 core PR/IETF artifacts).</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 14:15:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 16:40:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Pre-Trade Swap Gates, Solana Actions v2 Blinks, and Standby MCP Pay-Per-Event Actors: Practical Agent Tooling in 2026</title>
+      <link>https://xgbtxy.github.io/essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html</guid>
+      <pubDate>Mon, 07 Dec 2026 16:40:00 GMT</pubDate>
+      <description>Copy-pasteable curl and MCP quickstart for coingecko-longtail-agent v0.5.0 (CoinGecko Pro megafilter, Jupiter pre-trade swap gate with checkable gapBps math, 300-trade wash-bot forensics, keyless Solana Actions v2 Blinks X-Action-Version 2.1.3, 5-tool Streamable HTTP /mcp) and two MIT Apify Standby MCP Pay-Per-Event Actors (v1.1.0 &amp; v0.2.0) with maxTotalChargeUsd caps.</description>
+    </item>
     <item>
       <title>Connect Claude, Cursor, or curl to 4 Live x402 MCP Servers in 60 Seconds</title>
       <link>https://xgbtxy.github.io/essays/try-x402-mcp-and-apify-actors-in-60s.html</link>

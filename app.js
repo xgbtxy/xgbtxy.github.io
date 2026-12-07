@@ -281,7 +281,7 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.107.0 (1,179+ dls · 91 rels) · 13 MCP Registry · 4 x402 Workers · 98 PRs · 18 IETF · 25 Essays",
+      hero_status: "MIT · Pure Rust · ap v2.107.0 (1,179+ dls · 91 rels) · 13 MCP Registry · 4 x402 Workers · 102 PRs · 18 IETF · 27 Essays",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
@@ -289,7 +289,7 @@
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
       proof_1_label: "xgbtxy/ap · 1,179+ downloads (91 releases) · 100% health",
-      proof_2_label: "Merged external PRs (60 repos · 88 core + 10 dir)",
+      proof_2_label: "Merged external PRs (63 repos · 90 core + 12 dir)",
       proof_3_label: "18 Verified IETF errata · 13 MCP Registry · 4 x402 Workers",
       proof_4_label: "Technical essays · 6 isolated 1080p demos",
       est_kicker: "Interactive Benchmark Calculator",
@@ -379,7 +379,7 @@
       flagship_desc:
         "Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) & Move (.move) analyzers, depth-4 inter-procedural Solidity/Vyper CEI tracing (C3 super dispatch + typed using-for), embedded SQLite FTS5 sieve + co-read recall graph, 38 stdio MCP tools, 438 Rust tests, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.",
       x402_stack_desc:
-        "Four stateless Streamable HTTP MCP Workers on Cloudflare: cf-x402-mcp v0.4.2 (Base USDC, 69 tests, 4.8 KB secret compaction), coingecko-longtail-agent v0.3.2 (Solana USDC, Analyst Pro live, 57 tests), base-stock-sentinel-mcp v0.3.0 (478 Base B20 equities, 37 tests), and solana-perps-pred-sentinel v0.2.0 (Solana L1 Anchor JLP/Drift verifier + pre-trade guard, 50 tests) — alongside io.github.xgbtxy/ap, delphi-evidence-miner, and 4 zero-dep .mcpb bundles.",
+        "Four stateless Streamable HTTP MCP Workers on Cloudflare: cf-x402-mcp v0.4.2 (Base USDC, 69 tests, 4.8 KB secret compaction), coingecko-longtail-agent v0.5.0 (Solana USDC, CoinGecko Pro megafilter, /price-check swap gate, /why-moved wash forensics & Solana Actions v2 Blinks), base-stock-sentinel-mcp v0.3.0 (478 Base B20 equities, 37 tests), and solana-perps-pred-sentinel v0.2.0 (Solana L1 Anchor JLP/Drift verifier + pre-trade guard, 50 tests) — alongside 2 MIT Standby /mcp Apify PPE Actors, io.github.xgbtxy/ap, delphi-evidence-miner, and 4 zero-dep .mcpb bundles.",
       oag_desc:
         "Guardrail and deterministic verification layer for open agentic web workflows, with live interactive demo and upstream integration PR.",
       fcg_desc:
@@ -412,8 +412,10 @@
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
       chip_shield: "content-hashed anchors + TTL file leases",
-      sub_prs: "98 Officially Merged External GitHub PRs (60 Repos · 88 Core + 10 Dir)",
-      recent_prs_label: "Fresh Verified Merges · 2026-12-03 / 12-07",
+      sub_prs: "102 Officially Merged External GitHub PRs (63 Repos · 90 Core + 12 Dir)",
+      recent_prs_label: "Fresh Verified Merges · 2026-12-03 / 12-08",
+      pr_gimli_941_desc: "Check row index for empty slots in UnitIndex::find",
+      pr_ojg_326_desc: "Validate decimal point in gen.Parser and tokenizers",
       pr_otel_9691_desc: "Preserve comma byte count on duplicate key overwrite in baggage.Parse",
       pr_gimli_1044_desc: "Allow empty Mach-O exports trie in NodeIterator while rejecting truncated root",
       pr_okhosting_100_desc: "Add Agent Primitives (ap) to AI-powered security tools",
@@ -560,7 +562,7 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.107.0 (1,170+ 下载 · 91 版本) · 13 大官方 MCP Registry · 4 个在线 x402 Worker · 24 篇长文",
+      hero_status: "MIT · 纯 Rust · ap v2.107.0 (1,179+ 下载 · 91 版本) · 13 大官方 MCP Registry · 4 在线 x402 Worker · 102 PR · 27 篇长文",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
@@ -568,7 +570,7 @@
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
       proof_1_label: "xgbtxy/ap · 1,179+ 累计下载 (91 版本) · 100% 社区健康度",
-      proof_2_label: "GitHub 外部合并 PR（60 个仓库 · 88 核心 + 10 目录）",
+      proof_2_label: "GitHub 外部合并 PR（63 个仓库 · 90 核心 + 12 目录）",
       proof_3_label: "18 条 IETF 官方勘误 · 13 官方 MCP · 4 在线 x402 Worker",
       proof_4_label: "深度工程长文 · 6 期 1080p 纯净演示",
       est_kicker: "交互式基准估算器",
@@ -658,7 +660,7 @@
       flagship_desc:
         "纯 Rust 单二进制工具箱，集成 7 个核心 crate（atlas、splice、probe、sieve、guard、recall、baton）、8 套内置 Tree-sitter 语法解析器（C/C++20/Go/JS/Py/Rust/Solidity/TS）+ 原生 Vyper（.vy/.vyi）与 Move（.move）分析器、深度 4 跨过程 Solidity/Vyper CEI 追踪（C3 super 分发与类型化 using-for）、嵌入式 SQLite FTS5 压薄与共读关联记忆图、38 个 stdio MCP 工具、438 个 Rust 测试、5 平台 .mcpb + 多架构 GHCR OCI 双分发，并借 xgbtxy/.github 达成 100% 社区健康度。",
       x402_stack_desc:
-        "4 个在线 Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.2（Base USDC，69 测试）、coingecko-longtail-agent v0.3.2（Solana USDC，已接 CoinGecko Analyst Pro）、base-stock-sentinel-mcp v0.3.0（478 只 Base B20 美股）与 solana-perps-pred-sentinel v0.2.0（Solana L1 Anchor JLP/Drift 解码与杠杆风控，50 测试），联动 delphi-evidence-miner 与 13 个官方 MCP Registry 服务。",
+        "4 个在线 Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.2（Base USDC，69 测试）、coingecko-longtail-agent v0.5.0（Solana USDC，已接 CoinGecko Pro megafilter、/price-check 价差门禁、对倒取证与无私钥 Blinks v2）、base-stock-sentinel-mcp v0.3.0（478 只 Base B20 美股）与 solana-perps-pred-sentinel v0.2.0（Solana L1 Anchor JLP/Drift 解码与杠杆风控，50 测试），联动 2 个常驻 Standby /mcp Apify Actor、delphi-evidence-miner 与 13 个官方 MCP Registry 服务。",
       oag_desc:
         "面向开放 Agentic Web 工作流的护栏与确定性验证层，提供在线交互演示及主线集成 PR。",
       fcg_desc:
@@ -691,8 +693,10 @@
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
       chip_shield: "内容哈希锚点 + TTL 文件租约",
-      sub_prs: "98 个外部合并 GitHub PR（60 个仓库 · 88 核心技术修复 + 10 目录）",
-      recent_prs_label: "最新核验合并 · 2026-12-03 / 12-07",
+      sub_prs: "102 个外部合并 GitHub PR（63 个仓库 · 90 核心技术修复 + 12 目录）",
+      recent_prs_label: "最新核验合并 · 2026-12-03 / 12-08",
+      pr_gimli_941_desc: "修复 UnitIndex::find 对空槽位的行索引边界检查",
+      pr_ojg_326_desc: "修复 gen.Parser 与分词器中的小数点校验逻辑",
       pr_otel_9691_desc: "修复 baggage.Parse 重复键覆盖时保留逗号字节计数",
       pr_gimli_1044_desc: "修复 Mach-O NodeIterator 接受合法空 exports trie 同时拦截截断根节点",
       pr_okhosting_100_desc: "将 Agent Primitives (ap) 合入 AI 驱动安全工具目录",

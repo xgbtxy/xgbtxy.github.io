@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pre-Trade Swap Gates, Solana Actions v2 Blinks, and Standby MCP Pay-Per-Event Actors: Practical Agent Tooling in 2026 | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Copy-pasteable curl and MCP quickstart for coingecko-longtail-agent v0.5.0 (CoinGecko Pro megafilter, Jupiter pre-trade swap gate, 300-trade wash-bot forensics, keyless Solana Actions v2 Blinks) and two MIT Apify Standby MCP Pay-Per-Event Actors.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Pre-Trade Swap Gates, Solana Actions v2 Blinks, and Standby MCP Pay-Per-Event Actors: Practical Agent Tooling in 2026">
+  <meta property="og:description" content="CoinGecko Pro megafilter, CoinGecko-vs-Jupiter /price-check swap gate, 300-trade wash forensics, keyless Solana Actions v2 Blinks (X-Action-Version 2.1.3), and Standby /mcp Pay-Per-Event Actors.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Pre-Trade Swap Gates, Solana Actions v2 Blinks, and Standby MCP Pay-Per-Event Actors: Practical Agent Tooling in 2026">
+  <meta name="twitter:description" content="Verbatim curl traces, gapBps derivation, keyless Solana Actions v2 Blinks, 5-tool Streamable HTTP /mcp, and Standby MCP Pay-Per-Event Actors.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=4.3">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Pre-Trade Swap Gates, Solana Actions v2 Blinks, and Standby MCP Pay-Per-Event Actors: Practical Agent Tooling in 2026",
+  "description": "Copy-pasteable curl and MCP quickstart for coingecko-longtail-agent v0.5.0 (CoinGecko Pro megafilter, Jupiter pre-trade swap gate, 300-trade wash-bot forensics, keyless Solana Actions v2 Blinks) and two MIT Apify Standby MCP Pay-Per-Event Actors.",
+  "url": "https://xgbtxy.github.io/essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": ["MCP", "Solana", "x402", "CoinGecko", "Solana Actions", "Blinks", "Apify", "Cloudflare Workers"]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html#x402-store" data-i18n="nav_x402">x402 Store</a>
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#quickstart" data-i18n="nav_quickstart">Quickstart</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>solana-blinks-coingecko-megafilter-and-apify-standby-mcp</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-08</span>
+            <span class="badge">~6 min read</span>
+            <span class="badge">Essay #27 · Tutorial</span>
+            <span class="badge">MCP · Solana Blinks v2 · x402 · Apify Standby</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Pre-Trade Swap Gates, Solana Actions v2 Blinks, and Standby MCP Pay-Per-Event Actors: Practical Agent Tooling in 2026</h1>
+          <p class="article-subtitle">Verbatim <code>curl</code> commands, checkable <code>gapBps</code> slippage math, wallet-level wash-bot forensics, keyless Solana Actions v2 (<code>X-Action-Version: 2.1.3</code>), and warm Standby <code>/mcp</code> Pay-Per-Event Actors with <code>maxTotalChargeUsd</code> spend caps.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <h2>Two Failure Modes in Automated Tool Calls</h2>
+          <p>Two practical problems show up when wiring external data or utility tools into an LLM or coding-agent loop:</p>
+          <ol>
+            <li><strong>Paper liquidity on long-tail DEX pools</strong>: An on-chain pool can display <code>$60K+</code> in reserves and <code>$1.9M</code> in 24-hour volume while hiding <code>300+ bps</code> of execution slippage and ping-pong wash churn until the moment a caller requests an actual swap quote.</li>
+            <li><strong>Container cold-start and billing friction on utility scrapers and compliance checks</strong>: Spinning up a headless browser container or maintaining per-vendor subscriptions just to turn documentation HTML into Markdown or verify HTTP <code>402</code> headers adds latency and idle cost.</li>
+          </ol>
+          <p>This tutorial walks through two MIT-licensed releases deployed on <code>2026-12-08</code>, using runnable <code>curl</code> commands, transparent derivations, and Streamable HTTP <code>/mcp</code> configurations:</p>
+          <ul>
+            <li><strong><code>coingecko-longtail-agent v0.5.0</code></strong> (<a href="https://coingecko-longtail-agent.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">deployed Worker</a> · <a href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer">MIT repo</a> · Official MCP Registry <code>io.github.xgbtxy/coingecko-longtail-agent</code> · <a href="https://www.x402scan.com/server/c5162bc1-30f4-453e-b328-d7b69f2c8319" target="_blank" rel="noopener noreferrer">x402scan</a>, <em>Data by CoinGecko API</em>): queries 8 CoinGecko Analyst Pro Onchain endpoints (<code>/onchain/pools/megafilter</code>, <code>new_pools</code>, <code>trending_pools</code>, token pools, token info/GT score, top holders, 12-hour OHLCV candles, and recent pool trades), adds a CoinGecko-vs-Jupiter pre-trade swap gate (<code>/price-check</code>), wallet-level wash-bot forensics (<code>/why-moved</code>), keyless Solana Actions &amp; Blinks v2 (<code>X-Action-Version: 2.1.3</code>), and a 5-tool Streamable HTTP <code>/mcp</code> server.</li>
+            <li><strong>Two Apify Pay-Per-Event (PPE) Standby MCP Actors</strong> (<a href="https://github.com/xgbtxy/agent-docs-distiller-actor" target="_blank" rel="noopener noreferrer"><code>agent-docs-distiller-actor v1.1.0</code></a> and <a href="https://github.com/xgbtxy/x402-endpoint-auditor-actor" target="_blank" rel="noopener noreferrer"><code>x402-endpoint-auditor-actor v0.2.0</code></a>): browserless Node Actors configured with <code>usesStandbyMode: true</code>, <code>webServerMcpPath: "/mcp"</code>, <code>maxTotalChargeUsd</code> spend caps, and zero-account x402 prepaid token support (<code>agi.apify.com</code>), paired with hosted equivalents on <a href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer"><code>cf-x402-mcp</code></a>.</li>
+          </ul>
+
+          <h2>1. Verify the Deployed Endpoints (<code>$0</code>, No API Key)</h2>
+          <p>Confirm the Worker version, attribution (<code>Data by CoinGecko API</code>), and CoinGecko Analyst Pro <code>megafilter</code> feed from any terminal:</p>
+<pre><code>curl -s "https://coingecko-longtail-agent.yan8925298.workers.dev/health"
+# {"ok":true,"version":"0.5.0","attribution":"Data by CoinGecko API"}</code></pre>
+
+          <p>Query Solana pools through CoinGecko Pro's <code>/onchain/pools/megafilter</code> route (<code>h6_trending</code> pools with <code>reserve_in_usd_min=1000</code>):</p>
+<pre><code>curl -s "https://coingecko-longtail-agent.yan8925298.workers.dev/scan?mode=megafilter&amp;limit=2"</code></pre>
+          <p>Observed response excerpt (<code>2026-12-08</code>, <em>Data by CoinGecko API</em>):</p>
+<pre><code>{
+  "attribution": "Data by CoinGecko API",
+  "dataSource": "coingecko-pro",
+  "mode": "megafilter",
+  "filters": { "minReserveUsd": 1000, "minVolume24hUsd": 0 },
+  "citations": [
+    {
+      "id": "CG-SCAN-FEED",
+      "source": "CoinGecko Analyst Pro Onchain API",
+      "endpoint": "/onchain/pools/megafilter?networks=solana&amp;include=base_token,quote_token,dex&amp;sort=h6_trending&amp;reserve_in_usd_min=1000",
+      "metric": "matchedPoolsCount",
+      "value": 2
+    }
+  ],
+  "count": 2,
+  "results": [
+    {
+      "name": "Blip / WBTC",
+      "mint": "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump",
+      "liquidityUsd": 60224.63
+    }
+  ]
+}</code></pre>
+
+          <h2>2. Pre-Trade Swap Gate: CoinGecko Spot vs. Jupiter Quote (<code>/price-check</code>)</h2>
+          <p>In the scan output above, <code>Blip / WBTC</code> (<code>2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump</code>) reports <code>$60,224.63</code> in pool reserves and <code>$1.93M</code> in 24-hour volume. Before treating that pool as safe for a <code>$1,000</code> swap, <code>GET /price-check</code> compares the CoinGecko Onchain spot USD price per token against a live Jupiter USDC swap quote for the requested notional size:</p>
+<pre><code>curl -s "https://coingecko-longtail-agent.yan8925298.workers.dev/price-check?q=2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump&amp;amountUsd=1000"</code></pre>
+          <p>Observed response (<code>2026-12-08</code>):</p>
+<pre><code>{
+  "attribution": "Data by CoinGecko API",
+  "dataSource": "coingecko-pro",
+  "mint": "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump",
+  "name": "Blip / WBTC",
+  "poolAddress": "2SsqUyn6b56CVFYPuntD7Yjz9XMZVVjEq6CFySjof46c",
+  "amountUsd": 1000,
+  "coingeckoSpotUsd": 0.0004350467161,
+  "jupiterExecUsd": 0.00041836196,
+  "expectedOutUsd": 1000,
+  "quotedOutUsd": 961.65,
+  "gapBps": 384,
+  "signedGapBps": 384,
+  "priceImpactPct": 3.09,
+  "verdict": "WARN",
+  "riskScore": 39,
+  "level": "MEDIUM",
+  "reasons": [
+    "WARN: CoinGecko spot vs Jupiter execution gap is 384 bps (150–500 bps caution band) on $1,000 trade.",
+    "WARN: Structural risk is MEDIUM (39/100) with flags: WASH_VOLUME, PING_PONG_WASH."
+  ]
+}</code></pre>
+          <p><strong>How the numbers are derived</strong>:</p>
+          <ul>
+            <li><code>coingeckoSpotUsd</code> (<code>$0.0004350467161</code>) is the per-token USD spot price from CoinGecko Onchain; <code>jupiterExecUsd</code> (<code>$0.00041836196</code>) is the effective per-token USD price implied by Jupiter's live USDC swap quote for <code>$1,000</code>.</li>
+            <li><code>gapBps = round(((coingeckoSpotUsd - jupiterExecUsd) / coingeckoSpotUsd) * 10000)</code> -&gt; <code>((0.0004350467161 - 0.00041836196) / 0.0004350467161) * 10000 = 383.52</code> -&gt; <code>384 bps</code> (<code>3.84%</code> below spot), yielding <code>quotedOutUsd = 1000 * (jupiterExecUsd / coingeckoSpotUsd) = $961.65</code>.</li>
+            <li>Because spot reserves and router quotes move per block, consecutive <code>2026-12-08</code> runs on this pool returned <code>gapBps</code> between <code>384</code> and <code>389</code> (<code>priceImpactPct: 3.09%–3.28%</code>, <code>verdict: "WARN"</code>). Gaps under <code>150 bps</code> with low structural risk return <code>SAFE</code>; gaps above <code>500 bps</code> or honeypot/freeze-authority hazards return <code>BLOCK</code>.</li>
+          </ul>
+
+          <h2>3. Price-Move Attribution &amp; Ping-Pong Wash Forensics (<code>/why-moved</code>)</h2>
+          <p>When a pool prints <code>$1.93M</code> in 24-hour volume on <code>$60K</code> of reserves, <code>GET /why-moved</code> inspects 12 hourly OHLCV candles alongside the 300 most recent swaps to separate organic order flow from wallet ping-pong churn:</p>
+<pre><code>curl -s "https://coingecko-longtail-agent.yan8925298.workers.dev/why-moved?q=2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump"</code></pre>
+<pre><code>{
+  "attribution": "Data by CoinGecko API",
+  "dataSource": "coingecko-pro",
+  "name": "Blip / WBTC",
+  "riskScore": 54,
+  "anomalyScore": 65,
+  "level": "HIGH",
+  "whyItMoved": {
+    "regime": "WASH_CHURN_SPIKE",
+    "candlesCount": 12
+  },
+  "tradeForensics": {
+    "sampledTrades": 300,
+    "uniqueWallets": 211,
+    "buyCount": 160,
+    "sellCount": 140,
+    "buyVolumeUsd": 9046.93,
+    "sellVolumeUsd": 7782.86,
+    "netOrderFlowUsd": 1264.06,
+    "pingPongWallets": 22,
+    "topWalletVolumeSharePct": 9.73
+  }
+}</code></pre>
+          <p><strong>Why <code>riskScore</code> differs between <code>/price-check</code> (<code>39</code>) and <code>/why-moved</code> (<code>54</code>)</strong>: <code>/price-check</code> scores baseline pool structure plus single-clip execution slippage (<code>39/100</code>, <code>MEDIUM</code>), whereas <code>/why-moved</code> folds in the 12-hour OHLCV volume-surge anomaly (<code>anomalyScore: 65/100</code>, <code>regime: "WASH_CHURN_SPIKE"</code>, <code>22</code> wallets buying and selling inside the same 300-trade window), lifting the composite move-forensics score to <code>54/100</code> (<code>HIGH</code>). Every response includes a <code>citations[]</code> array recording the exact CoinGecko Analyst Pro endpoint, JSON field path, and UTC fetch timestamp.</p>
+
+          <h2>4. Keyless Solana Actions &amp; Blinks v2 (<code>X-Action-Version: 2.1.3</code>)</h2>
+          <p>To let a caller anchor a point-in-time SHA-256 audit hash on Solana without giving the Worker any private key, <code>v0.5.0</code> implements the Solana Actions &amp; Blinks v2 endpoints:</p>
+<pre><code>curl -i -s "https://coingecko-longtail-agent.yan8925298.workers.dev/actions.json"
+
+# HTTP/2 200
+# content-type: application/json; charset=utf-8
+# x-action-version: 2.1.3
+# x-blockchain-ids: solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp
+#
+# {"rules":[{"pathPattern":"/api/actions/**","apiPath":"/api/actions/**"},{"pathPattern":"/attest/**","apiPath":"/api/actions/attest/**"}]}</code></pre>
+
+          <p>Inspect the Action metadata card (<code>GET</code>) and request an unsigned SPL Memo v2 transaction (<code>POST</code>):</p>
+<pre><code>curl -s "https://coingecko-longtail-agent.yan8925298.workers.dev/api/actions/attest?q=2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump"
+
+curl -s -X POST "https://coingecko-longtail-agent.yan8925298.workers.dev/api/actions/attest?q=2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump" \
+  -H "Content-Type: application/json" \
+  -d '{"account":"11111111111111111111111111111111"}'</code></pre>
+<pre><code>{
+  "type": "action",
+  "icon": "https://coingecko-longtail-agent.yan8925298.workers.dev/icon.svg",
+  "title": "Sentinel Audit: Blip / WBTC [HIGH]",
+  "description": "Risk: HIGH (54/100, anomaly 65/100) · Max safe USDC exit: $2,500 · 14 grounded citations · SHA-256: 7aad38836cade86f... (Data by CoinGecko API)",
+  "label": "Anchor Memo v2 Proof"
+}
+
+{
+  "type": "transaction",
+  "transaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...",
+  "message": "Unsigned Solana Memo v2 proof ready for Blip / WBTC [HIGH 54/100, 14 citations, sha256 5770304a061fa206...]. (Data by CoinGecko API)"
+}</code></pre>
+          <p>The <code>Max safe USDC exit: $2,500</code> summary field comes from running a 3-tier Jupiter USDC exit simulation (<code>$500</code>, <code>$2,500</code>, <code>$10,000</code>) and reporting the highest tier whose execution slippage stays below the severe-impact threshold. In the <code>POST</code> example above, <code>11111111111111111111111111111111</code> (the 32-byte zero System Program pubkey) serves as a valid Base58 placeholder for <code>curl</code>; an actual Blink wallet passes the user's own public key. The Worker holds zero private keys and broadcasts nothing: the base64 <code>transaction</code> carries a single unsigned SPL Memo v2 instruction (<code>MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr</code>) serialized in zero-dependency TypeScript.</p>
+
+          <h2>5. Connect Streamable HTTP <code>/mcp</code> and Inspect the HTTP <code>402</code> Route</h2>
+          <p><code>POST /mcp</code> on <code>coingecko-longtail-agent v0.5.0</code> exposes five read-only tools (<code>analyze_token</code>, <code>explain_price_move</code>, <code>scan_longtail</code>, <code>compare_longtail_tokens</code>, and <code>check_swap_quote</code>). Verify <code>tools/list</code> directly with <code>curl</code>:</p>
+<pre><code>curl -s -X POST "https://coingecko-longtail-agent.yan8925298.workers.dev/mcp" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'</code></pre>
+          <p>Use this <code>mcpServers</code> block in Claude Desktop, Claude Code, or Cursor (<code>coingecko-longtail-agent</code> alone, or alongside the three sibling Workers documented in the <a href="try-x402-mcp-and-apify-actors-in-60s.html">60-second MCP quickstart</a>):</p>
+<pre><code>{
+  "mcpServers": {
+    "coingecko-longtail-agent": {
+      "type": "http",
+      "url": "https://coingecko-longtail-agent.yan8925298.workers.dev/mcp"
+    },
+    "cf-x402-mcp": {
+      "type": "http",
+      "url": "https://cf-x402-mcp.yan8925298.workers.dev/mcp"
+    },
+    "base-stock-sentinel-mcp": {
+      "type": "http",
+      "url": "https://base-stock-sentinel-mcp.yan8925298.workers.dev/mcp"
+    },
+    "solana-perps-pred-sentinel": {
+      "type": "http",
+      "url": "https://solana-perps-pred-sentinel.yan8925298.workers.dev/mcp"
+    }
+  }
+}</code></pre>
+          <p><strong>Free routes vs. HTTP <code>402</code> route</strong>: <code>/scan</code>, <code>/analyze</code>, <code>/why-moved</code>, <code>/price-check</code>, <code>/compare</code>, <code>/actions.json</code>, and <code>/mcp</code> are free (<code>$0</code>, with <code>?demo=1</code> offline fixtures available if upstream API quotas are saturated). Calling <code>GET /premium/analyze</code> without a payment header returns <code>HTTP 402</code> with <code>x402Version: 2</code> settlement terms (<code>"20000"</code> atomic units = <code>$0.02</code> Circle Solana USDC <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>):</p>
+<pre><code>curl -i -s "https://coingecko-longtail-agent.yan8925298.workers.dev/premium/analyze?q=2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump" | head -n 15</code></pre>
+<pre><code>{
+  "x402Version": 2,
+  "error": "payment required",
+  "resource": {
+    "url": "https://coingecko-longtail-agent.yan8925298.workers.dev/premium/analyze?q=2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump",
+    "description": "Premium Solana long-tail due-diligence dossier (Data by CoinGecko API)"
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "amount": "20000",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    }
+  ]
+}</code></pre>
+
+          <h2>6. Standby MCP Pay-Per-Event Actors &amp; Zero-Account x402 (<code>agi.apify.com</code>)</h2>
+          <p>Batch Actor runs allocate a cold container per invocation. Enabling Apify Standby mode (<code>usesStandbyMode: true</code>, <code>webServerMcpPath: "/mcp"</code>) keeps an HTTP server warm for low-latency MCP <code>tools/call</code> requests while charging per completed event up to a caller-defined <code>maxTotalChargeUsd</code> ceiling.</p>
+          <p>Both MIT browserless Node Actors (<code>fetch</code> + <code>cheerio</code> + <code>turndown</code>, 128–512 MB RAM, no Chromium) support Standby <code>/mcp</code> and CLI/Docker execution:</p>
+
+          <div class="table-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Repository</th>
+                <th>Version</th>
+                <th>Standby <code>/mcp</code> Tools</th>
+                <th>Pay-Per-Event Pricing</th>
+                <th>Spend Cap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/xgbtxy/agent-docs-distiller-actor" target="_blank" rel="noopener noreferrer"><code>xgbtxy/agent-docs-distiller-actor</code></a></td>
+                <td><code>v1.1.0</code></td>
+                <td><code>distill_docs</code>, <code>discover_agent_specs</code></td>
+                <td><code>$0.002</code> start + <code>$0.005</code>/page + <code>$0.01</code>/spec</td>
+                <td><code>maxTotalChargeUsd</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/xgbtxy/x402-endpoint-auditor-actor" target="_blank" rel="noopener noreferrer"><code>xgbtxy/x402-endpoint-auditor-actor</code></a></td>
+                <td><code>v0.2.0</code></td>
+                <td><code>audit_x402_endpoint</code>, <code>batch_audit_x402_endpoints</code></td>
+                <td><code>$0.002</code> start + <code>$0.005</code>/manifest + <code>$0.02</code>/endpoint</td>
+                <td><code>maxTotalChargeUsd</code></td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+
+          <p><em>Note on <code>ERC-8021</code></em>: <code>x402-endpoint-auditor v0.2.0</code> checks whether audited endpoints attach optional <code>ERC-8021</code> on-chain builder attribution codes in their payment metadata; it records presence and format descriptively and does not certify contract safety.</p>
+          <p>Inspect the live discovery manifest on <code>cf-x402-mcp</code>, which advertises both Standby Actor descriptors and Apify's x402 prepaid-token endpoint (<code>https://agi.apify.com/protocols/x402/prepaid-tokens</code>):</p>
+<pre><code>curl -s "https://cf-x402-mcp.yan8925298.workers.dev/.well-known/x402"</code></pre>
+          <p>Example bounded input setting <code>maxTotalChargeUsd</code> to <code>$0.05</code> so a multi-page documentation run halts deterministically before exceeding five cents:</p>
+<pre><code>{
+  "urls": ["https://modelcontextprotocol.io/introduction"],
+  "discoverSpecs": true,
+  "maxTotalChargeUsd": 0.05
+}</code></pre>
+          <p><strong>Current Apify Store status (stated plainly)</strong>: Public Apify Store pages for <code>xgbtxy/agent-docs-distiller</code> and <code>xgbtxy/x402-endpoint-auditor</code> are <strong>not live yet</strong>: Store publication is blocked on author payout account activation in the Apify console. Until payout activation unlocks the public Store listings, use either:</p>
+          <ol>
+            <li><strong>Self-hosted or Docker runs from the MIT repositories</strong>: <a href="https://github.com/xgbtxy/agent-docs-distiller-actor" target="_blank" rel="noopener noreferrer"><code>agent-docs-distiller-actor</code></a> and <a href="https://github.com/xgbtxy/x402-endpoint-auditor-actor" target="_blank" rel="noopener noreferrer"><code>x402-endpoint-auditor-actor</code></a>.</li>
+            <li><strong>Hosted Cloudflare Worker equivalents live today on <code>cf-x402-mcp</code></strong>: <code>web_md_distill</code> and <code>x402_endpoint_audit</code> (<code>$0</code> schema preview with <code>?sample=true</code>, <code>$0.01–$0.02</code> Base USDC live).</li>
+          </ol>
+
+          <h2>Known Limitations &amp; Operational Boundaries</h2>
+          <ul>
+            <li><strong>Snapshot quotes, not execution guarantees</strong>: <code>/price-check</code> compares CoinGecko Onchain spot USD against a single point-in-time Jupiter quote. Pool reserves and slippage shift block by block; treat <code>SAFE | WARN | BLOCK</code> as an automated pre-filter, not financial advice or an execution guarantee.</li>
+            <li><strong>Heuristic wash detection</strong>: <code>WASH_VOLUME</code>, <code>PING_PONG_WASH</code>, and <code>WASH_CHURN_SPIKE</code> are heuristics over 12 hourly candles and 300 recent trades. High-frequency arbitrage or market-making wallets can trigger false-positive wash warnings.</li>
+            <li><strong>Unsigned Blinks</strong>: <code>/api/actions/attest</code> returns an unsigned transaction. Nothing is written on-chain unless the caller's wallet signs and broadcasts it.</li>
+            <li><strong>Upstream quota &amp; facilitator availability</strong>: Free routes on <code>coingecko-longtail-agent</code> share the Worker's CoinGecko Analyst Pro rate limit (falling back to bounded HTTP error codes or <code>?demo=1</code> offline fixtures if saturated). Paid <code>/premium/analyze</code> settlement depends on the x402 facilitator, and zero-account Apify token minting depends on <code>agi.apify.com</code> availability.</li>
+            <li><strong>Spend caps</strong>: Always set <code>maxTotalChargeUsd</code> on Pay-Per-Event Actor runs so large URL lists cannot exceed your intended per-run budget.</li>
+          </ul>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html#x402-store">&lt;- Live x402 Store Hub</a>
+              <a class="pill-link" href="https://coingecko-longtail-agent.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Open CoinGecko Sentinel v0.5.0 -&gt;</a>
+              <a class="pill-link" href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">Open cf-x402-mcp Playground -&gt;</a>
+              <a class="pill-link" href="try-x402-mcp-and-apify-actors-in-60s.html">60-Second Quickstart</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=4.3" defer></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
     "role": "maintainer",
     "name": "Yan Chen (xgbtxy)",
     "email": "xgbtxy@users.noreply.github.com",
-    "description": "Independent Rust and AI tooling builder maintaining MIT-licensed deterministic coding-agent primitives (xgbtxy/ap v2.107.0, 1,179+ downloads), 13 Official MCP Registry servers under io.github.xgbtxy/*, 4 live Cloudflare x402 v2 MCP Workers, and zero-dependency agentic verification tools, alongside 98 merged external PRs across 60 repos (88 core + 10 directory) and 18 Verified IETF RFC technical errata (106 core PR/IETF artifacts).",
+    "description": "Independent Rust and AI tooling builder maintaining MIT-licensed deterministic coding-agent primitives (xgbtxy/ap v2.107.0, 1,179+ downloads), 13 Official MCP Registry servers under io.github.xgbtxy/*, 4 live Cloudflare x402 v2 MCP Workers, and zero-dependency agentic verification tools, alongside 102 merged external PRs across 63 repos (90 core + 12 directory) and 18 Verified IETF RFC technical errata (108 core PR/IETF artifacts).",
     "webpageUrl": {
       "url": "https://xgbtxy.github.io/"
     }
@@ -78,9 +78,9 @@
     {
       "guid": "coingecko-longtail-agent",
       "name": "xgbtxy/coingecko-longtail-agent",
-      "description": "Read-only Solana long-tail pool due-diligence MCP server on Cloudflare Workers (v0.3.2, Glama Grade B) with 3-tier Jupiter USDC exit-liquidity curves, unsigned Solana Memo v2 SHA-256 attestations, and Solana USDC x402 v2 settlement (io.github.xgbtxy/coingecko-longtail-agent).",
+      "description": "Read-only Solana long-tail pool due-diligence MCP server on Cloudflare Workers (v0.5.0, Glama Grade B, Data by CoinGecko API) with CoinGecko Pro megafilter, Jupiter /price-check swap gate, 300-trade wash forensics, keyless Solana Actions v2 Blinks (X-Action-Version: 2.1.3), and Solana USDC x402 v2 settlement (io.github.xgbtxy/coingecko-longtail-agent).",
       "webpageUrl": {
-        "url": "https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html"
+        "url": "https://xgbtxy.github.io/essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html"
       },
       "repositoryUrl": {
         "url": "https://github.com/xgbtxy/coingecko-longtail-agent"
