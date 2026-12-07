@@ -252,14 +252,14 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.103.0 (929+ dls) · 4 Official MCP Registry · docker/mcp-registry#8343 · 59 Open PRs",
+      hero_status: "MIT · Pure Rust · ap v2.104.0 (929+ dls) · 4 Official MCP Registry · docker/mcp-registry#8343 · 73+ Open PRs",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
-      proof_1_label: "xgbtxy/ap · 929+ downloads (87 releases) · 100% health",
+      proof_1_label: "xgbtxy/ap · 929+ downloads (88 releases) · 100% health",
       proof_2_label: "Officially merged upstream PRs",
       proof_3_label: "Official IETF RFC errata · 0 rejected",
       proof_4_label: "1080p isolated terminal runs",
@@ -283,7 +283,7 @@
       bar_saved_lbl: "Estimated reduction",
       est_disclaimer:
         "Honest benchmark note: Estimates use empirical trace bounds (101,108 tool-call traces on xgbtxy/ap v2.94.0, 36.7%–83.3% token-waste reduction, 1.52x–2.36x speedup). Actual savings depend on repo size and task mix; run ap bench locally—including its negative controls—to measure your own repo.",
-      code_qs_title: "ap v2.103.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
+      code_qs_title: "ap v2.104.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
       btn_copy: "Copy",
       btn_copied: "Copied",
       btn_copy_addr: "Copy Address",
@@ -308,7 +308,7 @@
       sieve_bar_retained: "Digest retained",
       sieve_bar_saved: "Noise collapsed to FTS5",
       sieve_digest_title: "Sieved Digest Output (Verbatim Indexed in FTS5)",
-      sieve_cli_title: "Run Locally With ap v2.103.0",
+      sieve_cli_title: "Run Locally With ap v2.104.0",
       essays_kicker: "Engineering Notes · Long-Form",
       essays_title: "Featured Essays",
       essays_desc:
@@ -348,7 +348,7 @@
       rec_desc:
         "Every item below maps to a public repository, merged upstream pull request, or authoritative standards record.",
       flagship_desc:
-        "Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 7 compiled Tree-sitter grammars (C/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) analyzer, embedded SQLite FTS5, 37 stdio MCP tools, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.",
+        "Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) & Move (.move) analyzers, embedded SQLite FTS5, 37 stdio MCP tools, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.",
       x402_stack_desc:
         "Stateless Streamable HTTP MCP servers on Cloudflare Workers: cf-x402-mcp v0.4.0 (Base USDC, Glama Grade A, 6/6 x402scan, 61/61 Vitest), coingecko-longtail-agent v0.3.0 (Solana USDC, Glama Grade B, 4/4 x402scan, 43/43 Vitest), and base-stock-sentinel-mcp v0.1.0 (Base B20 equities, 27/27 Vitest) — alongside local Rust stdio io.github.xgbtxy/ap.",
       oag_desc:
@@ -488,14 +488,14 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.103.0 (929+ 下载) · 4 大官方 MCP Registry · docker/mcp-registry#8343 · 59 个开放目录 PR",
+      hero_status: "MIT · 纯 Rust · ap v2.104.0 (929+ 下载) · 4 大官方 MCP Registry · docker/mcp-registry#8343 · 73+ 个开放目录 PR",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
-      proof_1_label: "xgbtxy/ap · 929+ 累计下载 (87 版本) · 100% 社区健康度",
+      proof_1_label: "xgbtxy/ap · 929+ 累计下载 (88 版本) · 100% 社区健康度",
       proof_2_label: "主流开源社区官方主线合并",
       proof_3_label: "IETF 官方 Verified 勘误 · 0 驳回",
       proof_4_label: "1080p 纯净终端实录演示",
@@ -519,7 +519,7 @@
       bar_saved_lbl: "预估压缩比例",
       est_disclaimer:
         "实测声明：以上估算基于 xgbtxy/ap v2.94.0 在 101,108 条工具调用轨迹上的实测区间（Token 浪费降低 36.7%–83.3%，端到端提速 1.52x–2.36x）。真实收益取决于仓库体量与任务结构，建议本地运行 ap bench（含负对照样本）验证你自己的代码库。",
-      code_qs_title: "ap v2.103.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
+      code_qs_title: "ap v2.104.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
       btn_copy: "复制",
       btn_copied: "已复制",
       btn_copy_addr: "复制地址",
@@ -544,7 +544,7 @@
       sieve_bar_retained: "摘要保留占比",
       sieve_bar_saved: "噪声已折入 FTS5",
       sieve_digest_title: "压薄后摘要输出（原文全量索引至 FTS5）",
-      sieve_cli_title: "使用 ap v2.103.0 本地运行",
+      sieve_cli_title: "使用 ap v2.104.0 本地运行",
       essays_kicker: "深度工程笔记",
       essays_title: "精选工程长文",
       essays_desc:

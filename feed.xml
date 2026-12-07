@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.103.0 · 929+ downloads across 87 releases · 100% community health via xgbtxy/.github · 4 Official MCP Registry servers under io.github.xgbtxy/* · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints · 59 open directory PRs), zero-dependency Node 20 agentic tools, empirical benchmarks, upstream open-source fixes (95 merged PRs), and verified IETF RFC errata.</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.104.0 · 929+ downloads across 88 releases · 10 AST languages · 100% community health via xgbtxy/.github · 4 Official MCP Registry servers under io.github.xgbtxy/* · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints · 73+ open directory PRs), zero-dependency Node 20 agentic tools, empirical benchmarks, upstream open-source fixes (95 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 01:05:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 01:30:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Scaling a Single-Binary Rust MCP Server to 10 AST Languages Without False-Positive Security Noise (ap v2.103.0)</title>
+      <link>https://xgbtxy.github.io/essays/ap-v2103-ten-language-ast-and-zero-fp-surfaces.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/ap-v2103-ten-language-ast-and-zero-fp-surfaces.html</guid>
+      <pubDate>Mon, 07 Dec 2026 01:30:00 GMT</pubDate>
+      <description>Why ap v2.102.0-v2.103.0 pairs 8 Tree-sitter grammars with byte-invariant Move shadow parsing, AST-gated Anchor rules, and Move.toml root containment across 39 security surface axes and 419 tests.</description>
+    </item>
     <item>
       <title>What 95 Merged Upstream PRs Taught Me About Eliminating AI PR Slop (Real Diffs from valkey-go, object, bbolt, and ap)</title>
       <link>https://xgbtxy.github.io/essays/95-merged-prs-anti-slop-verification.html</link>
