@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.101.0 · 832+ downloads across 85 releases · 100% community health via xgbtxy/.github · 4 Official MCP Registry servers under io.github.xgbtxy/* · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints · 53 open directory PRs), zero-dependency Node 20 agentic tools, empirical benchmarks, upstream open-source fixes (94 merged PRs), and verified IETF RFC errata.</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.103.0 · 929+ downloads across 87 releases · 100% community health via xgbtxy/.github · 4 Official MCP Registry servers under io.github.xgbtxy/* · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints · 59 open directory PRs), zero-dependency Node 20 agentic tools, empirical benchmarks, upstream open-source fixes (95 merged PRs), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 18:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 01:05:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>What 95 Merged Upstream PRs Taught Me About Eliminating AI PR Slop (Real Diffs from valkey-go, object, bbolt, and ap)</title>
+      <link>https://xgbtxy.github.io/essays/95-merged-prs-anti-slop-verification.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/95-merged-prs-anti-slop-verification.html</guid>
+      <pubDate>Mon, 07 Dec 2026 01:05:00 GMT</pubDate>
+      <description>Failure taxonomy of rejected AI-assisted PRs, six merged upstream diffs across valkey-go, gimli-rs/object, etcd-io/bbolt, transformers, and rmcp, plus deterministic pre-PR gates in xgbtxy/ap v2.103.0 (929 downloads across 87 releases, 95 merged external PRs across 58 repos).</description>
+    </item>
     <item>
       <title>Packaging a Pure-Rust Coding-Agent Toolkit (ap v2.101.0) for Docker&apos;s MCP Registry and Machine-Readable Distribution</title>
       <link>https://xgbtxy.github.io/essays/ap-v2101-docker-mcp-and-oss-distribution.html</link>

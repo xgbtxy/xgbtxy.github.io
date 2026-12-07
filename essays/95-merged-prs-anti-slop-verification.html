@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What 95 Merged Upstream PRs Taught Me About Eliminating AI PR Slop (Real Diffs from valkey-go, object, bbolt, and ap) | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Failure taxonomy of rejected AI-assisted PRs, six merged upstream diffs across valkey-go, gimli-rs/object, etcd-io/bbolt, transformers, and rmcp, plus deterministic pre-PR gates in xgbtxy/ap v2.103.0.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/95-merged-prs-anti-slop-verification.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="What 95 Merged Upstream PRs Taught Me About Eliminating AI PR Slop (Real Diffs from valkey-go, object, bbolt, and ap)">
+  <meta property="og:description" content="Failure taxonomy of rejected AI-assisted PRs, six merged upstream diffs across valkey-go, gimli-rs/object, etcd-io/bbolt, transformers, and rmcp, plus deterministic pre-PR gates in xgbtxy/ap v2.103.0.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/95-merged-prs-anti-slop-verification.html">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="What 95 Merged Upstream PRs Taught Me About Eliminating AI PR Slop (Real Diffs from valkey-go, object, bbolt, and ap)">
+  <meta name="twitter:description" content="Failure taxonomy of rejected AI-assisted PRs, six merged upstream diffs across valkey-go, gimli-rs/object, etcd-io/bbolt, transformers, and rmcp, plus deterministic pre-PR gates in xgbtxy/ap v2.103.0.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "What 95 Merged Upstream PRs Taught Me About Eliminating AI PR Slop (Real Diffs from valkey-go, object, bbolt, and ap)",
+    "description": "Failure taxonomy of rejected AI-assisted PRs, six merged upstream diffs across valkey-go, gimli-rs/object, etcd-io/bbolt, transformers, and rmcp, plus deterministic pre-PR gates in xgbtxy/ap v2.103.0.",
+    "url": "https://xgbtxy.github.io/essays/95-merged-prs-anti-slop-verification.html",
+    "mainEntityOfPage": "https://xgbtxy.github.io/essays/95-merged-prs-anti-slop-verification.html",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/",
+      "sameAs": [
+        "https://github.com/xgbtxy",
+        "https://x.com/yan179539549809",
+        "https://orcid.org/0009-0003-3963-6428"
+      ]
+    },
+    "keywords": ["Open Source", "Rust", "Go", "DevTools", "AI PR Slop", "Deterministic Verification", "Tree-sitter", "Mutation Testing", "valkey-go", "bbolt", "xgbtxy/ap"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>95-merged-prs-anti-slop-verification</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-07</span>
+            <span class="badge">~9 min read</span>
+            <span class="badge">Open Source · Rust · Go · DevTools · ap v2.103.0</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>What 95 Merged Upstream PRs Taught Me About Eliminating AI PR Slop (Real Diffs from valkey-go, object, bbolt, and ap)</h1>
+          <p class="article-subtitle">Failure taxonomy of rejected AI-assisted PRs, six merged upstream diffs across valkey-go, gimli-rs/object, etcd-io/bbolt, transformers, and rmcp, plus deterministic pre-PR gates in xgbtxy/ap v2.103.0.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Many open-source maintainers now spend a noticeable share of review time closing plausible-looking pull requests generated by coding agents: patches that compile cleanly, wrap speculative edits in confident summaries, and quietly violate binary-format invariants, skip slice or slot bounds on background goroutines, or pass CI only because the regression test never exercised the bug.</p>
+
+          <p>Over the past few months I have had <strong><code>95</code> pull requests merged across <code>58</code> external upstream repositories</strong> (<code>is:pr is:merged author:xgbtxy -user:xgbtxy</code> as of <code>2026-12-07</code> UTC), alongside <strong><code>3</code> Verified IETF RFC errata</strong> (<a href="https://www.rfc-editor.org/errata/eid9311" target="_blank" rel="noopener noreferrer">EID 9311</a> on <code>RFC 9983 §4.2</code>, <a href="https://www.rfc-editor.org/errata/eid9330" target="_blank" rel="noopener noreferrer">EID 9330</a> on <code>RFC 10041 §4.2.5</code>, and <a href="https://www.rfc-editor.org/errata/eid9352" target="_blank" rel="noopener noreferrer">EID 9352</a> on <code>RFC 8995 §5.7</code>). To keep that headline number honest right away: <strong><code>4</code> of those <code>95</code> merges are one-line ecosystem directory listings</strong> (including <a href="https://github.com/tolkonepiu/best-of-mcp-servers/pull/1005" target="_blank" rel="noopener noreferrer"><code>tolkonepiu/best-of-mcp-servers#1005</code></a>, <a href="https://github.com/okhosting/awesome-cyber-security/pull/100" target="_blank" rel="noopener noreferrer"><code>okhosting/awesome-cyber-security#100</code></a>, and <a href="https://github.com/TensorBlock/awesome-mcp-servers/pull/8171" target="_blank" rel="noopener noreferrer"><code>TensorBlock/awesome-mcp-servers#8171</code></a>), while the remaining <strong><code>91</code> are code, parser, concurrency, storage, and specification fixes</strong> across Rust, Go, Python, and formal specification repositories.</p>
+
+          <p>To stop my own agent-assisted workflows from producing review noise, I built <strong><a href="https://github.com/xgbtxy/ap/releases/tag/v2.103.0" target="_blank" rel="noopener noreferrer">xgbtxy/ap <code>v2.103.0</code></a></strong> (<code>MIT</code>), a self-contained pure-Rust CLI and <code>37</code>-tool <code>stdio</code> MCP server (<code>87</code> releases and <strong><code>929</code> GitHub release asset downloads</strong>). Below is the failure taxonomy that emerged from shipping upstream patches, five case studies covering six merged diffs you can inspect directly on GitHub, and how deterministic local gates filter out bad patches before a maintainer sees a pull request.</p>
+
+          <h2>1. Five Failure Modes Behind Rejected AI-Assisted PRs</h2>
+          <p>When an agent-generated patch fails upstream review, the root cause usually falls into one of five mechanical categories:</p>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Failure Mode</th>
+                  <th>What the Agent Does</th>
+                  <th>Why Maintainers Reject It</th>
+                  <th>Deterministic Pre-PR Countermeasure</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Symptom patching without contract verification</strong></td>
+                  <td>Rewrites an expression based on identifier names (<code>thunk.address() == 0</code>, <code>strings.SplitN(v, ",", 1)</code>) without checking spec or stdlib arity semantics</td>
+                  <td>Compiles cleanly while mis-parsing valid inputs (ordinal <code>0</code>, <code>json:",omitempty"</code>, <code>json:"-,"</code>)</td>
+                  <td>Read the target stdlib/spec definition + test exact boundary inputs red-to-green</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Asymmetric bounds &amp; sibling gaps</strong></td>
+                  <td>Guards one branch or base page (<code>freed[p.Id()]</code>, <code>strings.HasPrefix</code>) while missing overflow pages, delimiter checks, or negative/out-of-range indices</td>
+                  <td>Crashes unrecovered background goroutines or misses multi-page corruption</td>
+                  <td>AST sibling sweeps (<code>ap atlas variants --seed &lt;SEED&gt; .</code>) + boundary &amp; concurrency assertions under <code>-race</code></td>
+                </tr>
+                <tr>
+                  <td><strong>3. Oversized diffs &amp; formatting churn</strong></td>
+                  <td>Ingests a full file and rewrites 150 lines, reorders imports, or flips CRLF/UTF-8 BOM while fixing a 3-line bug</td>
+                  <td>Forces maintainers to audit unrelated lines and masks subtle semantic changes</td>
+                  <td>Symbol-scoped AST reads (<code>ap read --symbol &lt;SYMBOL&gt; &lt;TARGET&gt;</code>) &amp; atomic edits (<code>ap splice apply</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Context-truncated test logs</strong></td>
+                  <td>Runs verbose <code>cargo test</code> or <code>pytest</code> suites whose <code>&gt;8 KB</code> output clips the real failure line, triggering blind retry loops</td>
+                  <td>Produces stacked guesswork commits that erode reviewer trust</td>
+                  <td>Lossless log compression + SQLite FTS5 indexing (<code>ap sieve run -- &lt;cmd&gt;</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Vacuous or weakened regression tests</strong></td>
+                  <td>Adds a happy-path test that passes <em>before</em> the fix, or deletes an existing assertion to turn CI green</td>
+                  <td>Proves nothing about the bug and weakens repository invariants</td>
+                  <td>Semantic diff self-audit (<code>ap guard diff .</code>) + AST mutation gates (<code>ap guard verify --deep --cwd .</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2. Five Upstream Case Studies (Six Merged Diffs)</h2>
+          <p>Every pull request below is merged on mainline; unified diff hunks, commit hashes, and file paths match the upstream repositories verbatim.</p>
+
+          <h3>Case Study 1: Unchecked Prefix &amp; Slot Bounds on an Unrecovered Reader Goroutine (<code>valkey-io/valkey-go#235</code>)</h3>
+          <ul>
+            <li><strong>Upstream PR</strong>: <a href="https://github.com/valkey-io/valkey-go/pull/235" target="_blank" rel="noopener noreferrer"><code>valkey-io/valkey-go#235</code></a> (<code>Go</code>, merged <code>2026-12-06</code>, commit <code>d1c0e31</code>, <code>+129 / -5</code> across <code>valkeylock/lock.go</code> and <code>valkeylock/lock_test.go</code>)</li>
+            <li><strong>Failure Mode Prevented</strong>: Asymmetric prefix &amp; slot-index bounds on an unrecovered reader goroutine</li>
+          </ul>
+          <p>In <code>valkey-go</code>'s distributed lock client (<code>valkeylock/lock.go</code>), <code>(*locker).onInvalidations</code> runs directly on the connection pipe's background reader goroutine (without a <code>recover</code> wrapper) whenever client-side caching invalidation keys arrive. A quick read of <code>strings.HasPrefix(k, m.prefix)</code> looks safe, yet three distinct inputs broke it prior to the fix:</p>
+          <ol>
+            <li><strong>Exact-prefix slice panic</strong>: If an invalidated key equals <code>m.prefix</code> (<code>"valkeylock"</code>), <code>k[len(m.prefix)+1:]</code> panics with <code>slice bounds out of range</code>, crashing the process.</li>
+            <li><strong>Missing delimiter false-positive</strong>: If an unrelated key starts with <code>m.prefix</code> without a <code>:</code> separator (<code>"valkeylockX0:mylock"</code>), slicing at <code>len(m.prefix)+1</code> silently drops <code>'X'</code> and signals <code>"mylock"</code> slot <code>0</code>.</li>
+            <li><strong>Unchecked <code>strconv.Atoi</code> &amp; negative/out-of-range slots</strong>: Ignoring the error from <code>strconv.Atoi(ks[0])</code> turned <code>"valkeylock:abc:mylock"</code> into slot <code>0</code> (spurious wakeup), while <code>"valkeylock:-1:mylock"</code> or <code>"valkeylock:99:mylock"</code> panicked with <code>index out of range</code> on <code>g.csc[n]</code>, crashing the process.</li>
+          </ol>
+          <p>The production fix in <code>valkeylock/lock.go</code> took <code>+7 / -5</code> lines — requiring an explicit <code>':'</code> byte at <code>k[len(m.prefix)]</code>, splitting via zero-allocation <code>strings.Cut</code>, rejecting malformed or negative slot strings (<code>err != nil || n &lt; 0</code>) before acquiring <code>m.mu.RLock()</code>, and bounds-checking <code>n &lt; len(g.csc)</code> before indexing:</p>
+
+<pre><code>--- a/valkeylock/lock.go
++++ b/valkeylock/lock.go
+@@ -230,12 +230,14 @@ func (m *locker) onInvalidations(messages []valkey.ValkeyMessage) {
+ 	}
+ 	for _, msg := range messages {
+ 		k, _ := msg.ToString()
+-		if strings.HasPrefix(k, m.prefix) {
+-			if ks := strings.SplitN(k[len(m.prefix)+1:], ":", 2); len(ks) == 2 {
++		if len(k) &gt; len(m.prefix) &amp;&amp; k[len(m.prefix)] == ':' &amp;&amp; strings.HasPrefix(k, m.prefix) {
++			if idxStr, name, ok := strings.Cut(k[len(m.prefix)+1:], ":"); ok {
++				n, err := strconv.Atoi(idxStr)
++				if err != nil || n &lt; 0 {
++					continue
++				}
+ 				m.mu.RLock()
+-				g, ok := m.gates[ks[1]]
+-				if ok {
+-					n, _ := strconv.Atoi(ks[0])
++				if g, ok := m.gates[name]; ok &amp;&amp; n &lt; len(g.csc) {
+ 					select {
+ 					case g.csc[n] &lt;- struct{}{}:
+ 					default:</code></pre>
+
+          <p><strong>How verification proved the fix before opening the PR</strong>: <code>TestLocker_OnInvalidations</code> (the <code>+122</code>-line addition in <code>valkeylock/lock_test.go</code>, verified under <code>go test -race -count=1 ./valkeylock</code>) feeds all five malformed key shapes (<code>"valkeylock"</code>, <code>"valkeylockX0:mylock"</code>, <code>"valkeylock:99:mylock"</code>, <code>"valkeylock:-1:mylock"</code>, <code>"valkeylock:abc:mylock"</code>), asserts zero panic, zero gate signals, and clean <code>l.mu.Lock()</code> acquisition within a 1-second timeout after <code>onInvalidations</code> returns (<code>m.mu.RLock</code> balanced), and verifies both valid lock names containing colons (<code>"my:lock"</code>) and <code>nil</code> broadcast invalidations.</p>
+
+          <h3>Case Study 2: Standard-Library Arity Traps &amp; Optimistic-Lock Drift (<code>valkey-io/valkey-go#236</code>)</h3>
+          <ul>
+            <li><strong>Upstream PR</strong>: <a href="https://github.com/valkey-io/valkey-go/pull/236" target="_blank" rel="noopener noreferrer"><code>valkey-io/valkey-go#236</code></a> (<code>Go</code>, merged <code>2026-12-06</code>, commit <code>37d4210</code>, <code>+82 / -10</code> across <code>om/schema.go</code> and <code>om/schema_test.go</code>)</li>
+            <li><strong>Failure Mode Prevented</strong>: Symptom patching without checking stdlib and <code>encoding/json</code> corner contracts</li>
+          </ul>
+          <p>In <code>om/schema.go</code>, struct schema reflection previously parsed <code>json</code> struct tags with <code>vs := strings.SplitN(v, ",", 1)</code>. Both humans and LLMs skim past that call assuming it extracts the field name before the first comma. In Go's <code>strings</code> package, however, <code>SplitN(s, sep, n)</code> returns <em>at most <code>n</code> substrings</em> — so <code>n = 1</code> returned <code>[]string{v}</code> completely unsplit:</p>
+          <ul>
+            <li>Before the fix, <code>json:"id,omitempty"</code> registered schema field <code>"id,omitempty"</code> instead of <code>"id"</code>.</li>
+            <li>Before the fix, <code>json:",omitempty"</code> registered <code>",omitempty"</code> instead of falling back to <code>f.Name</code>.</li>
+            <li>Worse, in <code>JSONRepository</code>, Go's <code>encoding/json</code> serialized a version field tagged <code>`json:"ver,omitempty" valkey:",ver"`</code> under the JSON key <code>"ver"</code>, while <code>om</code>'s unstripped schema passed <code>"ver,omitempty"</code> as <code>ARGV[1]</code> into its Lua <code>jsonSaveScript</code> (<code>JSON.GET</code> / <code>JSON.NUMINCRBY</code>), breaking optimistic-locking version checks.</li>
+          </ul>
+          <p>Replacing <code>SplitN(..., 1)</code> with <code>strings.Cut(v, ",")</code> alone would still have introduced an <code>encoding/json</code> regression if done carelessly: in Go's <code>encoding/json</code>, <code>json:"-"</code> ignores a field, whereas <code>json:"-,"</code> defines a serialized field literally named <code>"-"</code>. Checking <code>f.name == "-"</code> <em>after</em> stripping the comma would mistakenly ignore <code>json:"-,"</code>. Tracking <code>field.ignore</code> before <code>strings.Cut</code> preserved both contracts (<code>+15 / -10</code> lines across <code>om/schema.go</code>; <code>parse</code> hunk shown verbatim below):</p>
+
+<pre><code>--- a/om/schema.go
++++ b/om/schema.go
+@@ -80,11 +81,15 @@ func newSchema(t reflect.Type) schema {
+ 
+ func parse(f reflect.StructField) (field field) {
+ 	v, _ := f.Tag.Lookup("json")
+-	vs := strings.SplitN(v, ",", 1)
+-	if vs[0] == "" {
++	if v == ignoreField {
++		field.ignore = true
++		return field
++	}
++	name, _, _ := strings.Cut(v, ",")
++	if name == "" {
+ 		field.name = f.Name
+ 	} else {
+-		field.name = vs[0]
++		field.name = name
+ 	}
+ 
+ 	v, _ = f.Tag.Lookup("valkey")</code></pre>
+
+          <p><strong>Pre-PR proof</strong>: <code>TestSchemaJSONTagOptions</code> (<code>+67</code> lines in <code>om/schema_test.go</code>) fails deterministically before the patch (<code>expected key field name "id"</code>, <code>expected jsonSaveScript ARGV[1] version field "ver"</code>) and verifies <code>json:"-"</code>, <code>json:"-,"</code>, <code>HashRepository</code> <code>ToHash</code>/<code>FromHash</code> round-tripping, and <code>JSONRepository</code> script argument generation under <code>go test -race</code>.</p>
+
+          <h3>Case Study 3: Masked Addresses vs. Raw Words in PE Import Tables (<code>gimli-rs/object#1039</code>)</h3>
+          <ul>
+            <li><strong>Upstream PR</strong>: <a href="https://github.com/gimli-rs/object/pull/1039" target="_blank" rel="noopener noreferrer"><code>gimli-rs/object#1039</code></a> (<code>Rust</code>, merged <code>2026-12-06</code>, commit <code>21b7ab6</code>, <code>+50 / -1</code> in <code>src/read/pe/import.rs</code>)</li>
+            <li><strong>Failure Mode Prevented</strong>: Masked helper confusion &amp; oversized diff churn</li>
+          </ul>
+          <p>In <code>gimli-rs/object</code>, <code>ImportThunkList::next</code> iterates the <code>IMAGE_THUNK_DATA32</code> / <code>IMAGE_THUNK_DATA64</code> array of a Windows Portable Executable (PE) import table until hitting the null terminator entry. Previously, <code>ImportThunkList::next</code> checked <code>thunk.address() == 0</code> (note that <code>git diff</code>'s Rust hunk header displays the enclosing <code>impl</code> line):</p>
+
+<pre><code>--- a/src/read/pe/import.rs
++++ b/src/read/pe/import.rs
+@@ -218,7 +218,7 @@ impl&lt;'data&gt; ImportThunkList&lt;'data&gt; {
+             self.null = true;
+             return Err(Error("Missing PE null import thunk"));
+         };
+-        if thunk.address() == 0 {
++        if thunk.raw() == 0 {
+             self.null = true;
+             Ok(None)
+         } else {</code></pre>
+
+          <p>In the PE specification, an import thunk array ends only when the <strong>entire 32-bit or 64-bit raw entry is zero</strong> (<code>raw == 0</code>). When a symbol is imported by ordinal (<code>IMAGE_ORDINAL_FLAG32 = 0x8000_0000</code> or <code>IMAGE_ORDINAL_FLAG64 = 0x8000_0000_0000_0000</code> set in the most significant bit) and the 16-bit ordinal value is <code>0</code>, <code>thunk.address()</code> masks off the ordinal flag (<code>0x0000_0000</code>) and returns <code>0</code> — causing <code>ImportThunkList::next</code> to treat a valid ordinal-0 import as the end of the table and drop every subsequent import in that DLL (<code>IMAGE_ORDINAL_FLAG32 | 1</code>, <code>IMAGE_ORDINAL_FLAG64 | 2</code>, ...).</p>
+          <p><strong>Why this diff merged cleanly</strong>: The production change is <strong>1 line (<code>-1 / +1</code>)</strong>, backed by <strong>a 49-line <code>#[cfg(test)]</code> module containing two deterministic in-memory PE32 and PE64 byte-slice tests</strong> (<code>import_thunk_list_pe32_ordinal_zero</code> and <code>import_thunk_list_pe64_ordinal_zero</code>), with zero formatting edits elsewhere in <code>src/read/pe/import.rs</code>.</p>
+
+          <h3>Case Study 4: Multi-Page Span Asymmetry in Storage Integrity Checkers (<code>etcd-io/bbolt#1372</code>)</h3>
+          <ul>
+            <li><strong>Upstream PR</strong>: <a href="https://github.com/etcd-io/bbolt/pull/1372" target="_blank" rel="noopener noreferrer"><code>etcd-io/bbolt#1372</code></a> (<code>Go</code>, merged <code>2026-12-03</code>, commit <code>d8e043f</code>, <code>+75 / -4</code> across <code>tx_check.go</code> and <code>tx_check_test.go</code>)</li>
+            <li><strong>Failure Mode Prevented</strong>: Base-page vs. overflow-tail invariant asymmetry</li>
+          </ul>
+          <p>In <code>etcd</code>'s underlying B+tree key-value engine (<code>bbolt</code>), <code>Tx.Check()</code> verifies database consistency by walking reachable pages and cross-checking the freelist. In <code>tx_check.go</code>, <code>verifyPageReachable</code> looped across all pages of a multi-page allocation (<code>p.Id()</code> through <code>p.Id() + common.Pgid(p.Overflow())</code>) to detect duplicate references, yet checked <code>if freed[p.Id()]</code> only <em>outside</em> the loop on the base page:</p>
+
+<pre><code>--- a/tx_check.go
++++ b/tx_check.go
+@@ -180,19 +180,20 @@ func verifyPageReachable(p *common.Page, hwm common.Pgid, stack []common.Pgid, r
+ 		ch &lt;- fmt.Errorf("page %d: out of bounds: %d (stack: %v)", int(p.Id()), int(hwm), stack)
+ 	}
+ 
+-	// Ensure each page is only referenced once.
++	// Ensure each page is only referenced once and is not on the freelist.
+ 	for i := common.Pgid(0); i &lt;= common.Pgid(p.Overflow()); i++ {
+ 		var id = p.Id() + i
+ 		if _, ok := reachable[id]; ok {
+ 			ch &lt;- fmt.Errorf("page %d: multiple references (stack: %v)", int(id), stack)
+ 		}
+ 		reachable[id] = p
++		if freed[id] {
++			ch &lt;- fmt.Errorf("page %d: reachable freed", int(id))
++		}
+ 	}
+ 
+ 	// We should only encounter un-freed leaf and branch pages.
+-	if freed[p.Id()] {
+-		ch &lt;- fmt.Errorf("page %d: reachable freed", int(p.Id()))
+-	} else if !p.IsBranchPage() &amp;&amp; !p.IsLeafPage() {
++	if !freed[p.Id()] &amp;&amp; !p.IsBranchPage() &amp;&amp; !p.IsLeafPage() {
+ 		ch &lt;- fmt.Errorf("page %d: invalid type: %s (stack: %v)", int(p.Id()), p.Typ(), stack)
+ 	}
+ }</code></pre>
+
+          <p>Because <code>bbolt</code>'s freelist (<code>internal/freelist/shared.go</code>) tracks every individual page ID of a multi-page span, an on-disk freelist corrupted to include the first overflow page (<code>leafPageId + 1</code>) of a live <code>10,000</code>-byte leaf (<code>PageSize: 4096</code>, <code>overflow &gt; 0</code>, spanning multiple contiguous pages) passed <code>Tx.Check()</code> with zero errors, leaving that reachable-freed corruption invisible to <code>Tx.Check()</code>. <code>TestTx_Check_ReachableFreedOverflowPage</code> (<code>+70</code> lines in <code>tx_check_test.go</code>) first verifies <code>Tx.Check()</code> passes on a healthy multi-page database, then injects <code>leafPageId + 1</code> into the on-disk freelist page via <code>guts_cli</code> and asserts <code>page &lt;id&gt;: reachable freed</code>.</p>
+
+          <h3>Case Study 5: Grammar Type-Erasure &amp; Vacuous Integration Tests (<code>huggingface/transformers#51069</code> &amp; <code>modelcontextprotocol/rust-sdk#1487</code>)</h3>
+          <p>Two AI-ecosystem merges illustrate how tool-calling and transport bugs slip past weak test assertions:</p>
+          <ul>
+            <li><strong>Preserving explicit string arguments in typed tool parsers (<a href="https://github.com/huggingface/transformers/pull/51069" target="_blank" rel="noopener noreferrer"><code>huggingface/transformers#51069</code></a>, <code>Python</code>, merged <code>2026-11-23</code>, commit <code>fcc8962</code>, <code>+76 / -4</code> across 3 files)</strong>: <code>ResponseParser._close_current</code> previously ran schema-driven <code>_coerce_tool_calls</code> unconditionally whenever <code>tools=</code> was passed — even for structured grammars (<code>json</code> and <code>python-call-list</code>) whose syntax already distinguishes quoted strings from typed literals. Whenever a tool parameter had a union or nullable string schema (<code>Optional[str]</code>, <code>str | int</code>, <code>str | bool</code>, <code>str | list</code>), explicitly quoted model outputs such as <code>{"msg": "null", "code": "0123", "flag": "true", "items": "[1, 2]"}</code> were silently mutated into <code>{"msg": None, "code": 123, "flag": True, "items": [1, 2]}</code> (destroying leading zeros in <code>"0123"</code>). Guarding <code>TYPED_STRUCTURED_PARSERS = frozenset({"json", "python-call-list"})</code> with <code>if typed and "string" in types: continue</code> (<code>+13 / -4</code> production lines across <code>content_parsers.py</code> and <code>response_parser.py</code>, plus <code>+63</code> lines of regression tests in <code>tests/utils/test_chat_parsing.py</code>) preserved explicit strings across <code>smollm</code>, <code>gemma4</code>, and <code>lfm2</code> streaming and batch templates while keeping <code>xml-inline</code> and <code>kv-lines</code> coercion intact.</li>
+            <li><strong>Catching dead cache retention hidden by a vacuous test (<a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1487" target="_blank" rel="noopener noreferrer"><code>modelcontextprotocol/rust-sdk#1487</code></a>, <code>Rust</code>, merged <code>2026-11-24</code>, commit <code>36efd7f</code>, <code>+687 / -48</code> across 2 files in <code>crates/rmcp</code>)</strong>: In <code>LocalSessionWorker::handle_server_message</code>, closing a request-wise SSE channel immediately removed its <code>tx_router</code> entry <em>before</em> <code>unregister_resource</code> ran — rendering <code>completed_cache_ttl</code> retention unreachable dead code and dropping completed responses across <code>Last-Event-ID</code> reconnects. Notably, the existing <code>test_resume_after_request_wise_channel_completed</code> integration test passed anyway because it accepted an empty <code>200 OK</code> SSE stream. Tightening that assertion to require the replayed <code>1/0</code> tool response proved reconnect replay end to end, while the PR also resolved two adjacent lifecycle bugs identified in the same session worker (<code>resume</code> skipping idle TTL eviction before lookup and <code>close_sse_stream</code> appending priming events to already-completed channels), verified with <code>cargo clippy</code> and <code>cargo test</code> across <code>--no-default-features</code> feature combinations.</li>
+          </ul>
+
+          <h2>3. Codifying Pre-PR Verification in <code>xgbtxy/ap</code> (<code>v2.103.0</code>)</h2>
+          <p>Every mechanical pitfall above — full-file context waste, CRLF/syntax drift, truncated test logs, deleted test assertions, and unverified happy-path tests — can be checked locally before opening a pull request. <strong><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">xgbtxy/ap</a></strong> (<code>v2.103.0</code>, MIT, published on the <a href="https://registry.modelcontextprotocol.io/v0/servers/io.github.xgbtxy%2Fap/versions/latest" target="_blank" rel="noopener noreferrer">Official MCP Registry as <code>io.github.xgbtxy/ap</code></a> via <code>5</code> SHA-256 <code>.mcpb</code> bundles and multi-arch <code>ghcr.io/xgbtxy/ap</code>) packages top-level CLI commands (<code>ap read</code>, <code>ap search</code>, <code>ap bench</code>, <code>ap mcp</code>) alongside internal engine subcommands (<code>ap atlas</code>, <code>ap splice</code>, <code>ap sieve</code>, <code>ap guard</code>, <code>ap probe</code>). Benchmarks below come directly from the checked-in <a href="https://github.com/xgbtxy/ap/blob/v2.101.0/bench/results.json" target="_blank" rel="noopener noreferrer"><code>bench/results.json</code></a>:</p>
+          <ol>
+            <li><strong>Tree-sitter fault localization &amp; sibling sweeps (<code>ap atlas</code>)</strong>: Rather than dumping entire modules into a prompt, <code>ap atlas locate "&lt;symptom&gt;" .</code>, <code>ap atlas trace &lt;SYMBOL&gt; .</code>, <code>ap atlas impact &lt;SYMBOL&gt; .</code>, and <code>ap atlas variants --seed &lt;SEED&gt; .</code> (where <code>--seed</code> names a seed function or method symbol whose sinks are swept across sibling functions) traverse 7 compiled Tree-sitter grammars (<code>c</code>, <code>go</code>, <code>javascript</code>, <code>python</code>, <code>rust</code>, <code>solidity</code>, <code>typescript</code>) plus <code>v2.101.0</code>'s zero-dependency native Vyper (<code>.vy</code>/<code>.vyi</code>) AST to rank suspect functions, map downstream callers, and flag unguarded sibling paths (in <code>atlas_real_scan_benchmark</code>, scanning <code>64</code> Rust modules takes <code>20.2 ms</code> and reduces <code>42,338</code> raw corpus tokens to <code>483</code> tokens — a <code>98.9%</code> token reduction vs. full-file reads).</li>
+            <li><strong>Symbol-scoped reads &amp; BOM/CRLF-safe atomic edits (<code>ap read</code> + <code>ap splice</code>)</strong>: Top-level <code>ap read --symbol &lt;SYMBOL&gt; &lt;TARGET&gt;</code> and engine subcommand <code>ap splice view --symbol &lt;SYMBOLS&gt; --hashline &lt;PATHS&gt;...</code> (where <code>--hashline</code> emits content-hashed line anchors across one or more paths) extract only the enclosing AST node (<code>1.08 ms</code>, reducing <code>1,048</code> full-module tokens to <code>48</code> tokens in <code>splice_surgeon_benchmark</code>), while <code>ap splice apply</code> (<code>8.72 ms</code>, <code>crlf_preserved: true</code>) and <code>ap splice check .</code> (<code>5.51 ms</code> in <code>repo_ast_check_latency_ms</code>) reject syntax errors, merge-conflict markers, and unintended line-ending drift — keeping upstream diffs tight (<code>+50 / -1</code> in <code>gimli-rs/object#1039</code>, <code>+5 / -4</code> in <code>etcd-io/bbolt#1372</code>).</li>
+            <li><strong>Lossless test-log compression &amp; SQLite FTS5 search (<code>ap sieve</code>)</strong>: Wrapping verbose test runners in <code>ap sieve run -- &lt;cmd&gt;</code> keeps failing assertions visible without <code>&gt;8 KB</code> context truncation, while archiving raw lines in local SQLite FTS5 (<code>ap sieve peek &lt;id&gt; --lines A:B</code>, <code>ap sieve search "&lt;query&gt;"</code>). In <code>bench/results.json</code>, <code>ap sieve</code> compresses a <code>2,500</code>-line CI/<code>pytest</code> log from <code>172,075 B</code> to <code>724 B</code> (<code>99.6%</code> reduction in <code>33.93 ms</code>) and ANSI-colored <code>cargo</code>/<code>rustc</code> compiler output from <code>26,583 B</code> to <code>764 B</code> (<code>97.1%</code> reduction in <code>17.34 ms</code>), while leaving short <code>&lt;1.2 KB</code> outputs untouched (<code>0.0%</code> passthrough negative control).</li>
+            <li><strong>Exit-2 semantic diff &amp; deep mutation gates (<code>ap guard</code>)</strong>:
+              <ul>
+                <li><code>ap guard diff .</code> runs a semantic <code>git diff</code> self-audit catching <strong>deleted test assertions (test-weakening)</strong>, added debug leftovers, and accidental mass deletions (<code>exit 2</code> on failure).</li>
+                <li><code>ap guard verify --deep --cwd .</code> fuses anti-slop code rules and project unit tests with cross-crate checks (<code>crates/ap-guard/src/lib.rs</code>): static OWASP/trust-boundary scanning (<code>ap guard sec</code>), cross-file export and arity contract verification (<code>ap splice check</code>), conditional HTTP/UI smoke probing (<code>ap probe</code> when an app server is present), and <strong>polyglot Tree-sitter AST mutation testing (<code>ap probe mutate</code>)</strong> — flipping conditionals and bounds in modified logic files to check whether the new regression test kills the mutant (<code>62.5% -&gt; 100.0%</code> mutation-kill rate in internal unpublished Windows 11 coding-agent evaluation runs).</li>
+              </ul>
+            </li>
+          </ol>
+
+          <p>On a local checkout (such as <code>valkey-go</code>), that pre-PR check sequence runs in five commands:</p>
+
+<pre><code># 1. Trace callers &amp; sibling guards, then read only the target AST symbol
+ap atlas trace onInvalidations .
+ap atlas variants --seed onInvalidations .
+ap read --symbol onInvalidations ./valkeylock/lock.go
+
+# 2. Verify UTF-8/CRLF cleanliness, Tree-sitter syntax &amp; conflict-free state after editing
+ap splice check .
+
+# 3. Run race-enabled tests through lossless FTS5 log compression
+ap sieve run -- go test -race -v -count=1 ./valkeylock -run '^TestLocker_OnInvalidations$'
+
+# 4. Block deleted test assertions, debug leftovers, secrets &amp; surviving AST mutants (exit 2 on fail)
+ap guard diff .
+ap guard verify --deep --cwd .</code></pre>
+
+          <h2>4. Honest Limits: What Deterministic Gates Still Cannot Catch</h2>
+          <p>Static analysis and mutation testing do not solve software engineering. Across <code>95</code> upstream merges — and several ideas I discarded or revised before opening a PR — deterministic tooling hits four clear limits:</p>
+          <ol>
+            <li><strong>Maintainer architecture and scope taste</strong>: A pull request can compile cleanly, pass <code>go test -race</code>, and kill <code>100%</code> of AST mutants while still solving the problem at the wrong abstraction layer or expanding a public API a maintainer prefers to keep minimal. Reading <code>CONTRIBUTING.md</code>, recent closed PRs, and neighboring test conventions matters more than any local CLI check.</li>
+            <li><strong>Specification misreads without an external oracle</strong>: Mutation testing proves your test and your code agree; it cannot prove you read the specification right. If you misunderstand PE <code>IMAGE_ORDINAL_FLAG</code> semantics, Go's <code>json:"-,"</code> tag rule, or an IETF RFC grammar (<code>EID 9311</code> / <code>9330</code> / <code>9352</code>), both your implementation and your unit test will deterministically enforce the wrong behavior.</li>
+            <li><strong>Feature-matrix, architecture, and human governance gates</strong>: Running default tests on one 64-bit host misses <code>--no-default-features</code> dead code in Rust crates (<a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1487" target="_blank" rel="noopener noreferrer"><code>modelcontextprotocol/rust-sdk#1487</code></a>), 32-bit <code>int</code> overflows (<a href="https://github.com/prometheus/client_golang/pull/2240" target="_blank" rel="noopener noreferrer"><code>prometheus/client_golang#2240</code></a>, <code>fix 32-bit int overflow in DesymbolizeLabels</code>), or upstream CLA and workflow-approval gates (<code>59</code> open directory PRs across external repositories currently await human maintainer review or CLA checks).</li>
+            <li><strong>Engineering hygiene does not equal instant adoption</strong>: Across <code>87</code> releases, <code>929</code> GitHub release asset downloads, <code>4</code> active <code>io.github.xgbtxy/*</code> servers on the Official MCP Registry, and an open Docker catalog PR (<a href="https://github.com/docker/mcp-registry/pull/8343" target="_blank" rel="noopener noreferrer"><code>docker/mcp-registry#8343</code></a>), <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> sits at <strong><code>2</code> GitHub stars and <code>1</code> fork</strong>. Strict pre-PR verification does not manufacture stars; its payoff is not wasting an upstream maintainer's evening on unverified code.</li>
+          </ol>
+
+          <p>Full MIT source for <code>ap</code> (<code>v2.103.0</code>) is at <strong><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">github.com/xgbtxy/ap</a></strong>. If you maintain an open-source repo dealing with AI-generated pull requests — or run local verification gates in your own coding-agent loop — I would love to hear what checks have caught real bugs for you and what still slips through.</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a> (<code>v2.103.0</code>, MIT, <code>87</code> releases, <code>929</code> downloads, <code>37</code> stdio MCP tools, <code>100%</code> community health) · <a href="https://github.com/xgbtxy/ap/releases/tag/v2.103.0" target="_blank" rel="noopener noreferrer">Release <code>v2.103.0</code></a> · <a href="https://github.com/xgbtxy/ap/blob/v2.101.0/bench/results.json" target="_blank" rel="noopener noreferrer"><code>bench/results.json</code></a></li>
+            <li><a href="https://github.com/valkey-io/valkey-go/pull/235" target="_blank" rel="noopener noreferrer"><code>valkey-io/valkey-go#235</code></a> · <a href="https://github.com/valkey-io/valkey-go/pull/236" target="_blank" rel="noopener noreferrer"><code>valkey-io/valkey-go#236</code></a> · <a href="https://github.com/gimli-rs/object/pull/1039" target="_blank" rel="noopener noreferrer"><code>gimli-rs/object#1039</code></a> · <a href="https://github.com/etcd-io/bbolt/pull/1372" target="_blank" rel="noopener noreferrer"><code>etcd-io/bbolt#1372</code></a></li>
+            <li><a href="https://github.com/huggingface/transformers/pull/51069" target="_blank" rel="noopener noreferrer"><code>huggingface/transformers#51069</code></a> · <a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1487" target="_blank" rel="noopener noreferrer"><code>modelcontextprotocol/rust-sdk#1487</code></a> · <a href="https://github.com/prometheus/client_golang/pull/2240" target="_blank" rel="noopener noreferrer"><code>prometheus/client_golang#2240</code></a></li>
+            <li><a href="ap-v2101-docker-mcp-and-oss-distribution.html">Essay #16: Packaging a Pure-Rust Coding-Agent Toolkit (ap v2.101.0) for Docker's MCP Registry and Machine-Readable Distribution</a></li>
+            <li><a href="zero-fp-oss-and-ietf-errata.html">Essay #2: 80 Merged Upstream PRs &amp; 3 Verified IETF RFC Errata: Why Zero-False-Positive Local Checks Earn Maintainer Trust</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js" defer></script>
+</body>
+</html>
