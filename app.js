@@ -244,6 +244,17 @@
 
   var I18N = {
     en: {
+      nav_quickstart: "Quickstart",
+      qs_kicker: "30-Second Setup · ap v2.107.0",
+      qs_title: "One-Command Install & Scoped MCP Profile Explorer",
+      qs_desc: "Install via native Homebrew Tap, Scoop Bucket, or multi-arch Docker OCI, then pick a fail-closed MCP profile to cut turn-1 tool-schema bytes by up to 95.9% with deterministic SHA-256 prefix pinning.",
+      qs_read_essay: "Read v2.107.0 Deep Dive ->",
+      qs_install_title: "1. Install or Wire MCP",
+      qs_profile_title: "2. Pick Fail-Closed MCP Profile (Live v2.107.0)",
+      qs_copy: "Copy",
+      qs_stat_bytes: "Schema Bytes",
+      qs_stat_save: "vs. full (35,877 B)",
+      qs_stat_tok: "Est. Prefix (ceil B/4)",
       nav_estimator: "Estimator",
       nav_sieve: "Sieve Demo",
       nav_essays: "Essays",
@@ -252,14 +263,14 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.106.0 (1,077+ dls · 90 rels) · 13 Official MCP Registry · 4 Live x402 Workers · 22 Essays",
+      hero_status: "MIT · Pure Rust · ap v2.107.0 (1,135+ dls · 91 rels) · 13 Official MCP Registry · 4 Live x402 Workers · 23 Essays",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
-      proof_1_label: "xgbtxy/ap · 1,077+ downloads (90 releases) · 100% health",
+      proof_1_label: "xgbtxy/ap · 1,135+ downloads (91 releases) · 100% health",
       proof_2_label: "Officially merged external PRs (59 repos)",
       proof_3_label: "Official MCP Registry · 4 live CF x402 v2 Workers · 3 IETF RFCs",
       proof_4_label: "Technical essays · 6 isolated 1080p demos",
@@ -283,7 +294,7 @@
       bar_saved_lbl: "Estimated reduction",
       est_disclaimer:
         "Honest benchmark note: Estimates use empirical trace bounds (101,108 tool-call traces on xgbtxy/ap v2.94.0, 36.7%–83.3% token-waste reduction, 1.52x–2.36x speedup). Actual savings depend on repo size and task mix; run ap bench locally—including its negative controls—to measure your own repo.",
-      code_qs_title: "ap v2.106.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
+      code_qs_title: "ap v2.107.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
       btn_copy: "Copy",
       btn_copied: "Copied",
       btn_copy_addr: "Copy Address",
@@ -308,7 +319,7 @@
       sieve_bar_retained: "Digest retained",
       sieve_bar_saved: "Noise collapsed to FTS5",
       sieve_digest_title: "Sieved Digest Output (Verbatim Indexed in FTS5)",
-      sieve_cli_title: "Run Locally With ap v2.106.0",
+      sieve_cli_title: "Run Locally With ap v2.107.0",
       essays_kicker: "Engineering Notes · Long-Form",
       essays_title: "Featured Essays",
       essays_desc:
@@ -491,6 +502,17 @@
       toast_copied: "Copied to clipboard"
     },
     zh: {
+      nav_quickstart: "一键安装",
+      qs_kicker: "30 秒上手 · ap v2.107.0",
+      qs_title: "一键安装与精简 MCP 档位交互对比",
+      qs_desc: "支持原生 Homebrew Tap、Scoop Bucket 与多架构 Docker OCI 一行安装；按需切换 6 工具精简/只读审计档位，首轮工具 Schema 最高缩减 95.9% 并提供 SHA-256 缓存前缀指纹校验。",
+      qs_read_essay: "阅读 v2.107.0 深度拆解 ->",
+      qs_install_title: "1. 一行安装或接入 MCP",
+      qs_profile_title: "2. 切换失败关闭 MCP 档位（v2.107.0 实测）",
+      qs_copy: "复制",
+      qs_stat_bytes: "Schema 字节",
+      qs_stat_save: "相比全量 (35,877 B)",
+      qs_stat_tok: "估算前缀 Token",
       nav_estimator: "Token 估算器",
       nav_sieve: "日志压缩体验",
       nav_essays: "工程笔记",
@@ -499,14 +521,14 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.106.0 (1,077+ 下载 · 90 版本) · 13 大官方 MCP Registry · 4 个在线 x402 Worker · 22 篇长文",
+      hero_status: "MIT · 纯 Rust · ap v2.107.0 (1,135+ 下载 · 91 版本) · 13 大官方 MCP Registry · 4 个在线 x402 Worker · 23 篇长文",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
-      proof_1_label: "xgbtxy/ap · 1,077+ 累计下载 (90 版本) · 100% 社区健康度",
+      proof_1_label: "xgbtxy/ap · 1,135+ 累计下载 (91 版本) · 100% 社区健康度",
       proof_2_label: "主流开源社区官方主线合并（59 个仓库）",
       proof_3_label: "13 大官方 MCP Registry · 4 个在线 CF x402 Worker · 3 条 IETF 勘误",
       proof_4_label: "深度工程长文 · 6 期 1080p 纯净演示",
@@ -530,7 +552,7 @@
       bar_saved_lbl: "预估压缩比例",
       est_disclaimer:
         "实测声明：以上估算基于 xgbtxy/ap v2.94.0 在 101,108 条工具调用轨迹上的实测区间（Token 浪费降低 36.7%–83.3%，端到端提速 1.52x–2.36x）。真实收益取决于仓库体量与任务结构，建议本地运行 ap bench（含负对照样本）验证你自己的代码库。",
-      code_qs_title: "ap v2.106.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
+      code_qs_title: "ap v2.107.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
       btn_copy: "复制",
       btn_copied: "已复制",
       btn_copy_addr: "复制地址",
@@ -555,7 +577,7 @@
       sieve_bar_retained: "摘要保留占比",
       sieve_bar_saved: "噪声已折入 FTS5",
       sieve_digest_title: "压薄后摘要输出（原文全量索引至 FTS5）",
-      sieve_cli_title: "使用 ap v2.106.0 本地运行",
+      sieve_cli_title: "使用 ap v2.107.0 本地运行",
       essays_kicker: "深度工程笔记",
       essays_title: "精选工程长文",
       essays_desc:
@@ -1142,6 +1164,7 @@
       );
     }
     updateSievePlayground();
+    updateQuickstart();
   }
 
   function updateEstimator() {
@@ -1252,6 +1275,104 @@
     updateSievePlayground();
   }
 
+
+  var QS_INSTALLS = {
+    brew: {
+      cmd: "brew install xgbtxy/ap/ap",
+      en: "macOS (ARM64/Intel) & Linux (ARM64/x86_64 musl) pinned to v2.107.0 SHA256SUMS. Verify with ap --version or ap usage.",
+      zh: "支持 macOS（ARM64/Intel）与 Linux（ARM64/x86_64 musl），SHA256 严格钉住 v2.107.0。安装后运行 ap --version 或 ap usage 验证。"
+    },
+    scoop: {
+      cmd: "scoop bucket add ap https://github.com/xgbtxy/ap\nscoop install ap",
+      en: "Windows x64 native binary via root bucket/ap.json with GitHub Releases autoupdate.",
+      zh: "Windows x64 原生单文件，直连仓库根目录 bucket/ap.json，支持 Scoop 自动追踪 GitHub Releases 更新。"
+    },
+    docker: {
+      cmd: "docker run --rm -i ghcr.io/xgbtxy/ap:2.107.0 mcp --profile scoped",
+      en: "Multi-arch OCI image (linux/amd64 + linux/arm64) running the 6-tool scoped stdio MCP server.",
+      zh: "多架构 OCI 镜像（linux/amd64 + linux/arm64），直接启动 6 工具 scoped 精简模式 stdio MCP 服务。"
+    },
+    mcpjson: {
+      cmd: "{\n  \"mcpServers\": {\n    \"ap\": {\n      \"command\": \"ap\",\n      \"args\": [\"mcp\", \"--profile\", \"scoped\"]\n    }\n  }\n}",
+      en: "Drop into Claude Code, Cursor, Codex, or Gemini CLI MCP config. Swap --profile scoped to --profile audit for read-only reviews.",
+      zh: "直接贴入 Claude Code / Cursor / Codex / Gemini CLI 的 MCP 配置；只读审计把 scoped 换成 audit 即可。"
+    }
+  };
+
+  var QS_PROFILES = {
+    scoped: {
+      bytes: "7,609 B", save: "-78.8%", tok: "~1,903 tok", pct: 21.2,
+      sha: "28e5e98290162193…", cmd: "ap mcp --profile scoped",
+      tools: ["ap_orient", "ap_search", "ap_read", "ap_edit", "ap_exec", "ap_verify"],
+      en: "Bounded implementation workers: direct navigation, edit, exec, and verify with fail-closed tools/call enforcement.",
+      zh: "日常编码主力档（6 工具）：直接覆盖定位、检索、符号读取、编辑、执行与校验，tools/call 严格按白名单拦截。"
+    },
+    audit: {
+      bytes: "7,573 B", save: "-78.9%", tok: "~1,894 tok", pct: 21.1,
+      sha: "676b63300a8cc17e…", cmd: "ap mcp --profile audit",
+      tools: ["ap_orient", "ap_search", "ap_read", "ap_trace", "ap_audit", "ap_sieve"],
+      en: "Source-read-only security/code review: mutating tools (ap_edit, ap_exec, ap_rename, ap_undo) are rejected at dispatch.",
+      zh: "只读安全审计档（6 工具）：代码修改与命令执行类工具（ap_edit/ap_exec/ap_rename/ap_undo）在分发层失败关闭拦截。"
+    },
+    core: {
+      bytes: "10,907 B", save: "-69.6%", tok: "~2,727 tok", pct: 30.4,
+      sha: "fc3340f1c2f3df86…", cmd: "ap mcp --profile core",
+      tools: ["ap_read", "ap_search", "ap_orient", "ap_edit", "ap_smoke", "ap_verify", "ap_exec", "ap_sieve", "ap_discover", "ap_call"],
+      en: "General coding plus lazy ap_discover / ap_call escape hatch to reach all 38 tools on demand.",
+      zh: "通用开发档（10 工具）：常用原语直调，配合 ap_discover / ap_call 按需懒加载其余全部 38 个工具。"
+    },
+    deferred: {
+      bytes: "1,462 B", save: "-95.9%", tok: "~366 tok", pct: 4.1,
+      sha: "3a2b58783167ee92…", cmd: "ap mcp --profile deferred",
+      tools: ["ap_discover", "ap_call"],
+      en: "Smallest prefix footprint for thin meta-coordinators willing to pay one discovery round-trip before calling specialized tools.",
+      zh: "极致省流档（2 工具，-95.9%）：适合轻量协调员，以多一次 ap_discover 往返换取极小首轮上下文开销。"
+    },
+    full: {
+      bytes: "35,877 B", save: "baseline", tok: "~8,969 tok", pct: 100.0,
+      sha: "670d7f2cf04e1f12…", cmd: "ap mcp --profile full",
+      tools: ["38 tools: AST", "Splice", "Sieve", "Audit", "Recall", "Baton", "CDP/HTTP/TLS/WS/UI"],
+      en: "All 38 stdio MCP tools registered up front for interactive workstation, network, CDP, and Windows UI probing.",
+      zh: "全量档（38 工具基线）：一次性暴露全部 AST、日志压缩、安全审计、记忆库及网络/CDP/UI 探测能力。"
+    }
+  };
+
+  function updateQuickstart() {
+    var instKey = state.qsInstall || "brew";
+    var inst = QS_INSTALLS[instKey] || QS_INSTALLS.brew;
+    var cmdEl = document.getElementById("qs-install-cmd");
+    var noteEl = document.getElementById("qs-install-note");
+    if (cmdEl) cmdEl.textContent = inst.cmd;
+    if (noteEl) noteEl.textContent = state.lang === "zh" ? inst.zh : inst.en;
+
+    var profKey = state.qsProfile || "scoped";
+    var prof = QS_PROFILES[profKey] || QS_PROFILES.scoped;
+    var bEl = document.getElementById("qs-prof-bytes");
+    var sEl = document.getElementById("qs-prof-save");
+    var tEl = document.getElementById("qs-prof-tok");
+    var barEl = document.getElementById("qs-prof-bar");
+    var shaEl = document.getElementById("qs-prof-sha");
+    var pcmdEl = document.getElementById("qs-prof-cmd");
+    var chipsEl = document.getElementById("qs-prof-tools");
+    var descEl = document.getElementById("qs-prof-desc");
+    if (bEl) bEl.textContent = prof.bytes;
+    if (sEl) sEl.textContent = prof.save;
+    if (tEl) tEl.textContent = prof.tok;
+    if (barEl) barEl.style.width = prof.pct + "%";
+    if (shaEl) shaEl.textContent = prof.sha;
+    if (pcmdEl) pcmdEl.textContent = prof.cmd;
+    if (descEl) descEl.textContent = state.lang === "zh" ? prof.zh : prof.en;
+    if (chipsEl) {
+      chipsEl.innerHTML = "";
+      for (var i = 0; i < prof.tools.length; i++) {
+        var sp = document.createElement("span");
+        sp.className = "qs-chip";
+        sp.textContent = prof.tools[i];
+        chipsEl.appendChild(sp);
+      }
+    }
+  }
+
   function bindControls() {
     var langBtns = document.querySelectorAll(".lang-btn");
     for (var i = 0; i < langBtns.length; i++) {
@@ -1315,6 +1436,28 @@
       priceEl.addEventListener("input", function () {
         state.price = Number(this.value);
         updateEstimator();
+      });
+    }
+
+
+    var qsInstBtns = document.querySelectorAll("[data-qs-install]");
+    for (var qi = 0; qi < qsInstBtns.length; qi++) {
+      qsInstBtns[qi].addEventListener("click", function () {
+        state.qsInstall = this.getAttribute("data-qs-install");
+        for (var k = 0; k < qsInstBtns.length; k++) {
+          qsInstBtns[k].setAttribute("aria-pressed", qsInstBtns[k] === this ? "true" : "false");
+        }
+        updateQuickstart();
+      });
+    }
+    var qsProfBtns = document.querySelectorAll("[data-qs-profile]");
+    for (var qp = 0; qp < qsProfBtns.length; qp++) {
+      qsProfBtns[qp].addEventListener("click", function () {
+        state.qsProfile = this.getAttribute("data-qs-profile");
+        for (var k = 0; k < qsProfBtns.length; k++) {
+          qsProfBtns[k].setAttribute("aria-pressed", qsProfBtns[k] === this ? "true" : "false");
+        }
+        updateQuickstart();
       });
     }
 

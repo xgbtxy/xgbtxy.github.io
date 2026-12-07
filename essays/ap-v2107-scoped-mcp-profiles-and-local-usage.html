@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.107.0 | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Measured MCP tool-schema footprints in ap v2.107.0 (-69.6% core, -78.8% scoped, -78.9% audit, -95.9% deferred), fail-closed tools/call allowlists, full SHA-256 prefix pinning, local ap usage, and native Homebrew/Scoop packaging.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/ap-v2107-scoped-mcp-profiles-and-local-usage.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.107.0">
+  <meta property="og:description" content="Measured MCP tool-schema footprints in ap v2.107.0 (-69.6% core, -78.8% scoped, -78.9% audit, -95.9% deferred), fail-closed tools/call allowlists, full SHA-256 prefix pinning, local ap usage, and native Homebrew/Scoop packaging.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/ap-v2107-scoped-mcp-profiles-and-local-usage.html">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.107.0">
+  <meta name="twitter:description" content="Measured MCP tool-schema footprints in ap v2.107.0 (-69.6% core, -78.8% scoped, -78.9% audit, -95.9% deferred), fail-closed tools/call allowlists, full SHA-256 prefix pinning, local ap usage, and native Homebrew/Scoop packaging.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.107.0",
+  "description": "Measured MCP tool-schema footprints in ap v2.107.0 (-69.6% core, -78.8% scoped, -78.9% audit, -95.9% deferred), fail-closed tools/call allowlists, full SHA-256 prefix pinning, local ap usage, and native Homebrew/Scoop packaging.",
+  "url": "https://xgbtxy.github.io/essays/ap-v2107-scoped-mcp-profiles-and-local-usage.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/ap-v2107-scoped-mcp-profiles-and-local-usage.html",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": [
+    "Rust",
+    "MCP",
+    "AI Agents",
+    "Prompt Caching",
+    "SHA-256",
+    "Homebrew",
+    "Scoop",
+    "DevTools",
+    "Open Source"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#quickstart" data-i18n="nav_quickstart">Quickstart</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html" data-i18n="article_bc_home">Overview</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html" data-i18n="article_bc_essays">Essays</a>
+          <span aria-hidden="true">/</span>
+          <span>Essay #23</span>
+        </nav>
+        <div class="essay-meta">
+          <span class="badge emerald">2026-12-07</span>
+          <span class="badge">~7 min read</span>
+          <span class="badge">Essay #23</span>
+          <span class="badge">Rust · MCP · Prompt Cache · ap v2.107.0</span>
+        </div>
+        <h1>Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.107.0</h1>
+        <p class="article-subtitle">Measured MCP tool-schema footprints in ap v2.107.0 (-69.6% core, -78.8% scoped, -78.9% audit, -95.9% deferred), fail-closed tools/call allowlists, full SHA-256 prefix pinning, local ap usage, and native Homebrew/Scoop packaging.</p>
+        <div class="link-pills" style="margin-bottom: 0;">
+          <a class="pill-link primary" href="https://github.com/xgbtxy/ap/releases/tag/v2.107.0" target="_blank" rel="noopener noreferrer">ap v2.107.0 Release</a>
+          <a class="pill-link" href="https://github.com/xgbtxy/ap/commit/ba90e28" target="_blank" rel="noopener noreferrer">Commit ba90e28</a>
+          <a class="pill-link" href="https://glama.ai/mcp/servers/xgbtxy/ap" target="_blank" rel="noopener noreferrer">Glama MCP Inspector</a>
+          <a class="pill-link" href="index.html">&lt;- All Essays</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="prose">
+          <p>Adding tools to a Model Context Protocol (MCP) server looks free until you measure what <code>tools/list</code> injects into every prompt prefix. A 38-tool server sends **<code>35,877</code> bytes (<code>~8,969</code> tokens under a <code>ceil(bytes / 4)</code> heuristic)** of JSON Schema on turn one. If tool ordering shifts across restarts or dynamic registration changes mid-session, the prompt-cache prefix breaks and cached input tokens fall back to cold reads.</p>
+          <p>Separately, read-only code and security reviewers should not expose source-mutating or shell-execution tools (<code>ap_edit</code>, <code>ap_exec</code>) to an untrusted repository, and bounded coding workers rarely need raw TCP, TLS, WebSocket, or Windows UI inspection schemas sitting in every turn&#x27;s context window.</p>
+          <p>In [<code>xgbtxy/ap v2.107.0</code>](https://github.com/xgbtxy/ap/releases/tag/v2.107.0) (commit [<code>ba90e28</code>](https://github.com/xgbtxy/ap/commit/ba90e28) + manifest sync [<code>ccc07a1</code>](https://github.com/xgbtxy/ap/commit/ccc07a1), MIT pure Rust; <code>cargo test --workspace</code> and <code>cargo clippy</code> reproducible directly from the tagged commit), I added four related changes focused on <strong>measured schema reduction, fail-closed tool isolation, local cache-hit visibility, and one-command installation</strong>:</p>
+          <ol><li>**6-tool <code>scoped</code> and <code>audit</code> MCP profiles** (<code>-78.8%</code> and <code>-78.9%</code> schema bytes vs. <code>full</code>), alongside <code>core</code> (<code>-69.6%</code>), <code>deferred</code> (<code>-95.9%</code>), and exact <code>--tools &lt;csv&gt;</code> / <code>AP_MCP_TOOLS</code> allowlists.</li><li>**Fail-closed <code>tools/call</code> enforcement** (including nested <code>ap_call</code> dispatch) and canonical sorted JSON **<code>prefix_sha256</code>** fingerprinting via <code>ap mcp --list-tools --json</code>.</li><li>**Local, zero-network <code>ap usage</code> (<code>ap audit --usage</code>)** reporting aggregate token totals, prompt-cache hit rates, and <code>&lt;95%</code> cache-leak flags across 7 coding-agent harnesses using coarsened model-family buckets (zero prompts, code snippets, or filesystem paths serialized).</li><li>**Root <code>Formula/ap.rb</code> and <code>bucket/ap.json</code>** turning [<code>xgbtxy/ap</code>](https://github.com/xgbtxy/ap) directly into a Homebrew Tap and Scoop Bucket alongside prebuilt binaries, <code>.mcpb</code> bundles, and <code>ghcr.io/xgbtxy/ap:2.107.0</code>.</li></ol>
+          <p>Below are the exact measured schema footprints from <code>ap 2.107.0</code>, the dispatch and caching failure modes each choice addresses, and the real trade-offs to weigh before choosing a profile.</p>
+          <hr>
+          <h2>1. Measured MCP Schema Footprints Across All Profiles</h2>
+          <p>Running <code>ap mcp --profile &lt;name&gt; --list-tools --json</code> on <code>ap 2.107.0</code> emits deterministic, sorted tool definitions, exact UTF-8 JSON byte counts, <code>est_tokens</code> (using <code>ap</code>&#x27;s <code>ceil(schema_bytes / 4)</code> heuristic for cross-profile comparison), and a full 64-hex SHA-256 fingerprint (shown truncated to the first 16 hex chars in the table for readability; CI pinning should compare the full 64-hex digest):</p>
+          <div class="table-wrap"><table><thead><tr><th>Profile / Flag</th><th>Tool Count</th><th>Schema Bytes</th><th>Reduction vs. <code>full</code></th><th>Est. Prefix Tokens (<code>ceil(B/4)</code>)</th><th><code>prefix_sha256</code> (first 16 hex)</th><th>Intended Workload</th></tr></thead><tbody><tr><td><code>--profile full</code></td><td><code>38</code></td><td><code>35,877 B</code></td><td>baseline</td><td><code>~8,969</code></td><td><code>670d7f2cf04e1f12</code></td><td>Full workstation &amp; network/UI probing</td></tr><tr><td><code>--profile core</code></td><td><code>10</code></td><td><code>10,907 B</code></td><td>**<code>-69.6%</code>**</td><td><code>~2,727</code></td><td><code>fc3340f1c2f3df86</code></td><td>General coding + lazy <code>ap_discover</code>/<code>ap_call</code> escape hatch</td></tr><tr><td><code>--profile scoped</code> (<code>slim</code>/<code>subagent</code>)</td><td><code>6</code></td><td><code>7,609 B</code></td><td>**<code>-78.8%</code>**</td><td><code>~1,903</code></td><td><code>28e5e98290162193</code></td><td>Bounded implementation workers (<code>orient</code>, <code>search</code>, <code>read</code>, <code>edit</code>, <code>exec</code>, <code>verify</code>)</td></tr><tr><td><code>--profile audit</code> (<code>security</code>)</td><td><code>6</code></td><td><code>7,573 B</code></td><td>**<code>-78.9%</code>**</td><td><code>~1,894</code></td><td><code>676b63300a8cc17e</code></td><td>Source-read-only review (<code>orient</code>, <code>search</code>, <code>read</code>, <code>trace</code>, <code>audit</code>, <code>sieve</code>)</td></tr><tr><td><code>--profile deferred</code> (<code>minimal</code>/<code>lazy</code>)</td><td><code>2</code></td><td><code>1,462 B</code></td><td>**<code>-95.9%</code>**</td><td><code>~366</code></td><td><code>3a2b58783167ee92</code></td><td>Thin coordinators calling <code>ap_discover</code> + <code>ap_call</code> on demand</td></tr><tr><td><code>--tools ap_orient,ap_read,ap_verify</code></td><td><code>3</code></td><td><code>3,227 B</code></td><td>**<code>-91.0%</code>**</td><td><code>~807</code></td><td><code>15b10783c3f7b3bd</code></td><td>Exact custom allowlist via CLI flag or <code>AP_MCP_TOOLS</code></td></tr></tbody></table></div>
+          <p>The practical trade-off is straightforward: **<code>deferred</code> (<code>1,462 B</code>, <code>-95.9%</code>) minimizes prefix size at the cost of an extra tool round-trip** (<code>ap_discover</code> -&gt; <code>ap_call</code>), adding latency during multi-turn edit/test loops. **<code>scoped</code> (<code>7,609 B</code>, <code>-78.8%</code>) and <code>audit</code> (<code>7,573 B</code>, <code>-78.9%</code>) remove over three-quarters of the schema footprint while keeping common navigation, editing, verification, or review tools directly callable without a discovery step.**</p>
+          <hr>
+          <h2>2. Fail-Closed Allowlists and Full SHA-256 Prefix Pinning</h2>
+          <p>Filtering <code>tools/list</code> alone is <strong>not</strong> a security boundary. If an MCP server hides <code>ap_edit</code> from <code>tools/list</code> while <code>tools/call</code> still dispatches every registered handler—or permits a prompt-injected session to invoke <code>ap_call(tool=&quot;ap_edit&quot;, ...)</code>—the profile restriction can be bypassed.</p>
+          <p>In <code>v2.107.0</code> (<code>src/mcp.rs</code>, commit [<code>ba90e28</code>](https://github.com/xgbtxy/ap/commit/ba90e28)), <code>McpFilterConfig::resolve(cli_profile, cli_tools)</code> enforces two invariants together:</p>
+          <ol><li>**Fail-Closed Dispatch (<code>tools/call</code> + nested <code>ap_call</code>)**: Under <code>--profile scoped</code>, <code>--profile audit</code>, or <code>--tools &lt;csv&gt;</code> / <code>AP_MCP_TOOLS</code>, the active allowlist is checked on every incoming <code>tools/call</code> request <strong>and</strong> inside nested <code>ap_call</code> dispatch before any crate executes. In <code>--profile audit</code>, only the six inspection/digest tools (<code>ap_orient</code>, <code>ap_search</code>, <code>ap_read</code>, <code>ap_trace</code>, <code>ap_audit</code>, <code>ap_sieve</code>) are allowlisted, while mutating or command-execution tools (<code>ap_edit</code>, <code>ap_exec</code>, <code>ap_rename</code>, <code>ap_undo</code>) are rejected at dispatch.</li><li>**Canonical Sorted Schema + Full 64-Hex <code>prefix_sha256</code>**: Tool entries and JSON keys are canonically ordered before hashing with <code>sha2::Sha256</code>. A CI check or harness launcher should pin the **full 64-hex <code>prefix_sha256</code> digest** (not a truncated prefix) returned by <code>ap mcp --list-tools --json</code> (note: in the example below, the six tool objects sum to <code>7,566 B</code> plus <code>7 B</code> of JSON array brackets and commas = <code>7,573 B</code>, and each tool&#x27;s <code>est_tokens</code> uses the same <code>ceil(schema_bytes / 4)</code> heuristic):</li></ol>
+          <pre><code class="language-bash">ap mcp --profile audit --list-tools --json</code></pre>
+          <pre><code class="language-json">{
+  &quot;prefix_sha256&quot;: &quot;&lt;full 64-hex sha256 starting with 676b63300a8cc17e&gt;&quot;,
+  &quot;profile&quot;: &quot;audit&quot;,
+  &quot;schema_bytes&quot;: 7573,
+  &quot;tool_count&quot;: 6,
+  &quot;tools&quot;: [
+    { &quot;name&quot;: &quot;ap_audit&quot;,  &quot;schema_bytes&quot;: 914,  &quot;est_tokens&quot;: 229 },
+    { &quot;name&quot;: &quot;ap_orient&quot;, &quot;schema_bytes&quot;: 615,  &quot;est_tokens&quot;: 154 },
+    { &quot;name&quot;: &quot;ap_read&quot;,   &quot;schema_bytes&quot;: 1889, &quot;est_tokens&quot;: 473 },
+    { &quot;name&quot;: &quot;ap_search&quot;, &quot;schema_bytes&quot;: 1999, &quot;est_tokens&quot;: 500 },
+    { &quot;name&quot;: &quot;ap_sieve&quot;,  &quot;schema_bytes&quot;: 1106, &quot;est_tokens&quot;: 277 },
+    { &quot;name&quot;: &quot;ap_trace&quot;,  &quot;schema_bytes&quot;: 1043, &quot;est_tokens&quot;: 261 }
+  ]
+}</code></pre>
+          <p>Whenever a release alters a parameter description or tool list inside a profile, <code>prefix_sha256</code> changes explicitly instead of silently invalidating prompt caches mid-run.</p>
+          <hr>
+          <h2>3. Local Zero-Network <code>ap usage</code> and <code>&lt;95%</code> Cache-Leak Flags</h2>
+          <p>Schema bloat is only one half of wasted context spend; the other half is <strong>unnoticed prompt-cache degradation</strong> across long sessions. Developers running multiple local coding harnesses (Claude Code, Codex, Gemini CLI, Antigravity Desktop, etc.) often spot cache regressions only when quota runs dry.</p>
+          <p><code>v2.107.0</code> (<code>src/audit.rs</code>, commit [<code>ba90e28</code>](https://github.com/xgbtxy/ap/commit/ba90e28), cache schema bumped <code>1 -&gt; 2</code>) adds **<code>ap usage</code>** (alias for <code>ap audit --usage</code>). It reads local harness session metadata under explicit bounds (<code>128 KB</code> per-line parse cap, <code>16 MB</code> file-tail cap, memoized cursor cache in <code>audit-cache.json</code> with <code>--no-cache</code> override), handles Claude Code streaming-ID deduplication and Codex atomic snapshots, and makes zero network requests.</p>
+          <p>Structurally, the serialized <code>UsageSummary</code> struct emits only aggregate integer token counters, harness keys, and <strong>coarsened 7-family model buckets</strong> (<code>deepseek</code>, <code>claude</code>, <code>openai</code>, <code>gemini</code>, <code>grok</code>, <code>qwen</code>, <code>other</code>)—never raw model-version IDs, prompt text, code snippets, or filesystem paths. Running <code>ap usage --home &lt;empty_dir&gt; --json</code> illustrates the empty-input JSON contract (not a real-log throughput benchmark; scan time scales with on-disk log size):</p>
+          <pre><code class="language-json">{
+  &quot;cache_hits&quot;: 0,
+  &quot;cache_misses&quot;: 0,
+  &quot;usage_summary&quot;: {
+    &quot;cache_leak_harnesses&quot;: [],
+    &quot;cache_leak_threshold_pct&quot;: 95.0,
+    &quot;cache_savings_usd&quot;: 0.0,
+    &quot;est_api_equiv_usd&quot;: 0.0,
+    &quot;per_harness&quot;: {},
+    &quot;per_model_family&quot;: {},
+    &quot;pricing_note&quot;: &quot;Approximate API-equivalent USD using reference per-family $/1M rates (for relative trend tracking only).&quot;,
+    &quot;prompt_cache_hit_pct&quot;: 0.0,
+    &quot;total_cache_create_tokens&quot;: 0,
+    &quot;total_cache_read_tokens&quot;: 0,
+    &quot;total_input_tokens&quot;: 0,
+    &quot;total_output_tokens&quot;: 0,
+    &quot;total_tokens&quot;: 0,
+    &quot;turns_with_usage&quot;: 0
+  }
+}</code></pre>
+          <p>Two explicit scope limits stay visible in the output:</p>
+          <ul><li><strong>Relative trends, not invoicing</strong>: <code>est_api_equiv_usd</code> and <code>cache_savings_usd</code> apply built-in per-family reference <code>$/1M</code> rates solely to compare week-over-week trends across local harnesses—never as a billing substitute.</li><li>**Actionable leak threshold (<code>95.0%</code>)**: Harnesses falling below <code>95.0%</code> prompt-cache hit rate appear in <code>cache_leak_harnesses</code>, pointing directly at unstable system prefixes, unpinned tool lists, or aggressive context rewrites.</li></ul>
+          <hr>
+          <h2>4. Native Homebrew Tap and Scoop Bucket in <code>xgbtxy/ap</code></h2>
+          <p>Manual <code>.tar.gz</code>/<code>.zip</code> installation adds unnecessary friction for a single-binary CLI. Commits [<code>ba90e28</code>](https://github.com/xgbtxy/ap/commit/ba90e28) and [<code>ccc07a1</code>](https://github.com/xgbtxy/ap/commit/ccc07a1) add root-level **<code>Formula/ap.rb</code>** (macOS ARM64/Intel + Linux ARM64/x86_64 musl pinned to <code>v2.107.0</code> <code>SHA256SUMS</code>) and **<code>bucket/ap.json</code>** (with Scoop <code>checkver</code>/<code>autoupdate</code> wired to GitHub Releases). That makes [<code>xgbtxy/ap</code>](https://github.com/xgbtxy/ap) directly usable as both a Homebrew Tap and a Scoop Bucket:</p>
+          <pre><code class="language-bash"># macOS / Linux (Homebrew)
+brew install xgbtxy/ap/ap
+
+# Windows (Scoop)
+scoop bucket add ap https://github.com/xgbtxy/ap
+scoop install ap
+
+# Containerized stdio MCP (multi-arch linux/amd64 + linux/arm64)
+docker run --rm -i ghcr.io/xgbtxy/ap:2.107.0 mcp --profile scoped</code></pre>
+          <p>Every release asset is verifiable against the published [<code>v2.107.0</code> <code>SHA256SUMS</code>](https://github.com/xgbtxy/ap/releases/download/v2.107.0/SHA256SUMS), and all 38 tools remain inspectable on the Official MCP Registry (<code>io.github.xgbtxy/ap</code>) and <a href="https://glama.ai/mcp/servers/xgbtxy/ap" target="_blank" rel="noopener noreferrer">Glama</a>.</p>
+          <hr>
+          <h2>5. Practical Trade-Offs</h2>
+          <ul><li><strong>Choosing a profile</strong>: Use <code>--profile scoped</code> (<code>6</code> tools, <code>-78.8%</code>) for bounded coding agents, <code>--profile audit</code> (<code>6</code> read-only tools, <code>-78.9%</code>) whenever reviewing untrusted repositories, <code>--profile deferred</code> (<code>2</code> tools, <code>-95.9%</code>) for minimal coordinators willing to pay a discovery round-trip, and <code>--profile full</code> only when interactive network/CDP/UI probing is actually needed.</li><li>**Limits of <code>ap usage</code>**: It parses local on-disk harness logs only—it never intercepts network traffic and cannot observe cloud-only web sessions that leave no local logs.</li></ul>
+          <p>If you run MCP servers inside Claude Code, Codex, or Gemini CLI and track prompt-cache hit rates across multi-turn sessions, I would be glad to compare notes on what tool-profile boundaries and cache-pinning checks work best in practice.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Yan Chen (xgbtxy) · MIT Open Source · Static zero-tracker site · <a href="../feed.xml">RSS</a> · <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">github.com/xgbtxy/ap</a></p>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js"></script>
+</body>
+</html>
