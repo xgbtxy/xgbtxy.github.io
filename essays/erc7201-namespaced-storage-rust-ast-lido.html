@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Tree-Sitter Solidity Scanners Map 0 State Variables on ERC-7201 Contracts (Benchmark &amp; Pure-Rust AST Fix on Lido v3) | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Reproducible benchmarks of xgbtxy/ap on lidofinance/core@2bd5322 and staking-modules@13d1861, why state_variable_declaration misses ERC-7201 and SRStorage writes, and a compiler-free Yul slot-accessor design.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/erc7201-namespaced-storage-rust-ast-lido.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Why Tree-Sitter Solidity Scanners Map 0 State Variables on ERC-7201 Contracts (Benchmark &amp; Pure-Rust AST Fix on Lido v3)">
+  <meta property="og:description" content="Reproducible benchmarks of xgbtxy/ap on lidofinance/core@2bd5322 and staking-modules@13d1861, why state_variable_declaration misses ERC-7201 and SRStorage writes, and a compiler-free Yul slot-accessor design.">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/erc7201-namespaced-storage-rust-ast-lido.html">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Why Tree-Sitter Solidity Scanners Map 0 State Variables on ERC-7201 Contracts (Benchmark &amp; Pure-Rust AST Fix on Lido v3)">
+  <meta name="twitter:description" content="Reproducible benchmarks of xgbtxy/ap on lidofinance/core@2bd5322 and staking-modules@13d1861, why state_variable_declaration misses ERC-7201 and SRStorage writes, and a compiler-free Yul slot-accessor design.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=3.10">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Why Tree-Sitter Solidity Scanners Map 0 State Variables on ERC-7201 Contracts (Benchmark & Pure-Rust AST Fix on Lido v3)",
+  "description": "Reproducible benchmarks of xgbtxy/ap on lidofinance/core@2bd5322 and staking-modules@13d1861, why state_variable_declaration misses ERC-7201 and SRStorage writes, and a compiler-free Yul slot-accessor design.",
+  "url": "https://xgbtxy.github.io/essays/erc7201-namespaced-storage-rust-ast-lido.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/erc7201-namespaced-storage-rust-ast-lido.html",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": [
+    "Rust",
+    "Solidity",
+    "ERC-7201",
+    "Tree-sitter",
+    "Lido",
+    "Security",
+    "AST",
+    "CEI",
+    "Open Source"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#quickstart" data-i18n="nav_quickstart">Quickstart</a>
+          <a href="../index.html#sieve" data-i18n="nav_sieve">Sieve Demo</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">GitHub · ap</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>erc7201-namespaced-storage-rust-ast-lido</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-07</span>
+            <span class="badge">~10 min read</span>
+            <span class="badge">Essay #24</span>
+            <span class="badge">Rust · Solidity · ERC-7201 · Lido v3 · Security · ap v2.107.0</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Why Tree-Sitter Solidity Scanners Map 0 State Variables on ERC-7201 Contracts (Benchmark &amp; Pure-Rust AST Fix on Lido v3)</h1>
+          <p class="article-subtitle">Reproducible benchmarks of xgbtxy/ap on lidofinance/core@2bd5322 and staking-modules@13d1861, why state_variable_declaration misses ERC-7201 and SRStorage writes, and a compiler-free Yul slot-accessor design.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p>Point a syntax-driven Solidity static analyzer at <a href="https://github.com/lidofinance/core" target="_blank" rel="noopener noreferrer"><code>lidofinance/core</code></a> (<code>contracts/0.8.25/sr</code>, home to Lido's <code>1,191</code>-line <code>StakingRouter.sol</code> and <code>932</code>-line <code>SRLib.sol</code>), and it parses <code>142</code> functions and <code>109</code> cross-contract calls in <code>66.6 ms</code>—reporting <strong><code>0</code> mutable state variables</strong>.</p>
+
+          <p>On <code>contracts/0.8.25/vaults</code> (Lido v3 <code>stVaults</code>), the same pass scans <code>20</code> files (<code>402</code> functions), mapping <code>8</code> flat state variables across helper contracts (<code>Dashboard</code>, <code>NodeOperatorFee</code>, <code>Permissions</code>, <code>VaultFactory</code>) and <strong><code>0</code> ERC-7201 state variables</strong> inside <code>1,772</code>-line <code>VaultHub.sol</code> and <code>745</code>-line <code>StakingVault.sol</code>. Because Checks-Effects-Interactions (CEI) detectors check for an external call preceding a state write (<code>external_call &lt; state_write</code>), <code>0</code> tracked state variables means <strong><code>0</code> state-write events</strong>—leaving the analyzer with zero recorded mutations across namespaced slots.</p>
+
+          <p>I hit this blind spot benchmarking <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> (<code>v2.105.0</code>–<code>v2.107.0</code>, MIT, pure-Rust single binary on <code>tree-sitter 0.27</code> + <code>tree-sitter-solidity 1.2.13</code>, zero <code>solc</code>/Python/Node) against pinned <code>lidofinance/core</code> and <code>lidofinance/staking-modules</code> commits. Below are the exact AST root cause in <code>cross_contract.rs</code>, reproducible CLI benchmarks on flat SWC-107 controls and Lido v3/CSM (structural counts and findings are deterministic across platforms; <code>elapsed_ms</code> figures are local Windows x64 wall-clock reference timings), a four-stage pure-Rust AST resolution design covering every Solidity storage-mutation form without <code>solc</code>, and the hard soundness boundaries where AST checks hand off to Slither, Foundry invariants, and Halmos.</p>
+
+          <blockquote>
+            <p><strong>Disclosure</strong>: None of the Lido snippets below are vulnerabilities. Every cited Lido entrypoint (<code>StakingRouter.deposit</code>, <code>VaultHub.withdraw</code>, <code>VaultFactory.createVaultWithDashboard</code>, <code>Ejector.ejectBadPerformer</code>) is access-restricted, intentionally ordered, or invoking <code>STATICCALL</code> getters in production.</p>
+          </blockquote>
+
+          <h2>1. The Failure Mode: Why <code>state_variable_declaration</code> Misses ERC-7201 Storage</h2>
+
+          <p>In <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> (<code>crates/ap-atlas/src/cross_contract.rs</code>, <code>7,081</code> LOC in <a href="https://github.com/xgbtxy/ap/releases/tag/v2.105.0" target="_blank" rel="noopener noreferrer"><code>v2.105.0</code></a> <code>27cace8</code>; <code>7,770</code> LOC in <a href="https://github.com/xgbtxy/ap/releases/tag/v2.106.0" target="_blank" rel="noopener noreferrer"><code>v2.106.0</code></a> <code>fbdeee3</code> and <a href="https://github.com/xgbtxy/ap/releases/tag/v2.107.0" target="_blank" rel="noopener noreferrer"><code>v2.107.0</code></a> <code>ba90e28</code>), Pass 1 (<code>parse_solidity_file_pass1</code>, <code>L703–L884</code>) matches <code>&quot;state_variable_declaration&quot;</code> (<code>L819</code>) via <code>extract_sol_state_var</code> (<code>L956–L1014</code>), discarding <code>constant</code> and <code>immutable</code> items (<code>L980–L1004</code>) as bytecode constants rather than mutable <code>SSTORE</code> slots.</p>
+
+          <p>Upgradeable contracts adopt <strong><a href="https://eips.ethereum.org/EIPS/eip-7201" target="_blank" rel="noopener noreferrer">EIP-7201</a></strong> or library-wrapped slots to avoid slot-0 inheritance collisions. Compare <code>VaultHub.sol</code> (<code>lidofinance/core@2bd5322</code>, <code>L36–L46</code>, <code>L117</code>, <code>L1547–L1551</code>) and <code>SRStorage.sol</code> (<code>L14–L24</code>):</p>
+
+<pre><code>// lidofinance/core@2bd5322: contracts/0.8.25/vaults/VaultHub.sol
+/// @custom:storage-location erc7201:Lido.Vaults.VaultHub
+struct Storage {
+    mapping(address vault =&gt; VaultRecord) records;
+    mapping(address vault =&gt; VaultConnection) connections;
+    address[] vaults;
+    RefSlotCache.Uint104WithCache badDebtToInternalize;
+}
+bytes32 private constant STORAGE_LOCATION =
+    0x9eb73ffa4c77d08d5d1746cf5a5e50a47018b610ea5d728ea9bd9e399b76e200;
+
+function _storage() internal pure returns (Storage storage $) {
+    assembly { $.slot := STORAGE_LOCATION }
+}</code></pre>
+
+<pre><code>// lidofinance/core@2bd5322: contracts/0.8.25/sr/SRStorage.sol (L14-L24)
+bytes32 internal constant ROUTER_STORAGE_POSITION = keccak256(
+    abi.encode(uint256(keccak256(abi.encodePacked(&quot;lido.StakingRouter.routerStorage&quot;))) - 1)
+) &amp; ~bytes32(uint256(0xff));
+
+function getRouterState() internal pure returns (RouterState storage $) {
+    bytes32 _position = ROUTER_STORAGE_POSITION;
+    assembly (&quot;memory-safe&quot;) { $.slot := _position }
+}</code></pre>
+
+          <p>Three cascading failures occur when a declaration-only AST scanner processes this pattern:</p>
+
+          <ol>
+            <li><strong>Zero Mutable <code>state_variable_declaration</code> Nodes in Pass 1</strong>: <code>struct Storage</code> is a <code>struct_declaration</code> (a type schema, not an instance). <code>STORAGE_LOCATION</code> and <code>ROUTER_STORAGE_POSITION</code> are <code>constant</code> <code>state_variable_declaration</code> nodes dropped at <code>L1002</code>, leaving <code>state_vars = []</code>.</li>
+            <li><strong><code>extract_root_ident</code> Returns <code>None</code> on <code>call_expression</code> Roots (<code>L1443–L1463</code>)</strong>: In Pass 2 (<code>walk_sol_body</code>, <code>L1592–L1906</code>), <code>ap</code> resolves lvalues and local <code>storage</code> aliases by stripping <code>.field</code> (<code>member_expression</code>) and <code>[key]</code> (<code>subscript_expression</code>) until <code>extract_root_ident</code> hits <code>&quot;identifier&quot;</code>—returning <code>None</code> (<code>_ =&gt; return None</code> at <code>L1460</code>) on <code>&quot;call_expression&quot;</code>. Every mutation rooted in a slot-accessor call drops to <code>None</code>:
+              <ul>
+                <li><strong>Local <code>storage</code> pointer bindings</strong>: <code>VaultRecord storage record = _vaultRecord(_vault);</code> (<code>VaultHub.sol:L746</code>, where <code>_vaultRecord</code> at <code>L1557</code> returns <code>_storage().records[_vault]</code>) and <code>ModuleStateDeposits storage stateDeposits = _moduleId.getModuleState().deposits;</code> (<code>SRLib.sol:L897</code>) enter <code>ctx.local_vars</code> (<code>L1716</code>) without entering <code>ctx.storage_aliases</code>.</li>
+                <li><strong>Inline call-return member writes</strong>: <code>SRStorage.getRouterState().maxTopUpPerBlockGwei = uint64(_newValue);</code> (<code>StakingRouter.sol:L1027</code>) and <code>_topUpQueue().limit = limit.toUint8();</code> (<code>CSModule.sol:L174</code>).</li>
+                <li><strong>Call-return arguments to <code>storage</code>-parameter mutators</strong>: <code>StakeTracker.increaseKeyBalances(_baseStorage(), operatorIds, keyIndices, allocations);</code> (<code>CSModule.sol:L153</code>), where <code>StorageParamWrite { param_idx: 0 }</code> (<code>expand_sol_fn_recursive</code>, <code>L2963</code>) cannot map <code>_baseStorage()</code> to a caller variable.</li>
+              </ul>
+            </li>
+            <li><strong>Cross-Contract Ordering Becomes Invisible</strong>: In <code>StakingRouter.deposit</code> (<code>StakingRouter.sol:L942–L997</code>), <code>IStakingModule(stakingModuleAddress).obtainDepositData(...)</code> runs at <code>L963</code>, followed at <code>L976</code> by <code>_updateModuleLastDepositState(_stakingModuleId, depositsValue)</code> (<code>SRLib.sol:L896–L901</code>, writing <code>stateDeposits.lastDepositAt</code> and <code>lastDepositBlock</code>) before <code>LIDO.withdrawDepositableEther</code> (<code>L983</code>), under Lido's <code>@dev</code> note (<code>L974–L975</code>: <em>&quot;Update the local state of the contract to prevent a reentrancy attack even though the staking modules are trusted contracts&quot;</em>). In Lido, <code>deposit</code> is gated at <code>L943</code> by <code>_checkAppAuth(_getDepositSecurityModule())</code> and must call <code>obtainDepositData</code> first to learn <code>actualDepositsCount</code>—so it is <strong>not</strong> a bug. Yet a <code>0</code>-state-variable scanner never records the <code>SRLib</code> write, so an unguarded pre-write callback added in a future PR would pass silently.</li>
+          </ol>
+
+          <h2>2. Reproducible Benchmark: SWC-107, <code>lidofinance/core</code>, and <code>staking-modules</code></h2>
+
+          <p>Every command below runs without <code>solc</code>, Foundry, Python, or Node using static binaries from <a href="https://github.com/xgbtxy/ap/releases" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> (<code>Cargo.toml</code> pins <code>tree-sitter = &quot;0.27&quot;</code> and <code>tree-sitter-solidity = &quot;1.2.13&quot;</code>):</p>
+
+          <ul>
+            <li><strong><code>v2.105.0</code></strong> (<a href="https://github.com/xgbtxy/ap/commit/27cace826af26201ecf2f129897be77663dfe08f" target="_blank" rel="noopener noreferrer"><code>27cace8</code></a>; Linux musl SHA-256 <code>5c329b05db6cafc9f4ca2272b9be414fa7943555f05f64d9335724967023ca63</code>, Win64 <code>01174ba91d4b3db11ef62aca6693ced09473bb84786f75361b1fb498a9d09df9</code>): depth-4 C3 inter-procedural CEI (<code>ap audit --cross-contract</code>).</li>
+            <li><strong><code>v2.107.0</code></strong> (<a href="https://github.com/xgbtxy/ap/commit/ba90e28221c22c93d8d56181a6024f481acd5b23" target="_blank" rel="noopener noreferrer"><code>ba90e28</code></a>, incorporating <code>v2.106.0</code> <a href="https://github.com/xgbtxy/ap/commit/fbdeee3784afc7476f09c7d3de0a307e0fa6f68e" target="_blank" rel="noopener noreferrer"><code>fbdeee3</code></a>; Linux musl SHA-256 <code>3256cbd9db740ac7536a2953a3438864c54793d20c9420f1b6107a2aa230eece</code>, Win64 <code>f887bc0fc7607a1e69913b2005a6beeec94f98834792c4bcc90e2229770d15fd</code>): added <code>SolUsingBinding</code> receiver-type checks. All JSON and <code>ap read</code> blocks below come from <code>ap v2.107.0</code> (<code>Win64</code>).</li>
+          </ul>
+
+          <h3>2.1 Positive Control: Flat-Storage SWC-107 (<code>1 TP / 0 FP</code>, ~<code>2 ms</code> local ref)</h3>
+
+          <p>Save this complete <strong>28-line</strong> fixture as <code>swc107/SimpleDAO.sol</code> (<code>3</code> state variables: <code>credit</code> x2 + <code>locked</code>; line <code>8</code> external call, line <code>10</code> post-call write):</p>
+
+<pre><code>// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract SimpleDAO_Vulnerable {
+    mapping(address =&gt; uint256) public credit;
+    function donate(address to) external payable { credit[to] += msg.value; }
+    function withdraw(uint256 amount) external {
+        (bool ok, ) = msg.sender.call{value: amount}(&quot;&quot;); // L8: external call
+        require(ok);                                      // L9
+        credit[msg.sender] -= amount;                     // L10: state write
+    }
+}
+
+contract SimpleDAO_Guarded {
+    mapping(address =&gt; uint256) public credit;
+    bool private locked;
+    modifier nonReentrant() { require(!locked); locked = true; _; locked = false; }
+    function withdrawSafeCEI(uint256 amount) external {
+        credit[msg.sender] -= amount;
+        (bool ok, ) = msg.sender.call{value: amount}(&quot;&quot;);
+        require(ok);
+    }
+    function withdrawGuarded(uint256 amount) external nonReentrant {
+        (bool ok, ) = msg.sender.call{value: amount}(&quot;&quot;);
+        require(ok);
+        credit[msg.sender] -= amount;
+    }
+}</code></pre>
+
+          <p>Running <code>ap v2.107.0</code> (<code>2.0 ms</code> local wall-clock ref; <code>v2.105.0</code> emits identical findings) flags <code>SimpleDAO_Vulnerable.withdraw</code> and suppresses both controls:</p>
+
+<pre><code>$ ap audit --cross-contract swc107 --unguarded-only --json
+{
+  &quot;elapsed_ms&quot;: 2.0, &quot;scanned_files&quot;: 1, &quot;unguarded_only&quot;: true,
+  &quot;summary&quot;: {
+    &quot;total_contracts&quot;: 2, &quot;total_functions&quot;: 4, &quot;total_state_vars&quot;: 3,
+    &quot;total_cei_hazards&quot;: 2, &quot;guarded_cei_hazards&quot;: 1, &quot;unguarded_cei_hazards&quot;: 1, &quot;emitted_findings&quot;: 1
+  },
+  &quot;findings&quot;: [{
+    &quot;id&quot;: &quot;CEI-001&quot;, &quot;contract&quot;: &quot;SimpleDAO_Vulnerable&quot;, &quot;file&quot;: &quot;SimpleDAO.sol&quot;, &quot;fn&quot;: &quot;withdraw&quot;,
+    &quot;severity&quot;: &quot;high&quot;, &quot;reentrancy_guarded&quot;: false,
+    &quot;interaction_expr&quot;: &quot;msg.sender.call{value: amount}(\&quot;\&quot;)&quot;, &quot;interaction_line&quot;: 8,
+    &quot;state_var&quot;: &quot;credit&quot;, &quot;state_write_line&quot;: 10,
+    &quot;witness_path&quot;: &quot;withdraw [ext-call @ SimpleDAO.sol:L8] ; withdraw [state-write credit @ SimpleDAO.sol:L10]&quot;
+  }]
+}</code></pre>
+
+          <h3>2.2 Production Lido v3 &amp; CSM Benchmark (<code>core@2bd5322</code>, <code>staking-modules@13d1861</code>)</h3>
+
+          <p>Fetch the exact pinned commits (<code>core</code> mixes Solidity <code>0.4.24</code>–<code>0.8.25</code>; <code>staking-modules</code> uses <code>0.8.33</code>):</p>
+
+<pre><code>git init core &amp;&amp; git -C core fetch --depth 1 https://github.com/lidofinance/core.git 2bd532298d85cdf520169fdc0c5fb0cc9baf03c3 &amp;&amp; git -C core checkout FETCH_HEAD
+git init staking-modules &amp;&amp; git -C staking-modules fetch --depth 1 https://github.com/lidofinance/staking-modules.git 13d1861d1a7f4e3f80baccc962570db9ed77738e &amp;&amp; git -C staking-modules checkout FETCH_HEAD
+wc -l core/contracts/0.8.25/sr/StakingRouter.sol core/contracts/0.8.25/sr/SRLib.sol core/contracts/0.8.25/vaults/VaultHub.sol core/contracts/0.8.25/vaults/StakingVault.sol
+
+ap audit --cross-contract core/contracts --json &gt; core_2107.json
+ap audit --cross-contract core/contracts/0.8.25/vaults --json
+ap audit --cross-contract core/contracts/0.8.25/sr --json
+ap audit --cross-contract staking-modules/src --json</code></pre>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Pinned Scope</th>
+                  <th><code>.sol</code> Files</th>
+                  <th>Contracts/Ifaces/Libs</th>
+                  <th>Functions</th>
+                  <th>Local Ref <code>elapsed_ms</code> (<code>v2.105.0</code>/<code>v2.107.0</code>)</th>
+                  <th>State Vars Mapped</th>
+                  <th>Alerts (<code>v2.105.0</code>-&gt;<code>v2.107.0</code>)</th>
+                  <th>Empirical Takeaway</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>core/contracts</code> (<code>@2bd5322</code>)</td>
+                  <td><code>159</code></td>
+                  <td><code>85/129/39</code></td>
+                  <td><code>2,162</code></td>
+                  <td><code>542.0</code>/<code>424.5 ms</code></td>
+                  <td><code>75</code> flat (<code>0</code> ERC-7201)</td>
+                  <td><code>40 -&gt; 9</code> (<code>-77.5%</code>)</td>
+                  <td><code>40 - 9 = 31</code> multi-<code>using</code> FPs removed; <code>9</code> remain (<code>6</code> <code>LidoTemplate</code> + <code>3</code> <code>OracleReportSanityChecker</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>core/contracts/0.8.25/vaults</code></td>
+                  <td><code>20</code></td>
+                  <td><code>12/5/5</code></td>
+                  <td><code>402</code></td>
+                  <td><code>98.3</code>/<code>83.9 ms</code></td>
+                  <td><strong><code>8</code> flat / <code>0</code> ERC-7201</strong></td>
+                  <td><code>1 -&gt; 1</code> (<code>CEI-001</code>)</td>
+                  <td><code>8</code> vars on <code>Dashboard</code>, <code>NodeOperatorFee</code>, <code>Permissions</code>, <code>VaultFactory</code>; <strong><code>0</code></strong> on <code>VaultHub</code> &amp; <code>StakingVault</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>core/contracts/0.8.25/sr</code></td>
+                  <td><code>6</code></td>
+                  <td><code>1/3/3</code></td>
+                  <td><code>142</code></td>
+                  <td><code>81.1</code>/<code>66.6 ms</code></td>
+                  <td><strong><code>0</code></strong></td>
+                  <td><code>0 -&gt; 0</code></td>
+                  <td><code>StakingRouter</code> routes all state via <code>SRStorage.getRouterState()</code>, yielding <code>total_state_vars: 0</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>staking-modules/src</code> (<code>@13d1861</code>)</td>
+                  <td><code>107</code></td>
+                  <td><code>34/49/26</code></td>
+                  <td><code>1,330</code></td>
+                  <td><code>263.7</code>/<code>300.1 ms</code></td>
+                  <td><code>71</code> flat (<code>0</code> ERC-7201)</td>
+                  <td><code>2 -&gt; 2</code> (<code>CEI-001..002</code>)</td>
+                  <td><code>CSModule</code> (<code>erc7201:CSModule</code>) &amp; <code>ModuleLinearStorage</code> (<code>$.slot := 0</code>) map <code>0</code> struct slots; <code>2/2</code> <code>Ejector:L131</code> FPs.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Grouping <code>core_2107.json</code> vs <code>core_2105.json</code> (<code>40 - 9 = 31</code> multi-<code>using</code> alerts removed, e.g. <code>0.8.9/WithdrawalQueueERC721.sol:L34–L38</code> pairing <code>using Address for address;</code> with <code>Strings</code>, <code>EnumerableSet</code>, and <code>UnstructuredStorage</code>) prints:</p>
+
+<pre><code>$ jq -r '.findings | group_by(.file) | map(&quot;\(.[0].file): \(length)&quot;)[]' core_2107.json
+0.4.24/template/LidoTemplate.sol: 6
+0.8.9/sanity_checks/OracleReportSanityChecker.sol: 3</code></pre>
+
+          <p>Meanwhile, <code>ap v2.107.0</code> on <code>0.8.25/sr</code> reports <code>total_state_vars: 0</code>:</p>
+
+<pre><code>$ ap audit --cross-contract core/contracts/0.8.25/sr --json
+{
+  &quot;depth&quot;: 4, &quot;ecosystems&quot;: [&quot;solidity&quot;], &quot;elapsed_ms&quot;: 66.6, &quot;findings&quot;: [],
+  &quot;interface_impls&quot;: { &quot;ISRBase&quot;: [&quot;StakingRouter&quot;] },
+  &quot;mode&quot;: &quot;cross_contract&quot;, &quot;ok&quot;: true, &quot;root&quot;: &quot;core/contracts/0.8.25/sr&quot;,
+  &quot;scanned_files&quot;: 6, &quot;smart_contracts_detected&quot;: true,
+  &quot;summary&quot;: {
+    &quot;emitted_findings&quot;: 0, &quot;guarded_cei_hazards&quot;: 0, &quot;inter_procedural_cei_hazards&quot;: 0,
+    &quot;total_callbacks&quot;: 1, &quot;total_cei_hazards&quot;: 0, &quot;total_contracts&quot;: 1,
+    &quot;total_cross_calls&quot;: 109, &quot;total_functions&quot;: 142, &quot;total_interfaces&quot;: 3,
+    &quot;total_libraries&quot;: 3, &quot;total_shared_storage&quot;: 0, &quot;total_state_vars&quot;: 0,
+    &quot;unguarded_callbacks&quot;: 1, &quot;unguarded_cei_hazards&quot;: 0, &quot;unguarded_inter_procedural_cei_hazards&quot;: 0
+  }
+}</code></pre>
+
+          <p>On isolated <code>0.8.25/vaults</code> (<code>20</code> files), <code>VaultFactory.sol:L87</code> (<code>locator.vaultHub()</code>) fires <code>1</code> alert because <code>common/interfaces/ILidoLocator.sol</code> lies outside the subtree; scanning full <code>core/contracts</code> (<code>159</code> files) brings <code>ILidoLocator.sol</code> into Pass 1 (<code>vaultHub()</code> is <code>external view</code> / <code>STATICCALL</code>), dropping <code>vaults</code> alerts to <code>0</code>. Across repos, <strong>both (<code>2/2</code>)</strong> alerts on <code>staking-modules/src</code> (<code>CEI-001</code> in <code>ejectBadPerformer</code> and <code>CEI-002</code> in <code>voluntaryEject</code>) trace to <code>_getOrCacheStakingModuleId</code> (<code>Ejector.sol:L131</code> -&gt; <code>L137</code>), where out-of-tree two-hop getter <code>MODULE.LIDO_LOCATOR().stakingRouter()</code> conservatively over-approximates as an external call before <code>stakingModuleId = id</code>.</p>
+
+          <h2>3. Pure-Rust AST Resolution Design (Zero <code>solc</code>, Zero Grammar Patches)</h2>
+
+          <p>Verbatim <code>ap v2.107.0</code> symbol reads confirm <code>tree-sitter-solidity 1.2.13</code> already parses every Yul storage accessor across Lido v3 and CSM without grammar changes:</p>
+
+<pre><code>$ ap read core/contracts/0.8.25/vaults/VaultHub.sol --symbol _storage
+# READ `core/contracts/0.8.25/vaults/VaultHub.sol` [1 AST symbol(s) of 1772 lines | utf-8]
+## function VaultHub._storage [L1547-L1551]
+ 1547:     function _storage() internal pure returns (Storage storage $) {
+ 1548:         assembly {
+ 1549:             $.slot := STORAGE_LOCATION
+ 1550:         }
+ 1551:     }
+
+$ ap read staking-modules/src/abstract/ModuleLinearStorage.sol --symbol _baseStorage
+# READ `staking-modules/src/abstract/ModuleLinearStorage.sol` [1 AST symbol(s) of 40 lines | utf-8]
+## function ModuleLinearStorage._baseStorage [L34-L39]
+   34:     function _baseStorage() internal pure returns (BaseModuleStorage storage $) {
+   35:         assembly (&quot;memory-safe&quot;) {
+   36:             // ModuleLinearStorage starts at slot 0 in the current inheritance layout.
+   37:             $.slot := 0
+   38:         }
+   39:     }</code></pre>
+
+          <p>Across both repos, Lido uses <strong>four Yul <code>$.slot</code> idioms</strong>: (1) direct ERC-7201 hex constants (<code>VaultHub._storage</code>, <code>StakingVault._storage</code> at <code>L529–L533</code>, <code>CSModule._csmStorage</code> at <code>L326–L330</code>); (2) compile-time <code>keccak256</code> constants copied into <code>bytes32 _position</code> before <code>$.slot := _position</code> (<code>SRStorage.getRouterState</code>, omitting <code>@custom:storage-location</code>); (3) slot-0 linear struct wrappers (<code>ModuleLinearStorage._baseStorage</code> at <code>$.slot := 0</code>); and (4) derived sub-pointer projections (<code>VaultHub._vaultRecord</code>, <code>SRStorage.getModuleState</code>, <code>CSModule._topUpQueue</code>). In <code>JoranHonig/tree-sitter-solidity@v1.2.13/grammar.js</code>, the exact CST rules backing our pass are:</p>
+
+<pre><code>// JoranHonig/tree-sitter-solidity@v1.2.13/grammar.js (verbatim field definitions)
+return_type_definition: $ =&gt; seq('returns', $._parameter_list),
+assembly_statement: $ =&gt; seq('assembly', optional('&quot;evmasm&quot;'), optional($.assembly_flags), &quot;{&quot;, repeat($._yul_statement), &quot;}&quot;),
+yul_assignment: $ =&gt; prec.left(PREC.ASSIGN, choice(seq($.yul_path, $._yul_assignment_operator, $._yul_expression), /*...*/)),
+unary_expression: $ =&gt; /* ['delete', PREC.PREFIX_UNARY] -&gt; */ seq(field('operator', operator), field('argument', $.expression)),
+member_expression: $ =&gt; prec.dynamic(1, seq(field('object', choice($.expression, $.identifier)), '.', field('property', $.identifier))),
+call_expression: $ =&gt; prec.right(PREC.CALL, seq(field(&quot;function&quot;, $.expression), $._call_arguments)),</code></pre>
+
+          <p>A four-stage pass resolves all four idioms:</p>
+
+          <ol>
+            <li><strong>Stage 1 — Pass 1.5 Root Slot-Accessor Synthesis</strong>: Retain <code>constant</code> <code>bytes32</code> initializers alongside <code>struct_declaration</code> schemas in Pass 1. For each <code>function_definition</code> whose <code>return_type_definition</code> declares a single <code>storage</code> <code>parameter</code> (<code>&lt;Struct&gt; storage &lt;ret_id&gt;</code>), track local <code>bytes32 &lt;tmp&gt; = &lt;CONST&gt;;</code> bindings in <code>function_body</code>, match <code>yul_assignment</code> where left <code>yul_path == [&lt;ret_id&gt;, &quot;slot&quot;]</code>, and register <code>VirtualSlotRoot { owner, struct_ty, slot_anchor }</code> in <code>state_vars</code> and on <code>fn_slot_return</code>.</li>
+            <li><strong>Stage 2 — Bounded Fixpoint over Derived Accessors</strong>: Over the finite map <code>FnId -&gt; Option&lt;(VirtualSlotRoot, Vec&lt;String&gt;)&gt;</code> (<code>None &lt; Some(_)</code>), first-write-wins monotonicity guarantees termination; capping execution at an empirical bound of <code>K = 3</code> passes covers observed 2-hop Lido accessor chains (<code>_vaultRecord -&gt; _storage</code>, <code>_topUpQueue -&gt; _csmStorage</code>) in linear time while leaving cyclic helpers at <code>None</code>.</li>
+            <li><strong>Stage 3 — <code>extract_storage_target</code> Across All Solidity Mutation Forms</strong>: Generalize <code>extract_root_ident</code> in <code>walk_sol_body</code> (<code>cross_contract.rs:L1695–L1849</code>) and <code>expand_sol_fn_recursive</code> (<code>L2963</code>) to resolve <code>&quot;call_expression&quot;</code> roots across C3 bases and <code>SolUsingBinding</code> libraries:
+              <ul>
+                <li><strong>Intra-function field &amp; record aliasing</strong>: Any local <code>T storage alias = &lt;init&gt;;</code> where <code>extract_storage_target(&lt;init&gt;)</code> resolves—including field projections off an existing alias (<code>RefSlotCache.Uint104WithCache storage c = $.badDebtToInternalize;</code>) or chained calls (<code>_moduleId.getModuleState().deposits</code>)—binds <code>alias -&gt; VirtualSlotRoot</code> in <code>ctx.storage_aliases</code>, so <code>c.value = x</code> emits <code>StateWrite</code>.</li>
+                <li><strong>Projected and whole-struct assignments</strong>: <code>assignment_expression</code> (<code>=</code>), <code>augmented_assignment_expression</code> (<code>+=</code>, <code>-=</code>), and <code>update_expression</code> (<code>++</code>, <code>--</code>) emit <code>StateWrite</code> on both projected paths (<code>$.records[v].liabilityShares += x</code>) and zero-projection overwrites (<code>$ = otherStruct;</code>, <code>$.records[v] = VaultRecord(...)</code>).</li>
+                <li><strong><code>delete</code> clearing writes</strong>: In <code>tree-sitter-solidity 1.2.13</code>, <code>delete &lt;arg&gt;</code> parses as <code>(unary_expression operator: &quot;delete&quot; argument: (_))</code> (<code>cross_contract.rs:L1813–L1849</code>), emitting <code>StateWrite</code> on <code>delete record</code>, <code>delete $.vaults[i]</code>, and <code>delete _storage().records[v]</code>.</li>
+                <li><strong>Dynamic array <code>.push(...)</code> / <code>.pop()</code></strong>: In <code>analyze_sol_call</code>, <code>(call_expression function: (member_expression object: (_) property: (identifier)))</code> matching <code>.push</code> or <code>.pop</code> on a <code>VirtualSlot</code> receiver (<code>$.vaults.push(v)</code>, <code>$.vaults.pop()</code>) emits <code>StateWrite</code>; for zero-arg <code>.push()</code>, <code>extract_storage_target</code> also propagates the receiver's <code>StorageTarget</code> through chained lvalues (<code>$.vaults.push().field = x</code>).</li>
+                <li><strong>Direct &amp; <code>using-for</code> <code>StorageParamWrite</code> propagation</strong>: Direct calls (<code>StakeTracker.increaseKeyBalances(_baseStorage(), ...)</code> at <code>CSModule.sol:L153</code>) resolve <code>arg[param_idx]</code>, while method-style <code>using-for</code> calls (<code>SRStorage.getRouterState().moduleIds.add(_id)</code> at <code>SRStorage.sol:L77</code>, <code>RefSlotCache</code>, <code>_topUpQueue().rewind(...)</code> at <code>CSModule.sol:L192</code>) bind the <code>member_expression</code> <code>object</code> receiver to <code>param_idx = 0</code>.</li>
+              </ul>
+            </li>
+            <li><strong>Stage 4 — Pure-Rust EIP-7201 Keccak-256 &amp; Collision Verification</strong>: EIP-7201 specifies <code>keccak256(abi.encode(uint256(keccak256(bytes(id))) - 1)) &amp; ~bytes32(uint256(0xff))</code>. Note two traps: <code>SRStorage.sol:L15</code>'s inner <code>abi.encodePacked(&quot;lido.StakingRouter.routerStorage&quot;)</code> hashes one string literal, emitting raw UTF-8 bytes identical to <code>bytes(id)</code> (whereas inner <code>abi.encode(id)</code> would prepend 64 bytes of offset/length metadata); and NIST <code>SHA3-256</code> (<code>sha2</code>/<code>sha3</code> pad <code>0x06</code>) differs from Ethereum <code>keccak256</code> (pad <code>0x01</code>). You can verify <code>SRStorage</code>'s intermediate <code>0x01</code>-padded Keccak-256 steps directly with <code>cast keccak</code>:
+              <ul>
+                <li><code>h1 = keccak256(&quot;lido.StakingRouter.routerStorage&quot;)</code> = <code>0x831834a4d2b419c7674f211476c6a71027102c039859cc132e24117525fe36ad</code></li>
+                <li><code>keccak256(uint256(h1) - 1)</code> (<code>...36ac</code>) = <code>0x5648d366b9f342bdcc64be95cdcf5f05da808509be70eaa548a8795901d5d026</code> -&gt; <code>&amp; ~0xff</code> = <code>0x5648...d000</code>:</li>
+              </ul>
+            </li>
+          </ol>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Source Location</th>
+                  <th>Exact Namespace <code>id</code></th>
+                  <th>Full 32-Byte EIP-7201 Slot (<code>0x01</code>-Padded Keccak-256)</th>
+                  <th>Verification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>VaultHub.sol:L36, L117</code></td>
+                  <td><code>&quot;Lido.Vaults.VaultHub&quot;</code></td>
+                  <td><code>0x9eb73ffa4c77d08d5d1746cf5a5e50a47018b610ea5d728ea9bd9e399b76e200</code></td>
+                  <td>Matches literal</td>
+                </tr>
+                <tr>
+                  <td><code>StakingVault.sol:L64, L82</code></td>
+                  <td><code>&quot;Lido.Vaults.StakingVault&quot;</code></td>
+                  <td><code>0x2ec50241a851d8d3fea472e7057288d4603f7a7f78e6d18a9c12cad84552b100</code></td>
+                  <td>Matches literal</td>
+                </tr>
+                <tr>
+                  <td><code>CSModule.sol:L30, L40</code></td>
+                  <td><code>&quot;CSModule&quot;</code></td>
+                  <td><code>0x48912ff6aecfe3259bdc07bbe67306543da3ba7172b1471bf49b659c3f4c6d00</code></td>
+                  <td>Matches literal</td>
+                </tr>
+                <tr>
+                  <td><code>SRStorage.sol:L14–L16</code></td>
+                  <td><code>&quot;lido.StakingRouter.routerStorage&quot;</code></td>
+                  <td><code>0x5648d366b9f342bdcc64be95cdcf5f05da808509be70eaa548a8795901d5d000</code></td>
+                  <td>Evaluated without <code>solc</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Exact 32-byte roots statically catch missing <code>~0xff</code> masks, distinct-struct C3/proxy collisions (while permitting diamond shared-base reuse), EIP-1967 (<code>0x3608...</code>/<code>0xa3f0...</code>) and EIP-1153 <code>tstore</code>/<code>tload</code> clashes, and <code>--upgrade-diff</code> layout shifts.</p>
+
+          <h2>4. Honest Scope Boundaries: AST Pre-Flight Gate vs. IR, Fuzzing, and Formal Proofs</h2>
+
+          <p>A compiler-free AST gate complements—and never replaces—compiled IR analyzers, stateful fuzzers, or symbolic provers:</p>
+
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Verification Layer</th>
+                  <th>Setup Requirement</th>
+                  <th>Primary Strength</th>
+                  <th>Where <code>xgbtxy/ap</code> Fits</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Pure-Rust AST (<code>xgbtxy/ap</code>)</strong></td>
+                  <td><strong>Zero</strong> (<code>1</code> static binary, no <code>solc</code>/Node/Python)</td>
+                  <td><code>&lt; 0.6s</code> mixed-pragma (<code>0.4.24</code>–<code>0.8.33</code>) ERC-7201 slot hygiene, upgrade diffs, depth-4 CEI witnesses</td>
+                  <td>Pre-commit, uncompiled PR branches, read-only MCP gates (<code>ap mcp --profile audit</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Slither</strong> (Trail of Bits)</td>
+                  <td>Matching <code>solc</code> + Foundry/Hardhat build + Python</td>
+                  <td>Type-checked SlithIR SSA dataflow, taint tracking, <code>slither-check-upgradeability</code></td>
+                  <td>CI analysis once the multi-pragma build compiles</td>
+                </tr>
+                <tr>
+                  <td><strong>Foundry Fork &amp; Invariants</strong></td>
+                  <td><code>forge build</code> + invariant harnesses / RPC fork</td>
+                  <td>Multi-tx economic invariants, share rounding, concrete EVM execution</td>
+                  <td>Proves or falsifies reachability and economic impact</td>
+                </tr>
+                <tr>
+                  <td><strong>Halmos / Symbolic Provers</strong></td>
+                  <td>Compiled bytecode + formal specs</td>
+                  <td>Symbolic absence proofs over modeled state transitions</td>
+                  <td>Core vault liability, reserve ratio, and bond accounting math</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Four properties remain outside static AST guarantees after ERC-7201 slot resolution lands:</p>
+
+          <ol>
+            <li><strong>Arbitrary Yul Pointer Arithmetic</strong>: Structured <code>$.slot := CONST</code> helpers resolve statically; raw <code>sstore(keccak256(0x00, 0x40), val)</code> from runtime calldata requires symbolic execution.</li>
+            <li><strong>Dynamic <code>delegatecall</code> &amp; Storage Targets</strong>: Syntax trees see <code>IStakingModule(stakingModuleAddress).obtainDepositData(...)</code> but cannot prove on-chain target trust without annotations.</li>
+            <li><strong>Bounded Depth (<code>MAX_INTERPROC_DEPTH = 4</code>) &amp; External Interfaces</strong>: Chains <code>&gt; 4</code> hops truncate for sub-second latency, and cross-repo getters (<code>Ejector.sol:L131</code>) need interface stubs to prove <code>STATICCALL</code> purity.</li>
+            <li><strong>Economic &amp; Multi-Block Invariants</strong>: Oracle freshness, 1-wei stETH share rounding, and slashing-penalty math require Foundry invariants and Halmos proofs.</li>
+          </ol>
+
+          <p>Grab <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> (MIT) to reproduce these runs on your mixed-pragma Solidity tree—notes on unusual Yul storage patterns or C3 diamond edge cases are welcome.</p>
+
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> (<a href="https://github.com/xgbtxy/ap/releases/tag/v2.107.0" target="_blank" rel="noopener noreferrer"><code>v2.107.0</code> Release</a> · <a href="https://github.com/xgbtxy/ap/commit/ba90e28221c22c93d8d56181a6024f481acd5b23" target="_blank" rel="noopener noreferrer">Commit <code>ba90e28</code></a> · <a href="https://github.com/xgbtxy/ap/releases/tag/v2.105.0" target="_blank" rel="noopener noreferrer"><code>v2.105.0</code></a>)</li>
+            <li><a href="https://eips.ethereum.org/EIPS/eip-7201" target="_blank" rel="noopener noreferrer">EIP-7201: Namespaced Storage Layout</a> · <a href="https://github.com/lidofinance/core" target="_blank" rel="noopener noreferrer"><code>lidofinance/core</code></a> · <a href="https://github.com/lidofinance/staking-modules" target="_blank" rel="noopener noreferrer"><code>lidofinance/staking-modules</code></a></li>
+            <li><a href="ap-v2107-scoped-mcp-profiles-and-local-usage.html">Essay #23: Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.107.0</a></li>
+            <li><a href="ap-v2105-v2106-erc7201-storage-and-audit-primitives.html">Essay #22: Inter-Procedural Solidity CEI, ERC-7201 Storage Blind Spots, and Co-Read Audit Memory in Pure Rust</a></li>
+          </ul>
+          <p>我觉得技术没有壁垒，在合适的时间做合适的事情就好，hhh</p>
+
+          <div class="article-footer-box">
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="../index.html">&lt;- Overview &amp; Playgrounds</a>
+              <a class="pill-link" href="index.html">All Essays</a>
+              <a class="pill-link" href="../tip.html">Support / Tip -&gt;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=3.10" defer></script>
+</body>
+</html>

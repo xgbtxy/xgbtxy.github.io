@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Essays &amp; Engineering Notes | Yan Chen (xgbtxy)</title>
-  <meta name="description" content="Long-form engineering essays by Yan Chen (xgbtxy) on deterministic Rust agent tooling (xgbtxy/ap v2.107.0, 1,135+ downloads across 91 releases, 38 stdio MCP tools, 438 tests, 100% community health), 23 technical essays, 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 97 merged upstream PRs (59 repos), 130+ open directory PRs, and 3 Verified IETF RFC errata.">
+  <meta name="description" content="Long-form engineering essays by Yan Chen (xgbtxy) on deterministic Rust agent tooling (xgbtxy/ap v2.107.0, 1,170+ downloads across 91 releases, 38 stdio MCP tools, 438 tests, 100% community health), 24 technical essays, 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 97 merged upstream PRs (59 repos), 130+ open directory PRs, and 3 Verified IETF RFC errata.">
   <link rel="canonical" href="https://xgbtxy.github.io/essays/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
   <meta name="twitter:title" content="Essays &amp; Engineering Notes | Yan Chen (xgbtxy)">
   <meta name="twitter:description" content="Static, zero-tracker engineering notes by Yan Chen (xgbtxy).">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../styles.css?v=3.9">
+  <link rel="stylesheet" href="../styles.css?v=3.10">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -80,8 +80,25 @@
           <article class="essay-feature-card">
             <div class="essay-meta">
               <span class="badge emerald">2026-12-07</span>
+              <span class="badge">~10 min read</span>
+              <span class="badge">Essay #24 · New</span>
+              <span class="badge">Rust · Solidity · ERC-7201 · Lido v3 · Security · ap v2.107.0</span>
+            </div>
+            <h2 class="essay-feature-title"><a href="erc7201-namespaced-storage-rust-ast-lido.html">Why Tree-Sitter Solidity Scanners Map 0 State Variables on ERC-7201 Contracts (Benchmark &amp; Pure-Rust AST Fix on Lido v3)</a></h2>
+            <p class="essay-feature-sub">Reproducible benchmarks of xgbtxy/ap (v2.105.0–v2.107.0) on lidofinance/core@2bd5322 and staking-modules@13d1861, why state_variable_declaration misses ERC-7201 and SRStorage writes, a four-stage compiler-free Yul slot-accessor AST design with full 32-byte Keccak-256 verification, and honest boundaries vs. Slither, Foundry, and Halmos.</p>
+            <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="erc7201-namespaced-storage-rust-ast-lido.html">Read Full Essay -&gt;</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.107.0" target="_blank" rel="noopener noreferrer">ap v2.107.0</a>
+              <a class="pill-link" href="https://eips.ethereum.org/EIPS/eip-7201" target="_blank" rel="noopener noreferrer">EIP-7201</a>
+              <a class="pill-link" href="https://github.com/lidofinance/core" target="_blank" rel="noopener noreferrer">lidofinance/core</a>
+            </div></div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-07</span>
               <span class="badge">~7 min read</span>
-              <span class="badge">Essay #23 · New</span>
+              <span class="badge">Essay #23</span>
               <span class="badge">Rust · MCP · Prompt Cache · Homebrew/Scoop · ap v2.107.0</span>
             </div>
             <h2 class="essay-feature-title"><a href="ap-v2107-scoped-mcp-profiles-and-local-usage.html">Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.107.0</a></h2>
@@ -563,6 +580,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../app.js?v=3.9" defer></script>
+  <script src="../app.js?v=3.10" defer></script>
 </body>
 </html>

@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.107.0 · 1,135+ downloads across 91 releases · 10 AST languages · depth-4 inter-procedural CEI tracer · SQLite co-read recall memory · 38 stdio MCP tools · 438 tests · 100% community health via xgbtxy/.github · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints · 130+ open directory PRs), zero-dependency Node 20 .mcpb agent bundles, 23 technical essays, empirical benchmarks, upstream open-source fixes (97 merged PRs across 59 repos), and verified IETF RFC errata.</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.107.0 · 1,170+ downloads across 91 releases · 10 AST languages · depth-4 inter-procedural CEI tracer · SQLite co-read recall memory · 38 stdio MCP tools · 438 tests · 100% community health via xgbtxy/.github · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints · 130+ open directory PRs), zero-dependency Node 20 .mcpb agent bundles, 24 technical essays, empirical benchmarks, upstream open-source fixes (97 merged PRs across 59 repos), and verified IETF RFC errata.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 08:20:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 08:50:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Why Tree-Sitter Solidity Scanners Map 0 State Variables on ERC-7201 Contracts (Benchmark &amp; Pure-Rust AST Fix on Lido v3)</title>
+      <link>https://xgbtxy.github.io/essays/erc7201-namespaced-storage-rust-ast-lido.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/erc7201-namespaced-storage-rust-ast-lido.html</guid>
+      <pubDate>Mon, 07 Dec 2026 08:50:00 GMT</pubDate>
+      <description>Reproducible benchmarks of xgbtxy/ap on lidofinance/core@2bd5322 and staking-modules@13d1861, why state_variable_declaration misses ERC-7201 and SRStorage writes, and a compiler-free Yul slot-accessor design.</description>
+    </item>
     <item>
       <title>Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.107.0</title>
       <link>https://xgbtxy.github.io/essays/ap-v2107-scoped-mcp-profiles-and-local-usage.html</link>
