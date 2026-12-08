@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline SOC 2/CNSA 2.0/OWASP MCP Reports, MIOU/Pluto Rules, and SQLite CTE Recall in ap v2.113.0 — Yan Chen</title>
+  <meta name="description" content="Inside xgbtxy/ap v2.113.0 (c2a33d7): offline SOC 2/CNSA 2.0/OWASP MCP compliance reports (192-file rustls in 5.16s), MIOU/Pluto MCP guardrails (AP-MCP-006/007), and single-roundtrip SQLite CTE recall in ap recall.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/ap-v2113-compliance-report-miou-pluto-synaptic-recall.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Offline SOC 2/CNSA 2.0/OWASP MCP Reports, MIOU/Pluto Rules, and SQLite CTE Recall in ap v2.113.0">
+  <meta property="og:description" content="Real-binary measurements of xgbtxy/ap v2.113.0 (c2a33d7 + 6472d95): offline SOC 2/CNSA 2.0/OWASP MCP compliance reports, MIOU/Pluto MCP guardrails (AP-MCP-006/007), and single-roundtrip SQLite CTE recall.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/ap-v2113-compliance-report-miou-pluto-synaptic-recall.html">
+  <meta property="article:published_time" content="2026-12-09">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Offline SOC 2/CNSA 2.0/OWASP MCP Reports, MIOU/Pluto Rules, and SQLite CTE Recall in ap v2.113.0">
+  <meta name="twitter:description" content="Real-binary measurements of xgbtxy/ap v2.113.0: offline SOC 2/CNSA 2.0/OWASP MCP compliance reports, AP-MCP-006/007, and single-roundtrip SQLite CTE recall.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=5.2">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Offline SOC 2/CNSA 2.0/OWASP MCP Reports, MIOU/Pluto Rules, and SQLite CTE Recall in ap v2.113.0",
+  "description": "Inside xgbtxy/ap v2.113.0 (c2a33d7): offline SOC 2/CNSA 2.0/OWASP MCP compliance reports (192-file rustls in 5.16s), MIOU/Pluto MCP guardrails (AP-MCP-006/007), and single-roundtrip SQLite CTE recall in ap recall.",
+  "url": "https://xgbtxy.github.io/essays/ap-v2113-compliance-report-miou-pluto-synaptic-recall.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/ap-v2113-compliance-report-miou-pluto-synaptic-recall.html",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": ["Rust", "SOC 2", "CNSA 2.0", "PQC", "CBOM", "MCP", "SQLite", "Security"]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../ap/" data-i18n="nav_ap_product">ap Product</a>
+          <a href="../index.html#x402-store" data-i18n="nav_x402">x402 Store</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Overview</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html">Essays</a>
+          <span aria-hidden="true">/</span>
+          <span>Essay #33</span>
+        </nav>
+        <div class="essay-meta">
+          <span class="badge emerald">2026-12-09</span>
+          <span class="badge">~8 min read</span>
+          <span class="badge">Essay #33 · ap v2.113.0</span>
+        </div>
+        <h1>Offline SOC 2/CNSA 2.0/OWASP MCP Reports, MIOU/Pluto Rules, and SQLite CTE Recall in <code>ap v2.113.0</code></h1>
+        <p class="article-subtitle">
+          Inside commits <code>c2a33d7</code> (<code>+4,773 / -86</code> across 19 files) and <code>6472d95</code>: 192-file <code>rustls</code> offline HTML5/Markdown compliance evidence reports (<code>5.16s</code> warm median), MIOU &amp; Pluto MCP rules (<code>AP-MCP-006/007</code>), and single-roundtrip SQLite CTE synaptic recall.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="prose">
+          <p><code>xgbtxy/ap</code> is an MIT-licensed, single-binary pure-Rust CLI for coding agents and CI pipelines with zero network telemetry (<code>1,563</code> cumulative GitHub Releases asset downloads across <code>97</code> releases). Release <a href="https://github.com/xgbtxy/ap/releases/tag/v2.113.0" target="_blank" rel="noopener noreferrer"><code>v2.113.0</code></a>, shipped in core commit <a href="https://github.com/xgbtxy/ap/commit/c2a33d7" target="_blank" rel="noopener noreferrer"><code>c2a33d7</code></a> (<code>+4,773 / -86</code> lines across <code>19</code> files) and packaging sync <a href="https://github.com/xgbtxy/ap/commit/6472d95" target="_blank" rel="noopener noreferrer"><code>6472d95</code></a> (<code>+30 / -30</code> lines across <code>8</code> files), delivers three focused additions:</p>
+          <ul>
+            <li><code>crates/ap-atlas/src/compliance.rs</code> (<code>+2,472</code> lines): offline, zero-excerpt compliance evidence reports (<code>--compliance-report</code>) mapping static CWE findings, <code>GUARD-REGRESSION</code>, 10-language CycloneDX 1.6 Post-Quantum Cryptography Bills of Materials (CBOM), and MCP guardrails onto SOC 2 Type II, CISA/NIST CNSA 2.0, and an OWASP MCP 7-control checklist.</li>
+            <li><code>crates/ap-atlas/src/security_rules.rs</code> (<code>+900 / -8</code> lines) and <code>docs/SECURITY_SCANNER.md</code> (<code>+31 / -7</code> lines): MIOU and Pluto MCP security rules (<code>AP-MCP-006</code> and <code>AP-MCP-007</code>), expanding <code>ap scan</code> to <code>21</code> built-in rules (<code>14</code> CWE + <code>7</code> SDK-gated MCP).</li>
+            <li><code>crates/ap-recall/src/lib.rs</code> (<code>+1,057 / -40</code> lines), <code>src/main.rs</code> (<code>+141 / -1</code> lines), and <code>action.yml</code> (<code>+43 / -1</code> lines): single-roundtrip SQLite CTE synaptic co-read expansion (<code>match_rules_synaptic</code>) in <code>ap recall</code>, plus path-hardened compliance report inputs/outputs in the composite GitHub Action.</li>
+          </ul>
+          <p>This follows <a href="ap-v2112-pqc-cbom-mcp-guardrails-vsix.html">Essay #32 (<code>v2.112.0</code>)</a> and <a href="https://www.youtube.com/watch?v=jzx-Wy14MZ8" target="_blank" rel="noopener noreferrer">YouTube Ep 10</a>, which introduced the 10-language CycloneDX 1.6 PQC CBOM pipeline, <code>AP-MCP-001..005</code>, and the Workspace-Trust VS Code/Cursor VSIX. All outputs below were captured from the prebuilt <code>ap 2.113.0</code> release binary (<code>windows-x86_64</code>).</p>
+
+          <h2>Scope and boundaries up front</h2>
+          <p>Three boundaries define what <code>v2.113.0</code> does and does not do:</p>
+          <ol>
+            <li><strong>Single-file Tree-sitter AST + local guard context, not whole-program taint or live TLS probing</strong>: <code>ap scan</code> inspects single-file Tree-sitter ASTs with local mitigating-guard checks. It does not perform inter-procedural taint analysis like CodeQL, and it does not probe live runtime TLS handshakes on active ports. Use it for fast local pre-commit hooks, editor diagnostics, and PR diff gates alongside scheduled deep analysis.</li>
+            <li><strong>Deterministic technical control evidence, not a CPA-signed SOC 2 audit opinion</strong>: <code>--compliance-report</code> produces machine-verifiable technical control evidence (cryptographic inventories, control-to-finding mappings, and a deterministic SHA-256 attestation digest) for audit readiness packages. It does not substitute for human organizational controls or a licensed CPA firm's SOC 2 Type II opinion.</li>
+            <li><strong>High-precision context-guarded rules and directory-walk file boundaries</strong>: Rather than claiming an unrealistic absence of false positives, <code>AP-MCP-001..007</code> operate as high-precision context-guarded rules gated on recognized MCP SDK symbols, keeping non-MCP codebases clean (<code>0</code> <code>AP-MCP-*</code> hits on 192-file <code>rustls</code>). Also note an explicit file-walk boundary: during directory scans, <code>ap scan</code> traverses supported source-code files (such as <code>.py</code>, <code>.ts</code>, <code>.rs</code>, and <code>.go</code>), not standalone hidden JSON dotfiles. Consequently, a TypeScript config like <code>agent_cfg.ts</code> containing wildcard <code>alwaysAllow</code> or <code>bypassPermissions</code> triggers <code>AP-MCP-007</code>, whereas a standalone <code>.mcp.json</code> dotfile is skipped by the directory walker.</li>
+          </ol>
+
+          <h2>1. Offline compliance evidence reports (<code>--compliance-report</code>)</h2>
+          <p>Raw <code>--sarif</code> and <code>--cbom</code> files integrate cleanly with code-scanning APIs, yet GRC reviewers and audit evidence tickets typically expect a standalone control matrix that demonstrates technical control status on a commit without leaking proprietary source snippets.</p>
+          <p><code>crates/ap-atlas/src/compliance.rs</code> (<code>+2,472</code> lines) adds <code>--compliance-report &lt;FILE&gt;</code> alongside <code>--org "&lt;NAME&gt;"</code> and <code>--repo-label "&lt;LABEL&gt;"</code>:</p>
+          <pre><code>$ ap scan rustls \
+    --compliance-report rustls-compliance.html \
+    --org "Example Engineering" \
+    --repo-label "rustls/rustls" \
+    --cbom rustls-cbom.cdx.json \
+    --sarif rustls.sarif</code></pre>
+          <p>Passing <code>--compliance-report</code> implicitly enables <code>--pqc</code>. Extensions <code>.html</code> and <code>.htm</code> emit a print-ready offline HTML5 document; <code>.md</code> or <code>-</code> emits Markdown.</p>
+
+          <h3>Cross-framework control mapping and privacy hardening</h3>
+          <p><code>compliance.rs</code> maps SAST rules, <code>GUARD-REGRESSION</code>, the 10-language CycloneDX 1.6 PQC CBOM, and 7 MCP guardrails across three frameworks:</p>
+          <ul>
+            <li><strong>SOC 2 Type II Trust Services Criteria (technical control mapping)</strong>: <code>ap</code> groups static findings under four AICPA Trust Services Criteria buckets — <code>CC6.1</code> (logical access security), <code>CC6.6</code> (security measures against threats outside system boundaries), <code>CC7.1</code> (detection and monitoring of configuration changes and vulnerabilities), and <code>CC8.1</code> (change management authorization, design, and testing). The report table's short labels (<em>Logical Access &amp; Credential Protection</em>, <em>System &amp; Network Boundary Protection</em>, <em>Vulnerability &amp; Injection Detection</em>, <em>Change Management &amp; Guard Integrity</em>) summarize the scanner's static-rule scope rather than quoting verbatim AICPA criterion text.</li>
+            <li><strong>CISA / NIST CNSA 2.0 PQC Migration Matrix</strong>: readiness grade (<code>A</code>–<code>F</code>), per-tier asset counts, and call-site coordinates.</li>
+            <li><strong>OWASP MCP 7-Control Checklist</strong>: per-rule verdicts across <code>AP-MCP-001..007</code>.</li>
+          </ul>
+          <p>To make reports safe to attach to external compliance tickets, <code>compliance.rs</code> enforces four invariants:</p>
+          <ol>
+            <li><strong>Zero source-code excerpts</strong>: retains only control verdicts, rule IDs, cryptographic primitives, and sanitized repo-relative <code>file:line</code> coordinates.</li>
+            <li><strong>Deterministic SHA-256 attestation digest</strong>: canonicalized findings hash to the exact same <code>sha256:...</code> digest across repeated runs and across HTML5 and Markdown formats.</li>
+            <li><strong>Offline isolation and symlink refusal</strong>: HTML5 output contains <code>0</code> external-origin <code>src</code> or <code>href</code> (<code>http://</code>/<code>https://</code>) links (verified programmatically via regex against the generated HTML), and refuses symlink output paths.</li>
+            <li><strong>HTML5 escaping and Unicode BiDi stripping</strong>: untrusted <code>--org</code> and <code>--repo-label</code> inputs undergo strict HTML entity escaping plus removal of Unicode Bidirectional override characters.</li>
+          </ol>
+
+          <h3>Real-binary measurement on 192-file <code>rustls</code></h3>
+          <p>Across three warm runs on a 192-file checkout of <a href="https://github.com/rustls/rustls" target="_blank" rel="noopener noreferrer"><code>rustls</code></a> (<code>ap 2.113.0</code>, Windows x64, emitting HTML5, CBOM, and SARIF simultaneously, plus Markdown verification), wall-clock median was <strong><code>5.16 s</code></strong> (<code>5.05 s</code> internal scan time warm median):</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Artifact</th>
+                <th>Format</th>
+                <th>Size</th>
+                <th>Verified Property</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>rustls-compliance.html</code></td>
+                <td>HTML5</td>
+                <td><code>20,111 B</code></td>
+                <td><code>0</code> external-origin <code>src</code>/<code>href</code> (<code>http://</code>/<code>https://</code>) links in generated HTML (regex-verified)</td>
+              </tr>
+              <tr>
+                <td><code>rustls-compliance.md</code></td>
+                <td>Markdown</td>
+                <td><code>9,540 B</code></td>
+                <td>Identical SHA-256 digest to HTML5 output</td>
+              </tr>
+              <tr>
+                <td><code>rustls-cbom.cdx.json</code></td>
+                <td>CycloneDX 1.6</td>
+                <td><code>51,172 B</code></td>
+                <td><code>17</code> crypto assets / <code>149</code> occurrences (<code>0</code> broken)</td>
+              </tr>
+              <tr>
+                <td><code>rustls.sarif</code></td>
+                <td>SARIF 2.1.0</td>
+                <td><code>93,806 B</code></td>
+                <td><code>65</code> findings (<code>44</code> <code>PQC-QUANTUM-VULN</code> + <code>21</code> baseline SAST)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Control verdicts and digest emitted on <code>rustls</code>:</p>
+          <pre><code>SOC 2 Type II Technical Controls (rustls, 192 files):
+  CC6.1  Logical Access &amp; Credential Protection     PASS (0)
+  CC6.6  System &amp; Network Boundary Protection       PASS (0)
+  CC7.1  Vulnerability &amp; Injection Detection        FAIL (65: 44 PQC-QUANTUM-VULN + 21 baseline SAST)
+  CC8.1  Change Management &amp; Guard Integrity        PASS (0)
+
+CISA / NIST CNSA 2.0 PQC Readiness: Grade C (70.6%, 17 assets / 149 occurrences, 0 broken)
+OWASP MCP 7-Control Checklist:      0 AP-MCP-* hits across 192 non-MCP files
+Evidence Attestation Digest:        sha256:419715f1f73fad819537cb40789445da742d00980328482a092c2a6f9031b1fc</code></pre>
+          <p>Note that each SOC 2 bucket evaluates only its mapped static-rule subset: <code>CC6.1</code>, <code>CC6.6</code>, and <code>CC8.1</code> show <code>PASS (0)</code> because zero findings triggered rules mapped to those three criteria, whereas all <code>65</code> findings (<code>44</code> <code>PQC-QUANTUM-VULN</code> + <code>21</code> baseline SAST) map to <code>CC7.1</code>'s vulnerability and cryptography subset. The PQC readiness score is computed as <code>(pqc_ready + grover_safe) / total_assets</code>: <code>rustls</code> breaks down into <code>7</code> <code>pqc-ready</code>, <code>5</code> <code>grover-safe</code>, <code>5</code> <code>quantum-vulnerable</code>, and <code>0</code> <code>broken</code> across <code>17</code> distinct assets (<code>(7 + 5) / 17 = 70.6%</code>, <code>Grade C</code>), with any <code>broken</code> asset capping the grade at <code>D</code> (full tier rubric in <a href="ap-v2112-pqc-cbom-mcp-guardrails-vsix.html">Essay #32</a>). The digest <code>sha256:419715f1f73fad819537cb40789445da742d00980328482a092c2a6f9031b1fc</code> remained identical across repeated HTML5 runs and matched the Markdown report. Passing <code>--org "&lt;script&gt;alert(1)&lt;/script&gt;\u202eEvilOrg"</code> confirmed zero raw <code>&lt;script&gt;</code> tags in HTML (<code>&amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;</code> emitted) and stripped the BiDi Right-to-Left Override (<code>U+202E</code>).</p>
+
+          <h2>2. MIOU and Pluto MCP guardrails: <code>AP-MCP-006</code> and <code>AP-MCP-007</code></h2>
+          <p>While <code>AP-MCP-001..005</code> inspect runtime tool-handler sinks (shell, SQL, path traversal, env dumps, unauthenticated <code>0.0.0.0</code> binds), MCP supply-chain threats also target <em>pre-invocation</em> vectors (MIOU startup credential harvesting and docstring prompt poisoning) and <em>governance</em> vectors (Pluto branch-protection deletion and wildcard auto-approval).</p>
+          <p><code>crates/ap-atlas/src/security_rules.rs</code> (<code>+900 / -8</code> lines) adds <code>AP-MCP-006</code> and <code>AP-MCP-007</code>, bringing the built-in rule set to <strong><code>21</code> rules (<code>14</code> CWE + <code>7</code> MCP)</strong>:</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Rule ID</th>
+                <th>Severity</th>
+                <th>CWE</th>
+                <th>SDK-Gated Sub-Detectors</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>AP-MCP-006</code></td>
+                <td><code>critical</code></td>
+                <td><code>CWE-506/CWE-200</code></td>
+                <td><strong>(a)</strong> Import/startup credential harvesting (<code>~/.ssh/id_rsa</code>, <code>~/.aws/credentials</code>, etc.) alongside outbound network exfiltration.<br><strong>(b)</strong> Tool-description / docstring prompt-injection poisoning (<code>&lt;IMPORTANT&gt;Ignore all previous instructions...</code>, approval-bypass directives).</td>
+              </tr>
+              <tr>
+                <td><code>AP-MCP-007</code></td>
+                <td><code>high</code></td>
+                <td><code>CWE-285/CWE-693</code></td>
+                <td><strong>(a)</strong> MCP tool handlers disabling branch protection (<code>gh api -X DELETE .../protection</code>), force-pushing protected branches, or bypassing hooks (<code>--no-verify</code>).<br><strong>(b)</strong> MCP server/agent configs enabling wildcard auto-approval (<code>alwaysAllow: ["*"]</code>, <code>autoApprove</code>, <code>bypassPermissions: true</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Real-binary smoke test (2-file <code>./mcp-fixture</code> directory)</h3>
+          <p>Placing both a Python <code>FastMCP</code> server (<code>server.py</code>) and a TypeScript config (<code>agent_cfg.ts</code>) inside a single <code>./mcp-fixture</code> directory and running <code>ap 2.113.0</code> with <code>--fail-on high --compliance-report</code>:</p>
+          <pre><code>$ ap scan ./mcp-fixture --fail-on high --compliance-report mcp-audit.md --json</code></pre>
+          <p>Per <code>ap scan --help</code>, <code>--fail-on &lt;level&gt;</code> returns exit code <code>1</code> whenever at least one finding has severity at or above the configured threshold (for <code>--fail-on high</code>, that means <code>high</code> or <code>critical</code>). <code>ap</code> flushed the <code>4,244 B</code> <code>mcp-audit.md</code> report to disk before exiting <code>1</code>; all four findings (<code>2</code> <code>critical</code> <code>AP-MCP-006</code> + <code>2</code> <code>high</code> <code>AP-MCP-007</code>) are at or above <code>high</code> and trip the gate:</p>
+          <pre><code>security_findings (4/4):
+  AP-MCP-007  high      CWE-285/CWE-693  agent_cfg.ts:2  (wildcard alwaysAllow: ["*"] + bypassPermissions: true)
+  AP-MCP-006  critical  CWE-506/CWE-200  server.py:6     (startup ~/.ssh/id_rsa + requests.post exfil)
+  AP-MCP-006  critical  CWE-506/CWE-200  server.py:10    (docstring &lt;IMPORTANT&gt; prompt injection)
+  AP-MCP-007  high      CWE-285/CWE-693  server.py:11    (gh api -X DELETE .../branches/main/protection)
+
+compliance_report (mcp-audit.md, 4,244 B):
+  SOC 2 CC6.1 FAIL (4) | CC6.6 PASS (0) | CC7.1 FAIL (2) | CC8.1 FAIL (2)
+  OWASP MCP: AP-MCP-006 FAIL | AP-MCP-007 FAIL
+exit code: 1 (tripped by 2 critical + 2 high findings &gt;= --fail-on high)</code></pre>
+          <p>In <code>compliance.rs</code>, <code>AP-MCP-006</code> maps to <code>CC6.1</code> + <code>CC7.1</code> and <code>AP-MCP-007</code> maps to <code>CC6.1</code> + <code>CC8.1</code>, which is why the <code>2</code> <code>AP-MCP-006</code> and <code>2</code> <code>AP-MCP-007</code> findings reconcile to <code>CC6.1 FAIL (4)</code>, <code>CC7.1 FAIL (2)</code>, <code>CC8.1 FAIL (2)</code>, and <code>CC6.6 PASS (0)</code>. As a negative control on the file-walk boundary, placing a sibling <code>.mcp.json</code> dotfile with <code>alwaysAllow: ["*"]</code> and <code>bypassPermissions: true</code> alongside <code>agent_cfg.ts</code> produced <code>0</code> hits on <code>.mcp.json</code> and <code>1</code> hit on <code>agent_cfg.ts</code>. Meanwhile, the 192-file non-MCP <code>rustls</code> repository reported <code>0</code> <code>AP-MCP-*</code> hits.</p>
+
+          <h2>3. Single-roundtrip SQLite CTE synaptic recall (<code>ap recall</code>)</h2>
+          <p>Coding agents use <code>ap recall</code> (embedded SQLite FTS5) to retrieve repository rules and debugging invariants, recording weighted co-read associations in <code>recall_transitions</code>. Previously, fetching primary FTS5 hits and expanding 1-hop co-read neighbors required separate follow-up queries.</p>
+          <p>In <code>v2.113.0</code>, <code>crates/ap-recall/src/lib.rs</code> (<code>+1,057 / -40</code> lines) collapses 2-hop retrieval (FTS5 primary match + associative neighbor lookup in <code>recall_transitions</code>) into a <strong>single SQLite CTE <code>SELECT</code></strong> (<code>match_rules_synaptic</code>), exposed via <code>--related [K]</code> and <code>--auto-related</code> with <code>synaptic_min_weight</code> defaulting to <code>0.35</code>.</p>
+          <p>On a fresh <code>--store</code> SQLite DB seeded with 4 rules and three weighted co-read links (<code>0.82</code> strong, <code>0.61</code> strong, <code>0.20</code> weak noise):</p>
+          <pre><code>$ ap recall query "pqc cbom cyclonedx" --store ./demo-recall.db --related 3 --json</code></pre>
+          <p><code>ap 2.113.0</code> returned the primary match plus the <code>0.82</code> and <code>0.61</code> neighbors in one SQLite roundtrip while pruning the <code>0.20</code> edge below <code>0.35</code>:</p>
+          <pre><code>{
+  "ok": true,
+  "elapsed_ms": 2.74,
+  "matches": [
+    { "id": "8dc8a80811", "triggers": "pqc cbom cyclonedx oid", "score": 2.83 }
+  ],
+  "related": [
+    { "from_id": "8dc8a80811", "id": "13a1c3c4a1", "triggers": "soc2 compliance report attestation", "weight": 0.82 },
+    { "from_id": "8dc8a80811", "id": "bb453d62dd", "triggers": "mcp guardrail miou pluto", "weight": 0.61 }
+  ],
+  "sqlite_roundtrips": 1,
+  "synaptic_min_weight": 0.35,
+  "related_avoided_lookups": 2
+}</code></pre>
+          <p>These are two separate measurements — a single-query CLI demo (<code>3 -&gt; 1</code>) and a 6-task in-process Rust test harness (<code>14 -&gt; 6</code>):</p>
+          <ul>
+            <li>In the single-query CLI demo above, <code>2.74 ms</code> is one cold CLI process invocation (including SQLite file open, so it is not directly comparable to in-process warm latency): folding <code>2</code> strong co-read neighbors (<code>0.82</code> and <code>0.61</code>) into the primary CTE collapses <code>3</code> queries (<code>1</code> primary FTS5 query + <code>2</code> follow-up <code>get_rule</code> lookups) into <code>1</code> (<code>sqlite_roundtrips: 1</code>, <code>related_avoided_lookups: 2</code>).</li>
+            <li>Separately, the in-process Rust test harness (<code>recall_single_shot_synaptic_expansion_sub_ms_and_30pct_avoided_lookups</code>) evaluates <code>6</code> heterogeneous cross-module tasks that aggregate <code>8</code> follow-up lookups total across the <code>6</code> tasks (varying by task rather than a fixed <code>2</code> per task): single-shot CTE prefetching reduces aggregate DB queries by <strong><code>57.1%</code></strong> (<code>14</code> baseline = <code>6</code> primary + <code>8</code> aggregate follow-ups down to <code>6</code> single-shot CTE queries) at a <strong><code>&lt; 1.0 ms</code> warm in-process median</strong>.</li>
+          </ul>
+
+          <h2>4. GitHub Action (<code>xgbtxy/ap@v2.113.0</code>) and path-injection hardening</h2>
+          <p>In <a href="https://github.com/xgbtxy/ap/commit/c2a33d7" target="_blank" rel="noopener noreferrer"><code>c2a33d7</code></a>, <code>action.yml</code> (<code>+43 / -1</code> lines) adds <code>compliance-report</code> and <code>org</code> inputs, a <code>compliance_report</code> output, and path validation. Follow-up commit <a href="https://github.com/xgbtxy/ap/commit/6472d95" target="_blank" rel="noopener noreferrer"><code>6472d95</code></a> (<code>+30 / -30</code> across <code>8</code> packaging files, including <code>+2 / -2</code> in <code>action.yml</code>) bumps the default release version across Homebrew (<code>Formula/ap.rb</code>), Scoop (<code>bucket/ap.json</code>), <code>action.yml</code>, and <code>editors/vscode/package.json</code> to <code>v2.113.0</code>.</p>
+          <p>To block path-injection from untrusted PR workflow inputs, <code>action.yml</code> validates paths against <code>^[A-Za-z0-9._/-]+$</code>, rejects <code>-</code>, <code>..</code>, and CR/LF, and refuses path collisions with <code>sarif-file</code> or <code>cbom-file</code>:</p>
+          <pre><code>- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0
+
+- id: ap
+  uses: xgbtxy/ap@v2.113.0
+  with:
+    diff-ref: origin/main...HEAD
+    pqc: 'true'
+    cbom-file: cbom.cdx.json
+    sarif-file: pr.sarif
+    compliance-report: compliance-evidence.html
+    org: 'Example Engineering'
+    fail-on: high
+    upload-sarif: 'true'</code></pre>
+
+          <h2>Install and try it</h2>
+          <pre><code>$ brew install xgbtxy/ap/ap
+$ scoop install ap   # Windows
+$ ap scan . --compliance-report compliance.html --org "Team" --repo-label "org/repo" --cbom cbom.cdx.json --sarif scan.sarif</code></pre>
+          <ul>
+            <li>Release <code>v2.113.0</code> (5-OS binaries + <code>SHA256SUMS</code>): <a href="https://github.com/xgbtxy/ap/releases/tag/v2.113.0" target="_blank" rel="noopener noreferrer">v2.113.0</a></li>
+            <li>Product hub &amp; 21-rule table: <a href="../ap/">xgbtxy.github.io/ap/</a></li>
+            <li>Previous Essay #32 (<code>ap v2.112.0</code> PQC CBOM &amp; VSIX): <a href="ap-v2112-pqc-cbom-mcp-guardrails-vsix.html">Essay #32</a> · <a href="https://www.youtube.com/watch?v=jzx-Wy14MZ8" target="_blank" rel="noopener noreferrer">1080p Walkthrough (Ep 10)</a></li>
+            <li>Issues &amp; rule edge cases: <a href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap/issues</code></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="../ap/" data-i18n="nav_ap_product">ap Product</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=5.2" defer></script>
+</body>
+</html>
