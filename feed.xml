@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.109.0 · 1,290+ downloads across 93 releases · Git-Diff AST security surface + Guard-Regression detector · 38 stdio MCP tools with scoped/audit/deferred profiles · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · TokenRadar MIT LLM cost calculator · 2 MIT Standby MCP Pay-Per-Event Actors · Gensyn x Delphi evidence mining), zero-dependency Node 20 .mcpb agent bundles, 30 technical essays, empirical benchmarks, upstream open-source fixes (110+ merged external PRs across 61 projects), and 18 Verified IETF RFC technical errata (114 core PR/IETF artifacts).</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.111.0 · 1,440+ downloads across 95 releases · 14 CWE static security scanner + Guard-Regression + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 agent ap usage w/ Cursor state.vscdb &amp; &lt;5m cache-cliff + OpenSSF cargo-audit/cargo-fuzz · 38 stdio MCP tools · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · TokenRadar MIT LLM cost calculator · 2 MIT Standby MCP Pay-Per-Event Actors · Gensyn x Delphi evidence mining), zero-dependency Node 20 .mcpb agent bundles, 31 technical essays, empirical benchmarks, upstream open-source fixes (112+ merged external PRs across 60 repos), and 18 Verified IETF RFC technical errata (115 core PR/IETF artifacts).</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 04:32:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 10:25:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Offline CWE Security Scanning, 8-Agent Cache-Cliff Audits, and Supply-Chain Hardening in ap v2.111.0</title>
+    <link>https://xgbtxy.github.io/essays/ap-v2111-offline-cwe-sarif-scanner-and-8-agent-usage-audit.html</link>
+    <guid isPermaLink="true">https://xgbtxy.github.io/essays/ap-v2111-offline-cwe-sarif-scanner-and-8-agent-usage-audit.html</guid>
+    <pubDate>Tue, 08 Dec 2026 10:25:00 +0000</pubDate>
+    <description>Real-binary measurements of xgbtxy/ap v2.111.0 (3d5f5bb + cb6d38b): 14 context-guarded CWE rules with OASIS SARIF 2.1.0 and SHA-256 GitHub Action, read-only Cursor state.vscdb and &lt;5m prompt-cache cliff auditing via ap usage, SHA-256 --merge deduplication, and 8 RustSec advisories closed.</description>
+  </item>
   <item>
     <title>Git-Diff AST Security Surface and Scoped MCP Profiles in ap v2.109.0</title>
     <link>https://xgbtxy.github.io/essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html</link>
