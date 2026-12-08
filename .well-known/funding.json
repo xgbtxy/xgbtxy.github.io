@@ -5,7 +5,7 @@
     "type": "individual",
     "role": "maintainer",
     "name": "Yan Chen (xgbtxy)",
-    "email": "xgbtxy@users.noreply.github.com",
+    "email": "yan8925298@gmail.com",
     "description": "Independent Rust and AI tooling builder maintaining MIT-licensed deterministic coding-agent primitives and static security scanner (xgbtxy/ap v2.110.0, 1,330+ downloads across 94 releases, 14 zero-FP CWE rules + OASIS SARIF 2.1.0 + SHA-256 GitHub Action), 13 Official MCP Registry servers under io.github.xgbtxy/*, 4 live Cloudflare x402 v2 MCP Workers, TokenRadar MIT LLM API cost calculator, and zero-dependency agentic verification tools, alongside 114 core verified PR/IETF artifacts across 61 projects (96 core PRs + 18 Verified IETF RFC technical errata; 111+ external merged PRs).",
     "webpageUrl": {
       "url": "https://xgbtxy.github.io/"
