@@ -1,9 +1,12 @@
 # Yan Chen (xgbtxy) — Deterministic Rust & MCP Tooling
 
-> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives (`xgbtxy/ap`, `v2.108.0`, `1,179+` downloads), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0`), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 102 merged external GitHub PRs across 63 public repositories (90 core + 12 directory), 18 officially Verified IETF RFC technical errata (114 core PR/IETF artifacts), and 28 canonical engineering essays.
+> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives (`xgbtxy/ap`, `v2.108.0`, `1,245+` downloads across `92` releases), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0` & `solana-perps-pred-sentinel v0.2.0`), `xgbtxy/tokenradar` (MIT LLM API cost & official free-credits calculator), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 114 core verified PR/IETF artifacts across 61 projects (96 core PRs / 60 repos + 18 Verified IETF RFC errata; 110+ external merged PRs), and 29 canonical engineering essays.
 
 - Homepage: https://xgbtxy.github.io/
 - Live x402 Agent Store: https://xgbtxy.github.io/#x402-store
+- TokenRadar (MIT Zero-Login LLM API Cost & Official Free-Credits Calculator): https://xgbtxy.github.io/tokenradar/
+- Wire-Level Protocol Patches & Scoped MCP Profiles (Essay #29): https://xgbtxy.github.io/essays/110-merged-prs-and-ap-v2108-maintainer-verification.html
+- Spec-Driven Wire-Format Fixes in Arrow, SPIFFE & LDAP (Essay #28): https://xgbtxy.github.io/essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html
 - Pre-Trade Swap Gates, Solana Actions v2 Blinks & Standby MCP Actors (Essay #27): https://xgbtxy.github.io/essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html
 - 60-Second MCP & x402 Quickstart (Essay #26): https://xgbtxy.github.io/essays/try-x402-mcp-and-apify-actors-in-60s.html
 - GitHub Profile: https://github.com/xgbtxy
@@ -21,7 +24,7 @@
 - One-Command Install:
   - Homebrew (macOS/Linux): `brew install xgbtxy/ap/ap`
   - Scoop (Windows): `scoop bucket add ap https://github.com/xgbtxy/ap && scoop install ap`
-  - Docker OCI (`linux/amd64`, `linux/arm64`): `docker run --rm -i ghcr.io/xgbtxy/ap:2.107.0 mcp --profile scoped`
+  - Docker OCI (`linux/amd64`, `linux/arm64`): `docker run --rm -i ghcr.io/xgbtxy/ap:2.108.0 mcp --profile scoped`
 - Key Capabilities:
   - 10-language AST navigation & symbol splicing (`atlas`, `splice`, Hashline edits)
   - 38 stdio MCP tools with fail-closed 6-tool `scoped` (`7,609 B`, `-78.8%`), read-only 6-tool `audit` (`7,573 B`, `-78.9%`), `core` (`10,907 B`, `-69.6%`), and `deferred` (`1,462 B`, `-95.9%`) profiles + canonical `prefix_sha256` cache pinning
@@ -31,6 +34,7 @@
 
 ## Ecosystem Repositories (All MIT, Zero-Dependency)
 
+- [xgbtxy/tokenradar](https://github.com/xgbtxy/tokenradar): MIT zero-login LLM API cost & official free-credits calculator comparing 12 official APIs + 5 official free/off-peak programs with an 80/20 hybrid routing estimator (`https://xgbtxy.github.io/tokenradar/`)
 - [xgbtxy/ap-harness-lite](https://github.com/xgbtxy/ap-harness-lite): Companion deterministic harness templates, FTS5 sieve recipes, and offline token-waste auditor
 - [xgbtxy/cf-x402-mcp](https://github.com/xgbtxy/cf-x402-mcp): Stateless Cloudflare Workers MCP suite with Base-USDC x402 v2 micropayments (v0.4.2, Glama Grade A)
 - [xgbtxy/base-stock-sentinel-mcp](https://github.com/xgbtxy/base-stock-sentinel-mcp): Base B20 tokenized equities due-diligence & DEX slippage MCP Worker (v0.3.0, 478 equities)
@@ -48,7 +52,7 @@
 
 ## Verified Open-Source & Standards Track Record
 
-- 102 officially merged external GitHub PRs across 63 public repositories (90 core code/spec fixes incl. gimli-rs/gimli#941, ohler55/ojg#326, open-telemetry/opentelemetry-go#9691, gimli-rs/object#1044, Apache DataFusion/OpenDAL/Arrow/Spark/Beam/Calcite, CNCF Prometheus/CoreDNS/NATS/go-tuf, Microsoft ONNX Runtime, HuggingFace Transformers, ModelContextProtocol Rust SDK, Redis, Biome, Black + 12 directory PRs)
+- 114 core verified PR/IETF artifacts across 61 public projects (96 merged core code/spec PRs across 60 repos incl. apache/arrow-go#1750/#1678, go-ldap/ldap#660/#661, spiffe/go-spiffe#452, pymc-devs/pytensor#2750, gimli-rs/gimli#941, ohler55/ojg#326, open-telemetry/opentelemetry-go#9691, gimli-rs/object#1044, Apache DataFusion/OpenDAL/Spark/Beam/Calcite, CNCF Prometheus/CoreDNS/NATS/go-tuf, Microsoft ONNX Runtime, HuggingFace Transformers, ModelContextProtocol Rust SDK, Redis, Biome, Black; 110+ external merged PRs total)
 - 18 officially Verified IETF RFC Technical Errata (0 Rejected, across 4 Area Directors; 114 core PR/IETF artifacts total):
   - RFC 9983 §4.2 (EID 9311): https://www.rfc-editor.org/errata/eid9311
   - RFC 10041 §4.2.5 (EID 9330): https://www.rfc-editor.org/errata/eid9330
@@ -58,6 +62,7 @@
 
 ## Latest Canonical Engineering Essays
 
+- [Essay #29 — Wire-Level Protocol Patches and Scoped MCP Profiles: Case Studies from go-ldap, ojg, and ap v2.108.0](https://xgbtxy.github.io/essays/110-merged-prs-and-ap-v2108-maintainer-verification.html)
 - [Essay #28 — Spec-Driven Bug Fixes Across 60 Open-Source Repos: Five Wire-Format Traps in Apache Arrow, CNCF SPIFFE, and Go LDAP](https://xgbtxy.github.io/essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html)
 - [Essay #27 — Pre-Trade Swap Gates, Solana Actions v2 Blinks, and Standby MCP Pay-Per-Event Actors: Practical Agent Tooling in 2026](https://xgbtxy.github.io/essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html)
 - [Essay #26 — Connect Claude, Cursor, or curl to 4 Live x402 MCP Servers in 60 Seconds](https://xgbtxy.github.io/essays/try-x402-mcp-and-apify-actors-in-60s.html)
@@ -67,4 +72,4 @@
 - [Essay #22 — Inter-Procedural Solidity CEI, ERC-7201 Storage Blind Spots, and Co-Read Audit Memory in Pure Rust (ap v2.105.0–v2.108.0)](https://xgbtxy.github.io/essays/ap-v2105-v2106-erc7201-storage-and-audit-primitives.html)
 - [Essay #21 — Four Stateless x402 v2 MCP Servers on Cloudflare Workers](https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html)
 - [Essay #20 — Packaging Four Zero-Dependency .mcpb Agent Bundles](https://xgbtxy.github.io/essays/four-zero-dep-mcpb-bundles.html)
-- [Full Archive of 28 Essays](https://xgbtxy.github.io/essays/)
+- [Full Archive of 29 Essays](https://xgbtxy.github.io/essays/)

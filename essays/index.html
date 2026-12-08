@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Essays &amp; Engineering Notes | Yan Chen (xgbtxy)</title>
-  <meta name="description" content="Long-form engineering essays by Yan Chen (xgbtxy) on deterministic Rust agent tooling (xgbtxy/ap v2.108.0, 1,232+ downloads across 92 releases, 38 stdio MCP tools, 438 tests, 100% community health), 28 technical essays, 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers (incl. coingecko-longtail-agent v0.5.0), 2 MIT Standby MCP Pay-Per-Event Actors, Gensyn x Delphi evidence mining, 102 merged external PRs across 63 repos (114 core PR/IETF artifacts), and 18 Verified IETF RFC errata.">
+  <meta name="description" content="Long-form engineering essays by Yan Chen (xgbtxy) on deterministic Rust agent tooling (xgbtxy/ap v2.108.0, 1,245+ downloads across 92 releases, 38 stdio MCP tools, 438 tests, 100% community health), 29 technical essays, 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM cost calculator, 2 MIT Standby MCP Actors, Gensyn x Delphi evidence mining, and 114 core PR/IETF artifacts across 61 projects (110+ external merged PRs).">
   <link rel="canonical" href="https://xgbtxy.github.io/essays/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
@@ -85,8 +85,42 @@
           <article class="essay-feature-card">
             <div class="essay-meta">
               <span class="badge emerald">2026-12-08</span>
+              <span class="badge">~8 min read</span>
+              <span class="badge">Essay #29 · New</span>
+              <span class="badge">Go · Rust · Wire-Format · ap v2.108.0</span>
+            </div>
+            <h2 class="essay-feature-title"><a href="110-merged-prs-and-ap-v2108-maintainer-verification.html">Wire-Level Protocol Patches and Scoped MCP Profiles: Case Studies from go-ldap, ojg, and ap v2.108.0</a></h2>
+            <p class="essay-feature-sub">Verbatim wire-level protocol diffs from go-ldap/ldap (#660, #661) and ohler55/ojg (#326), plus scoped MCP tool profiles (ba90e28) and zero-turn ap-hook diagnostics (cc6d237) in xgbtxy/ap v2.108.0 — grounded line-by-line in quoted diffs and reproducible verification commands.</p>
+            <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="110-merged-prs-and-ap-v2108-maintainer-verification.html">Read Case Studies -&gt;</a>
+              <a class="pill-link" href="https://github.com/go-ldap/ldap/pull/661" target="_blank" rel="noopener noreferrer">go-ldap#661</a>
+              <a class="pill-link" href="https://github.com/ohler55/ojg/pull/326" target="_blank" rel="noopener noreferrer">ojg#326</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.108.0" target="_blank" rel="noopener noreferrer">ap v2.108.0</a>
+            </div></div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-08</span>
+              <span class="badge">~7 min read</span>
+              <span class="badge">Essay #28</span>
+              <span class="badge">Apache Arrow · CNCF SPIFFE · RFC 4511 · OSS</span>
+            </div>
+            <h2 class="essay-feature-title"><a href="spec-driven-bug-fixes-arrow-spiffe-ldap.html">Spec-Driven Bug Fixes Across 60 Open-Source Repos: Five Wire-Format Traps in Apache Arrow, CNCF SPIFFE, and Go LDAP</a></h2>
+            <p class="essay-feature-sub">Five merged Go/protocol fixes (Apache Arrow IPC #1750, Parquet Variant #1678, RFC 4511 LDAP #660/#661, CNCF SPIFFE #452) and a four-step pre-PR verification checklist distilled across 114 core PR/IETF artifacts.</p>
+            <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="spec-driven-bug-fixes-arrow-spiffe-ldap.html">Read Essay #28 -&gt;</a>
+              <a class="pill-link" href="https://github.com/apache/arrow-go/pull/1750" target="_blank" rel="noopener noreferrer">arrow-go#1750</a>
+              <a class="pill-link" href="https://github.com/spiffe/go-spiffe/pull/452" target="_blank" rel="noopener noreferrer">go-spiffe#452</a>
+              <a class="pill-link" href="https://github.com/search?q=author%3Axgbtxy+is%3Apr+is%3Amerged+-user%3Axgbtxy+is%3Apublic&amp;type=pullrequests" target="_blank" rel="noopener noreferrer">Live PR Query</a>
+            </div></div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-08</span>
               <span class="badge">~6 min read</span>
-              <span class="badge">Essay #27 · New</span>
+              <span class="badge">Essay #27</span>
               <span class="badge">MCP · Solana Blinks v2 · x402 · Apify Standby</span>
             </div>
             <h2 class="essay-feature-title"><a href="solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html">Pre-Trade Swap Gates, Solana Actions v2 Blinks, and Standby MCP Pay-Per-Event Actors: Practical Agent Tooling in 2026</a></h2>

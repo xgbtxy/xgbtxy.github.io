@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling</title>
-  <meta name="version" content="4.3">
-  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.108.0 (MIT, 1,232+ downloads across 92 releases, 438 Rust tests, 38 stdio MCP tools, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers (incl. coingecko-longtail-agent v0.5.0 with Solana Actions v2 Blinks &amp; /price-check), 2 MIT Standby MCP Pay-Per-Event Actors, Gensyn x Delphi evidence mining, docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 102 merged external PRs across 63 repos (90 core + 12 directory), 28 technical essays, and 18 Verified IETF RFC errata (114 core PR/IETF artifacts).">
+  <meta name="version" content="4.5">
+  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.108.0 (MIT, 1,245+ downloads across 92 releases, 438 Rust tests, 38 stdio MCP tools, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers (incl. coingecko-longtail-agent v0.5.0 &amp; solana-perps-pred-sentinel v0.2.0), TokenRadar MIT LLM API cost calculator, 2 MIT Standby MCP Actors, 114 core PR/IETF artifacts across 61 projects (110+ external merged PRs), and 29 technical essays.">
   <link rel="canonical" href="https://xgbtxy.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yan Chen (xgbtxy)">
   <meta property="og:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta property="og:description" content="Maintainer of xgbtxy/ap v2.108.0 (MIT pure-Rust, 1,232+ downloads across 92 releases, depth-4 inter-procedural CEI + SQLite co-read recall, 38 stdio MCP tools, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers (incl. coingecko-longtail-agent v0.5.0), 2 MIT Standby MCP Actors, 102 merged external PRs across 63 repos, 28 technical essays, and 18 Verified IETF RFC errata.">
+  <meta property="og:description" content="Maintainer of xgbtxy/ap v2.108.0 (MIT pure-Rust, 1,245+ downloads across 92 releases, depth-4 inter-procedural CEI + SQLite co-read recall, 38 stdio MCP tools), 13 Official MCP Registry servers, 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM cost calculator, 114 core PR/IETF artifacts across 61 projects, and 29 technical essays.">
     <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
   <meta name="twitter:creator" content="@yan179539549809">
   <meta name="twitter:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta name="twitter:description" content="xgbtxy/ap v2.108.0 (MIT · 1,232+ downloads across 92 releases · 38 MCP tools · 100% health), 13 Official MCP Registry servers, 4 live Cloudflare x402 v2 Workers (coingecko-longtail-agent v0.5.0), 102 merged external PRs (63 repos), 27 essays, and 18 Verified IETF RFC errata.">
+  <meta name="twitter:description" content="xgbtxy/ap v2.108.0 (MIT · 1,245+ downloads across 92 releases · 38 MCP tools), 13 Official MCP Registry servers, 4 live x402 v2 Workers, TokenRadar MIT LLM cost calculator, 114 core PR/IETF artifacts, and 29 essays.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=4.3">
   <script type="application/ld+json">
@@ -34,7 +34,7 @@
         "name": "Yan Chen",
         "alternateName": "xgbtxy",
         "url": "https://xgbtxy.github.io/",
-        "description": "Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.108.0 (MIT, 1,232+ downloads across 92 releases, 438 Rust tests, 38 stdio MCP tools, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers (incl. coingecko-longtail-agent v0.5.0), 2 MIT Standby MCP Actors, Gensyn x Delphi evidence mining, docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 102 merged external PRs across 63 repos (90 core + 12 directory), 28 technical essays, and 18 officially Verified IETF RFC errata (114 core PR/IETF artifacts).",
+        "description": "Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.108.0 (MIT, 1,245+ downloads across 92 releases, 438 Rust tests, 38 stdio MCP tools, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM API cost calculator, 2 MIT Standby MCP Actors, Gensyn x Delphi evidence mining, docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 114 core PR/IETF artifacts across 61 projects (96 core PRs + 18 Verified IETF errata, 110+ external merged PRs), and 29 technical essays.",
         "sameAs": [
           "https://github.com/xgbtxy",
           "https://x.com/yan179539549809",
@@ -50,7 +50,7 @@
         "codeRepository": "https://github.com/xgbtxy/ap",
         "programmingLanguage": "Rust",
         "license": "https://opensource.org/licenses/MIT",
-        "version": "2.107.0",
+        "version": "2.108.0",
         "description": "Single pure-Rust deterministic coding-agent CLI uniting 7 core crates, 8 Tree-sitter grammars + native Vyper & Move analyzers (10 AST languages), depth-4 inter-procedural Solidity/Vyper CEI tracer (C3 super dispatch + typed using-for), bundled SQLite FTS5 sieve + co-read recall memory graph, 38 stdio MCP tools, Hashline edits, TTL file leases, and dual mcpb + multi-arch GHCR OCI MCP distribution.",
         "author": { "@id": "https://xgbtxy.github.io/#person" }
       },
@@ -670,6 +670,14 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
 
           <article class="eco-card" data-eco-cats="safety">
             <div>
+              <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/tokenradar" target="_blank" rel="noopener noreferrer">tokenradar</a><span class="eco-lang">MIT · LLM Cost</span></div>
+              <p class="eco-desc" data-eco-en="Zero-login open-source LLM API cost &amp; official free-credits calculator comparing 12 official APIs + 5 official free-tier/off-peak programs with an 80/20 hybrid router and shareable workload URLs." data-eco-zh="免登录 MIT 开源大模型 API 省钱与官方免费额度计算器：对比 12 家官方 API + 5 个官方免费/错峰计划，支持 80/20 混合路由与可分享负载链接。">Zero-login open-source LLM API cost &amp; official free-credits calculator comparing 12 official APIs + 5 official free-tier/off-peak programs with an 80/20 hybrid router and shareable workload URLs.</p>
+            </div>
+            <div class="eco-links"><a href="https://xgbtxy.github.io/tokenradar/" target="_blank" rel="noopener noreferrer">Live Calculator -&gt;</a> · <a href="https://github.com/xgbtxy/tokenradar" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">MCP Router</a></div>
+          </article>
+
+          <article class="eco-card" data-eco-cats="safety">
+            <div>
               <div class="eco-top"><a class="eco-name" href="https://github.com/xgbtxy/open-agentic-costguard" target="_blank" rel="noopener noreferrer">open-agentic-costguard</a><span class="eco-lang">Node 20 · Railway</span></div>
               <p class="eco-desc" data-eco-en="Zero-dependency 12-model 80/20 hybrid LLM router, 10-rule deterministic prompt-injection &amp; budget redline guard, and Streamable HTTP MCP server." data-eco-zh="零依赖 12 模型 80/20 混合路由、10 条确定性提示注入/预算红线守卫与 Streamable HTTP MCP 服务，支持 Railway 一键部署。">Zero-dependency 12-model 80/20 hybrid LLM router, 10-rule deterministic prompt-injection &amp; budget redline guard, and Streamable HTTP MCP server.</p>
             </div>
@@ -736,8 +744,42 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
           <article class="essay-feature-card">
             <div class="essay-meta">
               <span class="badge emerald">2026-12-08</span>
+              <span class="badge">~8 min read</span>
+              <span class="badge">Essay #29 · New</span>
+              <span class="badge">Go · Rust · Wire-Format · ap v2.108.0</span>
+            </div>
+            <h3 class="essay-feature-title"><a href="essays/110-merged-prs-and-ap-v2108-maintainer-verification.html">Wire-Level Protocol Patches and Scoped MCP Profiles: Case Studies from go-ldap, ojg, and ap v2.108.0</a></h3>
+            <p class="essay-feature-sub">Verbatim wire-level protocol diffs from go-ldap/ldap (#660, #661) and ohler55/ojg (#326), plus scoped MCP tool profiles (ba90e28) and zero-turn ap-hook diagnostics (cc6d237) in xgbtxy/ap v2.108.0 — grounded line-by-line in quoted diffs and reproducible verification commands.</p>
+            <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="essays/110-merged-prs-and-ap-v2108-maintainer-verification.html">Read Case Studies -&gt;</a>
+              <a class="pill-link" href="https://github.com/go-ldap/ldap/pull/661" target="_blank" rel="noopener noreferrer">go-ldap#661</a>
+              <a class="pill-link" href="https://github.com/ohler55/ojg/pull/326" target="_blank" rel="noopener noreferrer">ojg#326</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.108.0" target="_blank" rel="noopener noreferrer">ap v2.108.0</a>
+            </div></div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-08</span>
+              <span class="badge">~7 min read</span>
+              <span class="badge">Essay #28</span>
+              <span class="badge">Apache Arrow · CNCF SPIFFE · RFC 4511 · OSS</span>
+            </div>
+            <h3 class="essay-feature-title"><a href="essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html">Spec-Driven Bug Fixes Across 60 Open-Source Repos: Five Wire-Format Traps in Apache Arrow, CNCF SPIFFE, and Go LDAP</a></h3>
+            <p class="essay-feature-sub">Five merged Go/protocol fixes (Apache Arrow IPC #1750, Parquet Variant #1678, RFC 4511 LDAP #660/#661, CNCF SPIFFE #452) and a four-step pre-PR verification checklist distilled across 114 core PR/IETF artifacts.</p>
+            <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html">Read Essay #28 -&gt;</a>
+              <a class="pill-link" href="https://github.com/apache/arrow-go/pull/1750" target="_blank" rel="noopener noreferrer">arrow-go#1750</a>
+              <a class="pill-link" href="https://github.com/spiffe/go-spiffe/pull/452" target="_blank" rel="noopener noreferrer">go-spiffe#452</a>
+              <a class="pill-link" href="https://github.com/search?q=author%3Axgbtxy+is%3Apr+is%3Amerged+-user%3Axgbtxy+is%3Apublic&amp;type=pullrequests" target="_blank" rel="noopener noreferrer">Live PR Query</a>
+            </div></div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-08</span>
               <span class="badge">~6 min read</span>
-              <span class="badge">Essay #27 · New</span>
+              <span class="badge">Essay #27</span>
               <span class="badge">MCP · Solana Blinks v2 · x402 · Apify Standby</span>
             </div>
             <h3 class="essay-feature-title"><a href="essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html">Pre-Trade Swap Gates, Solana Actions v2 Blinks, and Standby MCP Pay-Per-Event Actors: Practical Agent Tooling in 2026</a></h3>
