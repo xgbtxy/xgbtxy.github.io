@@ -3,6 +3,9 @@
 > Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives and static security scanner (`xgbtxy/ap`, `v2.110.0`, `1,330+` downloads across `94` releases, 14 zero-FP CWE rules + OASIS SARIF 2.1.0 + SHA-256 GitHub Action), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0` & `solana-perps-pred-sentinel v0.2.0`), `xgbtxy/tokenradar` (MIT LLM API cost & official free-credits calculator), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 114 core verified PR/IETF artifacts across 61 projects (96 core PRs / 60 repos + 18 Verified IETF RFC errata; 111+ external merged PRs), and 30 canonical engineering essays.
 
 - Homepage: https://xgbtxy.github.io/
+- xgbtxy/ap v2.110.0 Product Page & Pro Rulepack Plans: https://xgbtxy.github.io/ap/
+- Privacy Policy: https://xgbtxy.github.io/privacy/
+- Terms of Service & 14-Day Refund Policy: https://xgbtxy.github.io/terms/
 - Live x402 Agent Store: https://xgbtxy.github.io/#x402-store
 - TokenRadar (MIT Zero-Login LLM API Cost & Official Free-Credits Calculator): https://xgbtxy.github.io/tokenradar/
 - Git-Diff AST Security Surface & Scoped MCP Profiles (Essay #30, ap v2.109.0): https://xgbtxy.github.io/essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html

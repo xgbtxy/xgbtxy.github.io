@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xgbtxy/ap v2.110.0 — Zero-Token Static Security Scanner, SARIF Action &amp; Pro Rulepack</title>
+  <meta name="version" content="4.8">
+  <meta name="description" content="xgbtxy/ap v2.110.0: pure-Rust single-binary coding-agent toolkit and zero-token deterministic static security scanner (14 built-in high-precision CWE rules, GUARD-REGRESSION diff gating, OASIS SARIF 2.1.0, SHA-256 GitHub Action, 38 stdio MCP tools, and offline Pro Rulepacks). 100% local, zero source-code upload.">
+  <link rel="canonical" href="https://xgbtxy.github.io/ap/">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="xgbtxy/ap v2.110.0 — Zero-Token Static Security Scanner &amp; Pro Rulepack">
+  <meta property="og:description" content="14 high-precision context-guarded CWE rules, OASIS SARIF 2.1.0, SHA-256 GitHub Marketplace Action, 38 scoped MCP tools, and 100% offline Pro Rulepacks. Free MIT Core + transparent one-time commercial packs.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="xgbtxy/ap v2.110.0 — Zero-Token Deterministic Static Security Scanner and Rust Agent Toolkit">
+  <meta property="og:url" content="https://xgbtxy.github.io/ap/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="xgbtxy/ap v2.110.0 — Zero-Token Static Security Scanner &amp; Pro Rulepack">
+  <meta name="twitter:description" content="Single pure-Rust binary (MIT Core, 1,330+ downloads across 94 releases): 14 CWE rules, SARIF 2.1.0, SHA-256 GitHub Action, and 100% offline Pro Rulepacks.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=4.8">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "xgbtxy/ap",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "softwareVersion": "2.110.0",
+    "url": "https://xgbtxy.github.io/ap/",
+    "downloadUrl": "https://github.com/xgbtxy/ap/releases/tag/v2.110.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "Yan Chen",
+      "alternateName": "xgbtxy",
+      "url": "https://xgbtxy.github.io/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Open-Source Core (MIT)",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Rulepack — Individual (Offline JSON, 12-Month Updates)",
+        "price": "29",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Rulepack — Team (Up to 10 Developers & Org CI)",
+        "price": "99",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="index.html" class="active" data-i18n="nav_ap_product">ap Product</a>
+          <a href="#rules">14 CWE Rules</a>
+          <a href="#action">GitHub Action</a>
+          <a href="#pricing">Pricing &amp; Pro</a>
+          <a href="#demo">Demo (Ep 8)</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../terms/">Terms &amp; Refunds</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero product-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html" data-i18n="article_bc_home">Overview</a>
+          <span aria-hidden="true">/</span>
+          <span>xgbtxy/ap v2.110.0</span>
+        </nav>
+
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>v2.110.0 Live · Pure Rust Single Binary · 1,330+ Downloads / 94 Releases · 100% Local &amp; Offline</span>
+        </div>
+
+        <h1><code>xgbtxy/ap</code> — Zero-Token Deterministic Security Scanner &amp; Agent Toolkit</h1>
+        <p class="hero-sub">
+          Run millisecond, high-precision context-guarded CWE static security scans, OASIS SARIF 2.1.0 CI gating, SHA-256 GitHub Actions, 10-language AST navigation, and 38 scoped MCP tools from one offline Rust binary — with zero source-code upload.
+        </p>
+
+        <div class="link-pills">
+          <a class="pill-link primary" href="#pricing">Compare Plans &amp; Pro Rulepack -&gt;</a>
+          <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.110.0" target="_blank" rel="noopener noreferrer">Download MIT Core v2.110.0</a>
+          <a class="pill-link" href="https://github.com/xgbtxy/ap/blob/main/action.yml" target="_blank" rel="noopener noreferrer">GitHub Action (action.yml)</a>
+          <a class="pill-link" href="https://www.youtube.com/watch?v=Eoj7QpNs6jY" target="_blank" rel="noopener noreferrer">Watch 1080p Demo (Ep 8)</a>
+          <a class="pill-link" href="https://github.com/xgbtxy/ap/blob/main/docs/SECURITY_SCANNER.md" target="_blank" rel="noopener noreferrer">Scanner Docs</a>
+        </div>
+
+        <div class="proof-strip">
+          <div class="proof-cell">
+            <div class="proof-value emerald tabular">14 CWE</div>
+            <div class="proof-label">Built-in MIT high-precision rules + GUARD-REGRESSION diff guard</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-value tabular">0 Tokens</div>
+            <div class="proof-label">Millisecond Rust scan · 100% offline · 0 source upload</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-value tabular">SARIF 2.1.0</div>
+            <div class="proof-label">Native GitHub Code Scanning + SHA-256 Composite Action</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-value tabular">1,330+ dls</div>
+            <div class="proof-label">94 verified releases · 5 OS binaries · 38 stdio MCP tools</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Architecture · Single Pure-Rust Binary</span>
+            <h2>Built for Deterministic Security Gating &amp; Agent Efficiency</h2>
+            <p class="section-desc">
+              Every module compiles into one static binary with zero runtime dependencies, zero network telemetry, and reproducible exit codes for local shells, AI coding agents, and CI pipelines.
+            </p>
+          </div>
+        </div>
+
+        <div class="kit-grid">
+          <div class="kit-card">
+            <div class="kit-num">01 · AP SCAN</div>
+            <h3>14 Context-Guarded CWE Rules</h3>
+            <p>Tree-sitter AST scope analysis across C/C++, Rust, Go, TypeScript/JavaScript, and Python. Automatically masks comments, strings, generated bundles, and test blocks to eliminate alert fatigue.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-num">02 · DIFF-SCOPED CI</div>
+            <h3>PR Diff Scoping &amp; <code>GUARD-REGRESSION</code></h3>
+            <p>Pass <code>--diff-ref origin/main...HEAD</code> or <code>--diff-days 7</code> to inspect only changed hunks — and automatically flag commits that delete existing auth, bounds, or reentrancy checks.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-num">03 · OASIS SARIF 2.1.0</div>
+            <h3>GitHub Code Scanning &amp; SHA-256 Action</h3>
+            <p>Emit standard SARIF 2.1.0 (<code>$schema</code>, CWE tags, <code>security-severity</code>, remediation) and run <code>xgbtxy/ap@v2.110.0</code> with strict <code>SHA256SUMS</code> binary verification.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-num">04 · OFFLINE RULEPACKS</div>
+            <h3>Extensible <code>--rulepack</code> JSON Engine</h3>
+            <p>Load in-house or commercial Pro Rulepacks (<code>schema_version: 1</code>) locally with a 1 MiB anti-ReDoS DFA cap, 2 MB file cap, and fail-closed symlink shield. Source code never leaves your runner.</p>
+          </div>
+          <div class="kit-card kit-card-wide">
+            <div class="kit-num">05 · FULL CODING-AGENT SUITE INCLUDED IN MIT CORE</div>
+            <h3>7 Core Crates, 10 AST Languages &amp; 38 Scoped MCP Tools</h3>
+            <p>Includes <code>atlas</code> (10-language AST &amp; depth-4 Solidity/Vyper CEI audit), <code>splice</code> (Hashline atomic edits), <code>sieve</code> (SQLite FTS5 log compression cutting 36.7%–83.3% waste), <code>recall</code> (co-read memory), <code>guard</code>, <code>baton</code>, <code>ap-hook</code>, and fail-closed MCP profiles (<code>scoped</code> -78.8%, <code>audit</code> -78.9%, <code>deferred</code> -95.9%).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Open-Source Core (MIT · Free Forever)</span>
+            <h2>14 Built-in High-Precision CWE Security Rules</h2>
+            <p class="section-desc">
+              Every built-in rule verifies surrounding AST/scope guards before emitting a finding to minimize false positives, plus automatic <code>GUARD-REGRESSION</code> (<code>CWE-284/CWE-693</code>) detection on Git diffs. Verified release binaries &amp; benchmarks live on <a href="https://github.com/xgbtxy/ap/releases/tag/v2.110.0" target="_blank" rel="noopener noreferrer">GitHub Releases</a> and <a href="../essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html">Essay #30</a>.
+            </p>
+          </div>
+          <a class="pill-link" href="https://github.com/xgbtxy/ap/blob/main/docs/SECURITY_SCANNER.md" target="_blank" rel="noopener noreferrer">Full Rule Reference -&gt;</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rule ID</th>
+                <th>Language</th>
+                <th>CWE</th>
+                <th>Severity</th>
+                <th>What It Catches (When Unguarded)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>C-INT-TRUNC</code></td><td>C / C++</td><td>CWE-190 / CWE-197</td><td><span class="badge amber">high</span></td><td>Narrowing cast or unsigned subtraction into <code>memcpy</code> / allocation / index sink without dominance bound check.</td></tr>
+              <tr><td><code>C-PREFIX-CMP</code></td><td>C / C++</td><td>CWE-185</td><td><span class="badge amber">high</span></td><td><code>strncmp</code> / <code>memcmp</code> bounded by single-operand length without equal-length or NUL/delimiter boundary check.</td></tr>
+              <tr><td><code>C-AEAD-RESIDUAL</code></td><td>C / C++</td><td>CWE-347 / CWE-226</td><td><span class="badge amber">high</span></td><td>AEAD decryption failure branch returning without zeroizing plaintext buffer (<code>explicit_bzero</code> / <code>OPENSSL_cleanse</code>).</td></tr>
+              <tr><td><code>C-UNBOUNDED-COPY</code></td><td>C / C++</td><td>CWE-120</td><td><span class="badge amber">high</span></td><td>Unbounded <code>strcpy</code> / <code>strcat</code> / <code>sprintf</code> / <code>gets</code> or display-buffer write without capacity validation.</td></tr>
+              <tr><td><code>RS-CAST-TRUNC</code></td><td>Rust</td><td>CWE-197 / CWE-681</td><td><span class="badge amber">high</span></td><td>Silent narrowing <code>as u8/u16/u32/i16/i32</code> cast on untrusted length/protocol values without <code>TryFrom</code> or upper bound.</td></tr>
+              <tr><td><code>RS-FFI-PANIC</code></td><td>Rust</td><td>CWE-248 / CWE-129</td><td><span class="badge amber">high</span></td><td><code>panic!()</code> / <code>unreachable!()</code> across <code>extern "C"</code> / <code>#[no_mangle]</code> FFI boundaries or unguarded <code>slice[0]</code> indexing.</td></tr>
+              <tr><td><code>RS-REDIRECT-LEAK</code></td><td>Rust</td><td>CWE-522 / CWE-601</td><td><span class="badge amber">high</span></td><td><code>reqwest</code> / <code>ureq</code> sending <code>Authorization</code> / <code>Cookie</code> credentials with cross-origin redirects enabled.</td></tr>
+              <tr><td><code>GO-UINT64-SIGNWRAP</code></td><td>Go</td><td>CWE-195 / CWE-681</td><td><span class="badge amber">high</span></td><td>Unchecked <code>int64(val)</code> / <code>int32(val)</code> / <code>uint32(val)</code> conversion on <code>uint64</code> without <code>math.Max*</code> guard.</td></tr>
+              <tr><td><code>GO-GRPC-NIL-DEREF</code></td><td>Go</td><td>CWE-476</td><td><span class="badge amber">high</span></td><td>Chained gRPC/Protobuf sub-message dereference (<code>req.GetSub().Field</code>) without <code>== nil</code> check.</td></tr>
+              <tr><td><code>GO-NONCT-SECRET</code></td><td>Go</td><td>CWE-208</td><td><span class="badge amber">high</span></td><td>Non-constant-time equality check on secrets, tokens, API keys, or MACs instead of <code>subtle.ConstantTimeCompare</code> / <code>hmac.Equal</code>.</td></tr>
+              <tr><td><code>GO-P2P-UNBOUNDED-ALLOC</code></td><td>Go</td><td>CWE-770</td><td><span class="badge amber">high</span></td><td><code>make([]T, req.Count)</code> or <code>make(map[K]V, msgLen)</code> driven by untrusted wire/RPC length without cap.</td></tr>
+              <tr><td><code>TS-LOWS-MALLEABLE</code></td><td>TS / JS</td><td>CWE-347</td><td><span class="badge amber">high</span></td><td>ECDSA / secp256k1 signature verification explicitly allowing high-S malleable signatures.</td></tr>
+              <tr><td><code>TS-URL-PATH-INJECT</code></td><td>TS / JS</td><td>CWE-22 / CWE-88</td><td><span class="badge amber">high</span></td><td>Unencoded <code>${param}</code> interpolation inside URL path segments without <code>encodeURIComponent</code> or strict allowlist.</td></tr>
+              <tr><td><code>PY-REDIRECT-LEAK</code></td><td>Python</td><td>CWE-522 / CWE-601</td><td><span class="badge amber">high</span></td><td>Tree-sitter AST detection of <code>requests</code> / <code>httpx</code> sending credentials while allowing cross-origin redirects.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="action">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">30-Second CLI &amp; GitHub Marketplace Action</span>
+            <h2>Drop-In Local Scan &amp; CI Security Gate</h2>
+            <p class="section-desc">
+              Install locally via Homebrew, Scoop, or Docker OCI, or drop the official SHA-256-verified Composite Action into any GitHub Actions workflow.
+            </p>
+          </div>
+        </div>
+
+        <div class="qs-grid">
+          <div class="panel">
+            <h3 class="panel-title">1. Install &amp; Run Offline CLI Scan</h3>
+            <div class="code-card">
+              <div class="code-head">
+                <span>bash / pwsh</span>
+                <button type="button" class="copy-btn" data-copy-target="ap-cli-code">Copy</button>
+              </div>
+              <pre class="code-body" id="ap-cli-code"><span class="c-comment"># Install (macOS/Linux Homebrew · Windows Scoop also supported)</span>
+<span class="c-cmd">brew install</span> xgbtxy/ap/ap
+
+<span class="c-comment"># Full workspace scan + OASIS SARIF 2.1.0 + CI exit gate</span>
+<span class="c-cmd">ap scan</span> . --sarif ap-scan.sarif --fail-on high
+
+<span class="c-comment"># PR diff-only scan + GUARD-REGRESSION detection</span>
+<span class="c-cmd">ap scan</span> . --diff-ref origin/main...HEAD --sarif pr.sarif --fail-on high
+
+<span class="c-comment"># Run with custom or licensed offline Pro Rulepack (0 source upload)</span>
+<span class="c-cmd">ap scan</span> . --rulepack ./pro-rules.json --sarif ap-pro.sarif --fail-on high</pre>
+            </div>
+            <p class="qs-note">
+              Exit codes: <code>0</code> (clean below threshold), <code>1</code> (finding &gt;= <code>--fail-on</code>; SARIF still written), <code>2</code> (invalid flag/JSON/oversized input or blocked symlink traversal).
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">2. GitHub Action (<code>xgbtxy/ap@v2.110.0</code>)</h3>
+            <div class="code-card">
+              <div class="code-head">
+                <span>.github/workflows/ap-scan.yml</span>
+                <button type="button" class="copy-btn" data-copy-target="ap-action-code">Copy</button>
+              </div>
+              <pre class="code-body" id="ap-action-code">name: Security Scan
+on: [pull_request]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  ap-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: xgbtxy/ap@v2.110.0
+        with:
+          diff-ref: ${{ format('{0}...HEAD', github.event.pull_request.base.sha) }}
+          sarif-file: ap-scan.sarif
+          fail-on: high
+          upload-sarif: 'true'</pre>
+            </div>
+            <p class="qs-note">
+              Downloads the official <code>ap-x86_64-unknown-linux-musl.tar.gz</code> asset, verifies against release <code>SHA256SUMS</code>, and uploads SARIF annotations to GitHub Security.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Transparent Open-Core Licensing · Zero Subscriptions</span>
+            <h2>Plans &amp; Pro Rulepack Comparison</h2>
+            <p class="section-desc">
+              The pure-Rust <code>ap</code> binary, 14 built-in CWE rules, SARIF 2.1.0 exporter, GitHub Action, and custom JSON rulepack engine are MIT open-source and free forever. Optional commercial Pro Rulepacks add deep-audit offline JSON packs with one-time pricing and a 14-day refund guarantee.
+            </p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div class="pricing-head">
+              <span class="badge emerald">MIT Open-Source</span>
+              <h3>Core CLI &amp; Scanner</h3>
+              <div class="pricing-price tabular">$0 <span>/ forever</span></div>
+              <p class="pricing-sub">Full single-binary toolkit for individual builders, OSS maintainers, and CI pipelines.</p>
+            </div>
+            <ul class="pricing-list">
+              <li>14 built-in high-precision context-guarded CWE rules (C/C++, Rust, Go, TS/JS, Python)</li>
+              <li><code>GUARD-REGRESSION</code> Git-diff security guard detection</li>
+              <li>Native OASIS SARIF 2.1.0 export &amp; SHA-256 GitHub Action</li>
+              <li>Full custom <code>schema_version: 1</code> <code>--rulepack</code> JSON engine</li>
+              <li>10-language AST engine, FTS5 sieve, recall &amp; 38 stdio MCP tools</li>
+              <li>100% local &amp; offline execution (zero cloud upload)</li>
+            </ul>
+            <a class="pill-link primary pricing-cta" href="https://github.com/xgbtxy/ap/releases/tag/v2.110.0" target="_blank" rel="noopener noreferrer">Download Free (v2.110.0) -&gt;</a>
+          </article>
+
+          <article class="pricing-card featured">
+            <div class="pricing-head">
+              <span class="badge amber">Commercial · 1 Developer</span>
+              <h3>Pro Rulepack — Individual</h3>
+              <div class="pricing-price tabular">$29 <span>one-time</span></div>
+              <p class="pricing-sub">Extended offline security rulepacks for independent auditors, contractors, and solo founders.</p>
+            </div>
+            <ul class="pricing-list">
+              <li>Everything in MIT Core, plus extended offline <code>pro-rules.json</code> bundle</li>
+              <li>Web3 / DeFi protocol invariants (Solidity/Vyper/Rust/TS)</li>
+              <li>Cloud / IAM boundary leak &amp; unsafe FFI / memory patterns</li>
+              <li>API auth bypass, SSRF &amp; framework misconfiguration rules</li>
+              <li>12 months of versioned rulepack updates + SHA-256 checksums</li>
+              <li>100% offline local &amp; private CI usage · 14-day refund policy</li>
+            </ul>
+            <a class="pill-link primary pricing-cta" href="#checkout-info">License &amp; Checkout Info -&gt;</a>
+          </article>
+
+          <article class="pricing-card">
+            <div class="pricing-head">
+              <span class="badge">Commercial · Up to 10 Devs</span>
+              <h3>Pro Rulepack — Team</h3>
+              <div class="pricing-price tabular">$99 <span>one-time</span></div>
+              <p class="pricing-sub">Organization-wide offline rulepack licensing for engineering teams and private CI runners.</p>
+            </div>
+            <ul class="pricing-list">
+              <li>Everything in Pro Individual for up to 10 developers + org CI runners</li>
+              <li>Versioned JSON pack ready for GitHub Actions / GitLab CI secrets</li>
+              <li>12 months of signed/versioned rulepack updates</li>
+              <li>Priority rule false-positive tuning via GitHub Issues</li>
+              <li>VAT / tax invoice &amp; receipt handled by Merchant of Record (Creem)</li>
+              <li>100% offline execution · 14-day money-back guarantee</li>
+            </ul>
+            <a class="pill-link pricing-cta" href="#checkout-info">Team Licensing &amp; Checkout -&gt;</a>
+          </article>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 24px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>MIT Core ($0)</th>
+                <th>Pro Individual ($29)</th>
+                <th>Pro Team ($99)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Execution Privacy</strong></td><td>100% Local &amp; Offline</td><td>100% Local &amp; Offline</td><td>100% Local &amp; Offline</td></tr>
+              <tr><td><strong>14 Built-in High-Precision CWE Rules</strong></td><td>Included</td><td>Included</td><td>Included</td></tr>
+              <tr><td><strong><code>GUARD-REGRESSION</code> + SARIF 2.1.0 + GitHub Action</strong></td><td>Included</td><td>Included</td><td>Included</td></tr>
+              <tr><td><strong>Custom In-House JSON Engine (<code>--rulepack</code>)</strong></td><td>Included</td><td>Included</td><td>Included</td></tr>
+              <tr><td><strong>Extended Deep-Audit Pro Rulepacks (DeFi/Cloud/FFI/Auth)</strong></td><td>—</td><td>Included (12-mo updates)</td><td>Included (12-mo updates)</td></tr>
+              <tr><td><strong>Licensed Scope</strong></td><td>Unlimited (MIT)</td><td>1 Developer + Personal/Client CI</td><td>Up to 10 Developers + Org CI</td></tr>
+              <tr><td><strong>Billing &amp; Refund Guarantee</strong></td><td>Free forever</td><td>One-time · 14-day refund</td><td>One-time · 14-day refund</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="compliance-callout" id="checkout-info">
+          <h3>Digital Fulfillment, Merchant of Record &amp; Support</h3>
+          <p>
+            Commercial <strong>Pro Rulepack</strong> licenses are digital software downloads (<code>pro-rules.json</code> + SHA-256 verification manifest) delivered immediately upon checkout confirmation and executed 100% offline via <code>ap scan . --rulepack ./pro-rules.json</code>. Checkout and tax/VAT receipts are processed by <strong>Creem (Armitage Labs OÜ)</strong> as Merchant of Record (supporting international cards and Alipay; direct checkout activates upon Creem Merchant of Record verification, while the full MIT Core <code>v2.110.0</code> is live immediately). All commercial purchases are covered by our <a href="../terms/#refunds">14-Day Refund Policy</a> and <a href="../privacy/">Privacy Policy</a>.
+          </p>
+          <div class="link-pills" style="margin-bottom: 0;">
+            <a class="pill-link primary" href="https://github.com/xgbtxy/ap/blob/main/docs/SECURITY_SCANNER.md#pro-rulepack-commercial-license--creemio-checkout" target="_blank" rel="noopener noreferrer">Pro Rulepack Spec (GitHub) -&gt;</a>
+            <a class="pill-link" href="../terms/#refunds">14-Day Refund Policy</a>
+            <a class="pill-link" href="../privacy/">Privacy Policy</a>
+            <a class="pill-link" href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer">Pre-Sales &amp; Support (GitHub Issues)</a>
+            <a class="pill-link" href="mailto:xgbtxy@users.noreply.github.com">Support Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Isolated 1080p Terminal Walkthrough · Zero Trackers</span>
+            <h2>Watch <code>xgbtxy/ap</code> in Action (YouTube Ep 8)</h2>
+            <p class="section-desc">
+              Recorded strictly on public repositories with reproducible CLI output — no third-party video embeds or tracking cookies loaded on this page.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel demo-spotlight">
+          <div class="demo-spotlight-body">
+            <div class="essay-meta">
+              <span class="badge emerald">EP 08 · 1080p HD</span>
+              <span class="badge">2:58 Runtime</span>
+              <span class="badge">Bilingual CN/EN Subtitles</span>
+            </div>
+            <h3>Git-Diff AST Security Surface, <code>GUARD-REGRESSION</code> &amp; Scoped MCP Profiles</h3>
+            <p>
+              Real-binary walkthrough showing millisecond diff-scoped security surface mapping, removed-guard regression alerts, and fail-closed MCP schema compression (-78.8% scoped / -95.9% deferred) with <code>prefix_sha256</code> cache pinning.
+            </p>
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="https://www.youtube.com/watch?v=Eoj7QpNs6jY" target="_blank" rel="noopener noreferrer">Watch Ep 8 on YouTube (1080p) -&gt;</a>
+              <a class="pill-link" href="../essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html">Read Essay #30 -&gt;</a>
+              <a class="pill-link" href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer">All 7 Technical Demos -&gt;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Verification &amp; Compliance FAQ</span>
+            <h2>Common Questions</h2>
+          </div>
+        </div>
+
+        <div class="kit-grid">
+          <div class="kit-card">
+            <div class="kit-num">PRIVACY</div>
+            <h3>Does <code>ap scan</code> upload my source code?</h3>
+            <p>Never. Both the MIT Core binary and commercial Pro Rulepacks execute 100% locally on your laptop or CI runner with zero outbound network requests or telemetry.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-num">DELIVERY</div>
+            <h3>How is the Pro Rulepack delivered?</h3>
+            <p>Immediately upon order confirmation via Creem (Merchant of Record), you receive your licensed <code>pro-rules.json</code> pack and SHA-256 verification checksum for offline use with <code>ap scan --rulepack</code>.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-num">REFUNDS</div>
+            <h3>What is your refund policy?</h3>
+            <p>We offer a transparent 14-day money-back guarantee on commercial Pro Rulepack purchases if the software does not operate as documented. See <a href="../terms/#refunds">Terms &amp; Refund Policy</a>.</p>
+          </div>
+          <div class="kit-card">
+            <div class="kit-num">SUPPORT</div>
+            <h3>How do I reach customer support?</h3>
+            <p>Open a ticket on <a href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>, report security bugs privately via <a href="https://github.com/xgbtxy/ap/security/advisories/new" target="_blank" rel="noopener noreferrer">Security Advisories</a>, or email <a href="mailto:xgbtxy@users.noreply.github.com">xgbtxy@users.noreply.github.com</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-legal-bar">
+        <a href="../index.html">Overview</a>
+        <a href="index.html">ap Product &amp; Pricing</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Service &amp; Refund Policy</a>
+        <a href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer">Support (GitHub Issues)</a>
+        <a href="mailto:xgbtxy@users.noreply.github.com">xgbtxy@users.noreply.github.com</a>
+      </div>
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · Independent Software Maintainer</span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=4.8" defer></script>
+</body>
+</html>

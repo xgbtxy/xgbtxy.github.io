@@ -2168,3 +2168,138 @@ input[type="range"]::-moz-range-thumb {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* v4.8 Product Landing Page, Pricing & Compliance Footer */
+.site-nav a.active {
+  color: var(--accent-emerald);
+  font-weight: 600;
+}
+
+.product-hero h1 code {
+  color: var(--accent-emerald);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  gap: 16px;
+}
+
+.pricing-card.featured {
+  border-color: var(--accent-emerald-border);
+  background: linear-gradient(180deg, rgba(52, 211, 153, 0.06) 0%, var(--bg-surface) 42%);
+}
+
+.pricing-head h3 {
+  margin: 10px 0 6px;
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+.pricing-price {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin: 4px 0 8px;
+}
+
+.pricing-price span {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.pricing-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.pricing-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.pricing-cta {
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+}
+
+.compliance-callout {
+  margin-top: 22px;
+  padding: 20px 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.compliance-callout h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.compliance-callout p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.demo-spotlight {
+  padding: 22px;
+}
+
+.demo-spotlight-body h3 {
+  margin: 10px 0 8px;
+  font-size: 19px;
+}
+
+.demo-spotlight-body p {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 14.5px;
+}
+
+.footer-legal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 0 0 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+}
+
+.footer-legal-bar a {
+  color: var(--text-secondary);
+}
+
+.footer-legal-bar a:hover {
+  color: var(--accent-emerald);
+}
+
+@media (max-width: 920px) {
+  .pricing-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

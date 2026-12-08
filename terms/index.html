@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service &amp; Refund Policy — xgbtxy/ap | Yan Chen</title>
+  <meta name="version" content="4.8">
+  <meta name="description" content="Terms of Service, commercial license scope, Merchant of Record billing (Creem), and 14-day Refund Policy for xgbtxy/ap and Pro Rulepacks.">
+  <link rel="canonical" href="https://xgbtxy.github.io/terms/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Terms of Service &amp; Refund Policy — xgbtxy/ap">
+  <meta property="og:description" content="MIT Open-Source Core terms, commercial offline Pro Rulepack license scope, Creem Merchant of Record billing, and clear 14-day refund policy.">
+  <meta property="og:url" content="https://xgbtxy.github.io/terms/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=4.8">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../ap/" data-i18n="nav_ap_product">ap Product</a>
+          <a href="../essays/index.html" data-i18n="nav_essays">Essays</a>
+          <a href="../privacy/">Privacy Policy</a>
+          <a href="index.html" class="active">Terms &amp; Refunds</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html" data-i18n="article_bc_home">Overview</a>
+          <span aria-hidden="true">/</span>
+          <span>Terms of Service &amp; Refund Policy</span>
+        </nav>
+        <span class="section-kicker">Legal &amp; Compliance · Effective December 8, 2026</span>
+        <h1>Terms of Service &amp; Refund Policy</h1>
+        <p class="article-subtitle">
+          Clear licensing, digital fulfillment, Merchant of Record billing, and 14-day refund terms for <code>xgbtxy/ap</code> and commercial offline <strong>Pro Rulepacks</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-wrap">
+        <article class="article-prose">
+          <h2>1. Scope &amp; Acceptance</h2>
+          <p>
+            By accessing <strong>https://xgbtxy.github.io/</strong>, downloading <strong>xgbtxy/ap</strong>, or purchasing a commercial <strong>Pro Rulepack</strong> license from independent software maintainer <strong>Yan Chen (<code>xgbtxy</code>)</strong>, you agree to these Terms of Service and our <a href="../privacy/">Privacy Policy</a>.
+          </p>
+
+          <h2>2. Open-Source Core License (MIT)</h2>
+          <p>
+            The <code>xgbtxy/ap</code> Rust binary, 14 built-in CWE static security rules, <code>GUARD-REGRESSION</code> diff detector, OASIS SARIF 2.1.0 exporter, <code>--rulepack</code> JSON engine, 38 MCP tools, and Composite GitHub Action (<code>action.yml</code>) are open-source software licensed under the permissive <a href="https://github.com/xgbtxy/ap/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>. You may use, copy, modify, and distribute the MIT core freely in accordance with that license.
+          </p>
+
+          <h2>3. Commercial Pro Rulepack License</h2>
+          <p>
+            Purchasing a commercial <strong>Pro Rulepack</strong> grants a non-exclusive, non-transferable, perpetual license to run the delivered versioned rulepack JSON file (<code>pro-rules.json</code>) locally and inside private CI/CD pipelines with <code>ap scan --rulepack</code>:
+          </p>
+          <ul>
+            <li><strong>Individual Plan ($29 one-time)</strong>: Licensed for 1 individual developer across unlimited personal, open-source, or client repositories and private CI runners. Includes 12 months of versioned rulepack updates from the date of purchase.</li>
+            <li><strong>Team Plan ($99 one-time)</strong>: Licensed for up to 10 developers within a single organization plus organization-wide private CI/CD runners (e.g., GitHub Actions, GitLab CI). Includes 12 months of versioned rulepack updates and priority false-positive rule tuning via GitHub Issues.</li>
+            <li><strong>Restrictions</strong>: You may not resell, sublicense, or publicly publish the licensed commercial <code>pro-rules.json</code> file or bundle it into a competing commercial static-analysis product. You retain 100% ownership of your source code and scan reports.</li>
+          </ul>
+
+          <h2>4. Billing, Taxes &amp; Digital Delivery (Merchant of Record)</h2>
+          <p>
+            All commercial Pro Rulepack transactions are processed by <strong>Creem (Armitage Labs OÜ)</strong> acting as Merchant of Record. Creem handles payment processing (international cards, Alipay, and supported regional rails), applicable VAT/sales tax collection, receipts, and payment compliance. Digital access to your licensed rulepack file and SHA-256 verification checksum is provided immediately upon payment confirmation.
+          </p>
+
+          <h2 id="refunds">5. 14-Day Refund Policy</h2>
+          <p>
+            We stand behind the engineering quality of our software and offer a straightforward <strong>14-day refund policy</strong> for all commercial Pro Rulepack digital purchases:
+          </p>
+          <ul>
+            <li><strong>Eligibility</strong>: Within <strong>14 calendar days</strong> of your purchase date, you may request a full refund if the Pro Rulepack fails to load or execute as documented with a supported <code>xgbtxy/ap</code> release, contains an unresolved technical defect, or does not match the product description on <a href="../ap/">xgbtxy.github.io/ap/</a>.</li>
+            <li><strong>How to Request</strong>: Contact us at <a href="mailto:xgbtxy@users.noreply.github.com">xgbtxy@users.noreply.github.com</a> or open a support ticket with your Creem order ID and a brief note describing the issue.</li>
+            <li><strong>Processing Timeline</strong>: We respond to all refund requests within <strong>2 business days</strong>. Approved refunds are returned in full to your original payment method via Creem (Merchant of Record). Upon refund, your commercial license to use the Pro Rulepack terminates and you agree to delete local copies of the licensed <code>pro-rules.json</code> file.</li>
+            <li><strong>Buyer Protection</strong>: Because Creem acts as Merchant of Record, if a support inquiry remains unresolved after 7 days, buyers may also contact Creem Buyer Support directly under Creem's Buyer Terms of Service.</li>
+          </ul>
+
+          <h2>6. Responsible Engineering &amp; Acceptable Use</h2>
+          <p>
+            <code>xgbtxy/ap</code> and Pro Rulepacks are built exclusively for software engineering, automated QA verification, and authorized defensive security auditing on codebases and systems you own or have explicit permission to inspect. Do not use the software for unauthorized access, malware development, or unlawful activity.
+          </p>
+
+          <h2>7. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+          <p>
+            Static analysis tools reduce risk but cannot guarantee the absence of all software defects or security vulnerabilities. Except as expressly stated in our 14-Day Refund Policy, the website, MIT open-source software, and commercial rulepacks are provided <strong>"AS IS"</strong> without warranties of any kind, express or implied. To the maximum extent permitted by law, the maintainer's total aggregate liability arising from a commercial license shall not exceed the amount actually paid by you for that license in the 12 months preceding the claim.
+          </p>
+
+          <h2>8. Changes to Terms</h2>
+          <p>
+            We may revise these Terms from time to time to reflect new releases, legal requirements, or payment-rail updates. Updated terms take effect upon posting on this page with a revised Effective Date and will not retroactively reduce rights granted for prior purchases.
+          </p>
+
+          <h2>9. Contact &amp; Support</h2>
+          <ul>
+            <li><strong>Public Support Email</strong>: <a href="mailto:xgbtxy@users.noreply.github.com">xgbtxy@users.noreply.github.com</a></li>
+            <li><strong>Customer &amp; Technical Support</strong>: <a href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer">https://github.com/xgbtxy/ap/issues</a></li>
+            <li><strong>Private Security Reports</strong>: <a href="https://github.com/xgbtxy/ap/security/advisories/new" target="_blank" rel="noopener noreferrer">https://github.com/xgbtxy/ap/security/advisories/new</a></li>
+            <li><strong>Related Pages</strong>: <a href="../ap/">xgbtxy/ap Product &amp; Pricing</a> · <a href="../privacy/">Privacy Policy</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-legal-bar">
+        <a href="../index.html">Overview</a>
+        <a href="../ap/">ap Product &amp; Pricing</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="index.html">Terms of Service &amp; Refund Policy</a>
+        <a href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer">Support (GitHub Issues)</a>
+        <a href="mailto:xgbtxy@users.noreply.github.com">xgbtxy@users.noreply.github.com</a>
+      </div>
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · Independent Software Maintainer</span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=4.8" defer></script>
+</body>
+</html>

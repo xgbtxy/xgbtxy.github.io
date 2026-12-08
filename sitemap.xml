@@ -10,6 +10,31 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://xgbtxy.github.io/ap/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://xgbtxy.github.io/privacy/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://xgbtxy.github.io/terms/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://xgbtxy.github.io/essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://xgbtxy.github.io/essays/110-merged-prs-and-ap-v2108-maintainer-verification.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://xgbtxy.github.io/essays/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>

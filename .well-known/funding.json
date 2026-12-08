@@ -6,7 +6,7 @@
     "role": "maintainer",
     "name": "Yan Chen (xgbtxy)",
     "email": "xgbtxy@users.noreply.github.com",
-    "description": "Independent Rust and AI tooling builder maintaining MIT-licensed deterministic coding-agent primitives (xgbtxy/ap v2.107.0, 1,179+ downloads), 13 Official MCP Registry servers under io.github.xgbtxy/*, 4 live Cloudflare x402 v2 MCP Workers, and zero-dependency agentic verification tools, alongside 102 merged external PRs across 63 repos (90 core + 12 directory) and 18 Verified IETF RFC technical errata (108 core PR/IETF artifacts).",
+    "description": "Independent Rust and AI tooling builder maintaining MIT-licensed deterministic coding-agent primitives and static security scanner (xgbtxy/ap v2.110.0, 1,330+ downloads across 94 releases, 14 zero-FP CWE rules + OASIS SARIF 2.1.0 + SHA-256 GitHub Action), 13 Official MCP Registry servers under io.github.xgbtxy/*, 4 live Cloudflare x402 v2 MCP Workers, TokenRadar MIT LLM API cost calculator, and zero-dependency agentic verification tools, alongside 114 core verified PR/IETF artifacts across 61 projects (96 core PRs + 18 Verified IETF RFC technical errata; 111+ external merged PRs).",
     "webpageUrl": {
       "url": "https://xgbtxy.github.io/"
     }
@@ -15,9 +15,9 @@
     {
       "guid": "ap",
       "name": "xgbtxy/ap",
-      "description": "Single pure-Rust deterministic coding-agent CLI and MCP server (v2.107.0, 91 releases, 436+ tests, Homebrew Tap & Scoop Bucket) uniting 7 crates, 10 AST languages, depth-4 inter-procedural Solidity/Vyper CEI audit, SQLite FTS5 log sieving & co-read recall memory, local zero-network ap usage, and 38 MCP tools with fail-closed 6-tool scoped/audit profiles (-78.8%/-78.9% schema bytes) on Official MCP Registry (io.github.xgbtxy/ap).",
+      "description": "Single pure-Rust deterministic coding-agent CLI, static security scanner, and MCP server (v2.110.0, 94 releases, 1,330+ downloads, Homebrew Tap & Scoop Bucket) uniting 7 crates, 14 zero-FP CWE security rules (ap scan + GUARD-REGRESSION + OASIS SARIF 2.1.0 + offline --rulepack JSON engine + SHA-256 GitHub Action), 10 AST languages, depth-4 inter-procedural Solidity/Vyper CEI audit, SQLite FTS5 log sieving & co-read recall memory, local zero-network ap usage, and 38 MCP tools with fail-closed 6-tool scoped/audit profiles (-78.8%/-78.9% schema bytes) on Official MCP Registry (io.github.xgbtxy/ap).",
       "webpageUrl": {
-        "url": "https://xgbtxy.github.io/"
+        "url": "https://xgbtxy.github.io/ap/"
       },
       "repositoryUrl": {
         "url": "https://github.com/xgbtxy/ap"

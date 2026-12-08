@@ -245,6 +245,9 @@
   var I18N = {
     en: {
       nav_x402: "x402 Store",
+      nav_ap_product: "ap Product",
+      nav_privacy: "Privacy",
+      nav_terms: "Terms & Refunds",
       store_kicker: "Live x402 v2 Agent Store · $0 Sample -> $0.01–$0.02 USDC",
       store_title: "Live Paid MCP Endpoints & Browserless Actors",
       store_desc: "No signup, no API key. Inspect output schemas free via ?sample=true (or live /scan & /api/catalog), wire Streamable HTTP /mcp into Claude/Cursor, or settle per call in Base / Solana USDC.",
@@ -528,6 +531,9 @@
     },
     zh: {
       nav_x402: "x402 商店",
+      nav_ap_product: "ap 产品页",
+      nav_privacy: "隐私政策",
+      nav_terms: "条款与退款",
       store_kicker: "在线 x402 v2 付费 MCP 商店 · $0 免费试跑 -> $0.01–$0.02 USDC",
       store_title: "即插即用付费 MCP 端点与无浏览器 Actor 商店",
       store_desc: "无需注册、无需 API Key。先用 ?sample=true 或免费路径（/scan、/api/catalog）零成本验证结构，再直连 /mcp 或按次支付 Base / Solana USDC。",
