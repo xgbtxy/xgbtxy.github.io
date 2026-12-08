@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.111.0 · 1,440+ downloads across 95 releases · 14 CWE static security scanner + Guard-Regression + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 agent ap usage w/ Cursor state.vscdb &amp; &lt;5m cache-cliff + OpenSSF cargo-audit/cargo-fuzz · 38 stdio MCP tools · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · TokenRadar MIT LLM cost calculator · 2 MIT Standby MCP Pay-Per-Event Actors · Gensyn x Delphi evidence mining), zero-dependency Node 20 .mcpb agent bundles, 31 technical essays, empirical benchmarks, upstream open-source fixes (112+ merged external PRs across 60 repos), and 18 Verified IETF RFC technical errata (115 core PR/IETF artifacts).</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.113.0 · 1,550+ downloads across 97 releases · 10-lang CycloneDX 1.6 PQC CBOM + 21 CWE/MCP guardrail rules AP-MCP-001..007 + offline SOC 2/CISA/OWASP MCP --compliance-report + 16.9 KiB Workspace-Trust VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 agent ap usage + OpenSSF cargo-audit/cargo-fuzz · 38 stdio MCP tools · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · TokenRadar MIT LLM cost calculator · 2 MIT Standby MCP Pay-Per-Event Actors · Gensyn x Delphi evidence mining), zero-dependency Node 20 .mcpb agent bundles, 32 technical essays, 9 public 1080p demos, empirical benchmarks, upstream open-source fixes (117 merged external PRs across 60 repos), and 18 Verified IETF RFC technical errata (115+ core PR/IETF artifacts).</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 10:25:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 15:25:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Offline 10-Language Post-Quantum CBOM, MCP Server Guardrails, and a Workspace-Trust VSIX in ap v2.112.0</title>
+    <link>https://xgbtxy.github.io/essays/ap-v2112-pqc-cbom-mcp-guardrails-vsix.html</link>
+    <guid isPermaLink="true">https://xgbtxy.github.io/essays/ap-v2112-pqc-cbom-mcp-guardrails-vsix.html</guid>
+    <pubDate>Tue, 08 Dec 2026 13:45:00 +0000</pubDate>
+    <description>Real-binary measurements of xgbtxy/ap v2.112.0 (989ac4f): 10-language CycloneDX 1.6 PQC CBOM on 192-file rustls (2.87s median, 17 assets / 149 call sites), 5 SDK-gated MCP server guardrails (AP-MCP-001..005), 16.9 KiB zero-dep Workspace-Trust VS Code/Cursor VSIX, and CBOM-aware GitHub Action.</description>
+  </item>
   <item>
     <title>Offline CWE Security Scanning, 8-Agent Cache-Cliff Audits, and Supply-Chain Hardening in ap v2.111.0</title>
     <link>https://xgbtxy.github.io/essays/ap-v2111-offline-cwe-sarif-scanner-and-8-agent-usage-audit.html</link>
