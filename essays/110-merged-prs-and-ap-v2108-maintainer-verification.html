@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wire-Level Protocol Patches and Scoped MCP Profiles: Case Studies from go-ldap, ojg, and ap v2.108.0 — Yan Chen</title>
+  <meta name="description" content="Verbatim wire-level protocol diffs from go-ldap/ldap (#660, #661) and ohler55/ojg (#326), plus scoped MCP tool profiles (ba90e28) and zero-turn ap-hook diagnostics (cc6d237) in xgbtxy/ap v2.108.0.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/110-merged-prs-and-ap-v2108-maintainer-verification.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Wire-Level Protocol Patches and Scoped MCP Profiles: Case Studies from go-ldap, ojg, and ap v2.108.0">
+  <meta property="og:description" content="Verbatim wire-level protocol diffs from go-ldap/ldap (#660, #661) and ohler55/ojg (#326), plus scoped MCP tool profiles (ba90e28) and zero-turn ap-hook diagnostics (cc6d237) in xgbtxy/ap v2.108.0.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/110-merged-prs-and-ap-v2108-maintainer-verification.html">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Wire-Level Protocol Patches and Scoped MCP Profiles: Case Studies from go-ldap, ojg, and ap v2.108.0">
+  <meta name="twitter:description" content="Verbatim wire-level protocol diffs from go-ldap/ldap (#660, #661) and ohler55/ojg (#326), plus scoped MCP tool profiles (ba90e28) and zero-turn ap-hook diagnostics (cc6d237) in xgbtxy/ap v2.108.0.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=4.3">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Wire-Level Protocol Patches and Scoped MCP Profiles: Case Studies from go-ldap, ojg, and ap v2.108.0",
+  "description": "Verbatim wire-level protocol diffs from go-ldap/ldap (#660, #661) and ohler55/ojg (#326), plus scoped MCP tool profiles (ba90e28) and zero-turn ap-hook diagnostics (cc6d237) in xgbtxy/ap v2.108.0.",
+  "url": "https://xgbtxy.github.io/essays/110-merged-prs-and-ap-v2108-maintainer-verification.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/110-merged-prs-and-ap-v2108-maintainer-verification.html",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": [
+    "MCP",
+    "Solana",
+    "x402",
+    "CoinGecko",
+    "Solana Actions",
+    "Blinks",
+    "Apify",
+    "Cloudflare Workers"
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html#x402-store" data-i18n="nav_x402">x402 Store</a>
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#quickstart" data-i18n="nav_quickstart">Quickstart</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>solana-blinks-coingecko-megafilter-and-apify-standby-mcp</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-08</span>
+            <span class="badge">~6 min read</span>
+            <span class="badge">Essay #27 · Tutorial</span>
+            <span class="badge">MCP · Solana Blinks v2 · x402 · Apify Standby</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Pre-Trade Swap Gates, Solana Actions v2 Blinks, and Standby MCP Pay-Per-Event Actors: Practical Agent Tooling in 2026</h1>
+          <p class="article-subtitle">Verbatim <code>curl</code> commands, checkable <code>gapBps</code> slippage math, wallet-level wash-bot forensics, keyless Solana Actions v2 (<code>X-Action-Version: 2.1.3</code>), and warm Standby <code>/mcp</code> Pay-Per-Event Actors with <code>maxTotalChargeUsd</code> spend caps.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+      <div class="eyebrow">ESSAY #28 · 2026-12-08 · PROTOCOL PATCHES &amp; MCP</div>
+      <h1>Wire-Level Protocol Patches and Scoped MCP Profiles: Case Studies from go-ldap, ojg, and ap v2.108.0</h1>
+      <p class="lead">Verbatim wire-level protocol diffs from go-ldap/ldap (#660, #661) and ohler55/ojg (#326), plus scoped MCP tool profiles (ba90e28) and zero-turn ap-hook diagnostics (cc6d237) in xgbtxy/ap v2.108.0.</p>
+      <p>This essay documents three merged protocol/parser patches and two commits in a Rust toolkit. Each section quotes the diff it discusses. Where a claim cannot be grounded in a quoted diff or a reproducible command, the essay says so and does not assert it.</p>
+<h2>Point-in-time snapshot</h2>
+<p>As of 2026-12-08 UTC, the live query</p>
+<ul>
+<li><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Axgbtxy+-user%3Axgbtxy" target="_blank" rel="noopener">https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Axgbtxy+-user%3Axgbtxy</a></li>
+</ul>
+<p>returned 110 merged PRs. This is a live query, not a fixed count. It includes code, docs, tests, and directory listings, and it does not distinguish among them. The number will drift; readers should re-run the query rather than trust the figure above.</p>
+<p>Three RFC errata submitted by Yan Chen are linked here as examples. The RFC Editor errata search is the authoritative index; this essay does not assert a total count of submitted or verified errata.</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/errata/eid9311" target="_blank" rel="noopener">RFC 9983 §4.2 EID 9311</a></li>
+<li><a href="https://www.rfc-editor.org/errata/eid9330" target="_blank" rel="noopener">RFC 10041 §4.2.5 EID 9330</a></li>
+<li><a href="https://www.rfc-editor.org/errata/eid9352" target="_blank" rel="noopener">RFC 8995 §5.7 EID 9352</a></li>
+<li>Submitter search: <a href="https://www.rfc-editor.org/errata_search.php?submitter_name=Yan+Chen" target="_blank" rel="noopener">https://www.rfc-editor.org/errata_search.php?submitter_name=Yan+Chen</a></li>
+</ul>
+<h2>Case Study 1: BER BOOLEAN true is <code>0xFF</code>, not <code>0x01</code> (go-ldap/ldap#661)</h2>
+<p>RFC 4511 §5.1 encodes LDAP <code>BOOLEAN</code> <code>TRUE</code> as a single octet <code>0xFF</code> and <code>FALSE</code> as <code>0x00</code>. Generic BER <code>BOOLEAN</code> treats any nonzero octet as <code>TRUE</code>, and <code>0x01</code> is the common encoding. A library that reuses a generic BER encoder for LDAP booleans emits <code>0x01</code> for <code>TRUE</code>.</p>
+<p><a href="https://github.com/go-ldap/ldap/pull/661" target="_blank" rel="noopener">go-ldap/ldap#661</a> (merged 2026-12-07T16:36:42Z) introduced <code>ber.NewLDAPBoolean</code> and swept every call site that encoded an LDAP boolean.</p>
+<h3>File-count reconciliation for #661</h3>
+<p>The PR stat is +129/-14 across 5 files:</p>
+<table><thead><tr><th>File</th><th>Kind</th><th>+/−</th><th>Role</th></tr></thead><tbody>
+<tr><td><code>v3/control.go</code></td><td>source</td><td>+6/-6</td><td>5 call sites unified onto <code>NewLDAPBoolean</code></td></tr>
+<tr><td><code>v3/filter.go</code></td><td>source</td><td>+1/-1</td><td>extensible-match <code>dnAttributes</code></td></tr>
+<tr><td><code>v3/moddn.go</code></td><td>source</td><td>+1/-6</td><td><code>DeleteOldRDN</code> branch collapse</td></tr>
+<tr><td><code>v3/search.go</code></td><td>source</td><td>+1/-1</td><td><code>TypesOnly</code></td></tr>
+<tr><td><code>v3/packet_test.go</code></td><td>test</td><td>+120/-0</td><td>new byte-level assertions</td></tr>
+</tbody></table>
+<p>That is 4 source files plus 1 test file, which reconciles to the 5-file stat.</p>
+<h3>The <code>v3/moddn.go</code> hunk</h3>
+<pre><code class="language-go">// before
+if req.DeleteOldRDN {
+    buf := []byte{0xff}
+    pkt.AppendChild(ber.NewString(ber.ClassUniversal, ber.TypePrimitive, ber.TagBoolean, string(buf), &quot;Delete old RDN&quot;))
+} else {
+    pkt.AppendChild(ber.NewBoolean(ber.ClassUniversal, ber.TypePrimitive, ber.TagBoolean, req.DeleteOldRDN, &quot;Delete old RDN&quot;))
+}
+
+// after
+pkt.AppendChild(ber.NewLDAPBoolean(ber.ClassUniversal, ber.TypePrimitive, ber.TagBoolean, req.DeleteOldRDN, &quot;Delete old RDN&quot;))</code></pre>
+<p>The <code>true</code> branch smuggled <code>0xFF</code> through <code>NewString</code> because the generic <code>NewBoolean</code> would have produced <code>0x01</code>. The <code>false</code> branch used <code>NewBoolean</code>, which produced <code>0x00</code> for <code>FALSE</code>. So <code>moddn.go</code> was correct on both branches via two different mechanisms, and any refactor that &quot;simplified&quot; the <code>true</code> branch to <code>NewBoolean</code> would have reintroduced the bug.</p>
+<p>The other three source files relied on <code>ber.NewBoolean</code>, which encodes generic ASN.1 BER <code>TRUE</code> as <code>0x01</code> rather than the LDAP RFC 4511 §5.1 <code>0xFF</code>. Unifying all four call sites onto <code>ber.NewLDAPBoolean</code> eliminated the split behavior.</p>
+<h2>Case Study 2: Decode every URI in <code>SearchResultReference</code> (go-ldap/ldap#660)</h2>
+<p>RFC 4511 §4.5.2/4.5.3 defines:</p>
+<pre><code>SearchResultReference ::= [APPLICATION 19] SEQUENCE SIZE (1..MAX) OF uri URI</code></pre>
+<p>It is a <code>SEQUENCE OF</code>, not a single value. The pre-patch code in <code>v3/response.go</code> and <code>v3/search.go</code> called <code>packetStringAt(protocolOp, 0)</code> — index zero only — and treated the result as the whole referral. Any referral list with more than one URI was silently truncated to its first element.</p>
+<p><a href="https://github.com/go-ldap/ldap/pull/660" target="_blank" rel="noopener">go-ldap/ldap#660</a> (merged 2026-12-07T16:35:04Z) replaced the single-value read with a helper that walks the sequence.</p>
+<h3>File-count reconciliation for #660</h3>
+<p>The PR stat is +168/-6 across 3 files:</p>
+<table><thead><tr><th>File</th><th>Kind</th><th>+/−</th><th>Role</th></tr></thead><tbody>
+<tr><td><code>v3/response.go</code></td><td>source</td><td>+5/-3</td><td>call site iterates returned slice</td></tr>
+<tr><td><code>v3/search.go</code></td><td>source</td><td>+21/-3</td><td>call site iterates returned slice; <code>case 19:</code> → <code>case ApplicationSearchResultReference:</code></td></tr>
+<tr><td><code>v3/packet_decode_test.go</code></td><td>test</td><td>+142/-0</td><td>new multi-URI referral coverage</td></tr>
+</tbody></table>
+<p>That is 2 source files plus 1 new test file, which reconciles to the 3-file stat.</p>
+<h3>The helper</h3>
+<pre><code class="language-go">// decodeSearchResultReference extracts every URI from an RFC 4511 section 4.5.2/4.5.3
+// SearchResultReference ::= [APPLICATION 19] SEQUENCE SIZE (1..MAX) OF uri URI.
+func decodeSearchResultReference(protocolOp *ber.Packet) ([]string, error) {
+    children, err := packetChildCount(protocolOp, 1, -1, &quot;search result reference&quot;)
+    if err != nil {
+        return nil, err
+    }
+    refs := make([]string, 0, len(children))
+    for i := range children {
+        ref, err := packetStringAt(protocolOp, i)
+        if err != nil {
+            return nil, err
+        }
+        refs = append(refs, ref)
+    }
+    return refs, nil
+}</code></pre>
+<p>Read strictly from the diff: <code>packetChildCount(protocolOp, 1, -1, ...)</code> is called with <code>1</code> as the lower-bound argument and <code>-1</code> as the upper-bound argument. The helper returns an error when the child count falls outside those bounds. The loop is <code>for i := range children</code>, which iterates every child rather than reading only <code>Children[0]</code>. The patch adds +142/-0 lines in <code>v3/packet_decode_test.go</code>. This essay does not claim anything about <code>-1</code> semantics beyond the fact that <code>-1</code> is passed as the upper-bound argument in the diff.</p>
+<p>The <code>v3/search.go</code> hunk also replaced the magic number <code>case 19:</code> with <code>case ApplicationSearchResultReference:</code>.</p>
+<h2>Case Study 3: Symmetric decimal-point validation in ojg (ohler55/ojg#326)</h2>
+<p>RFC 8259 §6 requires that a JSON number&#x27;s fraction part be <code>.</code> followed by one or more digits. <code>1.</code> is not a valid JSON number. <code>1.5</code> is. The ojg library has three independent tokenizer/parser implementations — <code>gen/parser.go</code>, <code>oj/tokenizer.go</code>, and <code>sen/tokenizer.go</code> — and all three accepted a decimal point with no following digit.</p>
+<p><a href="https://github.com/ohler55/ojg/pull/326" target="_blank" rel="noopener">ohler55/ojg#326</a> (merged 2026-12-07T14:11:23Z) added the same validation to all three.</p>
+<h3>File-count reconciliation for #326</h3>
+<p>The PR stat is +118/-0 across 6 files:</p>
+<table><thead><tr><th>File</th><th>Kind</th><th>+/−</th><th>Role</th></tr></thead><tbody>
+<tr><td><code>gen/parser.go</code></td><td>source</td><td>+12/-0</td><td>decimal-point validation</td></tr>
+<tr><td><code>oj/tokenizer.go</code></td><td>source</td><td>+12/-0</td><td>decimal-point validation</td></tr>
+<tr><td><code>sen/tokenizer.go</code></td><td>source</td><td>+12/-0</td><td>decimal-point validation</td></tr>
+<tr><td><code>gen/parser_test.go</code></td><td>test</td><td>+26/-0</td><td>new cases</td></tr>
+<tr><td><code>oj/tokenizer_test.go</code></td><td>test</td><td>+28/-0</td><td>new cases</td></tr>
+<tr><td><code>sen/tokenizer_test.go</code></td><td>test</td><td>+28/-0</td><td>new cases</td></tr>
+</tbody></table>
+<p>That is 3 source files plus 3 test files, which reconciles to the 6-file stat.</p>
+<h3>The <code>gen/parser.go</code> hunk</h3>
+<pre><code class="language-go">// A decimal point must be followed by at least one digit (RFC 8259 §6).
+if off+1 &gt;= len(buf) {
+    if !last {
+        // The digit is in the next buffer.
+        p.mode = dotMap
+        continue
+    }
+    return p.newError(off+1, &quot;incomplete JSON&quot;)
+}
+if digitMap[buf[off+1]] != numDigit {
+    return p.newError(off+1, &quot;invalid number&quot;)
+}</code></pre>
+<h3>The <code>oj/tokenizer.go</code> hunk</h3>
+<pre><code class="language-go">// A decimal point must be followed by at least one digit (RFC 8259 §6).
+if off+1 &gt;= len(buf) {
+    if !last {
+        // The digit is in the next buffer.
+        t.mode = dotMap
+        continue
+    }
+    return t.newError(off+1, &quot;incomplete JSON&quot;)
+}
+if digitMap[buf[off+1]] != numDigit {
+    return t.newError(off+1, &quot;invalid number&quot;)
+}</code></pre>
+<h3>The <code>sen/tokenizer.go</code> hunk</h3>
+<pre><code class="language-go">// A decimal point must be followed by at least one digit (RFC 8259 §6).
+if off+1 &gt;= len(buf) {
+    if !last {
+        // The digit is in the next buffer.
+        t.mode = dotMap
+        continue
+    }
+    t.tokenError(b)
+    return
+}
+if digitMap[buf[off+1]] != numDigit {
+    t.tokenError(b)
+    return
+}</code></pre>
+<p>The honest difference: <code>gen/parser.go</code> and <code>oj/tokenizer.go</code> return an error directly via <code>newError(...)</code>. <code>sen/tokenizer.go</code> invokes <code>t.tokenError(b)</code> and returns, per sen&#x27;s tokenizer API. The diff does not show the body of <code>tokenError</code>, so this essay does not claim whether it returns a value or sets state; the only claim made here is the verbatim call form <code>t.tokenError(b)</code> followed by <code>return</code>.</p>
+<p>The buffer-boundary handling is the subtle part. If the decimal point is the last byte of a non-final buffer, the digit may be in the next buffer, so the parser transitions to <code>dotMap</code> mode and continues. If the decimal point is the last byte of the final buffer, the input is truncated and the error is <code>&quot;incomplete JSON&quot;</code>. If the next byte exists but is not a digit, the error is <code>&quot;invalid number&quot;</code>. Three cases, three outcomes.</p>
+<h2>xgbtxy/ap v2.108.0</h2>
+<p>The <code>xgbtxy/ap</code> toolkit (MIT, Pure Rust, <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener">https://github.com/xgbtxy/ap</a>) published v2.108.0 to the Official MCP Registry as [<code>io.github.xgbtxy/ap</code>](https://registry.modelcontextprotocol.io/v0/servers/io.github.xgbtxy%2Fap/versions/latest). The release list is reproducible with:</p>
+<pre><code>gh api repos/xgbtxy/ap/releases?per_page=100</code></pre>
+<p>As of 2026-12-08 UTC that command returned 92 releases with 1,245 cumulative downloads.</p>
+<h3>Scoped MCP profiles — [<code>ba90e28</code>](https://github.com/xgbtxy/ap/commit/ba90e28)</h3>
+<p>Release: <a href="https://github.com/xgbtxy/ap/releases/tag/v2.108.0" target="_blank" rel="noopener">v2.108.0</a>.</p>
+<p>Verbatim diff hunks from <code>src/mcp.rs</code>:</p>
+<pre><code class="language-rust">@@ -1,4 +1,6 @@
+ use serde_json::{json, Value};
++use sha2::{Digest, Sha256};
++use std::collections::BTreeSet;
+ use std::io::{self, BufRead, Read, Write};
+ use std::process::Command;
+ 
+@@ -783,6 +785,8 @@ fn mcp_tools_schema() -&gt; Value {
+ pub enum McpProfile {
+     Full,
+     Core,
++    Scoped,
++    Audit,
+     Deferred,
+ }
+ 
+@@ -798,6 +802,8 @@ impl McpProfile {
+         };
+         match raw.as_str() {
+             &quot;core&quot; =&gt; Self::Core,
++            &quot;scoped&quot; | &quot;slim&quot; | &quot;subagent&quot; =&gt; Self::Scoped,
++            &quot;audit&quot; | &quot;security&quot; =&gt; Self::Audit,
+             &quot;deferred&quot; | &quot;minimal&quot; | &quot;lazy&quot; =&gt; Self::Deferred,
+             _ =&gt; Self::Full,
+         }
+@@ -807,11 +813,96 @@ impl McpProfile {
+         match self {
+             Self::Full =&gt; &quot;full&quot;,
+             Self::Core =&gt; &quot;core&quot;,
++            Self::Scoped =&gt; &quot;scoped&quot;,
++            Self::Audit =&gt; &quot;audit&quot;,
+             Self::Deferred =&gt; &quot;deferred&quot;,
+         }
+     }
+ }
+ 
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct McpFilterConfig {
++    pub profile: McpProfile,
++    pub custom_tools: Option&lt;Vec&lt;String&gt;&gt;,
++}
++
++impl McpFilterConfig {
++    pub fn from_profile(profile: McpProfile) -&gt; Self {
++        Self {
++            profile,
++            custom_tools: None,
++        }
++    }
++
++    pub fn resolve(cli_profile: &amp;str, cli_tools: &amp;str) -&gt; Result&lt;Self, String&gt; {
++        let profile = McpProfile::resolve(cli_profile);
++        let raw_tools = if !cli_tools.trim().is_empty() {
++            cli_tools.trim().to_string()
++        } else {
++            std::env::var(&quot;AP_MCP_TOOLS&quot;)
++                .unwrap_or_default()
++                .trim()
++                .to_string()
++        };
++        if raw_tools.is_empty() {
++            return Ok(Self {
++                profile,
++                custom_tools: None,
++            });
++        }
++        let mut valid_names: BTreeSet&lt;String&gt; = BTreeSet::new();
++        if let Some(arr) = mcp_tools_schema().as_array() {
++            for t in arr {
++                if let Some(n) = t.get(&quot;name&quot;).and_then(Value::as_str) {
++                    valid_names.insert(n.to_string());
++                }
++            }
++        }
++        for mt in meta_tools_schema() {
++            if let Some(n) = mt.get(&quot;name&quot;).and_then(Value::as_str) {
++                valid_names.insert(n.to_string());
++            }</code></pre>
+<p>What the diff shows: two new <code>McpProfile</code> variants (<code>Scoped</code>, <code>Audit</code>), string aliases (<code>scoped</code>/<code>slim</code>/<code>subagent</code>, <code>audit</code>/<code>security</code>), a new <code>McpFilterConfig</code> struct with a <code>resolve</code> function that reads <code>cli_tools</code> or the <code>AP_MCP_TOOLS</code> environment variable, and a <code>BTreeSet&lt;String&gt;</code> of valid tool names built from <code>mcp_tools_schema()</code> and <code>meta_tools_schema()</code>. The <code>sha2::{Digest, Sha256}</code> import is added at the top of the file. This essay does not assert anything about the resolved tool counts, schema-context reduction percentages, or test counts beyond what the quoted hunks show.</p>
+<h3>Zero-turn ap-hook diagnostics — [<code>cc6d237</code>](https://github.com/xgbtxy/ap/commit/cc6d237)</h3>
+<p>Release: <a href="https://github.com/xgbtxy/ap/releases/tag/v2.108.0" target="_blank" rel="noopener">v2.108.0</a>.</p>
+<p>Verbatim diff hunks from <code>crates/ap-hook</code>:</p>
+<pre><code class="language-diff">FILE: crates/ap-hook/Cargo.toml
+@@ -6,7 +6,7 @@ rust-version.workspace = true
+ license.workspace = true
+ authors.workspace = true
+ repository.workspace = true
+-description = &quot;Generic Engine-vs-Policy loader/validator (schema_version: 1), intra-swarm file-lease shield, CaMeL IPI/BiDi Trojan Source detector, 16-class PostToolUse error taxonomy, and safe command healers.&quot;
++description = &quot;Generic Engine-vs-Policy loader/validator (schema_version: 1), intra-swarm file-lease shield, CaMeL IPI/BiDi Trojan Source detector, 16-class PostToolUse error taxonomy, zero-turn diagnostics (outline/path-heal/edit-heal), and safe command healers.&quot;
+ 
+ [dependencies]
+ serde.workspace = true
+FILE: crates/ap-hook/README.md
+@@ -57,4 +57,13 @@ See [`examples/policy.example.json`](../../examples/policy.example.json) for the
+ | Zero-token meter (`injectSteps[].systemMessage.metadata.user_markdown`, empty `systemMessage` unless `--alert`) | `ap-hook --pre-invocation --turn N --calls M --denies D [--alert TEXT]` | - |
+ | Non-looping Stop guard (only when `terminationReason == NO_TOOL_CALL`, `fullyIdle`, not `continuationActive`; default OFF) | `ap-hook --stop-gate [--workspace DIR]` (Stop JSON on stdin) | `handoff_max_chars`, `handoff_path`, `blocked_stop_phrases` |
+ 
++## v2.108.0 zero-turn diagnostics &amp; quoting healer
++
++| Capability | CLI | Details |
++|---|---|---|
++| Read-cap zero-subprocess structural outline (12 languages, `&lt;= 1.5 MiB`) | `ap-hook --diagnose-read-cap --file &lt;path&gt; --cap-line &lt;N&gt; [--policy &lt;path&gt;]` | Emits sampled post-cap symbol lines (`[ap-hook read-cap outline]`) |
++| Missing-path bounded sibling/subdir recovery (`&lt;= 250` entries, no symlink traversal) | `ap-hook --diagnose-path --file &lt;path&gt; [--policy &lt;path&gt;]` | Top-3 closest existing paths (`[ap-hook path-heal]`), policy-isolated |
++| Fuzzy edit-target sliding window (`cargo fmt` reflow + `&amp;amp;` entity normalization) | `ap-hook --diagnose-edit --file &lt;path&gt; [--text &lt;target&gt;] [--policy &lt;path&gt;]` | Closest actual lines (`[ap-hook edit-heal]`) |
++| PowerShell single-quote `&#x27;...&#x27;`, `;` compound chains &amp; `ap sieve run --` healer | `ap-hook --heal-command --cmd &lt;str&gt;` | Idempotent Base64 UTF-8 exec + `cd`/`$env:` prefix chains |
++
+ Example policy: `{&quot;schema_version&quot;:1,&quot;hooks&quot;:{&quot;handoff_max_chars&quot;:1750,&quot;blocked_stop_phrases&quot;:[&quot;todo later&quot;]}}`.
+FILE: crates/ap-hook/src/command_healer.rs
+@@ -1</code></pre>
+<p>What the diff shows: the crate description adds &quot;zero-turn diagnostics (outline/path-heal/edit-heal)&quot;; the README adds a table of four new CLI surfaces (<code>--diagnose-read-cap</code>, <code>--diagnose-path</code>, <code>--diagnose-edit</code>, <code>--heal-command</code>) with their documented bounds and output markers; and <code>crates/ap-hook/src/command_healer.rs</code> is touched. The <code>command_healer.rs</code> hunk is truncated at <code>@@ -1</code> in the source material, so this essay does not describe its contents beyond the fact that the file is modified.</p>
+<h2>Honest limitations</h2>
+<p>Static and deterministic checks catch a specific class of defects: wrong encoder for a type, wrong cardinality for a <code>SEQUENCE OF</code>, missing grammar validation in a tokenizer, allowlist drift in a scoped profile. They do not catch:</p>
+<ul>
+<li><strong>Spec ambiguity.</strong> RFC 4511 §5.1 is clear about <code>0xFF</code>, but many RFCs require reading surrounding sections and errata to interpret correctly. The three linked errata are evidence that published spec text sometimes needs correction.</li>
+<li><strong>Server-side tolerance.</strong> A server that accepts <code>0x01</code> for <code>TRUE</code> will not surface the bug in integration tests. The patch is correct regardless, but the test that proves it must assert on bytes, not on server acceptance.</li>
+<li><strong>Cross-implementation consistency.</strong> The ojg patch fixed three tokenizers because they existed. A fourth tokenizer added later will reintroduce the defect unless the grammar check is factored into a shared helper or a conformance test suite.</li>
+<li><strong>Profile completeness.</strong> A scoped profile is a judgment call about which tools are &quot;everyday.&quot; The <code>prefix_sha256</code> pin makes the choice auditable, not correct.</li>
+</ul>
+<h2>Checklist</h2>
+<ol>
+<li><strong>Identify the ASN.1 or grammar type, not the file.</strong> For every <code>BOOLEAN</code>, <code>SEQUENCE OF</code>, or number production, grep for every construction and every parse site.</li>
+<li><strong>Assert on wire bytes, not on round-trip equality.</strong> A round-trip test using the same encoder and decoder will pass even when both are wrong in the same way.</li>
+<li><strong>Test cardinality boundaries.</strong> <code>SIZE (1..MAX)</code> means test 1, test 2, and test 0 (expect rejection).</li>
+<li><strong>Test buffer boundaries.</strong> For streaming parsers, test the decimal point as the last byte of a non-final buffer, the last byte of the final buffer, and followed by a non-digit.</li>
+<li><strong>Sweep siblings in the same PR.</strong> If <code>gen/parser.go</code> has the defect, <code>oj/tokenizer.go</code> and <code>sen/tokenizer.go</code> are hypotheses until proven otherwise.</li>
+<li><strong>Pin the invariant at the boundary.</strong> For scoped profiles, hash the resolved allowlist and compare at startup. For parsers, enforce the lower bound in the helper, not at the call site.</li>
+<li><strong>Read the errata.</strong> A patch that cites an RFC without checking its errata is incomplete.</li>
+</ol>
+</article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=4.3" defer></script>
+</body>
+</html>

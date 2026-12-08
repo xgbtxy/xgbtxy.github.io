@@ -7,7 +7,14 @@
     <language>en-us</language>
     <lastBuildDate>Tue, 08 Dec 2026 00:55:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
-    <item>
+      <item>
+    <title>Wire-Level Protocol Patches and Scoped MCP Profiles: Case Studies from go-ldap, ojg, and ap v2.108.0</title>
+    <link>https://xgbtxy.github.io/essays/110-merged-prs-and-ap-v2108-maintainer-verification.html</link>
+    <guid isPermaLink="true">https://xgbtxy.github.io/essays/110-merged-prs-and-ap-v2108-maintainer-verification.html</guid>
+    <pubDate>Tue, 08 Dec 2026 00:55:00 +0000</pubDate>
+    <description>Verbatim wire-level protocol diffs from go-ldap/ldap (#660, #661) and ohler55/ojg (#326), plus scoped MCP tool profiles (ba90e28) and zero-turn ap-hook diagnostics (cc6d237) in xgbtxy/ap v2.108.0.</description>
+  </item>
+<item>
       <title>Spec-Driven Bug Fixes Across 60 Open-Source Repos: Five Wire-Format Traps in Apache Arrow, CNCF SPIFFE, and Go LDAP</title>
       <link>https://xgbtxy.github.io/essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html</link>
       <guid isPermaLink="true">https://xgbtxy.github.io/essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html</guid>
