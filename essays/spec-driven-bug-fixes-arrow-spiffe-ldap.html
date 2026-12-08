@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spec-Driven Bug Fixes Across 60 Open-Source Repos: Five Wire-Format Traps in Apache Arrow, CNCF SPIFFE, and Go LDAP | Yan Chen (xgbtxy)</title>
+  <meta name="description" content="Five recently merged Go/protocol fixes (Apache Arrow IPC, Parquet Variant, RFC 4511 LDAP, CNCF SPIFFE) and a four-step pre-PR verification checklist across 114 core PR/IETF artifacts.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Spec-Driven Bug Fixes Across 60 Open-Source Repos: Five Wire-Format Traps in Apache Arrow, CNCF SPIFFE, and Go LDAP">
+  <meta property="og:description" content="Five recently merged Go/protocol fixes (Apache Arrow IPC, Parquet Variant, RFC 4511 LDAP, CNCF SPIFFE) and a four-step pre-PR verification checklist across 114 core PR/IETF artifacts.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Spec-Driven Bug Fixes Across 60 Open-Source Repos: Five Wire-Format Traps in Apache Arrow, CNCF SPIFFE, and Go LDAP">
+  <meta name="twitter:description" content="Five recently merged Go/protocol fixes (Apache Arrow IPC, Parquet Variant, RFC 4511 LDAP, CNCF SPIFFE) and a four-step pre-PR verification checklist across 114 core PR/IETF artifacts.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=4.4">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Spec-Driven Bug Fixes Across 60 Open-Source Repos: Five Wire-Format Traps in Apache Arrow, CNCF SPIFFE, and Go LDAP",
+  "description": "Five recently merged Go/protocol fixes (Apache Arrow IPC, Parquet Variant, RFC 4511 LDAP, CNCF SPIFFE) and a four-step pre-PR verification checklist across 114 core PR/IETF artifacts.",
+  "url": "https://xgbtxy.github.io/essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": [
+    "Open Source",
+    "Go",
+    "Rust",
+    "Apache Arrow",
+    "CNCF SPIFFE",
+    "LDAP",
+    "RFC 4511",
+    "Testing"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html#x402-store" data-i18n="nav_x402">x402 Store</a>
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#quickstart" data-i18n="nav_quickstart">Quickstart</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Overview</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html">Essays</a>
+          <span aria-hidden="true">/</span>
+          <span>Essay #28</span>
+        </nav>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span>Essay #28 · 2026-12-08 · Open Source · Wire Formats · Verification</span></div>
+        <h1 class="article-title">Spec-Driven Bug Fixes Across 60 Open-Source Repos: Five Wire-Format Traps in Apache Arrow, CNCF SPIFFE, and Go LDAP</h1>
+        <p class="article-lead">Five recently merged Go/protocol fixes (Apache Arrow IPC, Parquet Variant, RFC 4511 LDAP, CNCF SPIFFE) and a four-step pre-PR verification checklist across 114 core PR/IETF artifacts.</p>
+        <div class="article-meta">
+          <span>By <a href="../index.html">Yan Chen (xgbtxy)</a></span>
+          <span>·</span>
+          <span>114 Core PR/IETF Artifacts (96 Core PRs across 60 Repos + 18 Verified IETF Errata)</span>
+          <span>·</span>
+          <span><a href="https://github.com/xgbtxy/ap/releases/tag/v2.108.0" target="_blank" rel="noopener">xgbtxy/ap v2.108.0</a></span>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="container prose">
+      <p>Most protocol bugs are not logic bugs. They are places where an implementation quietly substituted a plausible default for a normative requirement, and the substitution survived because the happy-path test client was written by the same person who wrote the encoder. The five fixes below were merged in a single 24-hour wave across Apache Arrow, CNCF SPIFFE, and Go LDAP. Each one is small. Each one is the kind of thing that passes CI for years and then fails against a strict peer.</p>
+
+      <h2>Trap 1: Arrow IPC dictionary batches and MetadataVersion</h2>
+
+      <p><a href="https://github.com/apache/arrow-go/pull/1750" target="_blank" rel="noopener">apache/arrow-go#1750</a> — <code>fix(arrow/ipc): pass message MetadataVersion when decoding dictionary batches</code>.</p>
+
+      <p>In the Arrow IPC format, a dictionary batch is not a free-standing message. It is carried inside an enclosing IPC message that declares a <code>MetadataVersion</code>. The decoder in question was constructing dictionary batches without threading that version through, so it silently assumed a default. That works as long as the writer emits the default. It breaks the moment a producer writes a newer metadata version and the reader needs to interpret fields whose layout or semantics depend on it.</p>
+
+      <p>The failure mode is nasty because it is asymmetric: the reader does not crash, it produces a batch that looks structurally valid but was decoded under the wrong contract. Version negotiation in wire formats is only meaningful if every nested structure inherits the version from its envelope. A dictionary batch that ignores its parent message&#x27;s version is, in effect, decoding under a contract nobody agreed to.</p>
+
+      <h2>Trap 2: Parquet Variant decimals need explicit bounds</h2>
+
+      <p><a href="https://github.com/apache/arrow-go/pull/1678" target="_blank" rel="noopener">apache/arrow-go#1678</a> — <code>fix(parquet/variant): guard decimal precision and scale bounds in ParseJSON</code>.</p>
+
+      <p>The Parquet Variant type lets you carry semi-structured JSON-ish data inside a columnar file. When a JSON number is destined for a decimal field, <code>ParseJSON</code> has to decide precision and scale before it constructs the binary encoding. Without explicit boundary checks, out-of-range precision or scale flows into the encoder and produces either a malformed value or a panic deep in the binary layer.</p>
+
+      <p>This is a recurring pattern in decimal handling: the spec defines a valid range, the encoder assumes the caller validated it, and the parser assumes the encoder will cope. Nobody owns the check. The fix is to make the boundary explicit at the parse site, before any binary construction, so the error surfaces as a clean rejection rather than a corrupted value. Decimal precision and scale are not advisory metadata; they determine the physical encoding.</p>
+
+      <h2>Trap 3: LDAP BOOLEAN TRUE must be 0xFF</h2>
+
+      <p><a href="https://github.com/go-ldap/ldap/pull/661" target="_blank" rel="noopener">go-ldap/ldap#661</a> — <code>fix: encode LDAP BOOLEAN true as 0xFF per RFC 4511 section 5.1</code>.</p>
+
+      <p>This is the cleanest example of BER versus LDAP divergence. BER permits any non-zero octet to represent TRUE. Go&#x27;s <code>encoding/asn1</code> will happily emit <code>0x01</code>, or other non-<code>0xFF</code> values, depending on how the value is constructed. But <a href="https://www.rfc-editor.org/rfc/rfc4511#section-5.1" target="_blank" rel="noopener">RFC 4511 §5.1</a> is explicit: in LDAP, BOOLEAN TRUE is <code>0xFF</code>. A strict directory server is entitled to reject anything else.</p>
+
+      <p>So you get an encoder that is correct ASN.1 and wrong LDAP. The bug is invisible against lenient servers and against the library&#x27;s own round-trip tests, because the decoder accepts what the encoder produces. It only appears when you talk to a peer that reads the LDAP profile rather than generic BER. The fix constrains the encoding to the single octet the profile mandates.</p>
+
+      <h2>Trap 4: SearchResultReference is a SEQUENCE OF URI</h2>
+
+      <p><a href="https://github.com/go-ldap/ldap/pull/660" target="_blank" rel="noopener">go-ldap/ldap#660</a> — <code>fix: decode all URIs in SearchResultReference sequence</code>.</p>
+
+      <p>A <code>SearchResultReference</code> carries a <code>SEQUENCE OF URI</code>, not a single URI. A decoder that stops after the first element will parse successfully, return a plausible-looking referral, and silently drop every subsequent URI in the sequence. There is no error, no warning, no partial-parse signal. Referral chains that depend on the second or third URI simply do not resolve.</p>
+
+      <p>This is the ASN.1 <code>SEQUENCE OF</code> trap in its purest form: the first element is always valid, so a loop that runs once looks correct. The fix is to iterate the full sequence. The lesson is that &quot;it parsed&quot; is not evidence of correctness when the container is variadic.</p>
+
+      <h2>Trap 5: Empty JWKS/SPIFFE key sets must be <code>[]</code>, not <code>null</code></h2>
+
+      <p><a href="https://github.com/spiffe/go-spiffe/pull/452" target="_blank" rel="noopener">spiffe/go-spiffe#452</a> — <code>spiffebundle: marshal empty bundle keys as [] instead of null</code>.</p>
+
+      <p>In Go, a nil slice marshals to JSON <code>null</code>. A JWKS or SPIFFE bundle consumer that expects <code>keys</code> to be a JSON array will reject or mishandle <code>null</code>, even though both represent &quot;no keys&quot; to a Go programmer. The wire contract says array; the language default says null. The fix is to marshal empty key sets as <code>[]</code>.</p>
+
+      <p>This one generalizes far beyond SPIFFE. Any Go struct field typed as a slice and serialized to a spec that says &quot;array&quot; is a latent <code>null</code>-versus-<code>[]</code> bug. It is worth grepping for before it reaches a strict consumer.</p>
+
+      <h2>The pattern across all five</h2>
+
+      <p>Every one of these is a case where the implementation&#x27;s default was locally reasonable and globally wrong. Arrow&#x27;s default metadata version, Go&#x27;s default ASN.1 boolean, Go&#x27;s default nil-slice marshaling, a loop that runs once because the first element is valid — none of these are careless. They are the natural output of writing code against the common case and testing against your own encoder.</p>
+
+      <p>The same 48-hour window also produced merges in <a href="https://github.com/ohler55/ojg/pull/326" target="_blank" rel="noopener">ojg#326</a> (RFC 8259 §6 JSON interoperability), <a href="https://github.com/gimli-rs/gimli/pull/941" target="_blank" rel="noopener">gimli#941</a> (Rust DWARF parsing), <a href="https://github.com/pymc-devs/pytensor/pull/2750" target="_blank" rel="noopener">pytensor#2750</a>, and <a href="https://github.com/open-telemetry/opentelemetry-go/pull/9691" target="_blank" rel="noopener">opentelemetry-go#9691</a>. Different languages, same shape: a spec clause that the implementation did not quote to itself.</p>
+
+      <h2>A four-step pre-PR checklist</h2>
+
+      <p>This is the process I use to keep these patches deterministic and reviewable. It is not novel; it is just applied consistently.</p>
+
+      <p><strong>1. Quote the exact normative clause.</strong> Before touching code, find the sentence in the RFC or format spec that the implementation violates, and put it in the PR description with a section anchor. &quot;RFC 4511 §5.1 says BOOLEAN TRUE is 0xFF&quot; is reviewable. &quot;Booleans look wrong&quot; is not. If you cannot find a normative clause, you may be looking at a preference, not a bug — stop and reconsider.</p>
+
+      <p><strong>2. Write a minimal failing test first.</strong> The test must fail on <code>main</code> and pass on the patch. For the LDAP boolean, that means asserting the encoded octet is <code>0xFF</code>, not just that it round-trips. For the SPIFFE bundle, it means asserting the marshaled JSON contains <code>&quot;keys&quot;:[]</code>. A test that passes on both branches proves nothing and wastes a maintainer&#x27;s review time.</p>
+
+      <p><strong>3. Keep the diff surgical.</strong> No drive-by formatting, no renamed variables, no &quot;while I was here&quot; refactors. A wire-format fix should be readable in under a minute. If the diff touches unrelated lines, split it or drop it. Maintainers merge small, obviously-correct patches; they defer large, mixed-purpose ones.</p>
+
+      <p><strong>4. Run the full package test suite cleanly.</strong> Not just the new test. The whole package, plus anything that depends on the changed encoder or decoder. A fix that breaks three other tests is not ready, and shipping it anyway burns reviewer trust you will need on the next patch.</p>
+
+      <p>The tooling around this matters less than the discipline, but it helps. I maintain [<code>xgbtxy/ap</code>](https://github.com/xgbtxy/ap) (MIT, pure Rust, <code>v2.108.0</code>, 1,232+ downloads across 92 releases) for AST navigation (<code>atlas</code>), symbol-level edits (<code>splice</code>), CI log compression (<code>sieve</code>), and zero-turn diagnostics via <code>ap-hook</code>, plus 38 stdio MCP tools under <code>io.github.xgbtxy/ap</code>. There is also a zero-signup MCP and x402 endpoint suite at <a href="https://xgbtxy.github.io/#x402-store" target="_blank" rel="noopener">xgbtxy.github.io/#x402-store</a>. None of it replaces step 1. It just makes steps 2 through 4 cheaper to repeat.</p>
+
+      <h2>Limitations and what still needs human maintainers</h2>
+
+      <p>I want to be precise about what this process does and does not do.</p>
+
+      <p><strong>Spec clauses sometimes conflict with deployed reality.</strong> RFC 4511 §5.1 says <code>0xFF</code>, but there are LDAP servers and clients in the wild that accept <code>0x01</code> and may even emit it. A strict fix can break a legacy integration that was never spec-compliant to begin with. That is a real trade-off, and it is not mine to make unilaterally.</p>
+
+      <p><strong>Backwards-compatibility decisions belong to maintainers.</strong> Whether to reject non-<code>0xFF</code> booleans on decode, whether to accept <code>null</code> as an alias for <code>[]</code> during a deprecation window, whether to gate a stricter behavior behind a flag — these are product and ecosystem judgments. A patch can surface the violation and propose the strict behavior; it cannot decide the migration policy.</p>
+
+      <p><strong>Automated checks cannot replace domain judgment.</strong> A test asserting <code>0xFF</code> is only as good as the reading of the spec behind it. If the clause is ambiguous, or if the format has multiple profiles, the test encodes your interpretation, not the truth. That is why step 1 comes first and why the PR description has to show the clause rather than assert the conclusion.</p>
+
+      <p><strong>The track record is a sample, not a guarantee.</strong> As of 2026-12-08, the verified count is 114 externally verified core artifacts across 61 projects and orgs: 96 officially merged core code/spec PRs across 60 public repositories, including 20 Apache Software Foundation merges, plus 18 officially Verified IETF RFC technical errata with zero rejected. The live query is <a href="https://github.com/search?q=author%3Axgbtxy+is%3Apr+is%3Amerged+-user%3Axgbtxy+is%3Apublic&amp;type=pullrequests" target="_blank" rel="noopener">here</a>. That number says the process has been applied repeatedly. It does not say the next patch is correct. Research identity is at <a href="https://orcid.org/0009-0003-3963-6428" target="_blank" rel="noopener">ORCID 0009-0003-3963-6428</a>, and the funding manifest is at <a href="https://xgbtxy.github.io/.well-known/funding.json" target="_blank" rel="noopener">xgbtxy.github.io/.well-known/funding.json</a>.</p>
+
+      <p>The honest summary: wire-format bugs are found by reading the spec more carefully than the original author did, and they are merged by making the fix smaller than the reviewer&#x27;s patience. Everything else is tooling.</p>
+
+      <p>Which subtle RFC or wire-format mismatch bit you in production — and did it surface as a crash, or as silently wrong data that took a week to trace?</p>
+
+      <div class="article-nav">
+        <a href="solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html">&larr; Previous: Essay #27 — Pre-Trade Swap Gates, Solana Actions v2 Blinks &amp; Standby MCP</a>
+        <a href="index.html">All 28 Essays &rarr;</a>
+      </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=4.3" defer></script>
+</body>
+</html>

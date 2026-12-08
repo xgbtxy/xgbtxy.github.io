@@ -1,6 +1,6 @@
 # Yan Chen (xgbtxy) — Deterministic Rust & MCP Tooling
 
-> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives (`xgbtxy/ap`, `v2.107.0`, `1,179+` downloads), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0`), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 102 merged external GitHub PRs across 63 public repositories (90 core + 12 directory), 18 officially Verified IETF RFC technical errata (108 core PR/IETF artifacts), and 27 canonical engineering essays.
+> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives (`xgbtxy/ap`, `v2.108.0`, `1,179+` downloads), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0`), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 102 merged external GitHub PRs across 63 public repositories (90 core + 12 directory), 18 officially Verified IETF RFC technical errata (114 core PR/IETF artifacts), and 28 canonical engineering essays.
 
 - Homepage: https://xgbtxy.github.io/
 - Live x402 Agent Store: https://xgbtxy.github.io/#x402-store
@@ -12,10 +12,10 @@
 - Funding Manifest (FLOSS/fund v1.1.0): https://xgbtxy.github.io/.well-known/funding.json
 - Sponsor / Support: https://github.com/sponsors/xgbtxy · https://xgbtxy.github.io/tip.html
 
-## Flagship Open-Source Toolkit (`xgbtxy/ap` v2.107.0, MIT, Pure Rust)
+## Flagship Open-Source Toolkit (`xgbtxy/ap` v2.108.0, MIT, Pure Rust)
 
 - Repository: https://github.com/xgbtxy/ap
-- Latest Release (`v2.107.0`): https://github.com/xgbtxy/ap/releases/tag/v2.107.0
+- Latest Release (`v2.108.0`): https://github.com/xgbtxy/ap/releases/tag/v2.108.0
 - Official MCP Registry: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy
 - Glama Inspector: https://glama.ai/mcp/servers/xgbtxy/ap
 - One-Command Install:
@@ -49,7 +49,7 @@
 ## Verified Open-Source & Standards Track Record
 
 - 102 officially merged external GitHub PRs across 63 public repositories (90 core code/spec fixes incl. gimli-rs/gimli#941, ohler55/ojg#326, open-telemetry/opentelemetry-go#9691, gimli-rs/object#1044, Apache DataFusion/OpenDAL/Arrow/Spark/Beam/Calcite, CNCF Prometheus/CoreDNS/NATS/go-tuf, Microsoft ONNX Runtime, HuggingFace Transformers, ModelContextProtocol Rust SDK, Redis, Biome, Black + 12 directory PRs)
-- 18 officially Verified IETF RFC Technical Errata (0 Rejected, across 4 Area Directors; 108 core PR/IETF artifacts total):
+- 18 officially Verified IETF RFC Technical Errata (0 Rejected, across 4 Area Directors; 114 core PR/IETF artifacts total):
   - RFC 9983 §4.2 (EID 9311): https://www.rfc-editor.org/errata/eid9311
   - RFC 10041 §4.2.5 (EID 9330): https://www.rfc-editor.org/errata/eid9330
   - RFC 8995 §5.7 (EID 9352): https://www.rfc-editor.org/errata/eid9352
@@ -58,12 +58,13 @@
 
 ## Latest Canonical Engineering Essays
 
+- [Essay #28 — Spec-Driven Bug Fixes Across 60 Open-Source Repos: Five Wire-Format Traps in Apache Arrow, CNCF SPIFFE, and Go LDAP](https://xgbtxy.github.io/essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html)
 - [Essay #27 — Pre-Trade Swap Gates, Solana Actions v2 Blinks, and Standby MCP Pay-Per-Event Actors: Practical Agent Tooling in 2026](https://xgbtxy.github.io/essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html)
 - [Essay #26 — Connect Claude, Cursor, or curl to 4 Live x402 MCP Servers in 60 Seconds](https://xgbtxy.github.io/essays/try-x402-mcp-and-apify-actors-in-60s.html)
-- [Essay #25 — Verifiable Agent Plumbing: Rust MCP Scopes (ap v2.107.0), Gensyn Delphi Anti-Collusion Locks, Four x402 Workers, and Machine-Readable Grant Manifests](https://xgbtxy.github.io/essays/verifiable-agent-pow-delphi-x402-ap.html)
+- [Essay #25 — Verifiable Agent Plumbing: Rust MCP Scopes (ap v2.108.0), Gensyn Delphi Anti-Collusion Locks, Four x402 Workers, and Machine-Readable Grant Manifests](https://xgbtxy.github.io/essays/verifiable-agent-pow-delphi-x402-ap.html)
 - [Essay #24 — Why Tree-Sitter Solidity Scanners Map 0 State Variables on ERC-7201 Contracts (Benchmark & Pure-Rust AST Fix on Lido v3)](https://xgbtxy.github.io/essays/erc7201-namespaced-storage-rust-ast-lido.html)
-- [Essay #23 — Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.107.0](https://xgbtxy.github.io/essays/ap-v2107-scoped-mcp-profiles-and-local-usage.html)
-- [Essay #22 — Inter-Procedural Solidity CEI, ERC-7201 Storage Blind Spots, and Co-Read Audit Memory in Pure Rust (ap v2.105.0–v2.107.0)](https://xgbtxy.github.io/essays/ap-v2105-v2106-erc7201-storage-and-audit-primitives.html)
+- [Essay #23 — Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.108.0](https://xgbtxy.github.io/essays/ap-v2107-scoped-mcp-profiles-and-local-usage.html)
+- [Essay #22 — Inter-Procedural Solidity CEI, ERC-7201 Storage Blind Spots, and Co-Read Audit Memory in Pure Rust (ap v2.105.0–v2.108.0)](https://xgbtxy.github.io/essays/ap-v2105-v2106-erc7201-storage-and-audit-primitives.html)
 - [Essay #21 — Four Stateless x402 v2 MCP Servers on Cloudflare Workers](https://xgbtxy.github.io/essays/four-x402-mcp-workers-cloudflare-edge.html)
 - [Essay #20 — Packaging Four Zero-Dependency .mcpb Agent Bundles](https://xgbtxy.github.io/essays/four-zero-dep-mcpb-bundles.html)
-- [Full Archive of 27 Essays](https://xgbtxy.github.io/essays/)
+- [Full Archive of 28 Essays](https://xgbtxy.github.io/essays/)

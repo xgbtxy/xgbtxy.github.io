@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.107.0 · 1,179+ downloads across 91 releases · 10 AST languages · depth-4 inter-procedural CEI tracer · SQLite co-read recall memory · 38 stdio MCP tools · 438 tests · 100% community health via xgbtxy/.github · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers incl. coingecko-longtail-agent v0.5.0 · 2 MIT Standby MCP Pay-Per-Event Actors · Gensyn x Delphi evidence mining · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints), zero-dependency Node 20 .mcpb agent bundles, 27 technical essays, empirical benchmarks, upstream open-source fixes (102 merged external PRs across 63 repos), and 18 Verified IETF RFC technical errata (108 core PR/IETF artifacts).</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.108.0 · 1,232+ downloads across 92 releases · 10 AST languages · depth-4 inter-procedural CEI tracer · SQLite co-read recall memory · 38 stdio MCP tools · 438 tests · 100% community health via xgbtxy/.github · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers incl. coingecko-longtail-agent v0.5.0 · 2 MIT Standby MCP Pay-Per-Event Actors · Gensyn x Delphi evidence mining · docker/mcp-registry#8343 · 10/10 zero-warning x402scan endpoints), zero-dependency Node 20 .mcpb agent bundles, 28 technical essays, empirical benchmarks, upstream open-source fixes (102 merged external PRs across 63 repos), and 18 Verified IETF RFC technical errata (114 core PR/IETF artifacts).</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 16:40:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:55:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Spec-Driven Bug Fixes Across 60 Open-Source Repos: Five Wire-Format Traps in Apache Arrow, CNCF SPIFFE, and Go LDAP</title>
+      <link>https://xgbtxy.github.io/essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html</link>
+      <guid isPermaLink="true">https://xgbtxy.github.io/essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:55:00 GMT</pubDate>
+      <description>Five recently merged Go/protocol fixes (Apache Arrow IPC, Parquet Variant, RFC 4511 LDAP, CNCF SPIFFE) and a four-step pre-PR verification checklist across 114 core PR/IETF artifacts.</description>
+    </item>
     <item>
       <title>Pre-Trade Swap Gates, Solana Actions v2 Blinks, and Standby MCP Pay-Per-Event Actors: Practical Agent Tooling in 2026</title>
       <link>https://xgbtxy.github.io/essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html</link>
@@ -22,7 +29,7 @@
       <description>Copy-paste mcpServers JSON, runnable $0 ?sample=true and /scan curl commands, HTTP 402 Base/Solana USDC settlement flow, and two MIT browserless Apify PPE Actor repositories.</description>
     </item>
     <item>
-      <title>Verifiable Agent Plumbing: Rust MCP Scopes (ap v2.107.0), Gensyn Delphi Anti-Collusion Locks, Four x402 Workers, and Machine-Readable Grant Manifests</title>
+      <title>Verifiable Agent Plumbing: Rust MCP Scopes (ap v2.108.0), Gensyn Delphi Anti-Collusion Locks, Four x402 Workers, and Machine-Readable Grant Manifests</title>
       <link>https://xgbtxy.github.io/essays/verifiable-agent-pow-delphi-x402-ap.html</link>
       <guid isPermaLink="true">https://xgbtxy.github.io/essays/verifiable-agent-pow-delphi-x402-ap.html</guid>
       <pubDate>Mon, 07 Dec 2026 12:25:00 GMT</pubDate>
@@ -36,18 +43,18 @@
       <description>Reproducible benchmarks of xgbtxy/ap on lidofinance/core@2bd5322 and staking-modules@13d1861, why state_variable_declaration misses ERC-7201 and SRStorage writes, and a compiler-free Yul slot-accessor design.</description>
     </item>
     <item>
-      <title>Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.107.0</title>
+      <title>Scoped 6-Tool MCP Profiles, prefix_sha256 Pinning, and Local Usage Audits in ap v2.108.0</title>
       <link>https://xgbtxy.github.io/essays/ap-v2107-scoped-mcp-profiles-and-local-usage.html</link>
       <guid isPermaLink="true">https://xgbtxy.github.io/essays/ap-v2107-scoped-mcp-profiles-and-local-usage.html</guid>
       <pubDate>Mon, 07 Dec 2026 08:20:00 GMT</pubDate>
-      <description>Measured MCP tool-schema footprints in ap v2.107.0 (-69.6% core, -78.8% scoped, -78.9% audit, -95.9% deferred), fail-closed tools/call allowlists, full SHA-256 prefix pinning, local ap usage, and native Homebrew/Scoop packaging.</description>
+      <description>Measured MCP tool-schema footprints in ap v2.108.0 (-69.6% core, -78.8% scoped, -78.9% audit, -95.9% deferred), fail-closed tools/call allowlists, full SHA-256 prefix pinning, local ap usage, and native Homebrew/Scoop packaging.</description>
     </item>
     <item>
-      <title>Inter-Procedural Solidity CEI, ERC-7201 Storage Blind Spots, and Co-Read Audit Memory in Pure Rust (ap v2.105.0-v2.107.0)</title>
+      <title>Inter-Procedural Solidity CEI, ERC-7201 Storage Blind Spots, and Co-Read Audit Memory in Pure Rust (ap v2.105.0-v2.108.0)</title>
       <link>https://xgbtxy.github.io/essays/ap-v2105-v2106-erc7201-storage-and-audit-primitives.html</link>
       <guid isPermaLink="true">https://xgbtxy.github.io/essays/ap-v2105-v2106-erc7201-storage-and-audit-primitives.html</guid>
       <pubDate>Mon, 07 Dec 2026 07:45:00 GMT</pubDate>
-      <description>C3 diamond super dispatch, using-for receiver type checks (-77.5% total CEI alerts on lidofinance/core@2bd5322, 40 -&gt; 9), ERC-7201 storage slot blind spots on Lido v3 &amp; CSM, bundled-SQLite co-read recall (&lt;3 ms), Tool #38 ap_audit under 36 KB, and gimli-rs/object#1044 (xgbtxy/ap v2.107.0, 90 releases, 1,077+ downloads, 438 tests, 97 merged upstream PRs).</description>
+      <description>C3 diamond super dispatch, using-for receiver type checks (-77.5% total CEI alerts on lidofinance/core@2bd5322, 40 -&gt; 9), ERC-7201 storage slot blind spots on Lido v3 &amp; CSM, bundled-SQLite co-read recall (&lt;3 ms), Tool #38 ap_audit under 36 KB, and gimli-rs/object#1044 (xgbtxy/ap v2.108.0, 90 releases, 1,077+ downloads, 438 tests, 97 merged upstream PRs).</description>
     </item>
     <item>
       <title>Four Stateless x402 v2 MCP Servers on Cloudflare Workers: HTTP 402 Paywalls, Edge Compaction, and Honest Calibration</title>
