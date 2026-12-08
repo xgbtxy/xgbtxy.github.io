@@ -266,12 +266,12 @@
       eco_cat_safety: "AI Safety & FinOps (3)",
       eco_cat_defi: "DeFi & Chain Guards (3)",
       nav_quickstart: "Quickstart",
-      qs_kicker: "30-Second Setup · ap v2.111.0",
-      qs_title: "One-Command Install, Static Scan & Scoped MCP Explorer",
-      qs_desc: "Install via Homebrew Tap, Scoop Bucket, or multi-arch Docker OCI, run zero-token 14-rule CWE static scans (SARIF 2.1.0 + GitHub Action) or 8/8 coding-agent ap usage audits, or pick a fail-closed MCP profile cutting turn-1 schema bytes by up to 95.9%.",
-      qs_read_essay: "Explore v2.111.0 Release ->",
+      qs_kicker: "30-Second Setup · ap v2.112.0",
+      qs_title: "One-Command Install, PQC CBOM Scan & Scoped MCP Explorer",
+      qs_desc: "Install via Homebrew Tap, Scoop Bucket, Docker OCI, or the 17.3 KB VS Code/Cursor VSIX; run 10-language CycloneDX 1.6 PQC CBOM + 19 CWE/MCP static scans (SARIF 2.1.0 + GitHub Action) or 8/8 coding-agent ap usage audits; or pick a fail-closed MCP profile cutting turn-1 schema bytes by up to 95.9%.",
+      qs_read_essay: "Explore v2.112.0 Release ->",
       qs_install_title: "1. Install or Wire MCP",
-      qs_profile_title: "2. Pick Fail-Closed MCP Profile (Live v2.111.0)",
+      qs_profile_title: "2. Pick Fail-Closed MCP Profile (Live v2.112.0)",
       qs_copy: "Copy",
       qs_stat_bytes: "Schema Bytes",
       qs_stat_save: "vs. full (35,877 B)",
@@ -284,14 +284,14 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.111.0 (1,450+ dls · 95 rels · 14 CWE + 8/8 Usage) · 13 MCP Registry · 115 Core PR/IETF · 31 Essays",
+      hero_status: "MIT · Pure Rust · ap v2.112.0 (1,490+ dls · 96 rels · PQC CBOM + 19 CWE/MCP + VSIX) · 13 MCP Registry · 115 Core PR/IETF · 31 Essays",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
-      proof_1_label: "xgbtxy/ap · 1,450+ downloads (95 releases) · 14 CWE + 8/8 Usage",
+      proof_1_label: "xgbtxy/ap · 1,490+ dls (96 rels) · PQC CBOM + 19 CWE/MCP + VSIX",
       proof_2_label: "97 core PRs (60 repos) + 18 IETF errata · 112+ merged PRs",
       proof_3_label: "13 Official MCP Registry · 4 live x402 Workers · TokenRadar",
       proof_4_label: "Technical essays · 8 isolated 1080p demos (incl. Ep 9)",
@@ -315,7 +315,7 @@
       bar_saved_lbl: "Estimated reduction",
       est_disclaimer:
         "Honest benchmark note: Estimates use empirical trace bounds (101,108 tool-call traces on xgbtxy/ap v2.94.0, 36.7%–83.3% token-waste reduction, 1.52x–2.36x speedup). Actual savings depend on repo size and task mix; run ap bench locally—including its negative controls—to measure your own repo.",
-      code_qs_title: "ap v2.111.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
+      code_qs_title: "ap v2.112.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
       btn_copy: "Copy",
       btn_copied: "Copied",
       btn_copy_addr: "Copy Address",
@@ -554,12 +554,12 @@
       eco_cat_safety: "AI 安全与成本 (3)",
       eco_cat_defi: "DeFi 与链上守卫 (3)",
       nav_quickstart: "一键安装",
-      qs_kicker: "30 秒上手 · ap v2.111.0",
-      qs_title: "一键安装、静态安全扫描与精简 MCP 档位",
-      qs_desc: "支持原生 Homebrew Tap、Scoop Bucket 与多架构 Docker OCI 一行安装；支持 0 Token 14 规则 CWE 静态安全扫描（OASIS SARIF 2.1.0 + GitHub Action）与 8/8 编码代理离线用量账本，并可切换 6 工具精简/只读审计 MCP 档位（最高缩减 95.9%）。",
-      qs_read_essay: "查看 v2.111.0 正式发版 ->",
+      qs_kicker: "30 秒上手 · ap v2.112.0",
+      qs_title: "一键安装、后量子 CBOM 扫描与精简 MCP 档位",
+      qs_desc: "支持 Homebrew Tap、Scoop Bucket、多架构 Docker OCI 与 17.3 KB VS Code/Cursor VSIX 插件；支持 10 语言 CycloneDX 1.6 后量子 CBOM + 19 条 CWE/MCP 护栏静态扫描（SARIF 2.1.0 + GitHub Action）与 8/8 代理离线用量账本，以及最高缩减 95.9% 的 MCP 档位。",
+      qs_read_essay: "查看 v2.112.0 正式发版 ->",
       qs_install_title: "1. 一行安装或接入 MCP",
-      qs_profile_title: "2. 切换失败关闭 MCP 档位（v2.111.0 实测）",
+      qs_profile_title: "2. 切换失败关闭 MCP 档位（v2.112.0 实测）",
       qs_copy: "复制",
       qs_stat_bytes: "Schema 字节",
       qs_stat_save: "相比全量 (35,877 B)",
@@ -572,14 +572,14 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.111.0 (1,450+ 下载 · 95 版本 · 14 CWE + 8/8 用量账本) · 13 官方 MCP · 115 核心 PR/IETF · 31 篇长文",
+      hero_status: "MIT · 纯 Rust · ap v2.112.0 (1,490+ 下载 · 96 版本 · 后量子 CBOM + 19 CWE/MCP + VSIX) · 13 官方 MCP · 115 核心 PR/IETF · 31 篇长文",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
-      proof_1_label: "xgbtxy/ap · 1,450+ 累计下载 (95 版本) · 14 CWE + 8/8 用量账本",
+      proof_1_label: "xgbtxy/ap · 1,490+ 累计下载 (96 版本) · 后量子 CBOM + 19 CWE/MCP + VSIX",
       proof_2_label: "97 核心 PR（60 仓）+ 18 IETF 勘误 · 112+ 外部合并 PR",
       proof_3_label: "13 官方 MCP Registry · 4 在线 x402 Worker · TokenRadar",
       proof_4_label: "深度工程长文 · 8 期 1080p 纯净演示（含 Ep 9）",
@@ -603,7 +603,7 @@
       bar_saved_lbl: "预估压缩比例",
       est_disclaimer:
         "实测声明：以上估算基于 xgbtxy/ap v2.94.0 在 101,108 条工具调用轨迹上的实测区间（Token 浪费降低 36.7%–83.3%，端到端提速 1.52x–2.36x）。真实收益取决于仓库体量与任务结构，建议本地运行 ap bench（含负对照样本）验证你自己的代码库。",
-      code_qs_title: "ap v2.111.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
+      code_qs_title: "ap v2.112.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
       btn_copy: "复制",
       btn_copied: "已复制",
       btn_copy_addr: "复制地址",
@@ -1340,8 +1340,8 @@
   var QS_INSTALLS = {
     brew: {
       cmd: "brew install xgbtxy/ap/ap",
-      en: "macOS (ARM64/Intel) & Linux (ARM64/x86_64 musl) pinned to v2.111.0 SHA256SUMS. Verify with ap --version or ap scan .",
-      zh: "支持 macOS（ARM64/Intel）与 Linux（ARM64/x86_64 musl），SHA256 严格钉住 v2.111.0。安装后运行 ap --version 或 ap scan . 验证。"
+      en: "macOS (ARM64/Intel) & Linux (ARM64/x86_64 musl) pinned to v2.112.0 SHA256SUMS. Verify with ap --version or ap scan . --pqc",
+      zh: "支持 macOS（ARM64/Intel）与 Linux（ARM64/x86_64 musl），SHA256 严格钉住 v2.112.0。安装后运行 ap --version 或 ap scan . --pqc 验证。"
     },
     scoop: {
       cmd: "scoop bucket add ap https://github.com/xgbtxy/ap\nscoop install ap",
@@ -1349,7 +1349,7 @@
       zh: "Windows x64 原生单文件，直连仓库根目录 bucket/ap.json，支持 Scoop 自动追踪 GitHub Releases 更新。"
     },
     docker: {
-      cmd: "docker run --rm -i ghcr.io/xgbtxy/ap:2.111.0 mcp --profile scoped",
+      cmd: "docker run --rm -i ghcr.io/xgbtxy/ap:2.112.0 mcp --profile scoped",
       en: "Multi-arch OCI image (linux/amd64 + linux/arm64) running the 6-tool scoped stdio MCP server.",
       zh: "多架构 OCI 镜像（linux/amd64 + linux/arm64），直接启动 6 工具 scoped 精简模式 stdio MCP 服务。"
     },

@@ -6,7 +6,7 @@
     "role": "maintainer",
     "name": "Yan Chen (xgbtxy)",
     "email": "yan8925298@gmail.com",
-    "description": "Independent Rust and AI tooling builder maintaining MIT-licensed deterministic coding-agent primitives and static security scanner (xgbtxy/ap v2.111.0, 1,410+ downloads across 95 releases, 14 high-precision CWE rules + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8-agent offline ap usage ledger), 13 Official MCP Registry servers under io.github.xgbtxy/*, 4 live Cloudflare x402 v2 MCP Workers, TokenRadar MIT LLM API cost calculator, and zero-dependency agentic verification tools, alongside 115 core verified PR/IETF artifacts across 60 repos + IETF (97 core PRs + 18 Verified IETF RFC technical errata; 112+ external merged PRs total incl. non-core).",
+    "description": "Independent Rust and AI tooling builder maintaining MIT-licensed deterministic coding-agent primitives and static security scanner (xgbtxy/ap v2.112.0, 1,490+ downloads across 96 releases, 10-language Post-Quantum CycloneDX 1.6 CBOM + 19 CWE/MCP rules + 17.3 KB VS Code/Cursor VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8-agent offline ap usage ledger), 13 Official MCP Registry servers under io.github.xgbtxy/*, 4 live Cloudflare x402 v2 MCP Workers, TokenRadar MIT LLM API cost calculator, and zero-dependency agentic verification tools, alongside 115 core verified PR/IETF artifacts across 60 repos + IETF (97 core PRs + 18 Verified IETF RFC technical errata; 112+ external merged PRs total incl. non-core).",
     "webpageUrl": {
       "url": "https://xgbtxy.github.io/"
     }
@@ -15,7 +15,7 @@
     {
       "guid": "ap",
       "name": "xgbtxy/ap",
-      "description": "Single pure-Rust deterministic coding-agent CLI, static security scanner, and MCP server (v2.111.0, 95 releases, 1,410+ downloads, Homebrew Tap & Scoop Bucket) uniting 7 crates, 14 high-precision CWE security rules (ap scan + GUARD-REGRESSION + OASIS SARIF 2.1.0 + offline --rulepack JSON engine + SHA-256 GitHub Action), 8/8 coding-agent offline ap usage ledger (Cursor state.vscdb, --merge, <5m prompt-cache cliff), OpenSSF cargo-audit/cargo-fuzz hardening, 10 AST languages, depth-4 inter-procedural Solidity/Vyper CEI audit, SQLite FTS5 log sieving & co-read recall memory, and 38 MCP tools with fail-closed 6-tool scoped/audit profiles (-78.8%/-78.9% schema bytes) on Official MCP Registry (io.github.xgbtxy/ap).",
+      "description": "Single pure-Rust deterministic CLI, Post-Quantum CycloneDX 1.6 CBOM & static security scanner, and MCP server (v2.112.0, 96 releases, 1,490+ downloads, Homebrew Tap & Scoop Bucket) uniting 7 crates, 10-language PQC CBOM (--pqc/--cbom), 19 context-guarded rules (14 CWE + 5 MCP server guardrails AP-MCP-001..005 + GUARD-REGRESSION + OASIS SARIF 2.1.0 + offline --rulepack JSON engine + SHA-256 GitHub Action), 17.3 KB zero-dep VS Code/Cursor VSIX, 8/8 coding-agent offline ap usage ledger (Cursor state.vscdb, --merge, <5m prompt-cache cliff), OpenSSF cargo-audit/cargo-fuzz hardening, 10 AST languages, depth-4 inter-procedural Solidity/Vyper CEI audit, SQLite FTS5 log sieving & co-read recall memory, and 38 MCP tools with fail-closed 6-tool scoped/audit profiles (-78.8%/-78.9% schema bytes) on Official MCP Registry (io.github.xgbtxy/ap).",
       "webpageUrl": {
         "url": "https://xgbtxy.github.io/ap/"
       },

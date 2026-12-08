@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terms of Service &amp; Refund Policy — xgbtxy/ap | Yan Chen</title>
-  <meta name="version" content="4.8">
+  <meta name="version" content="5.0">
   <meta name="description" content="Terms of Service, commercial license scope, Merchant of Record billing (Creem), and 14-day Refund Policy for xgbtxy/ap and Pro Rulepacks.">
   <link rel="canonical" href="https://xgbtxy.github.io/terms/">
   <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
   <meta property="og:description" content="MIT Open-Source Core terms, commercial offline Pro Rulepack license scope, Creem Merchant of Record billing, and clear 14-day refund policy.">
   <meta property="og:url" content="https://xgbtxy.github.io/terms/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../styles.css?v=4.8">
+  <link rel="stylesheet" href="../styles.css?v=5.0">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -73,17 +73,18 @@
 
           <h2>2. Open-Source Core License (MIT)</h2>
           <p>
-            The <code>xgbtxy/ap</code> Rust binary, 14 built-in CWE static security rules, <code>GUARD-REGRESSION</code> diff detector, OASIS SARIF 2.1.0 exporter, <code>--rulepack</code> JSON engine, 38 MCP tools, and Composite GitHub Action (<code>action.yml</code>) are open-source software licensed under the permissive <a href="https://github.com/xgbtxy/ap/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>. You may use, copy, modify, and distribute the MIT core freely in accordance with that license.
+            The <code>xgbtxy/ap</code> Rust binary, 19 built-in context-guarded CWE &amp; MCP security rules, 10-language CycloneDX 1.6 PQC CBOM scanner, VS Code/Cursor VSIX extension, <code>GUARD-REGRESSION</code> diff detector, OASIS SARIF 2.1.0 exporter, <code>--rulepack</code> JSON engine, 38 MCP tools, and Composite GitHub Action (<code>action.yml</code>) are open-source software licensed under the permissive <a href="https://github.com/xgbtxy/ap/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>. You may use, copy, modify, and distribute the MIT core freely in accordance with that license.
           </p>
 
-          <h2>3. Commercial Pro Rulepack License</h2>
+          <h2>3. Commercial Pro Rulepack &amp; Continuous Compliance Sentinel Licenses</h2>
           <p>
-            Purchasing a commercial <strong>Pro Rulepack</strong> grants a non-exclusive, non-transferable, perpetual license to run the delivered versioned rulepack JSON file (<code>pro-rules.json</code>) locally and inside private CI/CD pipelines with <code>ap scan --rulepack</code>:
+            Purchasing a commercial <strong>Pro Rulepack</strong> or <strong>Continuous Compliance Sentinel</strong> plan grants a non-exclusive, non-transferable license to run the delivered versioned rulepack JSON files (<code>pro-rules.json</code> and compliance baselines) locally and inside private CI/CD pipelines with <code>ap scan --rulepack</code>:
           </p>
           <ul>
-            <li><strong>Individual Plan ($29 one-time)</strong>: Licensed for 1 individual developer across unlimited personal, open-source, or client repositories and private CI runners. Includes 12 months of versioned rulepack updates from the date of purchase.</li>
-            <li><strong>Team Plan ($99 one-time)</strong>: Licensed for up to 10 developers within a single organization plus organization-wide private CI/CD runners (e.g., GitHub Actions, GitLab CI). Includes 12 months of versioned rulepack updates and priority false-positive rule tuning via GitHub Issues.</li>
-            <li><strong>Restrictions</strong>: You may not resell, sublicense, or publicly publish the licensed commercial <code>pro-rules.json</code> file or bundle it into a competing commercial static-analysis product. You retain 100% ownership of your source code and scan reports.</li>
+            <li><strong>Pro Rulepack — Individual ($29 one-time)</strong>: Perpetual license for 1 individual developer across unlimited personal, open-source, or client repositories and private CI runners. Includes 12 months of versioned rulepack updates.</li>
+            <li><strong>Pro Rulepack — Team ($99 one-time)</strong>: Perpetual license for up to 10 developers within a single organization plus organization-wide private CI/CD runners. Includes 12 months of versioned rulepack updates and priority false-positive rule tuning via GitHub Issues.</li>
+            <li><strong>B2B Continuous Compliance Sentinel ($149/mo Starter up to 25 repos · $499/mo Org unlimited CI runners)</strong>: Monthly recurring commercial subscription (cancel anytime) covering monthly signed offline PQC 2027 &amp; MCP supply-chain rulepack refreshes, multi-repo CycloneDX 1.6 CBOM CI templates, and (on Org) custom baseline rules and priority FP SLA.</li>
+            <li><strong>Restrictions</strong>: You may not resell, sublicense, or publicly publish the licensed commercial rulepack JSON files or bundle them into a competing commercial static-analysis product. You retain 100% ownership of your source code and scan reports.</li>
           </ul>
 
           <h2>4. Billing, Taxes &amp; Digital Delivery (Merchant of Record)</h2>
@@ -147,6 +148,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../app.js?v=4.8" defer></script>
+  <script src="../app.js?v=5.0" defer></script>
 </body>
 </html>
