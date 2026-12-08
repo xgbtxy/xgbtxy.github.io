@@ -1,10 +1,12 @@
 # Yan Chen (xgbtxy) — Deterministic Rust & MCP Tooling
 
-> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives (`xgbtxy/ap`, `v2.108.0`, `1,245+` downloads across `92` releases), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0` & `solana-perps-pred-sentinel v0.2.0`), `xgbtxy/tokenradar` (MIT LLM API cost & official free-credits calculator), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 114 core verified PR/IETF artifacts across 61 projects (96 core PRs / 60 repos + 18 Verified IETF RFC errata; 110+ external merged PRs), and 29 canonical engineering essays.
+> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives (`xgbtxy/ap`, `v2.109.0`, `1,290+` downloads across `93` releases), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0` & `solana-perps-pred-sentinel v0.2.0`), `xgbtxy/tokenradar` (MIT LLM API cost & official free-credits calculator), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 114 core verified PR/IETF artifacts across 61 projects (96 core PRs / 60 repos + 18 Verified IETF RFC errata; 110+ external merged PRs), and 30 canonical engineering essays.
 
 - Homepage: https://xgbtxy.github.io/
 - Live x402 Agent Store: https://xgbtxy.github.io/#x402-store
 - TokenRadar (MIT Zero-Login LLM API Cost & Official Free-Credits Calculator): https://xgbtxy.github.io/tokenradar/
+- Git-Diff AST Security Surface & Scoped MCP Profiles (Essay #30, ap v2.109.0): https://xgbtxy.github.io/essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html
+- YouTube 1080p Walkthrough Ep 8 (ap v2.109.0): https://www.youtube.com/watch?v=Eoj7QpNs6jY
 - Wire-Level Protocol Patches & Scoped MCP Profiles (Essay #29): https://xgbtxy.github.io/essays/110-merged-prs-and-ap-v2108-maintainer-verification.html
 - Spec-Driven Wire-Format Fixes in Arrow, SPIFFE & LDAP (Essay #28): https://xgbtxy.github.io/essays/spec-driven-bug-fixes-arrow-spiffe-ldap.html
 - Pre-Trade Swap Gates, Solana Actions v2 Blinks & Standby MCP Actors (Essay #27): https://xgbtxy.github.io/essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html
@@ -15,10 +17,10 @@
 - Funding Manifest (FLOSS/fund v1.1.0): https://xgbtxy.github.io/.well-known/funding.json
 - Sponsor / Support: https://github.com/sponsors/xgbtxy · https://xgbtxy.github.io/tip.html
 
-## Flagship Open-Source Toolkit (`xgbtxy/ap` v2.108.0, MIT, Pure Rust)
+## Flagship Open-Source Toolkit (`xgbtxy/ap` v2.109.0, MIT, Pure Rust)
 
 - Repository: https://github.com/xgbtxy/ap
-- Latest Release (`v2.108.0`): https://github.com/xgbtxy/ap/releases/tag/v2.108.0
+- Latest Release (`v2.109.0`): https://github.com/xgbtxy/ap/releases/tag/v2.109.0
 - Official MCP Registry: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy
 - Glama Inspector: https://glama.ai/mcp/servers/xgbtxy/ap
 - One-Command Install:

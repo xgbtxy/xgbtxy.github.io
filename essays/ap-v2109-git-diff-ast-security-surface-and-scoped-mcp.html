@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git-Diff AST Security Surface and Scoped MCP Profiles in ap v2.109.0 — Yan Chen</title>
+  <meta name="description" content="How xgbtxy/ap v2.109.0 cuts MCP tool schema overhead up to 95.9% with SHA-256 cache pinning and audits recent git diffs across 9 AST security axes with Guard-Regression detection.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Git-Diff AST Security Surface and Scoped MCP Profiles in ap v2.109.0">
+  <meta property="og:description" content="How xgbtxy/ap v2.109.0 cuts MCP tool schema overhead up to 95.9% with SHA-256 cache pinning and audits recent git diffs across 9 AST security axes.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Git-Diff AST Security Surface and Scoped MCP Profiles in ap v2.109.0">
+  <meta name="twitter:description" content="How xgbtxy/ap v2.109.0 cuts MCP tool schema overhead up to 95.9% with SHA-256 cache pinning and audits recent git diffs across 9 AST security axes.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=4.3">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Git-Diff AST Security Surface and Scoped MCP Profiles in ap v2.109.0",
+  "description": "How xgbtxy/ap v2.109.0 cuts MCP tool schema overhead up to 95.9% with SHA-256 cache pinning and audits recent git diffs across 9 AST security axes.",
+  "url": "https://xgbtxy.github.io/essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": ["Rust", "MCP", "Security", "Tree-sitter", "AST", "DevTools", "Prompt Cache"]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html#x402-store" data-i18n="nav_x402">x402 Store</a>
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../index.html#quickstart" data-i18n="nav_quickstart">Quickstart</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <div class="article-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Overview</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Essays</a>
+            <span aria-hidden="true">/</span>
+            <span>ap-v2109-git-diff-ast-security-surface-and-scoped-mcp</span>
+          </nav>
+          <div class="essay-meta" style="margin-bottom: 14px;">
+            <span class="badge emerald">2026-12-08</span>
+            <span class="badge">~6 min read</span>
+            <span class="badge">Essay #30 · New</span>
+            <span class="badge">Rust · MCP · AST Security · ap v2.109.0</span>
+            <a class="rss-badge" href="../feed.xml">RSS</a>
+          </div>
+          <h1>Git-Diff AST Security Surface and Scoped MCP Profiles in <code>ap v2.109.0</code></h1>
+          <p class="article-subtitle">Exact <code>ap 2.109.0</code> schema byte budgets (<code>-78.8%</code> to <code>-95.9%</code>) with deterministic <code>prefix_sha256</code> cache pinning, plus <code>surface_diff.rs</code> (<code>8421372</code>) 9-axis Git-Diff AST auditing and <code>[GUARD_REGRESSION]</code> detection.</p>
+          <div class="link-pills" style="margin-top: 16px; margin-bottom: 0;">
+            <a class="pill-link primary" href="https://github.com/xgbtxy/ap/releases/tag/v2.109.0" target="_blank" rel="noopener noreferrer">v2.109.0 Release</a>
+            <a class="pill-link" href="https://www.youtube.com/watch?v=Eoj7QpNs6jY" target="_blank" rel="noopener noreferrer">1080p YouTube Walkthrough</a>
+            <a class="pill-link" href="https://github.com/xgbtxy/ap/commit/8421372" target="_blank" rel="noopener noreferrer">Commit 8421372</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="article-wrap article-prose">
+          <p><code>xgbtxy/ap v2.109.0</code> (MIT, commit <a href="https://github.com/xgbtxy/ap/commit/8421372" target="_blank" rel="noopener noreferrer"><code>8421372</code></a>, released <code>2026-12-08</code>, <code>1,290</code> total release downloads across releases) ships two concrete updates: deterministic MCP tool-profile scoping with SHA-256 prompt-cache pinning, and git-diff-scoped AST security surface analysis with guard-regression detection. Release artifacts, 5-OS binaries, 5-platform <code>.mcpb</code> bundles, and <code>SHA256SUMS</code> live at <a href="https://github.com/xgbtxy/ap/releases/tag/v2.109.0" target="_blank" rel="noopener noreferrer">v2.109.0</a> (1080p video walkthrough: <a href="https://www.youtube.com/watch?v=Eoj7QpNs6jY" target="_blank" rel="noopener noreferrer">YouTube Ep 8</a>).</p>
+
+          <p>This post documents the exact schema measurements from <code>ap 2.109.0</code>, the diff-scoped security surface engine in <code>8421372</code>, and the reading and hook fixes shipped alongside it. Every figure below comes directly from the release binary output and commit diff.</p>
+
+          <h2>Two Failure Modes in Agentic Tooling</h2>
+          <p>When coding agents run against real repositories, two recurring friction points eat both token budget and review signal.</p>
+          <p>First, flat MCP servers expose their full catalog on every session. In <code>ap</code>, the full catalog contains 38 tools totaling <code>35,937 B</code> (<code>~8,985 tok</code>) of JSON schema. Loading all 38 schemas before reading a single file consumes nearly nine thousand input tokens on turn one. If tool definitions shift order or mutate per session, the system prefix loses prompt-cache alignment and the client pays full input cost repeatedly.</p>
+          <p>Second, full-repository security scans produce too much baseline noise for incremental review. Scanning a mature codebase surfaces every legacy process spawn, network listener, or file-path join written over years. When reviewing the last two weeks or changes since the previous tag, a whole-repo dump buries new risk—and silently removed safety checks—under stale findings.</p>
+          <p><code>ap v2.109.0</code> addresses both problems with deterministic, local CLI primitives.</p>
+
+          <h2>Scoped MCP Profiles and Prompt-Cache Pinning</h2>
+          <p>Instead of forcing every client session onto all 38 tools, <code>ap mcp</code> accepts <code>--profile &lt;name&gt;</code> and prints exact schema size, token estimate, reduction percentage, and a deterministic <code>prefix_sha256</code> digest via <code>--list-tools</code>.</p>
+          <p>Running <code>ap mcp --profile &lt;p&gt; --list-tools</code> on <code>ap 2.109.0</code> outputs the following five profiles:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Profile</th>
+                  <th>Tools</th>
+                  <th>Included Tools</th>
+                  <th>Schema Size</th>
+                  <th>Est. Tokens</th>
+                  <th>Reduction</th>
+                  <th><code>prefix_sha256</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>full</code></td>
+                  <td>38</td>
+                  <td>Complete catalog</td>
+                  <td><code>35,937 B</code></td>
+                  <td><code>~8,985 tok</code></td>
+                  <td><code>baseline</code></td>
+                  <td><code>15242d878209bad1</code></td>
+                </tr>
+                <tr>
+                  <td><code>core</code></td>
+                  <td>10</td>
+                  <td>Core editing &amp; orient subset</td>
+                  <td><code>10,907 B</code></td>
+                  <td><code>~2,727 tok</code></td>
+                  <td><code>-69.6%</code></td>
+                  <td><code>fc3340f1c2f3df86</code></td>
+                </tr>
+                <tr>
+                  <td><code>scoped</code></td>
+                  <td>6</td>
+                  <td><code>ap_edit, ap_exec, ap_orient, ap_read, ap_search, ap_verify</code></td>
+                  <td><code>7,609 B</code></td>
+                  <td><code>~1,903 tok</code></td>
+                  <td><code>-78.8%</code></td>
+                  <td><code>28e5e98290162193</code></td>
+                </tr>
+                <tr>
+                  <td><code>audit</code></td>
+                  <td>6</td>
+                  <td><code>ap_audit, ap_orient, ap_read, ap_search, ap_sieve, ap_trace</code></td>
+                  <td><code>7,573 B</code></td>
+                  <td><code>~1,894 tok</code></td>
+                  <td><code>-78.9%</code></td>
+                  <td><code>676b63300a8cc17e</code></td>
+                </tr>
+                <tr>
+                  <td><code>deferred</code></td>
+                  <td>2</td>
+                  <td><code>ap_discover, ap_call</code> (meta-tools)</td>
+                  <td><code>1,462 B</code></td>
+                  <td><code>~366 tok</code></td>
+                  <td><code>-95.9%</code></td>
+                  <td><code>3a2b58783167ee92</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Two implementation details govern how these profiles behave:</p>
+          <ol>
+            <li><strong>Role-aligned tool surfaces.</strong> A normal feature or bug-fix session rarely needs audit tracing or specialized analysis tools; <code>scoped</code> trims the schema by <code>-78.8%</code> while keeping orient, read, search, edit, exec, and verify. Conversely, a read-only security review does not need edit or arbitrary exec schemas; <code>audit</code> cuts <code>-78.9%</code> and exposes only <code>ap_audit</code>, <code>ap_orient</code>, <code>ap_read</code>, <code>ap_search</code>, <code>ap_sieve</code>, and <code>ap_trace</code>. When token headroom is tightest, <code>deferred</code> exposes only <code>ap_discover</code> and <code>ap_call</code> at <code>1,462 B</code> (<code>~366 tok</code>, <code>-95.9%</code>).</li>
+            <li><strong>Prefix-hash verification.</strong> Each profile emits a stable <code>prefix_sha256</code> over its serialized tool list. Clients and CI checks can assert that the tool schema prefix has not drifted between runs, keeping provider prompt-cache hits predictable across long sessions.</li>
+          </ol>
+
+          <p>To wire both <code>scoped</code> (everyday coding) and <code>audit</code> (review sessions) into an MCP client configuration, drop the following snippet into <code>mcpServers</code>:</p>
+
+          <pre><code>{
+  "mcpServers": {
+    "ap-scoped": {
+      "command": "ap",
+      "args": ["mcp", "--profile", "scoped"]
+    },
+    "ap-audit": {
+      "command": "ap",
+      "args": ["mcp", "--profile", "audit"]
+    }
+  }
+}</code></pre>
+
+          <p>Inspect the exact byte count and <code>prefix_sha256</code> locally before starting a session:</p>
+
+          <pre><code>ap mcp --profile scoped --list-tools
+ap mcp --profile audit --list-tools</code></pre>
+
+          <h2>Git-Diff AST Security Surface and Guard-Regression Detection</h2>
+          <p>Commit <code>8421372</code> adds <code>crates/ap-atlas/src/surface_diff.rs</code> (<code>+2,052</code> lines), extending <code>ap atlas surface</code> so it can scope AST-level security surface extraction directly to a git time window or revision range:</p>
+
+          <pre><code>cd /tmp/demo-repo
+ap atlas surface --diff-days 14 .
+ap atlas surface --diff-ref v1.0.0..HEAD .</code></pre>
+
+          <p>Rather than running regex patterns across raw patch text, <code>surface_diff.rs</code> parses the touched files through the AST surface extractor and classifies candidate exposure sites across 9 deterministic axes:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Axis</th>
+                  <th>Surface Category</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>exec_spawn</code></td><td>Process creation and command execution sites</td></tr>
+                <tr><td><code>net_listen_rpc</code></td><td>Network listeners, sockets, and RPC handlers</td></tr>
+                <tr><td><code>ipc_pipe_proto</code></td><td>Inter-process pipes and local protocol channels</td></tr>
+                <tr><td><code>fs_path_io</code></td><td>Filesystem path handling and I/O operations</td></tr>
+                <tr><td><code>deserialize_parse</code></td><td>Deserializers and untrusted input parsers</td></tr>
+                <tr><td><code>loader_plugin_ext</code></td><td>Dynamic module, plugin, and extension loaders</td></tr>
+                <tr><td><code>auth_token_cred</code></td><td>Authentication, token, and credential boundaries</td></tr>
+                <tr><td><code>webview_browser</code></td><td>Embedded webview and browser bridge surfaces</td></tr>
+                <tr><td><code>service_priv_acl</code></td><td>Service privilege, permission, and ACL boundaries</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Because the diff mode compares the AST surface before and after the selected range, it adds two signals that whole-repo scans miss:</p>
+          <ul>
+            <li><strong>Guard-proximity tagging (<code>[none_nearby]</code>).</strong> Each surfaced sink is checked against surrounding validation, authorization, or bounds-check structure in the AST. When a newly added sink on any of the 9 axes lacks a local guard, <code>ap atlas surface</code> tags it with <code>[none_nearby]</code> so a reviewer inspects unguarded entry points first instead of wading through validated call sites.</li>
+            <li><strong>Guard-Regression detection (<code>[GUARD_REGRESSION]</code>).</strong> Sometimes a commit introduces no new sink at all—the process spawn or path join was already there—but a refactor strips or weakens a nearby check. By diffing the guard state of existing surface nodes across <code>--diff-days 14</code> or <code>--diff-ref v1.0.0..HEAD</code>, the detector flags regressions where a previously guarded surface site loses its protection.</li>
+          </ul>
+          <p>In practice, running <code>ap atlas surface --diff-ref v1.0.0..HEAD .</code> before tagging a release narrows audit review from thousands of historical lines down to the exact sinks added or unguarded since the last tag.</p>
+
+          <h2><code>ap read</code> Ergonomics and PowerShell Healer Hardening</h2>
+          <p>Two smaller workflow upgrades landed alongside the surface-diff engine in <code>v2.109.0</code>:</p>
+          <ul>
+            <li><strong>Targeted <code>ap read</code> options.</strong> Reading whole files burns context quickly when only one function or header block matters. <code>ap read</code> supports <code>--outline</code> for structural summaries, <code>--symbol</code> to extract a named AST symbol directly, <code>--start</code>, <code>--end</code>, and <code>--tail</code> for bounded line slices, and batch reads of up to 12 files in a single invocation.</li>
+            <li><strong>PowerShell command healer hardening.</strong> <code>crates/ap-hook/src/command_healer.rs</code> tightens PowerShell command normalization and quoting fixes in the pre-execution hook path, reducing shell-syntax retries when agents emit Unix-flavored command patterns in Windows terminals.</li>
+          </ul>
+          <p>Both changes follow the same rule as the MCP profiles: spend fewer turns recovering from avoidable friction so more of the context window stays on the code under change.</p>
+
+          <h2>Install, Verify, and Related Public Work</h2>
+          <p><code>ap v2.109.0</code> ships via package managers as well as standalone release bundles:</p>
+
+          <pre><code># macOS / Linux (Homebrew)
+brew install xgbtxy/ap/ap
+
+# Windows (Scoop)
+scoop bucket add ap https://github.com/xgbtxy/ap &amp;&amp; scoop install ap</code></pre>
+
+          <p>Direct downloads on the <a href="https://github.com/xgbtxy/ap/releases/tag/v2.109.0" target="_blank" rel="noopener noreferrer">v2.109.0 release page</a> include prebuilt 5-OS archives, 5-platform <code>.mcpb</code> bundles for one-click MCP client installs, and a <code>SHA256SUMS</code> manifest for offline integrity verification.</p>
+
+          <p>Related public artifacts maintained and verified with the same CLI workflow:</p>
+          <ul>
+            <li><strong>Main site and essays:</strong> <a href="https://xgbtxy.github.io">xgbtxy.github.io</a></li>
+            <li><strong>1080p video walkthrough (Ep 8):</strong> <a href="https://www.youtube.com/watch?v=Eoj7QpNs6jY" target="_blank" rel="noopener noreferrer">YouTube — Scoped MCP Profiles &amp; Git-Diff AST Security Surface</a></li>
+            <li><strong>Upstream open-source &amp; standards log:</strong> <code>114</code> core public artifacts across <code>61</code> projects (<code>96</code> core merged code/spec PRs + <code>18</code> officially verified IETF RFC errata; <code>110+</code> total external merged PRs, including <code>apache/arrow-go#1750</code>)</li>
+            <li><strong>TokenRadar:</strong> <a href="https://xgbtxy.github.io/tokenradar/" target="_blank" rel="noopener noreferrer">xgbtxy.github.io/tokenradar/</a></li>
+            <li><strong>Solana L1 Anchor JLP reader:</strong> <a href="https://solana-perps-pred-sentinel.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">solana-perps-pred-sentinel.yan8925298.workers.dev</a> (<code>52/52</code> tests passing)</li>
+          </ul>
+
+          <p>If you run MCP servers in multi-turn coding or audit loops, try <code>ap mcp --profile scoped --list-tools</code> or <code>ap atlas surface --diff-days 14 .</code> on a recent branch to see how much noise drops out. Edge-case reports on the 9 surface axes are welcome on the repo.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=4.3" defer></script>
+</body>
+</html>

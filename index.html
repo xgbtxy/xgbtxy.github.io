@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling</title>
-  <meta name="version" content="4.5">
-  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.108.0 (MIT, 1,245+ downloads across 92 releases, 438 Rust tests, 38 stdio MCP tools, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers (incl. coingecko-longtail-agent v0.5.0 &amp; solana-perps-pred-sentinel v0.2.0), TokenRadar MIT LLM API cost calculator, 2 MIT Standby MCP Actors, 114 core PR/IETF artifacts across 61 projects (110+ external merged PRs), and 29 technical essays.">
+  <meta name="version" content="4.6">
+  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.109.0 (MIT, 1,290+ downloads across 93 releases, Git-Diff AST security surface + Guard-Regression detector, 38 stdio MCP tools, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers (incl. coingecko-longtail-agent v0.5.0 &amp; solana-perps-pred-sentinel v0.2.0), TokenRadar MIT LLM API cost calculator, 2 MIT Standby MCP Actors, 114 core PR/IETF artifacts across 61 projects (110+ external merged PRs), and 30 technical essays.">
   <link rel="canonical" href="https://xgbtxy.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yan Chen (xgbtxy)">
   <meta property="og:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta property="og:description" content="Maintainer of xgbtxy/ap v2.108.0 (MIT pure-Rust, 1,245+ downloads across 92 releases, depth-4 inter-procedural CEI + SQLite co-read recall, 38 stdio MCP tools), 13 Official MCP Registry servers, 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM cost calculator, 114 core PR/IETF artifacts across 61 projects, and 29 technical essays.">
+  <meta property="og:description" content="Maintainer of xgbtxy/ap v2.109.0 (MIT pure-Rust, 1,290+ downloads across 93 releases, Git-Diff AST security surface + Guard-Regression detector, 38 stdio MCP tools), 13 Official MCP Registry servers, 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM cost calculator, 114 core PR/IETF artifacts across 61 projects, and 30 technical essays.">
     <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
   <meta name="twitter:creator" content="@yan179539549809">
   <meta name="twitter:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta name="twitter:description" content="xgbtxy/ap v2.108.0 (MIT · 1,245+ downloads across 92 releases · 38 MCP tools), 13 Official MCP Registry servers, 4 live x402 v2 Workers, TokenRadar MIT LLM cost calculator, 114 core PR/IETF artifacts, and 29 essays.">
+  <meta name="twitter:description" content="xgbtxy/ap v2.109.0 (MIT · 1,290+ downloads across 93 releases · 38 MCP tools), 13 Official MCP Registry servers, 4 live x402 v2 Workers, TokenRadar MIT LLM cost calculator, 114 core PR/IETF artifacts, and 30 essays.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=4.3">
   <script type="application/ld+json">
@@ -34,7 +34,7 @@
         "name": "Yan Chen",
         "alternateName": "xgbtxy",
         "url": "https://xgbtxy.github.io/",
-        "description": "Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.108.0 (MIT, 1,245+ downloads across 92 releases, 438 Rust tests, 38 stdio MCP tools, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM API cost calculator, 2 MIT Standby MCP Actors, Gensyn x Delphi evidence mining, docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 114 core PR/IETF artifacts across 61 projects (96 core PRs + 18 Verified IETF errata, 110+ external merged PRs), and 29 technical essays.",
+        "description": "Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.109.0 (MIT, 1,290+ downloads across 93 releases, Git-Diff AST security surface + Guard-Regression detector, 38 stdio MCP tools, 100% community health), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM API cost calculator, 2 MIT Standby MCP Actors, Gensyn x Delphi evidence mining, docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 114 core PR/IETF artifacts across 61 projects (96 core PRs + 18 Verified IETF errata, 110+ external merged PRs), and 30 technical essays.",
         "sameAs": [
           "https://github.com/xgbtxy",
           "https://x.com/yan179539549809",
@@ -50,7 +50,7 @@
         "codeRepository": "https://github.com/xgbtxy/ap",
         "programmingLanguage": "Rust",
         "license": "https://opensource.org/licenses/MIT",
-        "version": "2.108.0",
+        "version": "2.109.0",
         "description": "Single pure-Rust deterministic coding-agent CLI uniting 7 core crates, 8 Tree-sitter grammars + native Vyper & Move analyzers (10 AST languages), depth-4 inter-procedural Solidity/Vyper CEI tracer (C3 super dispatch + typed using-for), bundled SQLite FTS5 sieve + co-read recall memory graph, 38 stdio MCP tools, Hashline edits, TTL file leases, and dual mcpb + multi-arch GHCR OCI MCP distribution.",
         "author": { "@id": "https://xgbtxy.github.io/#person" }
       },
