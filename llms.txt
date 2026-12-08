@@ -1,9 +1,9 @@
 # Yan Chen (xgbtxy) — Deterministic Rust & MCP Tooling
 
-> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives and static security scanner (`xgbtxy/ap`, `v2.110.0`, `1,330+` downloads across `94` releases, 14 zero-FP CWE rules + OASIS SARIF 2.1.0 + SHA-256 GitHub Action), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0` & `solana-perps-pred-sentinel v0.2.0`), `xgbtxy/tokenradar` (MIT LLM API cost & official free-credits calculator), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 114 core verified PR/IETF artifacts across 61 projects (96 core PRs / 60 repos + 18 Verified IETF RFC errata; 111+ external merged PRs), and 30 canonical engineering essays.
+> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives and static security scanner (`xgbtxy/ap`, `v2.111.0`, `1,410+` downloads across `95` releases, 14 high-precision CWE rules + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 coding-agent `ap usage` ledger w/ Cursor `state.vscdb`, `--merge` & `<5m` cache-cliff alerts + OpenSSF `cargo-audit`/`cargo-fuzz`), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0` & `solana-perps-pred-sentinel v0.2.0`), `xgbtxy/tokenradar` (MIT LLM API cost & official free-credits calculator), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 115 core verified PR/IETF artifacts across 61 orgs & SDOs (97 core PRs / 60 repos + 18 Verified IETF RFC errata; 112+ external merged PRs), and 30 canonical engineering essays.
 
 - Homepage: https://xgbtxy.github.io/
-- xgbtxy/ap v2.110.0 Product Page & Pro Rulepack Plans: https://xgbtxy.github.io/ap/
+- xgbtxy/ap v2.111.0 Product Page & Pro Rulepack Plans: https://xgbtxy.github.io/ap/
 - Privacy Policy: https://xgbtxy.github.io/privacy/
 - Terms of Service & 14-Day Refund Policy: https://xgbtxy.github.io/terms/
 - Live x402 Agent Store: https://xgbtxy.github.io/#x402-store
@@ -20,24 +20,24 @@
 - Funding Manifest (FLOSS/fund v1.1.0): https://xgbtxy.github.io/.well-known/funding.json
 - Sponsor / Support: https://github.com/sponsors/xgbtxy · https://xgbtxy.github.io/tip.html
 
-## Flagship Open-Source Toolkit (`xgbtxy/ap` v2.110.0, MIT, Pure Rust)
+## Flagship Open-Source Toolkit (`xgbtxy/ap` v2.111.0, MIT, Pure Rust)
 
 - Repository: https://github.com/xgbtxy/ap
-- Latest Release (`v2.110.0`): https://github.com/xgbtxy/ap/releases/tag/v2.110.0
-- SHA-256 Composite GitHub Action (`xgbtxy/ap@v2.110.0`): https://github.com/xgbtxy/ap/blob/main/action.yml
+- Latest Release (`v2.111.0`): https://github.com/xgbtxy/ap/releases/tag/v2.111.0
+- SHA-256 Composite GitHub Action (`xgbtxy/ap@v2.111.0`): https://github.com/xgbtxy/ap/blob/main/action.yml
 - Official MCP Registry: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy
 - Glama Inspector: https://glama.ai/mcp/servers/xgbtxy/ap
 - One-Command Install:
   - Homebrew (macOS/Linux): `brew install xgbtxy/ap/ap`
   - Scoop (Windows): `scoop bucket add ap https://github.com/xgbtxy/ap && scoop install ap`
-  - Docker OCI (`linux/amd64`, `linux/arm64`): `docker run --rm -i ghcr.io/xgbtxy/ap:2.110.0 mcp --profile scoped`
+  - Docker OCI (`linux/amd64`, `linux/arm64`): `docker run --rm -i ghcr.io/xgbtxy/ap:2.111.0 mcp --profile scoped`
 - Key Capabilities:
-  - Zero-token deterministic static security scanner (`ap scan . --sarif ap-scan.sarif --fail-on high`): 14 CWE-mapped context-guarded rules, `GUARD-REGRESSION` diff detection (`--diff-ref` / `--diff-days`), native OASIS SARIF 2.1.0 export, offline `--rulepack` JSON extension engine (`schema_version: 1`, zero source-code upload), and SHA-256-verified Composite GitHub Action (`action.yml`)
+  - Zero-token deterministic static security scanner (`ap scan . --sarif ap-scan.sarif --fail-on high`): 14 CWE-mapped context-guarded rules, `GUARD-REGRESSION` diff detection (`--diff-ref` / `--diff-days`), native OASIS SARIF 2.1.0 export, offline `--rulepack` JSON extension engine (`schema_version: 1`, 1 MiB anti-ReDoS DFA limit, zero source-code upload), SHA-256-verified Composite GitHub Action (`action.yml`), and OpenSSF hardening (`SECURITY.md`, `CODE_OF_CONDUCT.md`, continuous `cargo-audit`, `cargo-fuzz`)
   - 10-language AST navigation & symbol splicing (`atlas`, `splice`, Hashline edits)
   - 38 stdio MCP tools with fail-closed 6-tool `scoped` (`7,609 B`, `-78.8%`), read-only 6-tool `audit` (`7,573 B`, `-78.9%`), `core` (`10,907 B`, `-69.6%`), and `deferred` (`1,462 B`, `-95.9%`) profiles + canonical `prefix_sha256` cache pinning
   - Deterministic CI/test log compression (`sieve`), 6-gate verification & mutation testing (`guard`, `probe`)
   - Bounded depth-4 inter-procedural Solidity/Vyper CEI static auditing with right-to-left C3 diamond linearization & typed `using-for` validation (`ap audit --cross-contract`)
-  - Embedded SQLite FTS5 co-read associative memory (`recall`) and 100% local zero-network `ap usage` prompt-cache hit-rate ledger (`<95%` cache-leak flags)
+  - Embedded SQLite FTS5 co-read associative memory (`recall`) and 100% local zero-network 8/8 coding-agent `ap usage` ledger (read-only Cursor `state.vscdb` SQLite scanning, SHA-256 idempotent multi-machine `--merge`, `<5m` prompt-cache cliff & mid-session model drift detection)
 
 ## Ecosystem Repositories (All MIT, Zero-Dependency)
 
@@ -59,8 +59,8 @@
 
 ## Verified Open-Source & Standards Track Record
 
-- 114 core verified PR/IETF artifacts across 61 public projects (96 merged core code/spec PRs across 60 repos incl. apache/arrow-go#1750/#1678, go-ldap/ldap#660/#661, spiffe/go-spiffe#452, pymc-devs/pytensor#2750, gimli-rs/gimli#941, ohler55/ojg#326, open-telemetry/opentelemetry-go#9691, gimli-rs/object#1044, Apache DataFusion/OpenDAL/Spark/Beam/Calcite, CNCF Prometheus/CoreDNS/NATS/go-tuf, Microsoft ONNX Runtime, HuggingFace Transformers, ModelContextProtocol Rust SDK, Redis, Biome, Black; 111+ external merged PRs total)
-- 18 officially Verified IETF RFC Technical Errata (0 Rejected, across 4 Area Directors; 114 core PR/IETF artifacts total):
+- 115 core verified PR/IETF artifacts across 60 repos + IETF (97 merged core code/spec PRs across 60 repos incl. grpc-ecosystem/grpc-gateway#7774, apache/arrow-go#1750/#1678, go-ldap/ldap#660/#661, spiffe/go-spiffe#452, pymc-devs/pytensor#2750, gimli-rs/gimli#941, ohler55/ojg#326, open-telemetry/opentelemetry-go#9691, gimli-rs/object#1044, Apache DataFusion/OpenDAL/Spark/Beam/Calcite, CNCF Prometheus/CoreDNS/NATS/go-tuf, Microsoft ONNX Runtime, HuggingFace Transformers, ModelContextProtocol Rust SDK, Redis, Biome, Black; 112+ total external merged PRs incl. non-core)
+- 18 officially Verified IETF RFC Technical Errata (0 Rejected, across 4 Area Directors; 115 core PR/IETF artifacts total):
   - RFC 9983 §4.2 (EID 9311): https://www.rfc-editor.org/errata/eid9311
   - RFC 10041 §4.2.5 (EID 9330): https://www.rfc-editor.org/errata/eid9330
   - RFC 8995 §5.7 (EID 9352): https://www.rfc-editor.org/errata/eid9352
