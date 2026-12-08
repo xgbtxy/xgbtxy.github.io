@@ -1,6 +1,6 @@
 # Yan Chen (xgbtxy) — Deterministic Rust & MCP Tooling
 
-> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives and static security scanner (`xgbtxy/ap`, `v2.111.0`, `1,440+` downloads across `95` releases, 14 high-precision CWE rules + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 coding-agent `ap usage` ledger w/ Cursor `state.vscdb`, `--merge` & `<5m` cache-cliff alerts + OpenSSF `cargo-audit`/`cargo-fuzz`), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0` & `solana-perps-pred-sentinel v0.2.0`), `xgbtxy/tokenradar` (MIT LLM API cost & official free-credits calculator), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 115 core verified PR/IETF artifacts across 61 orgs & SDOs (97 core PRs / 60 repos + 18 Verified IETF RFC errata; 112+ external merged PRs), and 31 canonical engineering essays.
+> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives and static security scanner (`xgbtxy/ap`, `v2.111.0`, `1,450+` downloads across `95` releases, 14 high-precision CWE rules + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 coding-agent `ap usage` ledger w/ Cursor `state.vscdb`, `--merge` & `<5m` cache-cliff alerts + OpenSSF `cargo-audit`/`cargo-fuzz`), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0` & `solana-perps-pred-sentinel v0.2.0`), `xgbtxy/tokenradar` (MIT LLM API cost & official free-credits calculator), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 115 core verified PR/IETF artifacts across 61 orgs & SDOs (97 core PRs / 60 repos + 18 Verified IETF RFC errata; 112+ external merged PRs), 8 public 1080p walkthrough demos, and 31 canonical engineering essays.
 
 - Homepage: https://xgbtxy.github.io/
 - xgbtxy/ap v2.111.0 Product Page & Pro Rulepack Plans: https://xgbtxy.github.io/ap/
@@ -9,6 +9,7 @@
 - Live x402 Agent Store: https://xgbtxy.github.io/#x402-store
 - TokenRadar (MIT Zero-Login LLM API Cost & Official Free-Credits Calculator): https://xgbtxy.github.io/tokenradar/
 - Offline CWE Scanning, 8-Agent Cache-Cliff Audits & Supply-Chain Hardening (Essay #31, ap v2.111.0): https://xgbtxy.github.io/essays/ap-v2111-offline-cwe-sarif-scanner-and-8-agent-usage-audit.html
+- YouTube 1080p Walkthrough Ep 9 (ap v2.111.0 + cb6d38b, 2:55): https://www.youtube.com/watch?v=pPFcKad9dFo
 - Git-Diff AST Security Surface & Scoped MCP Profiles (Essay #30, ap v2.109.0): https://xgbtxy.github.io/essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html
 - YouTube 1080p Walkthrough Ep 8 (ap v2.109.0): https://www.youtube.com/watch?v=Eoj7QpNs6jY
 - Wire-Level Protocol Patches & Scoped MCP Profiles (Essay #29): https://xgbtxy.github.io/essays/110-merged-prs-and-ap-v2108-maintainer-verification.html
