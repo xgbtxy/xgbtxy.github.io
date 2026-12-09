@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Essays &amp; Engineering Notes | Yan Chen (xgbtxy)</title>
-  <meta name="description" content="Long-form engineering essays by Yan Chen (xgbtxy) on deterministic Rust tooling (xgbtxy/ap v2.113.0, 1,560+ downloads across 97 releases, 10-language PQC CycloneDX 1.6 CBOM + 21 CWE/MCP guardrail rules AP-MCP-001..007 + offline SOC 2/CISA/OWASP MCP compliance evidence report + 17.3 KB VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 ap usage ledger, 38 stdio MCP tools), 33 technical essays, 9 public 1080p demos, 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM cost calculator, 2 MIT Standby MCP Actors, Gensyn x Delphi evidence mining, and 115 core PR/IETF artifacts across 60 repos + IETF (119 external merged PRs).">
+  <meta name="description" content="Long-form engineering essays by Yan Chen (xgbtxy) on deterministic Rust tooling (xgbtxy/ap v2.114.0, 1,717+ downloads across 98 releases, offline EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 scaffolds + 10-language PQC CBOM + 25 CWE/MCP/Agent guardrail rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + 17.7 KiB VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 ap usage ledger, 38 stdio MCP tools), 34 technical essays, 10 public 1080p demos (incl. Ep 11), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM cost calculator, 2 MIT Standby MCP Actors, Gensyn x Delphi evidence mining, and 126 verified upstream PR/IETF artifacts across 63 orgs &amp; SDOs (108 mainline merged PRs across 62 repos + 18 Verified IETF RFC errata).">
   <link rel="canonical" href="https://xgbtxy.github.io/essays/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
     <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yan Chen (xgbtxy) — Deterministic Rust &amp; MCP Primitives for Coding Agents (ap v2.113.0)">
+  <meta property="og:image:alt" content="Yan Chen (xgbtxy) — Deterministic Rust &amp; MCP Primitives for Coding Agents (ap v2.114.0)">
   <meta property="og:url" content="https://xgbtxy.github.io/essays/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="Essays &amp; Engineering Notes | Yan Chen (xgbtxy)">
   <meta name="twitter:description" content="Static, zero-tracker engineering notes by Yan Chen (xgbtxy).">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../styles.css?v=5.3">
+  <link rel="stylesheet" href="../styles.css?v=5.4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -94,6 +94,7 @@
             <p class="essay-feature-sub">Real-binary measurements of xgbtxy/ap v2.114.0 (2a9cf36 + c2e8d0d): offline CycloneDX 1.6 SBOM+CBOM and unofficial EU CRA Article 14 24h/72h triage scaffolds (141-file self-scan in 9.134s median, 127 components, 5/5 MANIFEST.sha256), 4 autonomous agent guardrails expanding ap scan to 25 deterministic rules, and the 17.7 KiB Workspace-Trust VS Code / Cursor VSIX.</p>
             <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
               <a class="pill-link primary" href="ap-v2114-eu-cra-pack-and-agent-guardrails.html">Read Essay #34 -&gt;</a>
+              <a class="pill-link" href="https://www.youtube.com/watch?v=--OttbkmLFE" target="_blank" rel="noopener noreferrer">1080p Video (Ep 11)</a>
               <a class="pill-link" href="../ap/">ap Product &amp; 25 Rules</a>
               <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.114.0" target="_blank" rel="noopener noreferrer">Release v2.114.0</a>
               <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix" target="_blank" rel="noopener noreferrer">VS Code VSIX (17.7 KiB)</a>
@@ -132,8 +133,8 @@
               <a class="pill-link primary" href="ap-v2112-pqc-cbom-mcp-guardrails-vsix.html">Read Essay #32 -&gt;</a>
               <a class="pill-link" href="https://www.youtube.com/watch?v=jzx-Wy14MZ8" target="_blank" rel="noopener noreferrer">1080p Video (Ep 10)</a>
               <a class="pill-link" href="../ap/">ap Product &amp; Rules</a>
-              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.113.0" target="_blank" rel="noopener noreferrer">Latest ap v2.113.0</a>
-              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/download/v2.112.0/ap-security-pqc-0.1.0.vsix" target="_blank" rel="noopener noreferrer">VS Code VSIX (17.3 KB)</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.114.0" target="_blank" rel="noopener noreferrer">Latest ap v2.114.0</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix" target="_blank" rel="noopener noreferrer">VS Code VSIX (17.7 KiB)</a>
             </div></div>
           </article>
 
@@ -754,13 +755,13 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom">
-        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="../feed.xml">RSS</a></span>
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="../ap/" data-i18n="nav_ap_product">ap Product</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms &amp; Refunds</a> · <a href="../feed.xml">RSS</a></span>
         <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../app.js?v=4.3" defer></script>
+  <script src="../app.js?v=5.4" defer></script>
 </body>
 </html>

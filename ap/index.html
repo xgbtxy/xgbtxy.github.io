@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>xgbtxy/ap v2.114.0 — Offline Rust PQC CBOM, 25 CWE/MCP/Agent Rules, SOC 2 Report &amp; VSIX</title>
-  <meta name="version" content="5.1">
-  <meta name="description" content="xgbtxy/ap v2.114.0: single pure-Rust binary (MIT Core, 1,700+ downloads across 98 releases) for 10-language Post-Quantum CycloneDX 1.6 CBOM (--pqc/--cbom), 21 context-guarded CWE &amp; MCP server rules (AP-MCP-001..007 incl. MIOU &amp; Pluto), offline SOC 2 / CISA CNSA 2.0 / OWASP MCP compliance evidence report (--compliance-report), 17.7 KiB VS Code/Cursor VSIX, OASIS SARIF 2.1.0, SHA-256 GitHub Action, 8/8 agent ap usage ledger, and offline Pro/B2B Compliance Rulepacks. 100% local, zero telemetry.">
+  <title>xgbtxy/ap v2.114.0 — Offline Rust EU CRA Pack, PQC CBOM, 25 CWE/MCP/Agent Rules, SOC 2 Report &amp; VSIX</title>
+  <meta name="version" content="5.4">
+  <meta name="description" content="xgbtxy/ap v2.114.0: single pure-Rust binary (MIT Core, 1,717+ downloads across 98 releases) for offline EU CRA evidence packs (--cra-pack CycloneDX 1.6 SBOM+CBOM &amp; unofficial Art. 14 24h/72h scaffolds), 10-language Post-Quantum CycloneDX 1.6 CBOM (--pqc/--cbom), 25 context-guarded CWE, MCP &amp; autonomous agent rules (AP-MCP-001..007 &amp; AP-AGENT-EXPLOIT-001..004), offline SOC 2 / CISA CNSA 2.0 / OWASP MCP compliance evidence report (--compliance-report), 17.7 KiB VS Code/Cursor VSIX, OASIS SARIF 2.1.0, SHA-256 GitHub Action, 8/8 agent ap usage ledger, and offline Pro/B2B Compliance Rulepacks. 100% local, zero telemetry.">
   <link rel="canonical" href="https://xgbtxy.github.io/ap/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yan Chen (xgbtxy)">
-  <meta property="og:title" content="xgbtxy/ap v2.114.0 — Offline Rust PQC CBOM, 25 CWE/MCP/Agent Rules &amp; Compliance Report">
-  <meta property="og:description" content="10-language CycloneDX 1.6 PQC CBOM (--pqc/--cbom), 25 built-in rules (14 CWE + 7 MCP + 4 Agent guardrails incl. MIOU &amp; Pluto), offline SOC 2 / CISA / OWASP MCP --compliance-report, 17.7 KiB VS Code/Cursor VSIX, SARIF 2.1.0, SHA-256 Action, and offline Pro/B2B Compliance plans.">
+  <meta property="og:title" content="xgbtxy/ap v2.114.0 — Offline Rust EU CRA Pack, PQC CBOM, 25 Rules &amp; Compliance Report">
+  <meta property="og:description" content="Offline EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 scaffolds), 10-language PQC CBOM (--pqc/--cbom), 25 built-in rules (14 CWE + 7 MCP + 4 Agent guardrails), offline SOC 2 / CISA / OWASP MCP --compliance-report, 17.7 KiB VS Code/Cursor VSIX, SARIF 2.1.0, SHA-256 Action, and offline Pro/B2B Compliance plans.">
   <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="xgbtxy/ap v2.114.0 — Offline Rust PQC CBOM, MCP Guardrail &amp; Compliance Evidence Scanner">
+  <meta property="og:image:alt" content="xgbtxy/ap v2.114.0 — Offline Rust EU CRA Pack, PQC CBOM, MCP/Agent Guardrail &amp; Compliance Scanner">
   <meta property="og:url" content="https://xgbtxy.github.io/ap/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
   <meta name="twitter:creator" content="@yan179539549809">
-  <meta name="twitter:title" content="xgbtxy/ap v2.114.0 — Offline Rust PQC CBOM, 25 CWE/MCP/Agent Rules &amp; Compliance Report">
-  <meta name="twitter:description" content="Single pure-Rust binary (MIT Core, 1,700+ dls / 98 releases): 10-lang CycloneDX 1.6 PQC CBOM, 25 CWE/MCP/Agent rules (AP-MCP-001..007), offline SOC 2/CISA/MCP compliance report, 17.7 KiB VS Code VSIX, SARIF 2.1.0 &amp; offline Pro/B2B Compliance plans.">
+  <meta name="twitter:title" content="xgbtxy/ap v2.114.0 — Offline Rust EU CRA Pack, PQC CBOM, 25 Rules &amp; Compliance Report">
+  <meta name="twitter:description" content="Single pure-Rust binary (MIT Core, 1,717+ dls / 98 releases): offline EU CRA --cra-pack SBOM+CBOM, 10-lang CycloneDX 1.6 PQC CBOM, 25 CWE/MCP/Agent rules, offline SOC 2/CISA/MCP compliance report, 17.7 KiB VS Code VSIX, SARIF 2.1.0 &amp; offline Pro/B2B Compliance plans.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../styles.css?v=5.1">
+  <link rel="stylesheet" href="../styles.css?v=5.4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -98,7 +98,7 @@
           <a href="#rules">25 Rules + PQC CBOM</a>
           <a href="#action">CLI, VSIX &amp; Action</a>
           <a href="#pricing">Pricing &amp; B2B</a>
-          <a href="#demo">Demo (Ep 10)</a>
+          <a href="#demo">Demo (Ep 11)</a>
           <a href="../privacy/">Privacy</a>
           <a href="../terms/">Terms &amp; Refunds</a>
         </nav>
@@ -121,12 +121,12 @@
 
         <div class="status-pill">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>v2.114.0 Live · Single Pure-Rust Binary · 1,700+ Downloads / 98 Releases · 25 Rules + SOC 2 Report · 17.7 KiB VSIX · 100% Offline</span>
+          <span>v2.114.0 Live · Single Pure-Rust Binary · 1,717+ Downloads / 98 Releases · EU CRA --cra-pack + 25 Rules + SOC 2 Report · 17.7 KiB VSIX · 100% Offline</span>
         </div>
 
-        <h1><code>xgbtxy/ap</code> — Single-Binary Rust PQC CBOM, MCP Guardrail &amp; Compliance Scanner</h1>
+        <h1><code>xgbtxy/ap</code> — Single-Binary Rust EU CRA Pack, PQC CBOM &amp; Agent/MCP Guardrail Scanner</h1>
         <p class="hero-sub">
-          Generate 10-language Post-Quantum CycloneDX 1.6 CBOM inventories (<code>--pqc</code> / <code>--cbom</code>) and offline auditor-ready SOC 2 Type II + CISA CNSA 2.0 + OWASP MCP evidence reports (<code>--compliance-report</code>), block malicious MCP server &amp; governance-bypass patterns (<code>AP-MCP-001..007</code> incl. MIOU &amp; Pluto) and 14 context-guarded CWEs with OASIS SARIF 2.1.0 &amp; SHA-256 GitHub Actions, run inline diagnostics via our 17.7 KiB Workspace-Trust VS Code/Cursor VSIX, and audit 8/8 coding-agent logs offline — zero runtime dependencies, zero telemetry, zero source upload.
+          Emit offline 6-file EU Cyber Resilience Act evidence packs (<code>--cra-pack</code>: unified CycloneDX 1.6 SBOM+CBOM + unofficial Art. 14 24h/72h triage scaffolds + <code>MANIFEST.sha256</code>), 10-language Post-Quantum CycloneDX 1.6 CBOM inventories (<code>--pqc</code> / <code>--cbom</code>), and offline SOC 2 Type II + CISA CNSA 2.0 + OWASP MCP evidence reports (<code>--compliance-report</code>); block autonomous agent escapes (<code>AP-AGENT-EXPLOIT-001..004</code>), malicious MCP servers (<code>AP-MCP-001..007</code> incl. MIOU &amp; Pluto), and 14 context-guarded CWEs with OASIS SARIF 2.1.0 &amp; SHA-256 GitHub Actions; and run inline diagnostics via our 17.7 KiB Workspace-Trust VS Code/Cursor VSIX — zero runtime dependencies, zero telemetry, zero source upload.
         </p>
 
         <div class="link-pills">
@@ -134,7 +134,7 @@
           <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.114.0" target="_blank" rel="noopener noreferrer">Download MIT Core v2.114.0</a>
           <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix" target="_blank" rel="noopener noreferrer">VS Code / Cursor VSIX (17.7 KiB)</a>
           <a class="pill-link" href="https://github.com/xgbtxy/ap/blob/main/action.yml" target="_blank" rel="noopener noreferrer">GitHub Action (action.yml)</a>
-          <a class="pill-link" href="https://www.youtube.com/watch?v=jzx-Wy14MZ8" target="_blank" rel="noopener noreferrer">Watch 1080p Demo (Ep 10)</a>
+          <a class="pill-link" href="https://www.youtube.com/watch?v=--OttbkmLFE" target="_blank" rel="noopener noreferrer">Watch 1080p Demo (Ep 11)</a>
           <a class="pill-link" href="../essays/ap-v2114-eu-cra-pack-and-agent-guardrails.html">Essay #34 (EU CRA + 25 Rules)</a>
           <a class="pill-link" href="../essays/ap-v2113-compliance-report-miou-pluto-synaptic-recall.html">Essay #33 (SOC 2)</a>
           <a class="pill-link" href="../essays/ap-v2112-pqc-cbom-mcp-guardrails-vsix.html">Essay #32 (rustls CBOM)</a>
@@ -143,18 +143,18 @@
         <div class="proof-strip">
           <div class="proof-cell">
             <div class="proof-value emerald tabular">25 Rules + PQC</div>
-            <div class="proof-label">14 CWE + 7 MCP + 4 Agent guardrails (AP-MCP-001..007 incl. MIOU/Pluto) + 10-lang CycloneDX 1.6 CBOM</div>
+            <div class="proof-label">14 CWE + 7 MCP + 4 Agent guardrails (AP-MCP-001..007 &amp; AP-AGENT-EXPLOIT-001..004) + 10-lang CBOM</div>
           </div>
           <div class="proof-cell">
-            <div class="proof-value tabular">SOC 2 + VSIX</div>
-            <div class="proof-label">Offline --compliance-report (SOC 2/CISA/OWASP MCP, SHA-256) + 17.7 KiB Workspace-Trust VSIX</div>
+            <div class="proof-value tabular">EU CRA + SOC 2</div>
+            <div class="proof-label">Offline --cra-pack (CycloneDX 1.6 SBOM+CBOM + Art. 14) &amp; --compliance-report + 17.7 KiB VSIX</div>
           </div>
           <div class="proof-cell">
             <div class="proof-value tabular">SARIF 2.1.0</div>
             <div class="proof-label">GitHub Code Scanning + SHA-256 Action (v2.114.0) + cargo-audit 0-vuln CI</div>
           </div>
           <div class="proof-cell">
-            <div class="proof-value tabular">1,700+ dls</div>
+            <div class="proof-value tabular">1,717+ dls</div>
             <div class="proof-label">98 verified releases · 5 OS binaries &amp; .mcpb · 38 stdio MCP tools · 0 telemetry</div>
           </div>
         </div>
@@ -181,13 +181,13 @@
           </div>
           <div class="kit-card">
             <div class="kit-num">02 · 25 CWE + MCP + AGENT GUARDRAILS</div>
-            <h3>14 CWE Rules + 7 MCP Server Guardrails</h3>
-            <p>Tree-sitter AST scope analysis across C/C++, Rust, Go, TS/JS, and Python plus 7 SDK-gated MCP rules (<code>AP-MCP-001..007</code>) catching shell exec, SQLi, path traversal, env dumps, open <code>0.0.0.0</code> binds, MIOU startup credential exfil/prompt poisoning, and Pluto branch-protection/auto-approve bypasses — plus <code>GUARD-REGRESSION</code> diff gating.</p>
+            <h3>14 CWE + 7 MCP + 4 Agent Escape Rules</h3>
+            <p>Tree-sitter AST scope analysis across C/C++, Rust, Go, TS/JS, and Python plus 7 SDK-gated MCP rules (<code>AP-MCP-001..007</code> incl. MIOU &amp; Pluto) and 4 autonomous agent guardrails (<code>AP-AGENT-EXPLOIT-001..004</code>: sandbox/hook bypass, <code>LD_PRELOAD</code>/<code>.git/hooks</code> tamper, firewall/reverse-shell lockout, and private-key exfil excl. <code>.pub</code>) — plus <code>GUARD-REGRESSION</code> diff gating.</p>
           </div>
           <div class="kit-card">
-            <div class="kit-num">03 · COMPLIANCE + VSIX + ACTION</div>
-            <h3>Offline SOC 2/CISA Report, 17.7 KiB VSIX &amp; Action</h3>
-            <p>Emit print-ready <code>--compliance-report</code> (<code>.html</code>/<code>.md</code>, SOC 2 Type II + CISA CNSA 2.0 + OWASP MCP, SHA-256 attested, zero source retention), install <a href="https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix" target="_blank" rel="noopener noreferrer"><code>ap-security-pqc-2.114.0.vsix</code></a> (zero deps, Workspace Trust aware, <code>execFile</code> only), or run <code>xgbtxy/ap@v2.114.0</code> in GitHub Actions.</p>
+            <div class="kit-num">03 · EU CRA PACK + SOC 2 + VSIX + ACTION</div>
+            <h3>Offline EU CRA <code>--cra-pack</code>, SOC 2 Report &amp; 17.7 KiB VSIX</h3>
+            <p>Emit 6-file EU CRA evidence packs (<code>--cra-pack</code>: unified CycloneDX 1.6 SBOM+CBOM + unofficial Art. 14 24h/72h scaffolds + <code>MANIFEST.sha256</code>) and print-ready <code>--compliance-report</code> (SOC 2 Type II + CISA CNSA 2.0 + OWASP MCP, SHA-256 attested, zero source retention), install <a href="https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix" target="_blank" rel="noopener noreferrer"><code>ap-security-pqc-2.114.0.vsix</code></a> (<code>ap.exportCraPack</code>, Workspace Trust, <code>execFile</code> only), or run <code>xgbtxy/ap@v2.114.0</code> in GitHub Actions.</p>
           </div>
           <div class="kit-card">
             <div class="kit-num">04 · OFFLINE RULEPACKS</div>
@@ -305,8 +305,8 @@
 <span class="c-comment"># Optional: Install 17.7 KiB zero-dep VS Code / Cursor VSIX extension</span>
 <span class="c-cmd">code</span> --install-extension ap-security-pqc-2.114.0.vsix
 
-<span class="c-comment"># 10-lang PQC CycloneDX 1.6 CBOM + 25 CWE/MCP/Agent rules + SOC 2/CISA report + SARIF</span>
-<span class="c-cmd">ap scan</span> . --pqc --cbom cbom.cdx.json --compliance-report compliance.html --org "Acme Corp" --sarif ap-scan.sarif --fail-on high
+<span class="c-comment"># Offline EU CRA 6-file pack (SBOM+CBOM + Art. 14) + 25 rules + SOC 2 report + SARIF</span>
+<span class="c-cmd">ap scan</span> . --cra-pack ./cra-evidence --pqc --cbom cbom.cdx.json --compliance-report compliance.html --org "Acme Corp" --sarif ap-scan.sarif --fail-on high
 
 <span class="c-comment"># PR diff-only scan + GUARD-REGRESSION detection</span>
 <span class="c-cmd">ap scan</span> . --diff-ref origin/main...HEAD --pqc --sarif pr.sarif --fail-on high
@@ -378,8 +378,8 @@ jobs:
               <p class="pricing-sub">Full single-binary toolkit for individual builders, OSS maintainers, and CI pipelines.</p>
             </div>
             <ul class="pricing-list">
-              <li>25 built-in context-guarded rules (14 CWE + 7 MCP + 4 Agent guardrails <code>AP-MCP-001..007</code> incl. MIOU &amp; Pluto)</li>
-              <li>10-language PQC CycloneDX 1.6 CBOM (<code>--pqc</code> / <code>--cbom</code>), offline SOC 2/CISA/MCP <code>--compliance-report</code> &amp; <code>17.7 KiB</code> VSIX</li>
+              <li>25 built-in context-guarded rules (14 CWE + 7 MCP <code>AP-MCP-001..007</code> + 4 Agent guardrails <code>AP-AGENT-EXPLOIT-001..004</code>)</li>
+              <li>Offline EU CRA <code>--cra-pack</code> (CycloneDX 1.6 SBOM+CBOM + Art. 14), 10-lang PQC CBOM, SOC 2 <code>--compliance-report</code> &amp; <code>17.7 KiB</code> VSIX</li>
               <li><code>GUARD-REGRESSION</code> Git-diff guard, OASIS SARIF 2.1.0 &amp; SHA-256 GitHub Action</li>
               <li>Full custom <code>schema_version: 1</code> <code>--rulepack</code> JSON engine</li>
               <li>8/8 agent <code>ap usage</code> (Cursor <code>state.vscdb</code>, <code>--merge</code>, <code>&lt;5m</code> cache-cliff) &amp; 38 MCP tools</li>
@@ -437,7 +437,7 @@ jobs:
             </thead>
             <tbody>
               <tr><td><strong>Execution Privacy</strong></td><td>100% Local &amp; Offline</td><td>100% Local &amp; Offline</td><td>100% Air-Gapped / Private CI</td></tr>
-              <tr><td><strong>25 Built-in Rules (14 CWE + 7 MCP + 4 Agent) + 10-Lang PQC CBOM + SOC 2 Report + VSIX</strong></td><td>Included</td><td>Included</td><td>Included</td></tr>
+              <tr><td><strong>25 Built-in Rules (14 CWE + 7 MCP + 4 Agent) + EU CRA Pack + 10-Lang PQC CBOM + SOC 2 Report + VSIX</strong></td><td>Included</td><td>Included</td><td>Included</td></tr>
               <tr><td><strong><code>GUARD-REGRESSION</code> + SARIF 2.1.0 + SHA-256 Action</strong></td><td>Included</td><td>Included</td><td>Included + Multi-Repo Templates</td></tr>
               <tr><td><strong>Extended Deep-Audit Pro Rulepacks (DeFi/Cloud/FFI/Auth)</strong></td><td>—</td><td>Included (12-mo updates)</td><td>Included (Continuous)</td></tr>
               <tr><td><strong>Monthly PQC 2027 / MCP Supply-Chain Policy Refreshes &amp; FP SLA</strong></td><td>—</td><td>—</td><td>Starter (25 repos) / Org (Unlimited + Custom Rules)</td></tr>
@@ -467,7 +467,7 @@ jobs:
         <div class="section-head">
           <div>
             <span class="section-kicker">Isolated 1080p Terminal Walkthrough · Zero Trackers</span>
-            <h2>Watch <code>xgbtxy/ap</code> PQC CBOM &amp; MCP Guardrails in Action (YouTube Ep 10)</h2>
+            <h2>Watch <code>xgbtxy/ap v2.114.0</code> EU CRA Pack &amp; Agent Guardrails in Action (YouTube Ep 11)</h2>
             <p class="section-desc">
               Recorded strictly on sanitized fixtures and public repositories with reproducible real-binary CLI output — no third-party video embeds or tracking cookies loaded on this page.
             </p>
@@ -477,20 +477,20 @@ jobs:
         <div class="panel demo-spotlight">
           <div class="demo-spotlight-body">
             <div class="essay-meta">
-              <span class="badge emerald">EP 10 · 1080p HD · NEW</span>
-              <span class="badge">2:48 Runtime</span>
+              <span class="badge emerald">EP 11 · 1080p HD · NEW</span>
+              <span class="badge">3:04 Runtime</span>
               <span class="badge">Bilingual CN/EN Subtitles</span>
             </div>
-            <h3>10-Lang CycloneDX 1.6 PQC CBOM on 192-File <code>rustls</code> (2.87s), 5 MCP Guardrails &amp; 17.7 KiB VSIX</h3>
+            <h3>Offline EU CRA Evidence Pack (<code>--cra-pack</code>) on 141-File <code>xgbtxy/ap</code> (9.134s), 4 Autonomous Agent Guardrails &amp; 17.7 KiB VSIX</h3>
             <p>
-              Real-binary <code>ap v2.112.0</code> walkthrough measuring 192-file <code>rustls</code> in 2.87s median (17 crypto assets / 149 call sites, 65 SARIF results), verifying 5/5 SDK-gated MCP rules (<code>AP-MCP-001..005</code>, expanded to <code>007</code> in <code>v2.114.0</code>), Workspace-Trust <code>17.7 KiB</code> VS Code/Cursor VSIX (<code>execFile</code> no-shell), and CBOM-aware GitHub Action.
+              Real-binary <code>ap v2.114.0</code> (<code>2a9cf36</code> + <code>c2e8d0d</code>) walkthrough generating a 6-file EU CRA pack on 141-file <code>xgbtxy/ap</code> in 9.134s median (<code>95,140 B</code> unified CycloneDX 1.6 SBOM+CBOM with 127 components / 75 edges, unofficial Art. 14 24h/72h scaffolds, 5/5 <code>MANIFEST.sha256</code>, 0 findings), testing 4/4 autonomous agent escape guardrail families (7 hits on 6-file fixture, 0 hits on <code>.pub</code> negative control, identical <code>attestation_sha256</code> across runs), and running <code>ap.exportCraPack</code> in the <code>17.7 KiB</code> Workspace-Trust VS Code/Cursor VSIX.
             </p>
             <div class="link-pills" style="margin-bottom: 0;">
-              <a class="pill-link primary" href="https://www.youtube.com/watch?v=jzx-Wy14MZ8" target="_blank" rel="noopener noreferrer">Watch Ep 10 on YouTube (1080p) -&gt;</a>
-              <a class="pill-link" href="../essays/ap-v2113-compliance-report-miou-pluto-synaptic-recall.html">Read Essay #33 (v2.114.0 SOC 2/MCP) -&gt;</a>
-              <a class="pill-link" href="../essays/ap-v2112-pqc-cbom-mcp-guardrails-vsix.html">Read Essay #32 (rustls CBOM) -&gt;</a>
-              <a class="pill-link" href="https://www.youtube.com/watch?v=pPFcKad9dFo" target="_blank" rel="noopener noreferrer">Watch Ep 9 (v2.111.0) -&gt;</a>
-              <a class="pill-link" href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer">All 9 Technical Demos -&gt;</a>
+              <a class="pill-link primary" href="https://www.youtube.com/watch?v=--OttbkmLFE" target="_blank" rel="noopener noreferrer">Watch Ep 11 on YouTube (1080p) -&gt;</a>
+              <a class="pill-link" href="../essays/ap-v2114-eu-cra-pack-and-agent-guardrails.html">Read Essay #34 (v2.114.0 EU CRA + 25 Rules) -&gt;</a>
+              <a class="pill-link" href="https://www.youtube.com/watch?v=jzx-Wy14MZ8" target="_blank" rel="noopener noreferrer">Watch Ep 10 (rustls 2.87s PQC CBOM) -&gt;</a>
+              <a class="pill-link" href="../essays/ap-v2113-compliance-report-miou-pluto-synaptic-recall.html">Read Essay #33 (SOC 2/MCP) -&gt;</a>
+              <a class="pill-link" href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer">All 10 Technical Demos -&gt;</a>
             </div>
           </div>
         </div>
@@ -550,6 +550,6 @@ jobs:
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../app.js?v=5.1" defer></script>
+  <script src="../app.js?v=5.4" defer></script>
 </body>
 </html>
