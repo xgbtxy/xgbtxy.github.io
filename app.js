@@ -284,14 +284,14 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.114.0 (1,717+ dls · 98 rels · EU CRA Pack + PQC CBOM + 25 Rules + VSIX) · 13 MCP Registry · 126 PR/IETF · 10 Demos · 34 Essays",
+      hero_status: "MIT · Pure Rust · ap v2.114.0 (1,719+ dls · 98 rels · EU CRA Pack + PQC CBOM + 25 Rules + VSIX) · 13 MCP Registry · 126 PR/IETF · 10 Demos · 35 Essays",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
-      proof_1_label: "xgbtxy/ap · 1,717+ dls (98 rels) · EU CRA + PQC CBOM + 25 Rules + SOC 2",
+      proof_1_label: "xgbtxy/ap · 1,719+ dls (98 rels) · EU CRA + PQC CBOM + 25 Rules + SOC 2",
       proof_2_label: "108 mainline PRs (62 repos) + 18 IETF errata across 63 orgs",
       proof_3_label: "13 Official MCP Registry · 4 live x402 Workers · TokenRadar",
       proof_4_label: "Technical essays · 10 isolated 1080p demos (incl. Ep 11)",
@@ -580,14 +580,14 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.114.0 (1,717+ 下载 · 98 版本 · EU CRA 证据包 + 后量子 CBOM + 25 规则 + VSIX) · 13 官方 MCP · 126 上游 PR/IETF 实证 · 10 期演示 · 34 篇长文",
+      hero_status: "MIT · 纯 Rust · ap v2.114.0 (1,719+ 下载 · 98 版本 · EU CRA 证据包 + 后量子 CBOM + 25 规则 + VSIX) · 13 官方 MCP · 126 上游 PR/IETF 实证 · 10 期演示 · 35 篇长文",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
-      proof_1_label: "xgbtxy/ap · 1,717+ 累计下载 (98 版本) · EU CRA + 后量子 CBOM + 25 规则 + SOC 2",
+      proof_1_label: "xgbtxy/ap · 1,719+ 累计下载 (98 版本) · EU CRA + 后量子 CBOM + 25 规则 + SOC 2",
       proof_2_label: "108 主干合并 PR（62 仓）+ 18 IETF 勘误（跨 63 组织）",
       proof_3_label: "13 官方 MCP Registry · 4 在线 x402 Worker · TokenRadar",
       proof_4_label: "深度工程长文 · 10 期 1080p 纯净演示（含 Ep 11）",

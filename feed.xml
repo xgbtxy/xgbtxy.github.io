@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.114.0 · 1,717+ downloads across 98 releases · offline EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 24h/72h scaffolds) + 25 rules (14 CWE + 7 SDK-gated MCP + 4 autonomous agent guardrails) + offline SOC 2/NSA CNSA 2.0 --compliance-report + 17.7 KiB Workspace-Trust VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 agent ap usage + OpenSSF cargo-audit/cargo-fuzz · 38 stdio MCP tools · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · TokenRadar MIT LLM cost calculator · 2 MIT Standby MCP Pay-Per-Event Actors · Gensyn x Delphi evidence mining), zero-dependency Node 20 .mcpb agent bundles, 34 technical essays, 10 public 1080p demos (incl. Ep 11), empirical benchmarks, upstream open-source fixes (108 mainline merged PRs across 62 repos), and 18 Verified IETF RFC technical errata (126 verified upstream PR/IETF artifacts across 63 orgs).</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.114.0 · 1,719+ downloads across 98 releases · offline EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 24h/72h scaffolds) + 25 rules (14 CWE + 7 SDK-gated MCP + 4 autonomous agent guardrails) + offline SOC 2/NSA CNSA 2.0 --compliance-report + 17.7 KiB Workspace-Trust VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 agent ap usage + OpenSSF cargo-audit/cargo-fuzz · 38 stdio MCP tools · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · TokenRadar MIT LLM cost calculator · 2 MIT Standby MCP Pay-Per-Event Actors · Gensyn x Delphi evidence mining), zero-dependency Node 20 .mcpb agent bundles, 35 technical essays, 10 public 1080p demos (incl. Ep 11), empirical benchmarks, upstream open-source fixes (108 mainline merged PRs across 62 repos), and 18 Verified IETF RFC technical errata (126 verified upstream PR/IETF artifacts across 63 orgs).</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 03:45:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 05:25:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Fail-Closed Verification in Practice: Decoding Jupiter JLP on Solana L1, HTTP 402 MCP Discovery, and Local Agent CI Gates</title>
+    <link>https://xgbtxy.github.io/essays/x402-solana-jlp-tokenradar-and-ap-gates-field-report.html</link>
+    <guid isPermaLink="true">https://xgbtxy.github.io/essays/x402-solana-jlp-tokenradar-and-ap-gates-field-report.html</guid>
+    <pubDate>Wed, 09 Dec 2026 05:25:00 +0000</pubDate>
+    <description>Verified 2026-12-09 (04:51–05:06Z) checks across three x402 Cloudflare Workers (solana-perps-pred-sentinel v0.2.0, cf-x402-mcp v0.4.2 7/7 routes, coingecko-longtail-agent v0.5.0 721 bps BLOCK gate), TokenRadar v2.1.3, 108 merged code/spec PRs + 18 Verified IETF errata, and ap v2.114.0 local fixture verification.</description>
+  </item>
   <item>
     <title>Offline EU CRA Evidence Packs (--cra-pack) and Autonomous Agent Guardrails in ap v2.114.0</title>
     <link>https://xgbtxy.github.io/essays/ap-v2114-eu-cra-pack-and-agent-guardrails.html</link>

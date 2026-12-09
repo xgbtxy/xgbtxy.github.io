@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling</title>
-  <meta name="version" content="5.4">
-  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.114.0 (MIT, 1,717+ downloads across 98 releases, offline EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 scaffolds + 10-language Post-Quantum CBOM + 25 CWE/MCP/Agent guardrail rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + 17.7 KiB VS Code/Cursor VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 coding-agent ap usage ledger, 38 stdio MCP tools, OpenSSF hardening), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM API cost calculator, 2 MIT Standby MCP Actors, 126 verified upstream PR/IETF artifacts across 63 orgs &amp; SDOs (108 mainline merged PRs across 62 repos + 18 Verified IETF errata), 10 public 1080p demos (incl. Ep 11), and 34 technical essays.">
+  <meta name="version" content="5.5">
+  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.114.0 (MIT, 1,719+ downloads across 98 releases, offline EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 scaffolds + 10-language Post-Quantum CBOM + 25 CWE/MCP/Agent guardrail rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + 17.7 KiB VS Code/Cursor VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 coding-agent ap usage ledger, 38 stdio MCP tools, OpenSSF hardening), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM API cost calculator, 2 MIT Standby MCP Actors, 126 verified upstream PR/IETF artifacts across 63 orgs &amp; SDOs (108 mainline merged PRs across 62 repos + 18 Verified IETF errata), 10 public 1080p demos (incl. Ep 11), and 35 technical essays.">
   <link rel="canonical" href="https://xgbtxy.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yan Chen (xgbtxy)">
   <meta property="og:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta property="og:description" content="Maintainer of xgbtxy/ap v2.114.0 (MIT pure-Rust, 1,717+ downloads across 98 releases, offline EU CRA --cra-pack SBOM+CBOM + 10-lang PQC CBOM + 25 CWE/MCP/Agent rules + offline SOC 2/CISA/MCP report + 17.7 KiB VS Code VSIX + SARIF 2.1.0 + GitHub Action + 8/8 ap usage ledger, 38 stdio MCP tools), 13 Official MCP Registry servers, 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM cost calculator, 126 verified upstream PR/IETF artifacts across 63 orgs &amp; SDOs, 10 public 1080p demos, and 34 technical essays.">
+  <meta property="og:description" content="Maintainer of xgbtxy/ap v2.114.0 (MIT pure-Rust, 1,719+ downloads across 98 releases, offline EU CRA --cra-pack SBOM+CBOM + 10-lang PQC CBOM + 25 CWE/MCP/Agent rules + offline SOC 2/CISA/MCP report + 17.7 KiB VS Code VSIX + SARIF 2.1.0 + GitHub Action + 8/8 ap usage ledger, 38 stdio MCP tools), 13 Official MCP Registry servers, 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM cost calculator, 126 verified upstream PR/IETF artifacts across 63 orgs &amp; SDOs, 10 public 1080p demos, and 35 technical essays.">
     <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
   <meta name="twitter:creator" content="@yan179539549809">
   <meta name="twitter:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta name="twitter:description" content="xgbtxy/ap v2.114.0 (MIT · 1,717+ dls / 98 rels · EU CRA --cra-pack + 10-lang PQC CBOM + 25 Rules + SOC 2 report + 17.7 KiB VSIX + SARIF Action + 8/8 ap usage · 38 MCP tools), 13 Official MCP Registry servers, 4 live x402 v2 Workers, TokenRadar, 126 verified PR/IETF artifacts, 10 demos, and 34 essays.">
+  <meta name="twitter:description" content="xgbtxy/ap v2.114.0 (MIT · 1,719+ dls / 98 rels · EU CRA --cra-pack + 10-lang PQC CBOM + 25 Rules + SOC 2 report + 17.7 KiB VSIX + SARIF Action + 8/8 ap usage · 38 MCP tools), 13 Official MCP Registry servers, 4 live x402 v2 Workers, TokenRadar, 126 verified PR/IETF artifacts, 10 demos, and 35 essays.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=5.4">
   <script type="application/ld+json">
@@ -34,7 +34,7 @@
         "name": "Yan Chen",
         "alternateName": "xgbtxy",
         "url": "https://xgbtxy.github.io/",
-        "description": "Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.114.0 (MIT, 1,717+ downloads across 98 releases, offline EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM & Art. 14 scaffolds + 10-language Post-Quantum CBOM + 25 context-guarded CWE/MCP/Agent rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + 17.7 KiB VS Code/Cursor VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 agent ap usage ledger with Cursor state.vscdb & <5m cache-cliff alerts, OpenSSF cargo-audit/cargo-fuzz, 38 stdio MCP tools), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM API cost calculator, 2 MIT Standby MCP Actors, Gensyn x Delphi evidence mining, docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 126 verified upstream PR/IETF artifacts across 63 orgs & SDOs (108 mainline merged PRs across 62 repos + 18 Verified IETF errata), 10 public 1080p demos (incl. Ep 11), and 34 technical essays.",
+        "description": "Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.114.0 (MIT, 1,719+ downloads across 98 releases, offline EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM & Art. 14 scaffolds + 10-language Post-Quantum CBOM + 25 context-guarded CWE/MCP/Agent rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + 17.7 KiB VS Code/Cursor VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 agent ap usage ledger with Cursor state.vscdb & <5m cache-cliff alerts, OpenSSF cargo-audit/cargo-fuzz, 38 stdio MCP tools), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM API cost calculator, 2 MIT Standby MCP Actors, Gensyn x Delphi evidence mining, docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 126 verified upstream PR/IETF artifacts across 63 orgs & SDOs (108 mainline merged PRs across 62 repos + 18 Verified IETF errata), 10 public 1080p demos (incl. Ep 11), and 35 technical essays.",
         "sameAs": [
           "https://github.com/xgbtxy",
           "https://x.com/yan179539549809",
@@ -111,7 +111,7 @@
       <div class="container">
         <div class="status-pill">
           <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="hero_status">MIT · Pure Rust · ap v2.114.0 (1,717+ dls · 98 rels · EU CRA Pack + PQC CBOM + 25 Rules + VSIX) · 13 MCP Registry · 126 PR/IETF · 10 Demos · 34 Essays</span>
+          <span data-i18n="hero_status">MIT · Pure Rust · ap v2.114.0 (1,719+ dls · 98 rels · EU CRA Pack + PQC CBOM + 25 Rules + VSIX) · 13 MCP Registry · 126 PR/IETF · 10 Demos · 35 Essays</span>
         </div>
 
         <h1 data-i18n="hero_title">Yan Chen (xgbtxy)</h1>
@@ -159,7 +159,7 @@
         <div class="proof-strip">
           <div class="proof-cell">
             <div class="proof-value emerald tabular">v2.114.0</div>
-            <div class="proof-label" data-i18n="proof_1_label">xgbtxy/ap · 1,717+ dls (98 rels) · EU CRA + PQC CBOM + 25 Rules + SOC 2</div>
+            <div class="proof-label" data-i18n="proof_1_label">xgbtxy/ap · 1,719+ dls (98 rels) · EU CRA + PQC CBOM + 25 Rules + SOC 2</div>
           </div>
           <div class="proof-cell">
             <div class="proof-value tabular">126 Verified</div>
@@ -170,7 +170,7 @@
             <div class="proof-label" data-i18n="proof_3_label">13 Official MCP Registry · 4 live x402 Workers · TokenRadar</div>
           </div>
           <div class="proof-cell">
-            <div class="proof-value tabular">34 Essays</div>
+            <div class="proof-value tabular">35 Essays</div>
             <div class="proof-label" data-i18n="proof_4_label">Technical essays · 10 isolated 1080p demos (incl. Ep 11)</div>
           </div>
         </div>
@@ -749,8 +749,26 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
           <article class="essay-feature-card">
             <div class="essay-meta">
               <span class="badge emerald">2026-12-09</span>
+              <span class="badge">~9 min read</span>
+              <span class="badge">Essay #35 · New</span>
+              <span class="badge">Solana L1 JLP · x402 v2 MCP · TokenRadar · 108 PRs + 18 IETF · ap v2.114.0</span>
+            </div>
+            <h3 class="essay-feature-title"><a href="essays/x402-solana-jlp-tokenradar-and-ap-gates-field-report.html">Fail-Closed Verification in Practice: Decoding Jupiter JLP on Solana L1, HTTP 402 MCP Discovery, and Local Agent CI Gates</a></h3>
+            <p class="essay-feature-sub">Verified 2026-12-09 (04:51–05:06Z) checks across three x402 Cloudflare Workers (solana-perps-pred-sentinel v0.2.0, cf-x402-mcp v0.4.2 7/7 routes, coingecko-longtail-agent v0.5.0 721 bps BLOCK gate), TokenRadar v2.1.3, 108 merged code/spec PRs + 18 Verified IETF errata, and ap v2.114.0 local fixture verification.</p>
+            <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="essays/x402-solana-jlp-tokenradar-and-ap-gates-field-report.html">Read Essay #35 -&gt;</a>
+              <a class="pill-link" href="tokenradar/">TokenRadar v2.1.3</a>
+              <a class="pill-link" href="https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/catalog" target="_blank" rel="noopener noreferrer">Solana L1 Catalog</a>
+              <a class="pill-link" href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">cf-x402-mcp</a>
+              <a class="pill-link" href="ap/">ap Product &amp; 25 Rules</a>
+            </div></div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-09</span>
               <span class="badge">~8 min read</span>
-              <span class="badge">Essay #34 · New</span>
+              <span class="badge">Essay #34</span>
               <span class="badge">Rust · EU CRA --cra-pack · SBOM+CBOM · 25 Rules · 17.7 KiB VSIX · YT Ep 11</span>
             </div>
             <h3 class="essay-feature-title"><a href="essays/ap-v2114-eu-cra-pack-and-agent-guardrails.html">Offline EU CRA Evidence Packs (--cra-pack) and Autonomous Agent Guardrails in ap v2.114.0</a></h3>
@@ -1431,7 +1449,7 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
               <h3 class="flagship-title">xgbtxy/ap <span class="mono">v2.114.0</span></h3>
               <div class="badge-row">
                 <span class="badge emerald">MIT License</span>
-                <span class="badge emerald">1,717+ Release Downloads (98 Releases)</span>
+                <span class="badge emerald">1,719+ Release Downloads (98 Releases)</span>
                 <span class="badge emerald">Offline EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 24h/72h)</span>
                 <span class="badge emerald">10-Lang PQC CycloneDX 1.6 CBOM (--pqc / --cbom)</span>
                 <span class="badge emerald">25 Rules (14 CWE + 7 MCP AP-MCP-001..007 + 4 Autonomous Agent Guardrails)</span>
