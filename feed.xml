@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.113.0 · 1,560+ downloads across 97 releases · 10-lang CycloneDX 1.6 PQC CBOM + 21 CWE/MCP guardrail rules AP-MCP-001..007 + offline SOC 2/CISA/OWASP MCP --compliance-report + 16.9 KiB Workspace-Trust VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 agent ap usage + OpenSSF cargo-audit/cargo-fuzz · 38 stdio MCP tools · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · TokenRadar MIT LLM cost calculator · 2 MIT Standby MCP Pay-Per-Event Actors · Gensyn x Delphi evidence mining), zero-dependency Node 20 .mcpb agent bundles, 33 technical essays, 9 public 1080p demos, empirical benchmarks, upstream open-source fixes (119 merged external PRs across 60 repos), and 18 Verified IETF RFC technical errata (115+ core PR/IETF artifacts).</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.114.0 · 1,700+ downloads across 98 releases · offline EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 24h/72h scaffolds) + 25 rules (14 CWE + 7 SDK-gated MCP + 4 autonomous agent guardrails) + offline SOC 2/NSA CNSA 2.0 --compliance-report + 17.7 KiB Workspace-Trust VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 agent ap usage + OpenSSF cargo-audit/cargo-fuzz · 38 stdio MCP tools · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · TokenRadar MIT LLM cost calculator · 2 MIT Standby MCP Pay-Per-Event Actors · Gensyn x Delphi evidence mining), zero-dependency Node 20 .mcpb agent bundles, 34 technical essays, 9 public 1080p demos, empirical benchmarks, upstream open-source fixes (125 merged external PRs across 62+ repos), and 18 Verified IETF RFC technical errata (115+ core PR/IETF artifacts).</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 16:55:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 01:45:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Offline EU CRA Evidence Packs (--cra-pack) and Autonomous Agent Guardrails in ap v2.114.0</title>
+    <link>https://xgbtxy.github.io/essays/ap-v2114-eu-cra-pack-and-agent-guardrails.html</link>
+    <guid isPermaLink="true">https://xgbtxy.github.io/essays/ap-v2114-eu-cra-pack-and-agent-guardrails.html</guid>
+    <pubDate>Wed, 09 Dec 2026 01:45:00 +0000</pubDate>
+    <description>Real-binary measurements of xgbtxy/ap v2.114.0 (2a9cf36 + c2e8d0d): offline CycloneDX 1.6 SBOM+CBOM and unofficial EU CRA Article 14 24h/72h triage scaffolds (141-file self-scan in 9.134s median, 127 components, 5/5 MANIFEST.sha256), 4 autonomous agent guardrails expanding ap scan to 25 deterministic rules, and the 17.7 KiB Workspace-Trust VS Code / Cursor VSIX.</description>
+  </item>
   <item>
     <title>Offline SOC 2/CNSA 2.0/OWASP MCP Reports, MIOU/Pluto Rules, and SQLite CTE Recall in ap v2.113.0</title>
     <link>https://xgbtxy.github.io/essays/ap-v2113-compliance-report-miou-pluto-synaptic-recall.html</link>

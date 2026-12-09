@@ -1,16 +1,17 @@
 # Yan Chen (xgbtxy) — Deterministic Rust & MCP Tooling
 
-> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives and static security scanner (`xgbtxy/ap`, `v2.113.0`, `1,560+` downloads across `97` releases, 10-language Post-Quantum CycloneDX 1.6 CBOM `--pqc`/`--cbom` + 21 context-guarded CWE/MCP rules `AP-MCP-001..007` incl. MIOU & Pluto + offline SOC 2 / CISA CNSA 2.0 / OWASP MCP `--compliance-report` + `17.3 KB` VS Code/Cursor VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 coding-agent `ap usage` ledger w/ Cursor `state.vscdb`, `--merge` & `<5m` cache-cliff alerts + OpenSSF `cargo-audit`/`cargo-fuzz` + 1-shot SQLite CTE synaptic recall), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0` & `solana-perps-pred-sentinel v0.2.0`), `xgbtxy/tokenradar` (MIT LLM API cost & official free-credits calculator), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 115 core verified PR/IETF artifacts across 61 orgs & SDOs (97 core PRs / 60 repos + 18 Verified IETF RFC errata; 119 external merged PRs), 9 public 1080p walkthrough demos, and 33 canonical engineering essays.
+> Independent Rust and AI tooling builder maintaining MIT-licensed coding-agent primitives and static security scanner (`xgbtxy/ap`, `v2.114.0`, `1,700+` downloads across `97` releases, 10-language Post-Quantum CycloneDX 1.6 CBOM `--pqc`/`--cbom` + 21 context-guarded CWE/MCP rules `AP-MCP-001..007` incl. MIOU & Pluto + offline SOC 2 / CISA CNSA 2.0 / OWASP MCP `--compliance-report` + `17.7 KiB` VS Code/Cursor VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 coding-agent `ap usage` ledger w/ Cursor `state.vscdb`, `--merge` & `<5m` cache-cliff alerts + OpenSSF `cargo-audit`/`cargo-fuzz` + 1-shot SQLite CTE synaptic recall), 13 Official MCP Registry servers (`io.github.xgbtxy/*`), 4 live Cloudflare x402 v2 MCP Workers (incl. `coingecko-longtail-agent v0.5.0` & `solana-perps-pred-sentinel v0.2.0`), `xgbtxy/tokenradar` (MIT LLM API cost & official free-credits calculator), 2 MIT Standby MCP Pay-Per-Event Actors (`v1.1.0` & `v0.2.0`), Gensyn x Delphi evidence mining (`xgbtxy/delphi-evidence-miner`), 115 core verified PR/IETF artifacts across 61 orgs & SDOs (97 core PRs / 60 repos + 18 Verified IETF RFC errata; 125 external merged PRs), 9 public 1080p walkthrough demos, and 33 canonical engineering essays.
 
 - Homepage: https://xgbtxy.github.io/
-- xgbtxy/ap v2.113.0 Product Page, Compliance Report, VSIX & Pro/B2B Sentinel Plans: https://xgbtxy.github.io/ap/
+- xgbtxy/ap v2.114.0 Product Page, Compliance Report, VSIX & Pro/B2B Sentinel Plans: https://xgbtxy.github.io/ap/
 - Privacy Policy: https://xgbtxy.github.io/privacy/
 - Terms of Service & 14-Day Refund Policy: https://xgbtxy.github.io/terms/
 - Live x402 Agent Store: https://xgbtxy.github.io/#x402-store
 - TokenRadar (MIT Zero-Login LLM API Cost & Official Free-Credits Calculator): https://xgbtxy.github.io/tokenradar/
+- Offline EU CRA Evidence Packs (--cra-pack) & Autonomous Agent Guardrails (Essay #34, ap v2.114.0): https://xgbtxy.github.io/essays/ap-v2114-eu-cra-pack-and-agent-guardrails.html
 - Offline SOC 2/CNSA 2.0/OWASP MCP Reports, MIOU/Pluto Rules & SQLite CTE Recall (Essay #33, ap v2.113.0): https://xgbtxy.github.io/essays/ap-v2113-compliance-report-miou-pluto-synaptic-recall.html
 - Offline 10-Language Post-Quantum CBOM, MCP Server Guardrails & Workspace-Trust VSIX (Essay #32, ap v2.112.0): https://xgbtxy.github.io/essays/ap-v2112-pqc-cbom-mcp-guardrails-vsix.html
-- YouTube 1080p Walkthrough Ep 10 (ap v2.112.0 PQC CBOM on rustls + 5 MCP Guardrails + 17.3 KB VSIX, 2:48): https://www.youtube.com/watch?v=jzx-Wy14MZ8
+- YouTube 1080p Walkthrough Ep 10 (ap v2.112.0 PQC CBOM on rustls + 5 MCP Guardrails + 17.7 KiB VSIX, 2:48): https://www.youtube.com/watch?v=jzx-Wy14MZ8
 - Offline CWE Scanning, 8-Agent Cache-Cliff Audits & Supply-Chain Hardening (Essay #31, ap v2.111.0): https://xgbtxy.github.io/essays/ap-v2111-offline-cwe-sarif-scanner-and-8-agent-usage-audit.html
 - YouTube 1080p Walkthrough Ep 9 (ap v2.111.0 + cb6d38b, 2:55): https://www.youtube.com/watch?v=pPFcKad9dFo
 - Git-Diff AST Security Surface & Scoped MCP Profiles (Essay #30, ap v2.109.0): https://xgbtxy.github.io/essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html
@@ -25,20 +26,20 @@
 - Funding Manifest (FLOSS/fund v1.1.0): https://xgbtxy.github.io/.well-known/funding.json
 - Sponsor / Support: https://github.com/sponsors/xgbtxy · https://xgbtxy.github.io/tip.html
 
-## Flagship Open-Source Toolkit (`xgbtxy/ap` v2.113.0, MIT, Pure Rust)
+## Flagship Open-Source Toolkit (`xgbtxy/ap` v2.114.0, MIT, Pure Rust)
 
 - Repository: https://github.com/xgbtxy/ap
-- Latest Release (`v2.113.0`): https://github.com/xgbtxy/ap/releases/tag/v2.113.0
-- VS Code / Cursor VSIX (`17.3 KB`, zero-dep, Workspace Trust gated): https://github.com/xgbtxy/ap/releases/download/v2.112.0/ap-security-pqc-0.1.0.vsix
-- SHA-256 Composite GitHub Action (`xgbtxy/ap@v2.113.0`): https://github.com/xgbtxy/ap/blob/main/action.yml
+- Latest Release (`v2.114.0`): https://github.com/xgbtxy/ap/releases/tag/v2.114.0
+- VS Code / Cursor VSIX (`17.7 KiB`, zero-dep, Workspace Trust gated): https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix
+- SHA-256 Composite GitHub Action (`xgbtxy/ap@v2.114.0`): https://github.com/xgbtxy/ap/blob/main/action.yml
 - Official MCP Registry: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy
 - Glama Inspector: https://glama.ai/mcp/servers/xgbtxy/ap
 - One-Command Install:
   - Homebrew (macOS/Linux): `brew install xgbtxy/ap/ap`
   - Scoop (Windows): `scoop bucket add ap https://github.com/xgbtxy/ap && scoop install ap`
-  - Docker OCI (`linux/amd64`, `linux/arm64`): `docker run --rm -i ghcr.io/xgbtxy/ap:2.113.0 mcp --profile scoped`
+  - Docker OCI (`linux/amd64`, `linux/arm64`): `docker run --rm -i ghcr.io/xgbtxy/ap:2.114.0 mcp --profile scoped`
 - Key Capabilities:
-  - Zero-token Post-Quantum CBOM, Compliance Evidence & deterministic static security scanner (`ap scan . --pqc --cbom cbom.cdx.json --compliance-report compliance.html --sarif ap-scan.sarif --fail-on high`): 10-language AST CycloneDX 1.6 CBOM (`broken` / `quantum-vulnerable` / `grover-safe` / `pqc-ready` ML-KEM FIPS 203, ML-DSA FIPS 204, SLH-DSA FIPS 205, readiness grade `A`–`F`), 21 built-in context-guarded rules (14 CWE + 7 MCP server guardrails `AP-MCP-001..007` incl. MIOU credential exfil/prompt-injection & Pluto governance-bypass), offline auditor-ready SOC 2 Type II (`CC6.1/CC6.6/CC7.1/CC8.1`) + CISA CNSA 2.0 + OWASP MCP compliance evidence reports (`--compliance-report`, SHA-256 attestation, zero source retention), `GUARD-REGRESSION` diff detection (`--diff-ref` / `--diff-days`), native OASIS SARIF 2.1.0 export, `17.3 KB` zero-dep VS Code/Cursor VSIX extension, offline `--rulepack` JSON extension engine (`schema_version: 1`, 1 MiB anti-ReDoS DFA limit, zero source-code upload), SHA-256-verified Composite GitHub Action (`action.yml` w/ `pqc`, `cbom-file`, `compliance-report`), and OpenSSF hardening (`SECURITY.md`, `CODE_OF_CONDUCT.md`, continuous `cargo-audit` 0-vuln, `cargo-fuzz`)
+  - Zero-token Post-Quantum CBOM, Compliance Evidence & deterministic static security scanner (`ap scan . --pqc --cbom cbom.cdx.json --compliance-report compliance.html --sarif ap-scan.sarif --fail-on high`): 10-language AST CycloneDX 1.6 CBOM (`broken` / `quantum-vulnerable` / `grover-safe` / `pqc-ready` ML-KEM FIPS 203, ML-DSA FIPS 204, SLH-DSA FIPS 205, readiness grade `A`–`F`), 25 built-in context-guarded rules (14 CWE + 7 MCP server guardrails `AP-MCP-001..007` incl. MIOU credential exfil/prompt-injection & Pluto governance-bypass), offline auditor-ready SOC 2 Type II (`CC6.1/CC6.6/CC7.1/CC8.1`) + CISA CNSA 2.0 + OWASP MCP compliance evidence reports (`--compliance-report`, SHA-256 attestation, zero source retention), `GUARD-REGRESSION` diff detection (`--diff-ref` / `--diff-days`), native OASIS SARIF 2.1.0 export, `17.7 KiB` zero-dep VS Code/Cursor VSIX extension, offline `--rulepack` JSON extension engine (`schema_version: 1`, 1 MiB anti-ReDoS DFA limit, zero source-code upload), SHA-256-verified Composite GitHub Action (`action.yml` w/ `pqc`, `cbom-file`, `compliance-report`), and OpenSSF hardening (`SECURITY.md`, `CODE_OF_CONDUCT.md`, continuous `cargo-audit` 0-vuln, `cargo-fuzz`)
   - 10-language AST navigation & symbol splicing (`atlas`, `splice`, Hashline edits)
   - 38 stdio MCP tools with fail-closed 6-tool `scoped` (`7,609 B`, `-78.8%`), read-only 6-tool `audit` (`7,573 B`, `-78.9%`), `core` (`10,907 B`, `-69.6%`), and `deferred` (`1,462 B`, `-95.9%`) profiles + canonical `prefix_sha256` cache pinning
   - Deterministic CI/test log compression (`sieve`), 6-gate verification & mutation testing (`guard`, `probe`)
@@ -75,7 +76,7 @@
 
 ## Latest Canonical Engineering Essays
 
-- [Essay #33 — Offline SOC 2/CNSA 2.0/OWASP MCP Reports, MIOU/Pluto Rules, and SQLite CTE Recall in ap v2.113.0](https://xgbtxy.github.io/essays/ap-v2113-compliance-report-miou-pluto-synaptic-recall.html)
+- [Essay #33 — Offline SOC 2/CNSA 2.0/OWASP MCP Reports, MIOU/Pluto Rules, and SQLite CTE Recall in ap v2.114.0](https://xgbtxy.github.io/essays/ap-v2113-compliance-report-miou-pluto-synaptic-recall.html)
 - [Essay #32 — Offline 10-Language Post-Quantum CBOM, MCP Server Guardrails, and a Workspace-Trust VSIX in ap v2.112.0](https://xgbtxy.github.io/essays/ap-v2112-pqc-cbom-mcp-guardrails-vsix.html)
 - [Essay #31 — Offline CWE Security Scanning, 8-Agent Cache-Cliff Audits, and Supply-Chain Hardening in ap v2.111.0](https://xgbtxy.github.io/essays/ap-v2111-offline-cwe-sarif-scanner-and-8-agent-usage-audit.html)
 - [Essay #30 — Git-Diff AST Security Surface and Scoped MCP Profiles in ap v2.109.0](https://xgbtxy.github.io/essays/ap-v2109-git-diff-ast-security-surface-and-scoped-mcp.html)

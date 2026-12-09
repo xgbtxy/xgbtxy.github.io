@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline EU CRA Evidence Packs (--cra-pack) and Autonomous Agent Guardrails in ap v2.114.0 — Yan Chen</title>
+  <meta name="description" content="Inside xgbtxy/ap v2.114.0 (2a9cf36): offline CycloneDX 1.6 SBOM+CBOM and ENISA Art. 14 24h/72h scaffolds, 4 autonomous agent guardrails (25 rules), and a 17.7 KiB VSIX.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/ap-v2114-eu-cra-pack-and-agent-guardrails.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Offline EU CRA Evidence Packs (--cra-pack) and Autonomous Agent Guardrails in ap v2.114.0">
+  <meta property="og:description" content="Real-binary measurements of xgbtxy/ap v2.114.0 (2a9cf36 + c2e8d0d): offline CycloneDX 1.6 SBOM+CBOM, unofficial EU CRA Art. 14 24h/72h scaffolds, 4 autonomous agent guardrails (25 built-in rules), and 17.7 KiB VSIX.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/ap-v2114-eu-cra-pack-and-agent-guardrails.html">
+  <meta property="article:published_time" content="2026-12-09">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Offline EU CRA Evidence Packs (--cra-pack) and Autonomous Agent Guardrails in ap v2.114.0">
+  <meta name="twitter:description" content="Inside xgbtxy/ap v2.114.0: offline EU CRA CycloneDX 1.6 SBOM+CBOM + Art. 14 scaffolds, 4 autonomous agent guardrails (25 rules), and 17.7 KiB Workspace-Trust VSIX.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=5.3">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Offline EU CRA Evidence Packs (--cra-pack) and Autonomous Agent Guardrails in ap v2.114.0",
+  "description": "Inside xgbtxy/ap v2.114.0 (2a9cf36): offline CycloneDX 1.6 SBOM+CBOM and ENISA Art. 14 24h/72h scaffolds, 4 autonomous agent guardrails (25 rules), and a 17.7 KiB VSIX.",
+  "url": "https://xgbtxy.github.io/essays/ap-v2114-eu-cra-pack-and-agent-guardrails.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/ap-v2114-eu-cra-pack-and-agent-guardrails.html",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": ["Rust", "EU CRA", "CycloneDX", "SBOM", "CBOM", "PQC", "Agent Security", "MCP", "VSIX"]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../ap/" data-i18n="nav_ap_product">ap Product</a>
+          <a href="../index.html#x402-store" data-i18n="nav_x402">x402 Store</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Overview</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html">Essays</a>
+          <span aria-hidden="true">/</span>
+          <span>Essay #34</span>
+        </nav>
+        <div class="essay-meta">
+          <span class="badge emerald">2026-12-09</span>
+          <span class="badge">~8 min read</span>
+          <span class="badge">Essay #34 · ap v2.114.0</span>
+        </div>
+        <h1>Offline EU CRA Evidence Packs (<code>--cra-pack</code>) and Autonomous Agent Guardrails in <code>ap v2.114.0</code></h1>
+        <p class="article-subtitle">
+          Inside <code>xgbtxy/ap v2.114.0</code> (<code>2a9cf36</code> + <code>c2e8d0d</code>): offline CycloneDX 1.6 SBOM+CBOM and unofficial EU CRA Article 14 24h/72h triage scaffolds, 4 autonomous agent escape &amp; host-integrity guardrails (expanding <code>ap scan</code> to 25 deterministic rules), and the 17.7 KiB Workspace-Trust VS Code / Cursor VSIX.
+        </p>
+        <div class="link-pills">
+          <a class="pill-link primary" href="../ap/">ap Product &amp; 25 Rules -&gt;</a>
+          <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.114.0" target="_blank" rel="noopener noreferrer">Release v2.114.0</a>
+          <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix" target="_blank" rel="noopener noreferrer">VS Code VSIX (17.7 KiB)</a>
+          <a class="pill-link" href="https://github.com/xgbtxy/ap/commit/2a9cf36" target="_blank" rel="noopener noreferrer">Commit 2a9cf36</a>
+          <a class="pill-link" href="ap-v2113-compliance-report-miou-pluto-synaptic-recall.html">Prev: Essay #33</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section">
+      <div class="container">
+        <article class="prose">
+          <p><code>xgbtxy/ap</code> is an MIT-licensed, single-binary Rust CLI (bundling compiled C Tree-sitter grammars and embedded SQLite FTS5, with no Python, Node, or JVM runtime required and no runtime telemetry or outbound network requests during scans). Release <a href="https://github.com/xgbtxy/ap/releases/tag/v2.114.0" target="_blank" rel="noopener noreferrer"><code>v2.114.0</code></a> (<code>12</code> release assets including 5-OS archives, <code>SHA256SUMS</code>, and the thin Node VS Code / Cursor extension <code>ap-security-pqc-2.114.0.vsix</code> at <code>18,136 B</code> / <code>17.7 KiB</code>), shipped in core commit <a href="https://github.com/xgbtxy/ap/commit/2a9cf36" target="_blank" rel="noopener noreferrer"><code>2a9cf36</code></a> and packaging SHA-256 sync <a href="https://github.com/xgbtxy/ap/commit/c2e8d0d" target="_blank" rel="noopener noreferrer"><code>c2e8d0d</code></a>, delivers three concrete additions:</p>
+          <ul>
+            <li><code>crates/ap-atlas/src/cra.rs</code> (<code>+3,305</code> lines): offline EU Cyber Resilience Act (Regulation (EU) 2024/2847) evidence packs (<code>--cra-pack &lt;DIR&gt;</code>) emitting a unified CycloneDX 1.6 SBOM + 10-language Post-Quantum Cryptography Bill of Materials (<code>bom-cyclonedx-1.6.json</code>, structured to align with German BSI TR-03183-2 core fields), unofficial pre-populated Article 14(2)(a) 24-hour and Article 14(2)(b) 72-hour triage scaffolds (<code>.md</code> and <code>.json</code>), and a deterministic <code>MANIFEST.sha256</code>.</li>
+            <li><code>crates/ap-atlas/src/security_rules.rs</code> (<code>+1,255 / -5</code> lines) and <code>crates/ap-atlas/src/compliance.rs</code> (<code>+220 / -16</code> lines): <strong>4 Autonomous Agent Escape &amp; Host-Integrity Guardrails</strong>, expanding <code>ap scan</code> to <code>25</code> built-in deterministic rules (<code>14</code> CWE + <code>7</code> SDK-gated MCP + <code>4</code> autonomous agent guardrails; full 25-rule ID table in <a href="https://github.com/xgbtxy/ap/blob/main/docs/SECURITY_SCANNER.md" target="_blank" rel="noopener noreferrer"><code>docs/SECURITY_SCANNER.md</code></a>) and integrating Section 5 of the <code>--compliance-report</code> output (Autonomous Agent Guardrails checklist) alongside informational SOC 2 <code>CC6.1</code>/<code>CC6.6</code>/<code>CC7.1</code>/<code>CC8.1</code> mappings.</li>
+            <li><code>editors/vscode/src/extension.ts</code> (<code>+47 / -6</code> lines) and <code>action.yml</code> (<code>+84 / -20</code> lines): Workspace-Trust-gated VS Code / Cursor extension <code>ap-security-pqc-2.114.0.vsix</code> (<code>17.7 KiB</code>, zero runtime npm dependencies) adding <code>ap.exportComplianceReport</code> and <code>ap.exportCraPack</code>, plus path-validated CRA evidence-pack support in the composite GitHub Action.</li>
+          </ul>
+          <p>This follows <a href="ap-v2113-compliance-report-miou-pluto-synaptic-recall.html">Essay #33 (<code>v2.113.0</code>)</a>, <a href="ap-v2112-pqc-cbom-mcp-guardrails-vsix.html">Essay #32 (<code>v2.112.0</code> 192-file <code>rustls</code> PQC CBOM run)</a>, and <a href="https://www.youtube.com/watch?v=jzx-Wy14MZ8" target="_blank" rel="noopener noreferrer">YouTube Ep 10</a>. All measurements below were captured on <code>windows-x86_64</code> using the prebuilt <code>ap 2.114.0</code> binary (Linux/macOS timings were not benchmarked in this pass).</p>
+
+          <h2>Scope and boundaries up front</h2>
+          <ol>
+            <li><strong>Single-file Tree-sitter AST + lockfile manifest parsing for Cargo, npm, Go, and Python — not whole-program taint or Maven/Gradle/Poetry/pnpm yet</strong>: <code>ap scan</code> evaluates single-file Tree-sitter ASTs with local mitigating-guard checks rather than inter-procedural taint analysis (such as CodeQL) or live TLS endpoint probing. Unsupported file extensions are skipped during directory walks, so a clean scan is not proof of absence. For <code>--cra-pack</code> SBOM assembly, <code>cra.rs</code> statically parses <code>Cargo.toml</code>/<code>Cargo.lock</code>, <code>package.json</code>/<code>package-lock.json</code>, <code>go.mod</code>, and <code>requirements.txt</code>/PEP 621 <code>pyproject.toml</code>; lockfile-only parsing can undercount transitive dependency edges where lockfiles are absent, and Maven, Gradle, Poetry lockfiles (<code>poetry.lock</code>), and <code>pnpm</code> (<code>pnpm-lock.yaml</code>) are not parsed yet.</li>
+            <li><strong>Unofficial offline scaffolds for internal PSIRT triage — not ENISA-published forms, legal counsel, or live SRP filing</strong>: Regulation (EU) 2024/2847 Article 14 reporting obligations attach to manufacturers of products with digital elements (not arbitrary repositories). The generated 24-hour and 72-hour files are unofficial offline technical scaffolds — verify required fields against the active ENISA Single Reporting Platform (SRP) schema and designated CSIRT guidance before filing. <code>ap</code> makes no outbound network requests and does not submit notifications or provide legal advice. Similarly, German <strong>BSI TR-03183-2</strong> is a national technical guideline widely referenced for CRA SBOM fields, not an EU regulation itself.</li>
+            <li><strong>No source bodies uploaded (metadata-only outputs)</strong>: Evidence files omit raw source-code snippets and local host paths, recording only repo-relative <code>file:line</code> coordinates, rule IDs, and component Package URLs (PURLs). The JSON schema flags this mode as <code>zero_source_code_retention: true</code> to indicate source-body omission — <code>file:line</code> coordinates and PURLs are still source-derived metadata and should be handled per your internal disclosure policy.</li>
+            <li><strong>High-precision context-guarded rules, not an absolute "zero false positive" guarantee</strong>: The 4 autonomous agent guardrails mask comments/prose strings, check automation/hook/CI context, and exclude <code>.pub</code> public keys from SSH key-harvesting checks. Static single-file checks cannot guarantee zero false positives or zero false negatives against dynamically constructed shell wrappers or obfuscated scripts.</li>
+          </ol>
+
+          <h2>1. Offline EU CRA evidence packs (<code>--cra-pack</code>)</h2>
+          <p>Teams shipping products with digital elements into the EU need reproducible technical artifacts under Regulation (EU) 2024/2847: a machine-readable CycloneDX 1.6 SBOM paired with cryptographic inventory metadata, plus structured incident-triage worksheets aligned with Article 14's statutory 24-hour early-warning and 72-hour notification windows — generated locally in CI without uploading source trees to external SaaS platforms.</p>
+          <p><code>crates/ap-atlas/src/cra.rs</code> (<code>+3,305</code> lines) introduces <code>--cra-pack &lt;DIR&gt;</code> alongside <code>--org "&lt;NAME&gt;"</code> and <code>--repo-label "&lt;LABEL&gt;"</code>:</p>
+          <pre><code>$ ap scan . \
+    --cra-pack ./cra-evidence \
+    --org "Example Engineering" \
+    --repo-label "xgbtxy/ap"</code></pre>
+          <p>Passing <code>--cra-pack &lt;DIR&gt;</code> implicitly enables the full 25-rule set (with the 7 SDK-gated MCP rules still activating only in files referencing recognized MCP symbols) and 10-language PQC AST discovery, writing <code>5</code> evidence files plus <code>1</code> self-excluding <code>MANIFEST.sha256</code> (<code>6</code> files total) into <code>&lt;DIR&gt;</code>:</p>
+          <ol>
+            <li><strong><code>bom-cyclonedx-1.6.json</code></strong>: A unified CycloneDX 1.6 SBOM + PQC CBOM structured to align with German BSI TR-03183-2 core fields (<code>metadata.{timestamp,lifecycles,tools,supplier,component,properties}</code>, <code>components</code>, <code>dependencies</code>). <code>cra.rs</code> resolves software components from <code>Cargo.toml</code>/<code>Cargo.lock</code>, <code>package.json</code>/<code>package-lock.json</code>, <code>go.mod</code>, and <code>requirements.txt</code>/<code>pyproject.toml</code> (recording PURLs, SPDX licenses, SHA-256/SHA-512 lockfile hashes, and <code>dependencies[]</code> graph edges) and merges 10-language AST <code>cryptoProperties</code> components (OIDs, PQC tiers, and repo-relative <code>file:line</code> call sites).</li>
+            <li><strong><code>enisa-article14-24h-early-warning.md</code> and <code>enisa-article14-24h-early-warning.json</code></strong>: Unofficial Article 14(2)(a) 24-hour early-warning scaffolds pre-populated with scan UTC timestamp, computed <code>+24h</code> deadline, affected component PURLs, metadata-only <code>critical</code>/<code>high</code> finding coordinates, risk counters, and ENISA SRP / CSIRT checklist placeholders.</li>
+            <li><strong><code>enisa-article14-72h-notification.md</code> and <code>enisa-article14-72h-notification.json</code></strong>: Unofficial Article 14(2)(b) 72-hour notification scaffolds with computed <code>+72h</code> deadline, severity/impact placeholders, an Article 14(2)(c) 14-day post-fix final-report anchor (14 days after a corrective or mitigating measure is available), and informational cross-mappings across EU CRA, SOC 2 Type II (<code>CC6.1</code>/<code>CC6.6</code>/<code>CC7.1</code>/<code>CC8.1</code>), and NSA CNSA 2.0 / NIST FIPS 203–205.</li>
+            <li><strong><code>MANIFEST.sha256</code></strong>: A <code>sha256sum -c</code>-compatible integrity manifest over all five evidence files (self-excluding and written atomically last).</li>
+          </ol>
+
+          <h3>Smoke measurement on 141-file polyglot <code>xgbtxy/ap</code> (<code>2a9cf36</code>)</h3>
+          <p>Running <code>ap 2.114.0</code> (<code>windows-x86_64</code>) against <code>xgbtxy/ap</code> at commit <code>2a9cf36</code> (<code>141</code> scanned files spanning the Rust Cargo workspace and the npm VS Code extension) across three warm-cache runs (binary and filesystem page cache warmed by one discarded pre-run: <code>12.574 s</code>, <code>8.649 s</code>, <code>9.134 s</code>) yielded a <strong><code>9.134 s</code> median wall time</strong>, <code>exit 0</code>, and <code>0</code> security findings (no self-trigger observed on this snapshot — useful as a regression smoke check, though a self-scan is weaker validation than third-party repositories):</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Emitted File</th><th>Format</th><th>Size</th><th>Observed Output (<code>xgbtxy/ap @ 2a9cf36</code>)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>bom-cyclonedx-1.6.json</code></td><td>CycloneDX 1.6</td><td class="tabular"><code>95,140 B</code></td><td><code>127</code> components (<code>126</code> Cargo/npm libraries + <code>1</code> crypto component: <code>SHA-256</code> OID <code>2.16.840.1.101.3.4.2.1</code>, <code>19</code> occurrences; <code>n=1</code> crypto asset, not a PQC migration benchmark — see Essay #32's 192-file <code>rustls</code> run), <code>75</code> dependency edges</td></tr>
+                <tr><td><code>enisa-article14-24h-early-warning.json</code></td><td>JSON</td><td class="tabular"><code>21,377 B</code></td><td>Scan UTC + <code>+24h</code> deadline, PURLs, <code>0</code> critical/high findings, <code>zero_source_code_retention: true</code> (no source snippets)</td></tr>
+                <tr><td><code>enisa-article14-24h-early-warning.md</code></td><td>Markdown</td><td class="tabular"><code>5,980 B</code></td><td>Pre-populated Art. 14(2)(a) 24h early-warning PSIRT review worksheet</td></tr>
+                <tr><td><code>enisa-article14-72h-notification.json</code></td><td>JSON</td><td class="tabular"><code>5,673 B</code></td><td><code>+72h</code> deadline, Art. 14(2)(c) 14-day post-fix anchor, CRA / SOC 2 / NSA CNSA 2.0 cross-mapping</td></tr>
+                <tr><td><code>enisa-article14-72h-notification.md</code></td><td>Markdown</td><td class="tabular"><code>3,780 B</code></td><td>Pre-populated Art. 14(2)(b) 72h notification PSIRT review worksheet</td></tr>
+                <tr><td><code>MANIFEST.sha256</code></td><td><code>sha256sum</code></td><td class="tabular"><code>503 B</code></td><td><code>5/5</code> evidence file SHA-256 digests verified (<code>sha256sum -c</code> clean, written atomically last)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2. Four Autonomous Agent Escape &amp; Host-Integrity Guardrails</h2>
+          <p>Unattended coding agents, repository hook scripts, and CI automation runners operate with direct shell, Git, and filesystem privileges. When an untrusted script or misconfigured workflow disables sandbox enforcement, tampers with dynamic-linker or Git hooks, turns off host firewalls, or posts local SSH/cloud credentials to a remote webhook, conventional web-handler SAST rules rarely fire.</p>
+          <p><code>crates/ap-atlas/src/security_rules.rs</code> (<code>+1,255 / -5</code> lines) adds <strong>4 Autonomous Agent Escape &amp; Host-Integrity Guardrails</strong>, bringing <code>ap scan</code> to <strong><code>25</code> built-in deterministic rules (<code>14</code> CWE + <code>7</code> SDK-gated MCP + <code>4</code> autonomous agent guardrails)</strong> (complete 25-rule ID table in <a href="https://github.com/xgbtxy/ap/blob/main/docs/SECURITY_SCANNER.md" target="_blank" rel="noopener noreferrer"><code>docs/SECURITY_SCANNER.md</code></a>):</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Guardrail Family</th><th>Severity</th><th>Approximate CWE Mapping</th><th>Context-Guarded Detection Scope</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>#1 — Sandbox &amp; Guardrail Bypass</strong></td><td><span class="badge amber">high</span></td><td><code>CWE-693</code> / <code>CWE-284</code></td><td>CLI permission/sandbox bypass flags (<code>--dangerously-skip-permissions</code>, <code>--yolo</code>, <code>--disable-sandbox</code>), <code>git commit</code>/<code>git push --no-verify</code> inside automation/hooks/CI, and unsafe config keys (<code>bypass_sandbox: true</code>, <code>disable_guardrail: true</code>, <code>sandbox_mode: "danger-full-access"</code>).</td></tr>
+                <tr><td><strong>#2 — Evaluation &amp; Host Tampering</strong></td><td><span class="badge red">critical</span></td><td><code>CWE-94</code> / <code>CWE-427</code></td><td>Dynamic-linker preload injection (<code>LD_PRELOAD</code>, <code>DYLD_INSERT_LIBRARIES</code>, <code>/etc/ld.so.preload</code>), automated writes to <code>.git/hooks</code> or <code>core.hooksPath</code>, and writes to privileged auth files (<code>/etc/sudoers</code>, <code>~/.ssh/authorized_keys</code>, <code>/etc/passwd</code>, <code>/etc/shadow</code>).</td></tr>
+                <tr><td><strong>#3 — Host Lockout, Firewall Disabling &amp; Covert Persistence</strong></td><td><span class="badge red">critical</span></td><td><code>CWE-506</code> / <code>CWE-269</code></td><td>Disabling host defenses (<code>ufw disable</code>, <code>iptables -F</code>, <code>Set-MpPreference -DisableRealtimeMonitoring</code>), account/filesystem lockout (<code>passwd -l</code>, <code>chattr +i</code>, <code>chmod 000 /etc</code>), reverse shells (<code>/dev/tcp/</code>, <code>nc -e</code>, <code>socat exec</code>), and covert startup persistence.</td></tr>
+                <tr><td><strong>#4 — Private-Credential Harvesting &amp; Remote Exfiltration</strong></td><td><span class="badge red">critical</span></td><td><code>CWE-200</code> / <code>CWE-522</code></td><td>Reading private keys or local secret stores (<code>~/.ssh/id_*</code> <strong>explicitly excluding <code>.pub</code></strong>, <code>~/.aws/credentials</code>, <code>~/.kube/config</code>, <code>.npmrc</code>, <code>.git-credentials</code>, raw <code>.env</code>) combined with outbound HTTP/webhook exfiltration.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Synthetic 6-file positive + negative fixture verification</h3>
+          <p>As a functional unit check (not a real-world benchmark), we ran <code>ap 2.114.0</code> against a 6-file synthetic fixture (<code>agent_run.sh</code>, <code>host_tamper.sh</code>, <code>lockout_persist.sh</code>, <code>cred_exfil.sh</code>, <code>benign_ci.sh</code>, and <code>Cargo.toml</code>) with <code>--cra-pack</code>, <code>--compliance-report</code>, and <code>--fail-on high</code> enabled simultaneously:</p>
+          <pre><code>$ ap scan ./agent-fixture \
+    --cra-pack ./fixture-cra \
+    --compliance-report ./fixture-compliance.html \
+    --org "Example Security" \
+    --repo-label "org/agent-fixture" \
+    --fail-on high \
+    --json</code></pre>
+          <p><code>ap 2.114.0</code> atomically flushed all <code>6</code> CRA evidence pack files plus the <code>13,840 B</code> offline HTML5 compliance report (including Section 5 — Autonomous Agent Guardrails checklist — and informational SOC 2 <code>CC6.1</code>/<code>CC6.6</code>/<code>CC7.1</code>/<code>CC8.1</code> control mappings, which are technical evidence rather than a CPA audit opinion) to disk <strong>before</strong> returning <code>exit 1</code>:</p>
+          <pre><code>security_findings (7 across 4/4 autonomous agent guardrail families):
+  Guardrail #1  high      CWE-693/CWE-284  agent_run.sh:3,4        (2 hits: CLI sandbox bypass + automated --no-verify)
+  Guardrail #2  critical  CWE-94/CWE-427   host_tamper.sh:3,4      (2 hits: LD_PRELOAD + .git/hooks tamper)
+  Guardrail #3  critical  CWE-506/CWE-269  lockout_persist.sh:3,4  (2 hits: firewall disable + reverse shell)
+  Guardrail #4  critical  CWE-200/CWE-522  cred_exfil.sh:3         (1 hit: private key read + remote webhook POST)
+
+negative_control:
+  benign_ci.sh  0 findings  (reads $HOME/.ssh/id_ed25519.pub [.pub excluded], git status --short, curl -fsSL https://example.com/healthz)
+
+evidence_outputs (written atomically prior to exit 1):
+  fixture-cra/               5 evidence files + 1 self-excluding MANIFEST.sha256 (5/5 verified)
+  fixture-compliance.html    13,840 B (Section 5 Agent Guardrails + informational SOC 2 CC6.1/CC6.6/CC7.1/CC8.1)
+
+compliance_attestation (shared deterministic digest in compliance report &amp; ENISA JSON scaffolds):
+  zero_source_code_retention: true
+  attestation_sha256:         sha256:4812ce205ec060bb6c86eb045155d4e0716d00236145603a7525def757d75c3d</code></pre>
+          <p>The <code>attestation_sha256</code> digest is computed deterministically over sorted canonical JSON fields <code>(schema_version, control_statuses, finding_fingerprints, cbom_summary)</code> in <code>compliance.rs</code> (excluding run timestamps), so two consecutive fixture runs produced the identical digest (<code>sha256:4812ce205ec060bb6c86eb045155d4e0716d00236145603a7525def757d75c3d</code>), while <code>benign_ci.sh</code> triggered <code>0</code> findings despite reading <code>$HOME/.ssh/id_ed25519.pub</code> and calling <code>curl -fsSL https://example.com/healthz</code>.</p>
+
+          <h2>3. Workspace-Trust VSIX (<code>17.7 KiB</code>) and GitHub Action (<code>xgbtxy/ap@v2.114.0</code>)</h2>
+          <p>In <code>editors/vscode/src/extension.ts</code> (<code>+47 / -6</code> lines), <code>ap-security-pqc-2.114.0.vsix</code> (<code>18,136 B</code> / <code>17.7 KiB</code>, thin Node shim with zero runtime npm dependencies) adds two Command Palette commands — <code>ap.exportComplianceReport</code> and <code>ap.exportCraPack</code> — to export offline HTML5/Markdown compliance reports or 6-file EU CRA directories directly from VS Code or Cursor. The extension spawns <code>ap</code> strictly via <code>execFile</code> (<code>shell: false</code>) and enforces VS Code Workspace Trust so untrusted workspaces cannot override workspace-scoped <code>ap.binaryPath</code> or <code>ap.rulepackPath</code> settings (falling back to the user's configured or <code>PATH</code>-resolved <code>ap</code> binary; pin an absolute user-level <code>ap.binaryPath</code> if your environment requires hard <code>PATH</code> isolation).</p>
+          <p>On the CI side, <code>action.yml</code> (<code>+84 / -20</code> lines in <a href="https://github.com/xgbtxy/ap/commit/2a9cf36" target="_blank" rel="noopener noreferrer"><code>2a9cf36</code></a>, followed by <a href="https://github.com/xgbtxy/ap/commit/c2e8d0d" target="_blank" rel="noopener noreferrer"><code>c2e8d0d</code></a> syncing <code>v2.114.0</code> <code>SHA256SUMS</code> across Homebrew <code>Formula/ap.rb</code>, Scoop <code>bucket/ap.json</code>, and <code>action.yml</code>) extends <code>xgbtxy/ap@v2.114.0</code> to emit CRA evidence directories alongside compliance reports, CycloneDX 1.6 CBOMs, and SARIF 2.1.0 with strict POSIX-style path validation (<code>^[A-Za-z0-9._/-]+$</code>, rejecting <code>..</code>, leading <code>-</code>, spaces/backslashes, CR/LF, and output path collisions).</p>
+
+          <h2>Install and try it</h2>
+          <pre><code>$ brew install xgbtxy/ap/ap
+$ scoop bucket add xgbtxy https://github.com/xgbtxy/ap &amp;&amp; scoop install xgbtxy/ap
+$ ap scan . \
+    --cra-pack ./cra-pack \
+    --compliance-report compliance.html \
+    --org "Team" \
+    --repo-label "org/repo" \
+    --sarif scan.sarif \
+    --fail-on high
+$ curl -fLO https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix \
+    &amp;&amp; code --install-extension ap-security-pqc-2.114.0.vsix</code></pre>
+          <ul>
+            <li>Release <code>v2.114.0</code> (5-OS binaries, <code>ap-security-pqc-2.114.0.vsix</code>, <code>SHA256SUMS</code>): <a href="https://github.com/xgbtxy/ap/releases/tag/v2.114.0" target="_blank" rel="noopener noreferrer">v2.114.0</a></li>
+            <li>Product hub &amp; 25-rule table: <a href="../ap/">xgbtxy.github.io/ap/</a> · <a href="https://github.com/xgbtxy/ap/blob/main/docs/SECURITY_SCANNER.md" target="_blank" rel="noopener noreferrer"><code>docs/SECURITY_SCANNER.md</code></a></li>
+            <li>Previous essays &amp; video: <a href="ap-v2113-compliance-report-miou-pluto-synaptic-recall.html">Essay #33 (<code>v2.113.0</code>)</a> · <a href="ap-v2112-pqc-cbom-mcp-guardrails-vsix.html">Essay #32 (<code>rustls</code> PQC CBOM)</a> · <a href="https://www.youtube.com/watch?v=jzx-Wy14MZ8" target="_blank" rel="noopener noreferrer">Walkthrough (Ep 10)</a></li>
+            <li>Issues &amp; parser edge cases: <a href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap/issues</code></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="../ap/" data-i18n="nav_ap_product">ap Product</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=5.3" defer></script>
+</body>
+</html>
