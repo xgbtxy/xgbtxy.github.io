@@ -2303,3 +2303,39 @@ input[type="range"]::-moz-range-thumb {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* v5.6 Product Visual Showcase (ap/showcase.gif) */
+.showcase-block {
+  margin-top: 28px;
+  max-width: 960px;
+}
+
+.showcase-frame {
+  margin: 0;
+  padding: 12px;
+  background: var(--bg-well);
+  border: 1px solid var(--accent-emerald-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+.showcase-img {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.showcase-caption {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}

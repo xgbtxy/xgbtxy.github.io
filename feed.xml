@@ -3,10 +3,17 @@
   <channel>
     <title>Yan Chen (xgbtxy) — Engineering Notes</title>
     <link>https://xgbtxy.github.io/</link>
-    <description>Deterministic Rust coding-agent harnesses (ap v2.114.0 · 1,719+ downloads across 98 releases · offline EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 24h/72h scaffolds) + 25 rules (14 CWE + 7 SDK-gated MCP + 4 autonomous agent guardrails) + offline SOC 2/NSA CNSA 2.0 --compliance-report + 17.7 KiB Workspace-Trust VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 agent ap usage + OpenSSF cargo-audit/cargo-fuzz · 38 stdio MCP tools · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · TokenRadar MIT LLM cost calculator · 2 MIT Standby MCP Pay-Per-Event Actors · Gensyn x Delphi evidence mining), zero-dependency Node 20 .mcpb agent bundles, 35 technical essays, 10 public 1080p demos (incl. Ep 11), empirical benchmarks, upstream open-source fixes (108 mainline merged PRs across 62 repos), and 18 Verified IETF RFC technical errata (126 verified upstream PR/IETF artifacts across 63 orgs).</description>
+    <description>Deterministic Rust coding-agent harnesses (ap v2.115.0 · 1,859+ downloads across 99 releases · offline EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 24h/72h scaffolds) + 28 rules (14 CWE + 7 SDK-gated MCP + 4 autonomous agent-exploit + 3 Counter-BLA/IPI Poison guardrails) + offline SOC 2/NSA CNSA 2.0 --compliance-report + antigravity-sdk + dual 5-platform .mcpb + 17.7 KiB Workspace-Trust VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 agent ap usage + OpenSSF cargo-audit/cargo-fuzz · 38 stdio MCP tools · 13 Official MCP Registry servers under io.github.xgbtxy/* · 4 live Cloudflare x402 v2 Workers · 2 live public Apify Store Standby MCP Pay-Per-Event Actors · TokenRadar MIT LLM cost calculator · Gensyn x Delphi evidence mining), zero-dependency Node 20 .mcpb agent bundles, 36 technical essays, 11 public 1080p demos (incl. Ep 12), empirical benchmarks, upstream open-source fixes (109 mainline merged PRs across 63 repos incl. PrefectHQ/prefect#24103 &amp; 25 ASF merges / 9 apache/opendal), 18 Verified IETF RFC technical errata (127 verified upstream PR/IETF artifacts across 64 orgs &amp; SDOs), and public technical comments submitted to NIST SP 800-108r2 &amp; SP 2400-102e2026.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 05:25:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 01:25:00 GMT</lastBuildDate>
     <atom:link href="https://xgbtxy.github.io/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Four Specification-Boundary Patches (OpenDAL #9723, Iceberg-Go #2803, Validator #1720, Prometheus #2271) and Public Technical Comments on NIST SP 800-108r2 &amp; SP 2400-102</title>
+    <link>https://xgbtxy.github.io/essays/25-asf-opendal-and-nist-comments.html</link>
+    <guid isPermaLink="true">https://xgbtxy.github.io/essays/25-asf-opendal-and-nist-comments.html</guid>
+    <pubDate>Wed, 09 Dec 2026 06:10:00 +0000</pubDate>
+    <description>Verbatim diffs and boundary analysis from apache/opendal#9723 (90dfa1f5, 9th OpenDAL / 25th ASF mainline merge), apache/iceberg-go#2803 (21c7dd1d), go-playground/validator#1720 (adba5467), and prometheus/client_golang#2271 (77143b4d), alongside public technical comments submitted on 2026-12-09 to NIST SP 800-108 Rev. 2 (Pre-Draft Call) and NIST SP 2400-102e2026 (Initial Public Draft).</description>
+  </item>
   <item>
     <title>Fail-Closed Verification in Practice: Decoding Jupiter JLP on Solana L1, HTTP 402 MCP Discovery, and Local Agent CI Gates</title>
     <link>https://xgbtxy.github.io/essays/x402-solana-jlp-tokenradar-and-ap-gates-field-report.html</link>

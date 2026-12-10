@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Essays &amp; Engineering Notes | Yan Chen (xgbtxy)</title>
-  <meta name="description" content="Long-form engineering essays by Yan Chen (xgbtxy) on deterministic Rust tooling (xgbtxy/ap v2.114.0, 1,719+ downloads across 98 releases, offline EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 scaffolds + 10-language PQC CBOM + 25 CWE/MCP/Agent guardrail rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + 17.7 KiB VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 ap usage ledger, 38 stdio MCP tools), 35 technical essays, 10 public 1080p demos (incl. Ep 11), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, TokenRadar MIT LLM cost calculator, 2 MIT Standby MCP Actors, Gensyn x Delphi evidence mining, and 126 verified upstream PR/IETF artifacts across 63 orgs &amp; SDOs (108 mainline merged PRs across 62 repos + 18 Verified IETF RFC errata).">
+  <meta name="description" content="Long-form engineering essays by Yan Chen (xgbtxy) on deterministic Rust tooling (xgbtxy/ap v2.115.0, 1,859+ downloads across 99 releases, offline EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 scaffolds + 10-language PQC CBOM + 28 CWE/MCP/Agent-Exploit/Agent-Poison guardrail rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + antigravity-sdk + 17.7 KiB VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 ap usage ledger, 38 stdio MCP tools), 36 technical essays, 11 public 1080p demos (incl. Ep 12), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, 2 live public Apify Store Standby MCP Actors, TokenRadar MIT LLM cost calculator, Gensyn x Delphi evidence mining, 127 verified upstream PR/IETF artifacts across 64 orgs &amp; SDOs (109 mainline merged PRs across 63 repos incl. PrefectHQ/prefect#24103 &amp; 25 ASF / 9 OpenDAL + 18 Verified IETF RFC errata), and submitted public comments on NIST SP 800-108r2 &amp; SP 2400-102e2026.">
   <link rel="canonical" href="https://xgbtxy.github.io/essays/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
     <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yan Chen (xgbtxy) — Deterministic Rust &amp; MCP Primitives for Coding Agents (ap v2.114.0)">
+  <meta property="og:image:alt" content="Yan Chen (xgbtxy) — Deterministic Rust &amp; MCP Primitives for Coding Agents (ap v2.115.0)">
   <meta property="og:url" content="https://xgbtxy.github.io/essays/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="Essays &amp; Engineering Notes | Yan Chen (xgbtxy)">
   <meta name="twitter:description" content="Static, zero-tracker engineering notes by Yan Chen (xgbtxy).">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../styles.css?v=5.4">
+  <link rel="stylesheet" href="../styles.css?v=5.6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -87,7 +87,26 @@
             <div class="essay-meta">
               <span class="badge emerald">2026-12-09</span>
               <span class="badge">~9 min read</span>
-              <span class="badge">Essay #35 · New</span>
+              <span class="badge">Essay #36 · New</span>
+              <span class="badge">25 ASF Merges (OpenDAL #9723 · Iceberg-Go #2803) · RFC 5646/9110 · NIST SP 800-108r2 &amp; SP 2400-102e2026</span>
+            </div>
+            <h2 class="essay-feature-title"><a href="25-asf-opendal-and-nist-comments.html">Four Specification-Boundary Patches (OpenDAL #9723, Iceberg-Go #2803, Validator #1720, Prometheus #2271) and Public Technical Comments on NIST SP 800-108r2 &amp; SP 2400-102e2026</a></h2>
+            <p class="essay-feature-sub">Selected production diff hunks and interface-boundary analysis across apache/opendal#9723 (90dfa1f5, 9th OpenDAL / 25th ASF mainline merge), apache/iceberg-go#2803 (21c7dd1d), go-playground/validator#1720 (adba5467), and prometheus/client_golang#2271 (77143b4d), alongside public technical comment letters submitted on 2026-12-09 to NIST SP 800-108 Rev. 2 (Pre-Draft Call) and NIST SP 2400-102e2026 (Initial Public Draft).</p>
+            <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="25-asf-opendal-and-nist-comments.html">Read Essay #36 -&gt;</a>
+              <a class="pill-link" href="https://github.com/apache/opendal/pull/9723" target="_blank" rel="noopener noreferrer">opendal#9723</a>
+              <a class="pill-link" href="https://github.com/apache/iceberg-go/pull/2803" target="_blank" rel="noopener noreferrer">iceberg-go#2803</a>
+              <a class="pill-link" href="https://github.com/go-playground/validator/pull/1720" target="_blank" rel="noopener noreferrer">validator#1720</a>
+              <a class="pill-link" href="https://github.com/prometheus/client_golang/pull/2271" target="_blank" rel="noopener noreferrer">client_golang#2271</a>
+              <a class="pill-link" href="../ap/">ap Product &amp; 28 Rules</a>
+            </div></div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
+              <span class="badge emerald">2026-12-09</span>
+              <span class="badge">~9 min read</span>
+              <span class="badge">Essay #35</span>
               <span class="badge">Solana L1 JLP · x402 v2 MCP · TokenRadar · 108 PRs + 18 IETF · ap v2.114.0</span>
             </div>
             <h2 class="essay-feature-title"><a href="x402-solana-jlp-tokenradar-and-ap-gates-field-report.html">Fail-Closed Verification in Practice: Decoding Jupiter JLP on Solana L1, HTTP 402 MCP Discovery, and Local Agent CI Gates</a></h2>
@@ -97,7 +116,7 @@
               <a class="pill-link" href="../tokenradar/">TokenRadar v2.1.3</a>
               <a class="pill-link" href="https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/catalog" target="_blank" rel="noopener noreferrer">Solana L1 Catalog</a>
               <a class="pill-link" href="https://cf-x402-mcp.yan8925298.workers.dev" target="_blank" rel="noopener noreferrer">cf-x402-mcp</a>
-              <a class="pill-link" href="../ap/">ap Product &amp; 25 Rules</a>
+              <a class="pill-link" href="../ap/">ap Product &amp; 28 Rules</a>
             </div></div>
           </article>
 
@@ -151,7 +170,7 @@
               <a class="pill-link primary" href="ap-v2112-pqc-cbom-mcp-guardrails-vsix.html">Read Essay #32 -&gt;</a>
               <a class="pill-link" href="https://www.youtube.com/watch?v=jzx-Wy14MZ8" target="_blank" rel="noopener noreferrer">1080p Video (Ep 10)</a>
               <a class="pill-link" href="../ap/">ap Product &amp; Rules</a>
-              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.114.0" target="_blank" rel="noopener noreferrer">Latest ap v2.114.0</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.115.0" target="_blank" rel="noopener noreferrer">Latest ap v2.115.0</a>
               <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix" target="_blank" rel="noopener noreferrer">VS Code VSIX (17.7 KiB)</a>
             </div></div>
           </article>
@@ -780,6 +799,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../app.js?v=5.4" defer></script>
+  <script src="../app.js?v=5.6" defer></script>
 </body>
 </html>

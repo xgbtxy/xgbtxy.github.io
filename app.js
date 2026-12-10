@@ -251,7 +251,7 @@
       store_kicker: "Live x402 v2 Agent Store · $0 Sample -> $0.01–$0.02 USDC",
       store_title: "Live Paid MCP Endpoints & Browserless Actors",
       store_desc: "No signup, no API key. Inspect output schemas free via ?sample=true (or live /scan & /api/catalog), wire Streamable HTTP /mcp into Claude/Cursor, or settle per call in Base / Solana USDC.",
-      store_workers_title: "1. Live Endpoints & MIT Actor Repos",
+      store_workers_title: "1. Live Endpoints & Public Apify Store Actors",
       store_mcp_title: "2. Wire Streamable HTTP /mcp (Claude / Cursor)",
       store_curl_title: "3. Test Free ($0) in 10 Seconds via curl",
       store_cta_guide: "60-Second Quickstart Guide ->",
@@ -266,12 +266,12 @@
       eco_cat_safety: "AI Safety & FinOps (3)",
       eco_cat_defi: "DeFi & Chain Guards (3)",
       nav_quickstart: "Quickstart",
-      qs_kicker: "30-Second Setup · ap v2.114.0",
+      qs_kicker: "30-Second Setup · ap v2.115.0",
       qs_title: "One-Command Install, EU CRA + PQC CBOM Scan & Scoped MCP Explorer",
-      qs_desc: "Install via Homebrew Tap, Scoop Bucket, Docker OCI, or the 17.7 KiB VS Code/Cursor VSIX; run offline EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM & Art. 14 scaffolds) + 10-language PQC CBOM + 25 CWE/MCP/Agent rules + offline SOC 2/CISA/OWASP MCP compliance reports or 8/8 coding-agent ap usage audits; or pick a fail-closed MCP profile cutting turn-1 schema bytes by up to 95.9%.",
-      qs_read_essay: "Explore v2.114.0 Release ->",
+      qs_desc: "Install via Homebrew Tap, Scoop Bucket, Docker OCI, antigravity-sdk, or the 17.7 KiB VS Code/Cursor VSIX; run offline EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM & Art. 14 scaffolds) + 10-language PQC CBOM + 28 CWE/MCP/Agent-Exploit/Poison rules + offline SOC 2/CISA/OWASP MCP compliance reports or 8/8 coding-agent ap usage audits; or pick a fail-closed MCP profile cutting turn-1 schema bytes by up to 95.9%.",
+      qs_read_essay: "Explore v2.115.0 Release ->",
       qs_install_title: "1. Install or Wire MCP",
-      qs_profile_title: "2. Pick Fail-Closed MCP Profile (Live v2.114.0)",
+      qs_profile_title: "2. Pick Fail-Closed MCP Profile (Live v2.115.0)",
       qs_copy: "Copy",
       qs_stat_bytes: "Schema Bytes",
       qs_stat_save: "vs. full (35,877 B)",
@@ -284,17 +284,17 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.114.0 (1,719+ dls · 98 rels · EU CRA Pack + PQC CBOM + 25 Rules + VSIX) · 13 MCP Registry · 126 PR/IETF · 10 Demos · 35 Essays",
+      hero_status: "MIT · Pure Rust · ap v2.115.0 (1,859+ dls · 99 rels · EU CRA Pack + PQC CBOM + 28 Rules + VSIX) · 13 MCP Registry · 127 PR/IETF (25 ASF) · 11 Demos · 36 Essays",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
-      proof_1_label: "xgbtxy/ap · 1,719+ dls (98 rels) · EU CRA + PQC CBOM + 25 Rules + SOC 2",
-      proof_2_label: "108 mainline PRs (62 repos) + 18 IETF errata across 63 orgs",
-      proof_3_label: "13 Official MCP Registry · 4 live x402 Workers · TokenRadar",
-      proof_4_label: "Technical essays · 10 isolated 1080p demos (incl. Ep 11)",
+      proof_1_label: "xgbtxy/ap · 1,859+ dls (99 rels) · EU CRA + PQC CBOM + 28 Rules + SOC 2",
+      proof_2_label: "109 mainline PRs (Prefect#24103 & 25 ASF) + 18 IETF errata across 64 orgs",
+      proof_3_label: "13 Official MCP Registry · 4 x402 Workers · 2 Public Apify Store Actors",
+      proof_4_label: "Technical essays · 11 isolated 1080p demos (incl. Ep 12)",
       est_kicker: "Interactive Benchmark Calculator",
       est_title: "ap Context-Waste & Token-Savings Estimator",
       est_desc:
@@ -315,7 +315,7 @@
       bar_saved_lbl: "Estimated reduction",
       est_disclaimer:
         "Honest benchmark note: Estimates use empirical trace bounds (101,108 tool-call traces on xgbtxy/ap v2.94.0, 36.7%–83.3% token-waste reduction, 1.52x–2.36x speedup). Actual savings depend on repo size and task mix; run ap bench locally—including its negative controls—to measure your own repo.",
-      code_qs_title: "ap v2.114.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
+      code_qs_title: "ap v2.115.0 Quickstart (Direct CLI · Zero MCP Schema Overhead)",
       btn_copy: "Copy",
       btn_copied: "Copied",
       btn_copy_addr: "Copy Address",
@@ -340,7 +340,7 @@
       sieve_bar_retained: "Digest retained",
       sieve_bar_saved: "Noise collapsed to FTS5",
       sieve_digest_title: "Sieved Digest Output (Verbatim Indexed in FTS5)",
-      sieve_cli_title: "Run Locally With ap v2.114.0",
+      sieve_cli_title: "Run Locally With ap v2.115.0",
       essays_kicker: "Engineering Notes · Long-Form",
       essays_title: "Featured Essays",
       essays_desc:
@@ -382,7 +382,7 @@
       flagship_desc:
         "Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) & Move (.move) analyzers, depth-4 inter-procedural Solidity/Vyper CEI tracing (C3 super dispatch + typed using-for), embedded SQLite FTS5 sieve + co-read recall graph, 38 stdio MCP tools, 438 Rust tests, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.",
       x402_stack_desc:
-        "Four stateless Streamable HTTP MCP Workers on Cloudflare: cf-x402-mcp v0.4.2 (Base USDC, 69 tests, 4.8 KB secret compaction), coingecko-longtail-agent v0.5.0 (Solana USDC, CoinGecko Pro megafilter, /price-check swap gate, /why-moved wash forensics & Solana Actions v2 Blinks), base-stock-sentinel-mcp v0.3.0 (478 Base B20 equities, 37 tests), and solana-perps-pred-sentinel v0.2.0 (Solana L1 Anchor JLP/Drift verifier + pre-trade guard, 50 tests) — alongside 2 MIT Standby /mcp Apify PPE Actors, io.github.xgbtxy/ap, delphi-evidence-miner, and 4 zero-dep .mcpb bundles.",
+        "Four stateless Streamable HTTP MCP Workers on Cloudflare: cf-x402-mcp v0.4.2 (Base USDC, 69 tests, 4.8 KB secret compaction), coingecko-longtail-agent v0.5.0 (Solana USDC, CoinGecko Pro megafilter, /price-check swap gate, /why-moved wash forensics & Solana Actions v2 Blinks), base-stock-sentinel-mcp v0.3.0 (478 Base B20 equities, 37 tests), and solana-perps-pred-sentinel v0.2.0 (Solana L1 Anchor JLP/Drift verifier + pre-trade guard, 50 tests) — alongside 2 live public Apify Store Standby /mcp PPE Actors, io.github.xgbtxy/ap, delphi-evidence-miner, and 4 zero-dep .mcpb bundles.",
       oag_desc:
         "Guardrail and deterministic verification layer for open agentic web workflows, with live interactive demo and upstream integration PR.",
       fcg_desc:
@@ -415,8 +415,9 @@
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
       chip_shield: "content-hashed anchors + TTL file leases",
-      sub_prs: "126 Verified Upstream PR & IETF Artifacts Across 63 Orgs (108 Mainline Merged PRs Across 62 Repos + 18 Verified IETF Errata)",
-      recent_prs_label: "Fresh Verified Merges · 2026-12-03 / 12-09",
+      sub_prs: "127 Verified Upstream PR & IETF Artifacts Across 64 Orgs (109 Mainline Merged PRs Across 63 Repos incl. PrefectHQ/prefect#24103 & 25 ASF / 9 OpenDAL + 18 Verified IETF Errata)",
+      recent_prs_label: "Fresh Verified Merges · 2026-12-03 / 12-10",
+      pr_prefect_24103_desc: "Raise httpcore.ConnectTimeout instead of AssertionError when SSRF-protected connect_tcp timeout expires",
       pr_opendal_9723_desc: "Align directory error mapping and Windows delete in services/compfs with services/fs",
       pr_validator_1720_desc: "Validate multiple extensions with unique singletons in strict BCP 47 language tags",
       pr_iceberg_2803_desc: "Enforce required-column check and support variant in UpdateSchema.AddColumn",
@@ -451,9 +452,9 @@
       rfc_2_note: "Verified technical erratum on RFC 10041 Section 4.2.5.",
       rfc_3_note: "Verified CDDL syntax erratum on RFC 8995 Section 5.7 (OPS Area).",
       research_note:
-        "Additional independent systems manuscripts are currently under peer review — public identity indexed via ORCID 0009-0003-3963-6428.",
+        "Public standards & governance filings (2026-12-09): submitted public technical comments to NIST SP 800-108 Rev. 2 (Pre-Draft Call) & NIST SP 2400-102e2026 (Initial Public Draft, DOI 10.6028/NIST.SP.2400-102e2026.ipd), signed individual Google CLA, and submitted an OpenSSF / LF Alpha-Omega Q1 2027 grant inquiry (under review). Additional independent systems manuscripts are under peer review — public identity indexed via ORCID 0009-0003-3963-6428.",
       demos_kicker: "YouTube · Isolated 1080p Terminal Captures",
-      demos_title: "10 Public Technical Demos",
+      demos_title: "11 Public Technical Demos",
       demos_desc:
         "Short, narrated terminal walkthroughs recorded strictly on public repositories with reproducible CLI output.",
       ep1_title: "xgbtxy/ap Pure-Rust Agent Primitives Overview",
@@ -476,8 +477,10 @@
       ep10_desc: "Real-binary ap v2.112.0 demo: 192-file rustls CycloneDX 1.6 CBOM (17 assets / 149 call sites), 5/5 SDK-gated AP-MCP-001..005 smoke test, Workspace-Trust VSIX & GitHub Action.",
       ep11_title: "Offline EU CRA Evidence Pack (--cra-pack), 4 Agent Guardrails & 17.7 KiB VSIX",
       ep11_desc: "Real-binary ap v2.114.0 demo: 141-file self-scan in 9.134s (95,140 B CycloneDX 1.6 SBOM+CBOM, Art. 14 24h/72h scaffolds, 5/5 MANIFEST.sha256), 4/4 agent escape guardrails (25 rules) & Workspace-Trust VSIX.",
-      ep_all_title: "Full 10-Episode 1080p Demo Playlist",
-      ep_all_desc: "Watch all 10 public episodes in order covering EU CRA evidence packs & autonomous agent guardrails, PQC CBOM & MCP rules, ap scan SARIF/Action, 8-agent usage audits, and deterministic harnesses.",
+      ep12_title: "Fail-Closed Verification: x402 MCP + Solana L1 JLP + TokenRadar + ap CI Gates",
+      ep12_desc: "Live 1080p terminal walkthrough verifying HTTP 402 MCP endpoint discovery & auditing, Solana L1 Jupiter JLP binary decoding, TokenRadar 80/20 hybrid routing, and deterministic ap CI security gates.",
+      ep_all_title: "Full 11-Episode 1080p Demo Playlist",
+      ep_all_desc: "Watch all 11 public episodes in order covering fail-closed x402/Solana/ap CI gates, EU CRA evidence packs & agent guardrails, PQC CBOM & MCP rules, ap scan SARIF/Action, 8-agent usage audits, and deterministic harnesses.",
       ep_all_cta: "Open YouTube Playlist ->",
       demo_watch: "Watch on YouTube ->",
       kit_kicker: "Free MIT Companion Bundle",
@@ -547,7 +550,7 @@
       store_kicker: "在线 x402 v2 付费 MCP 商店 · $0 免费试跑 -> $0.01–$0.02 USDC",
       store_title: "即插即用付费 MCP 端点与无浏览器 Actor 商店",
       store_desc: "无需注册、无需 API Key。先用 ?sample=true 或免费路径（/scan、/api/catalog）零成本验证结构，再直连 /mcp 或按次支付 Base / Solana USDC。",
-      store_workers_title: "1. 在线生产端点与开源 Actor 仓库",
+      store_workers_title: "1. 在线生产端点与公开 Apify Store Actor",
       store_mcp_title: "2. 一键接入 Claude / Cursor (Streamable HTTP /mcp)",
       store_curl_title: "3. 10 秒免费 curl 实测 ($0)",
       store_cta_guide: "60 秒接入与实战教程 ->",
@@ -562,12 +565,12 @@
       eco_cat_safety: "AI 安全与成本 (3)",
       eco_cat_defi: "DeFi 与链上守卫 (3)",
       nav_quickstart: "一键安装",
-      qs_kicker: "30 秒上手 · ap v2.114.0",
+      qs_kicker: "30 秒上手 · ap v2.115.0",
       qs_title: "一键安装、EU CRA 证据包 / 后量子 CBOM 扫描与精简 MCP 档位",
-      qs_desc: "支持 Homebrew Tap、Scoop Bucket、多架构 Docker OCI 与 17.7 KiB VS Code/Cursor VSIX 插件；支持离线 EU CRA --cra-pack 证据包 + 10 语言 CycloneDX 1.6 后量子 CBOM + 25 条 CWE/MCP/自主代理护栏 + 离线 SOC 2/CISA/OWASP MCP 合规证据报告 + 8/8 代理用量账本，以及最高缩减 95.9% 的 MCP 档位。",
-      qs_read_essay: "查看 v2.114.0 正式发版 ->",
+      qs_desc: "支持 Homebrew Tap、Scoop Bucket、多架构 Docker OCI、antigravity-sdk 与 17.7 KiB VS Code/Cursor VSIX 插件；支持离线 EU CRA --cra-pack 证据包 + 10 语言 CycloneDX 1.6 后量子 CBOM + 28 条 CWE/MCP/自主代理/反投毒护栏 + 离线 SOC 2/CISA/OWASP MCP 合规证据报告 + 8/8 代理用量账本，以及最高缩减 95.9% 的 MCP 档位。",
+      qs_read_essay: "查看 v2.115.0 正式发版 ->",
       qs_install_title: "1. 一行安装或接入 MCP",
-      qs_profile_title: "2. 切换失败关闭 MCP 档位（v2.114.0 实测）",
+      qs_profile_title: "2. 切换失败关闭 MCP 档位（v2.115.0 实测）",
       qs_copy: "复制",
       qs_stat_bytes: "Schema 字节",
       qs_stat_save: "相比全量 (35,877 B)",
@@ -580,17 +583,17 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.114.0 (1,719+ 下载 · 98 版本 · EU CRA 证据包 + 后量子 CBOM + 25 规则 + VSIX) · 13 官方 MCP · 126 上游 PR/IETF 实证 · 10 期演示 · 35 篇长文",
+      hero_status: "MIT · 纯 Rust · ap v2.115.0 (1,859+ 下载 · 99 版本 · EU CRA 证据包 + 后量子 CBOM + 28 规则 + VSIX) · 13 官方 MCP · 127 上游 PR/IETF 实证 (25 ASF) · 11 期演示 · 36 篇长文",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
-      proof_1_label: "xgbtxy/ap · 1,719+ 累计下载 (98 版本) · EU CRA + 后量子 CBOM + 25 规则 + SOC 2",
-      proof_2_label: "108 主干合并 PR（62 仓）+ 18 IETF 勘误（跨 63 组织）",
-      proof_3_label: "13 官方 MCP Registry · 4 在线 x402 Worker · TokenRadar",
-      proof_4_label: "深度工程长文 · 10 期 1080p 纯净演示（含 Ep 11）",
+      proof_1_label: "xgbtxy/ap · 1,859+ 累计下载 (99 版本) · EU CRA + 后量子 CBOM + 28 规则 + SOC 2",
+      proof_2_label: "109 主干合并 PR（含 Prefect#24103 与 25 ASF）+ 18 IETF 勘误（跨 64 组织）",
+      proof_3_label: "13 官方 MCP Registry · 4 在线 x402 Worker · 2 公开 Apify Store Actor",
+      proof_4_label: "深度工程长文 · 11 期 1080p 纯净演示（含 Ep 12）",
       est_kicker: "交互式基准估算器",
       est_title: "ap 上下文浪费与 Token 节省估算器",
       est_desc:
@@ -611,7 +614,7 @@
       bar_saved_lbl: "预估压缩比例",
       est_disclaimer:
         "实测声明：以上估算基于 xgbtxy/ap v2.94.0 在 101,108 条工具调用轨迹上的实测区间（Token 浪费降低 36.7%–83.3%，端到端提速 1.52x–2.36x）。真实收益取决于仓库体量与任务结构，建议本地运行 ap bench（含负对照样本）验证你自己的代码库。",
-      code_qs_title: "ap v2.114.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
+      code_qs_title: "ap v2.115.0 快速上手（直连 CLI · 零 MCP Schema 开销）",
       btn_copy: "复制",
       btn_copied: "已复制",
       btn_copy_addr: "复制地址",
@@ -636,7 +639,7 @@
       sieve_bar_retained: "摘要保留占比",
       sieve_bar_saved: "噪声已折入 FTS5",
       sieve_digest_title: "压薄后摘要输出（原文全量索引至 FTS5）",
-      sieve_cli_title: "使用 ap v2.114.0 本地运行",
+      sieve_cli_title: "使用 ap v2.115.0 本地运行",
       essays_kicker: "深度工程笔记",
       essays_title: "精选工程长文",
       essays_desc:
@@ -678,7 +681,7 @@
       flagship_desc:
         "纯 Rust 单二进制工具箱，集成 7 个核心 crate（atlas、splice、probe、sieve、guard、recall、baton）、8 套内置 Tree-sitter 语法解析器（C/C++20/Go/JS/Py/Rust/Solidity/TS）+ 原生 Vyper（.vy/.vyi）与 Move（.move）分析器、深度 4 跨过程 Solidity/Vyper CEI 追踪（C3 super 分发与类型化 using-for）、嵌入式 SQLite FTS5 压薄与共读关联记忆图、38 个 stdio MCP 工具、438 个 Rust 测试、5 平台 .mcpb + 多架构 GHCR OCI 双分发，并借 xgbtxy/.github 达成 100% 社区健康度。",
       x402_stack_desc:
-        "4 个在线 Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.2（Base USDC，69 测试）、coingecko-longtail-agent v0.5.0（Solana USDC，已接 CoinGecko Pro megafilter、/price-check 价差门禁、对倒取证与无私钥 Blinks v2）、base-stock-sentinel-mcp v0.3.0（478 只 Base B20 美股）与 solana-perps-pred-sentinel v0.2.0（Solana L1 Anchor JLP/Drift 解码与杠杆风控，50 测试），联动 2 个常驻 Standby /mcp Apify Actor、delphi-evidence-miner 与 13 个官方 MCP Registry 服务。",
+        "4 个在线 Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.2（Base USDC，69 测试）、coingecko-longtail-agent v0.5.0（Solana USDC，已接 CoinGecko Pro megafilter、/price-check 价差门禁、对倒取证与无私钥 Blinks v2）、base-stock-sentinel-mcp v0.3.0（478 只 Base B20 美股）与 solana-perps-pred-sentinel v0.2.0（Solana L1 Anchor JLP/Drift 解码与杠杆风控，50 测试），联动 2 个已公开上架 Apify Store 的常驻 Standby /mcp Actor、delphi-evidence-miner 与 13 个官方 MCP Registry 服务。",
       oag_desc:
         "面向开放 Agentic Web 工作流的护栏与确定性验证层，提供在线交互演示及主线集成 PR。",
       fcg_desc:
@@ -711,8 +714,9 @@
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
       chip_shield: "内容哈希锚点 + TTL 文件租约",
-      sub_prs: "126 项上游开源合并与标准勘误实证（跨 63 组织 · 108 个主干合并 PR 跨 62 仓 + 18 条 IETF Verified 勘误）",
-      recent_prs_label: "最新核验合并 · 2026-12-03 / 12-09",
+      sub_prs: "127 项上游开源合并与标准勘误实证（跨 64 组织 · 109 个主干合并 PR 跨 63 仓含 PrefectHQ/prefect#24103 与 25 ASF / 9 OpenDAL + 18 条 IETF Verified 勘误）",
+      recent_prs_label: "最新核验合并 · 2026-12-03 / 12-10",
+      pr_prefect_24103_desc: "修复 SSRF 防护 connect_tcp 超时抛出 httpcore.ConnectTimeout 而非 AssertionError",
       pr_opendal_9723_desc: "对齐 services/compfs 目录错误映射与 Windows 删除语义至 services/fs",
       pr_validator_1720_desc: "校验严格 BCP 47 语言标签中含多个唯一单字符扩展子标签的合规性",
       pr_iceberg_2803_desc: "修复 UpdateSchema.AddColumn 的必填列约束检查并支持 variant 类型",
@@ -747,9 +751,9 @@
       rfc_2_note: "RFC 10041 §4.2.5 官方确认技术勘误。",
       rfc_3_note: "RFC 8995 §5.7 CDDL 规范勘误（OPS 领域主席 Verified）。",
       research_note:
-        "另有多篇独立系统研究手稿处于同行评审在审阶段，公开学术身份索引见 ORCID 0009-0003-3963-6428。",
+        "公开标准评议与社区治理（2026-12-09）：已向 NIST SP 800-108 Rev. 2（Pre-Draft 征求意见）与 NIST SP 2400-102e2026（Initial Public Draft，DOI 10.6028/NIST.SP.2400-102e2026.ipd）正式提交公开技术评议，完成个人 Google CLA 签署，并提交 OpenSSF / LF Alpha-Omega Q1 2027 资助问询（在审）。另有多篇独立系统研究手稿处于同行评审在审阶段，公开学术身份见 ORCID 0009-0003-3963-6428。",
       demos_kicker: "YouTube · 1080p 纯净终端演示",
-      demos_title: "10 期公开技术演示",
+      demos_title: "11 期公开技术演示",
       demos_desc:
         "基于公开代码库录制的短时长终端实操视频，命令与输出均可本地复现。",
       ep1_title: "xgbtxy/ap 纯 Rust 代理原语总览",
@@ -772,8 +776,10 @@
       ep10_desc: "实测 192 文件 rustls 仓库 2.87 秒产出 CycloneDX 1.6 后量子 CBOM（17 项资产/149 调用），5/5 MCP 护栏烟测、Workspace Trust 零依赖 VSIX 与 GitHub Action。",
       ep11_title: "单二进制 Rust 离线 EU CRA 证据包与自主代理防逃逸实测：ap v2.114.0",
       ep11_desc: "实测 141 文件仓库 9.134 秒输出 6 文件 CRA 证据包（95,140 B CycloneDX 1.6 SBOM+CBOM、第 14 条草稿与 SHA-256 清单）、4/4 自主代理护栏（共 25 规则）与 17.7 KiB VSIX。",
-      ep_all_title: "全部 10 期 1080p 演示合集播放列表",
-      ep_all_desc: "按顺序观看全部 10 期公开实操演示，覆盖离线 EU CRA 证据包与自主代理防逃逸护栏、后量子 CBOM 与 MCP 护栏、ap scan SARIF/Action、8 代理用量账本与确定性底座。",
+      ep12_title: "Fail-Closed 实测：x402 MCP + Solana L1 + TokenRadar + ap CI",
+      ep12_desc: "1080p 终端实测：核验 HTTP 402 MCP 端点发现与审计、Solana L1 Jupiter JLP 链上字节解码、TokenRadar 80/20 混合路由与确定性 ap CI 安全门禁。",
+      ep_all_title: "全部 11 期 1080p 演示合集播放列表",
+      ep_all_desc: "按顺序观看全部 11 期公开实操演示，覆盖 Fail-Closed x402/Solana/ap CI 门禁、离线 EU CRA 证据包与自主代理护栏、后量子 CBOM 与 MCP 护栏、ap scan SARIF/Action 与 8 代理用量账本。",
       ep_all_cta: "打开 YouTube 合集列表 ->",
       demo_watch: "前往 YouTube 观看 ->",
       kit_kicker: "免费 MIT 配套模板",
@@ -1356,8 +1362,8 @@
   var QS_INSTALLS = {
     brew: {
       cmd: "brew install xgbtxy/ap/ap",
-      en: "macOS (ARM64/Intel) & Linux (ARM64/x86_64 musl) pinned to v2.114.0 SHA256SUMS. Verify with ap --version or ap scan . --pqc",
-      zh: "支持 macOS（ARM64/Intel）与 Linux（ARM64/x86_64 musl），SHA256 严格钉住 v2.114.0。安装后运行 ap --version 或 ap scan . --pqc 验证。"
+      en: "macOS (ARM64/Intel) & Linux (ARM64/x86_64 musl) pinned to v2.115.0 SHA256SUMS. Verify with ap --version or ap scan . --pqc",
+      zh: "支持 macOS（ARM64/Intel）与 Linux（ARM64/x86_64 musl），SHA256 严格钉住 v2.115.0。安装后运行 ap --version 或 ap scan . --pqc 验证。"
     },
     scoop: {
       cmd: "scoop bucket add ap https://github.com/xgbtxy/ap\nscoop install ap",
@@ -1365,7 +1371,7 @@
       zh: "Windows x64 原生单文件，直连仓库根目录 bucket/ap.json，支持 Scoop 自动追踪 GitHub Releases 更新。"
     },
     docker: {
-      cmd: "docker run --rm -i ghcr.io/xgbtxy/ap:2.114.0 mcp --profile scoped",
+      cmd: "docker run --rm -i ghcr.io/xgbtxy/ap:2.115.0 mcp --profile scoped",
       en: "Multi-arch OCI image (linux/amd64 + linux/arm64) running the 6-tool scoped stdio MCP server.",
       zh: "多架构 OCI 镜像（linux/amd64 + linux/arm64），直接启动 6 工具 scoped 精简模式 stdio MCP 服务。"
     },

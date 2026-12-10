@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four Specification-Boundary Patches (OpenDAL #9723, Iceberg-Go #2803, Validator #1720, Prometheus #2271) and Public Technical Comments on NIST SP 800-108r2 &amp; SP 2400-102e2026 — Yan Chen</title>
+  <meta name="description" content="Essay #36: selected diff hunks from apache/opendal#9723, apache/iceberg-go#2803, go-playground/validator#1720, and prometheus/client_golang#2271, plus public comments submitted to NIST SP 800-108r2 and SP 2400-102e2026.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/25-asf-opendal-and-nist-comments.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Four Specification-Boundary Patches and Public Technical Comments on NIST SP 800-108r2 &amp; SP 2400-102e2026">
+  <meta property="og:description" content="Selected diff hunks from apache/opendal#9723, apache/iceberg-go#2803, validator#1720, and client_golang#2271, plus public comments submitted on 2026-12-09 to NIST SP 800-108r2 and SP 2400-102e2026.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/25-asf-opendal-and-nist-comments.html">
+  <meta property="article:published_time" content="2026-12-09">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Four Specification-Boundary Patches and NIST SP 800-108r2 / SP 2400-102e2026 Comments">
+  <meta name="twitter:description" content="Essay #36: apache/opendal#9723, apache/iceberg-go#2803, validator#1720, client_golang#2271, and public technical comments to NIST SP 800-108r2 &amp; SP 2400-102e2026.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=5.6">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Four Specification-Boundary Patches (OpenDAL #9723, Iceberg-Go #2803, Validator #1720, Prometheus #2271) and Public Technical Comments on NIST SP 800-108r2 & SP 2400-102e2026",
+  "description": "Essay #36: selected diff hunks from apache/opendal#9723, apache/iceberg-go#2803, go-playground/validator#1720, and prometheus/client_golang#2271, plus public comments submitted to NIST SP 800-108r2 and SP 2400-102e2026.",
+  "url": "https://xgbtxy.github.io/essays/25-asf-opendal-and-nist-comments.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/25-asf-opendal-and-nist-comments.html",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": ["Apache OpenDAL", "Iceberg", "Prometheus", "NIST", "Cryptography", "Agentic AI", "Rust", "Go"]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../ap/" data-i18n="nav_ap_product">ap Product</a>
+          <a href="../index.html#x402-store" data-i18n="nav_x402">x402 Store</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Overview</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html">Essays</a>
+          <span aria-hidden="true">/</span>
+          <span>Essay #36</span>
+        </nav>
+        <div class="essay-meta">
+          <span class="badge emerald">2026-12-09</span>
+          <span class="badge">~10 min read</span>
+          <span class="badge">Essay #36 · Standards &amp; Upstream</span>
+        </div>
+        <h1>Four Specification-Boundary Patches (<code>OpenDAL #9723</code>, <code>Iceberg-Go #2803</code>, <code>Validator #1720</code>, <code>Prometheus #2271</code>) and Public Technical Comments on NIST <code>SP 800-108r2</code> &amp; <code>SP 2400-102e2026</code></h1>
+        <p class="article-subtitle">
+          Production diff hunks and interface-boundary analysis across <code>apache/opendal#9723</code> (<code>90dfa1f5</code>, 9th OpenDAL / 25th ASF mainline merge), <code>apache/iceberg-go#2803</code> (<code>21c7dd1d</code>), <code>go-playground/validator#1720</code> (<code>adba5467</code>), and <code>prometheus/client_golang#2271</code> (<code>77143b4d</code>), alongside public comment letters sent on <code>2026-12-09</code> to NIST <code>SP 800-108 Rev. 2</code> and <code>SP 2400-102e2026</code>.
+        </p>
+        <div class="link-pills">
+          <a class="pill-link primary" href="https://github.com/apache/opendal/pull/9723" target="_blank" rel="noopener noreferrer">apache/opendal#9723 -&gt;</a>
+          <a class="pill-link" href="https://github.com/apache/iceberg-go/pull/2803" target="_blank" rel="noopener noreferrer">apache/iceberg-go#2803</a>
+          <a class="pill-link" href="https://github.com/go-playground/validator/pull/1720" target="_blank" rel="noopener noreferrer">validator#1720</a>
+          <a class="pill-link" href="https://github.com/prometheus/client_golang/pull/2271" target="_blank" rel="noopener noreferrer">client_golang#2271</a>
+          <a class="pill-link" href="../ap/">ap Product</a>
+          <a class="pill-link" href="x402-solana-jlp-tokenradar-and-ap-gates-field-report.html">Prev: Essay #35</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section">
+      <div class="container">
+        <article class="prose">
+          <p>This engineering note records four upstream pull requests merged between <code>2026-12-08T17:32:01Z</code> and <code>2026-12-09T01:26:49Z</code> (<code>apache/opendal#9723</code>, <code>apache/iceberg-go#2803</code>, <code>go-playground/validator#1720</code>, and <code>prometheus/client_golang#2271</code>), together with two public technical comment submissions sent on <code>2026-12-09T04:46:38Z</code> in response to open NIST calls for comments on <strong>NIST SP 800-108 Revision 2</strong> (Pre-Draft Call for Comments) and <strong>NIST SP 2400-102e2026</strong> (Initial Public Draft, DOI <a href="https://doi.org/10.6028/NIST.SP.2400-102e2026.ipd" target="_blank" rel="noopener noreferrer"><code>10.6028/NIST.SP.2400-102e2026.ipd</code></a>).</p>
+          <p>Across these four code patches, each defect sat at an interface boundary between two specifications or runtime layers: <code>Win32</code> filesystem error and reparse-point semantics mapped onto POSIX-style storage error kinds (<code>apache/opendal#9723</code>), an Iceberg schema-evolution rule gated inside one arm of a Go type switch (<code>apache/iceberg-go#2803</code>), a multi-extension BCP 47 subtag sequence handed to a single-extension parser (<code>go-playground/validator#1720</code>), and multi-value HTTP <code>Content-Encoding</code> lists read via a first-value header getter (<code>prometheus/client_golang#2271</code>). Sections 5 and 6 summarize how the same boundary-checking approach applies to KDF input framing in <code>SP 800-108r1</code> and to multi-language agentic tool pipelines in <code>SP 2400-102e2026</code>.</p>
+
+          <h2>Scope and accounting notes (<code>2026-12-09T05:52Z</code>)</h2>
+          <ul>
+            <li><strong>Apache Software Foundation (ASF) merge accounting (<code>25</code> mainline merges across <code>8</code> Apache repositories)</strong>: Querying <code>gh search prs --author xgbtxy --merged --owner apache</code> returns <code>24</code> GitHub-state <code>MERGED</code> pull requests across <code>7</code> <code>apache/*</code> repositories: <a href="https://github.com/apache/opendal" target="_blank" rel="noopener noreferrer"><code>apache/opendal</code></a> (<code>9</code>: <code>#9075</code>, <code>#9077</code>, <code>#9137</code>, <code>#9139</code>, <code>#9637</code>, <code>#9717</code>, <code>#9718</code>, <code>#9720</code>, <code>#9723</code>), <a href="https://github.com/apache/arrow-go" target="_blank" rel="noopener noreferrer"><code>apache/arrow-go</code></a> (<code>5</code>: <code>#1677</code>, <code>#1678</code>, <code>#1682</code>, <code>#1683</code>, <code>#1750</code>), <a href="https://github.com/apache/datafusion-sqlparser-rs" target="_blank" rel="noopener noreferrer"><code>apache/datafusion-sqlparser-rs</code></a> (<code>4</code>: <code>#3045</code>, <code>#3046</code>, <code>#3052</code>, <code>#3053</code>), <a href="https://github.com/apache/iceberg-go" target="_blank" rel="noopener noreferrer"><code>apache/iceberg-go</code></a> (<code>2</code>: <code>#2793</code>, <code>#2803</code>), <a href="https://github.com/apache/iceberg-python" target="_blank" rel="noopener noreferrer"><code>apache/iceberg-python</code></a> (<code>2</code>: <code>#4488</code>, <code>#4489</code>), <a href="https://github.com/apache/beam" target="_blank" rel="noopener noreferrer"><code>apache/beam</code></a> (<code>1</code>: <code>#40798</code>), and <a href="https://github.com/apache/calcite" target="_blank" rel="noopener noreferrer"><code>apache/calcite</code></a> (<code>1</code>: <code>#5361</code>). The <code>25</code>th mainline ASF merge is <a href="https://github.com/apache/spark/pull/59732" target="_blank" rel="noopener noreferrer"><code>apache/spark#59732</code></a>, which Apache Spark's <code>merge_spark_pr.py</code> committer script merged into <code>master</code> (<a href="https://github.com/apache/spark/commit/925d91b19cb5c01dbb57be85915efd60cf06c71a" target="_blank" rel="noopener noreferrer"><code>925d91b1</code></a>) and <code>branch-4.x</code> (<a href="https://github.com/apache/spark/commit/8879d98836d01f721c37ae60503d5ac9ee3e5684" target="_blank" rel="noopener noreferrer"><code>8879d988</code></a>) while closing the GitHub pull request (<code>state: "CLOSED"</code>). At that <code>05:52Z</code> snapshot, the cumulative public ledger stood at <code>108</code> mainline merged pull requests across <code>62</code> repositories and <code>18</code> <code>Verified</code> IETF RFC technical errata (<code>0</code> Rejected, <code>10</code> <code>Held for Document Update</code>) across <code>63</code> organizations and standards bodies (<code>126</code> verified items total; subsequent merges such as <code>PrefectHQ/prefect#24103</code> update the live GitHub query count).</li>
+            <li><strong>Status of public comments and governance filings</strong>: The two NIST notes summarized in Sections 5 and 6 were submitted by email on <code>2026-12-09T04:46:38Z</code> to NIST's open public comment mailboxes (comments on <code>SP 800-108</code> pre-draft close December 18, 2026; <code>SP 2400-102e2026</code> is an Initial Public Draft). They are public commenter submissions awaiting editorial review, not adopted NIST text or endorsements. Every cryptographic or protocol counterexample in those notes is a generic property of the published draft specification or a result already published in cited literature (such as Bhaumik et al., IACR ePrint <a href="https://eprint.iacr.org/2025/1586" target="_blank" rel="noopener noreferrer"><code>2025/1586</code></a> and <a href="https://eprint.iacr.org/2025/1123" target="_blank" rel="noopener noreferrer"><code>2025/1123</code></a>); no specific product, implementation, or unpatched vulnerability is described. Separately on <code>2026-12-09</code>, an individual Google CLA was signed for future upstream contributions, and a seasonal grant inquiry was submitted to OpenSSF / Linux Foundation Alpha-Omega (<code>2026-12-09T04:14:13Z</code>, under review — not an awarded grant).</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Item</th><th>Merged / Submitted (UTC)</th><th>Commit / Reference</th><th>Diff / Scope</th><th>Boundary Addressed</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><a href="https://github.com/prometheus/client_golang/pull/2271" target="_blank" rel="noopener noreferrer"><code>prometheus/client_golang#2271</code></a></td><td><code>2026-12-08T17:32:01Z</code></td><td><a href="https://github.com/prometheus/client_golang/commit/77143b4d04ab22868135f2deac67cea7f3ea8c51" target="_blank" rel="noopener noreferrer"><code>77143b4d</code></a></td><td><code>+95 / -25</code> (<code>2</code> files)</td><td>RFC 9110 §8.4 / §5.6.1.2 <code>Content-Encoding</code> lists &amp; §15.5.6 <code>405 Allow: POST</code></td></tr>
+                <tr><td><a href="https://github.com/apache/iceberg-go/pull/2803" target="_blank" rel="noopener noreferrer"><code>apache/iceberg-go#2803</code></a></td><td><code>2026-12-08T18:42:21Z</code></td><td><a href="https://github.com/apache/iceberg-go/commit/21c7dd1d439ac8f17b9516f8db60340328c339a2" target="_blank" rel="noopener noreferrer"><code>21c7dd1d</code></a></td><td><code>+233 / -4</code> (<code>3</code> files)</td><td>Iceberg v3 <code>VariantType</code> &amp; required non-primitive check in <code>UpdateSchema.addColumn</code></td></tr>
+                <tr><td><a href="https://github.com/go-playground/validator/pull/1720" target="_blank" rel="noopener noreferrer"><code>go-playground/validator#1720</code></a></td><td><code>2026-12-09T00:26:06Z</code></td><td><a href="https://github.com/go-playground/validator/commit/adba54676ebb9bba1e8897064a1dea570c6fcba4" target="_blank" rel="noopener noreferrer"><code>adba5467</code></a></td><td><code>+96 / -3</code> (<code>3</code> files)</td><td>RFC 5646 §2.2.6 unique-singleton check across multi-extension strict BCP 47 tags</td></tr>
+                <tr><td><a href="https://github.com/apache/opendal/pull/9723" target="_blank" rel="noopener noreferrer"><code>apache/opendal#9723</code></a></td><td><code>2026-12-09T01:26:49Z</code></td><td><a href="https://github.com/apache/opendal/commit/90dfa1f546b0164f8bb6e953c72b08b22429e5e6" target="_blank" rel="noopener noreferrer"><code>90dfa1f5</code></a></td><td><code>+348 / -68</code> (<code>4</code> files)</td><td>Windows <code>IsADirectory</code> / <code>NotADirectory</code> mapping &amp; NTFS junction delete in <code>services/compfs</code></td></tr>
+                <tr><td>NIST <code>SP 800-108r2</code> Pre-Draft Comments</td><td><code>2026-12-09T04:46:38Z</code></td><td>Public comment submission</td><td><code>5</code> questions (Q1–Q5)</td><td>Fixed-offset counter + <code>h</code>-bit FB chaining + injective <code>X</code>, KC table column, legacy DP annex, <code>[L]_2</code> bound</td></tr>
+                <tr><td>NIST <code>SP 2400-102e2026</code> IPD Comments</td><td><code>2026-12-09T04:46:38Z</code></td><td>Public comment submission</td><td><code>4</code> line-anchored items</td><td>Compaction taint preservation, MCP parser desync, heterogeneous + deterministic gates, 4-tuple Pareto reporting</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>1. <code>apache/opendal#9723</code> (<code>90dfa1f5</code>): directory error mapping and Windows deletion in <code>services/compfs</code></h2>
+          <p>Apache OpenDAL's <code>services/compfs</code> backend executes filesystem operations over <code>compio</code> (<code>io_uring</code> on Linux, IOCP on Windows). Pull request <a href="https://github.com/apache/opendal/pull/9723" target="_blank" rel="noopener noreferrer"><code>apache/opendal#9723</code></a> (<code>fix(services/compfs): align directory error mapping and Windows delete with services/fs</code>, <code>+348 / -68</code> across <code>4</code> files) addresses two areas in <code>core/services/compfs/src/</code>:</p>
+          <ol>
+            <li><strong>Windows error-kind mapping and directory-target checks on <code>copy</code> and <code>rename</code></strong>: For the <code>copy</code> and <code>rename</code> path cases addressed by this patch, as documented in the <code>refine_path_error</code> doc comment in <code>core.rs</code>, Windows reports a directory target as <code>ERROR_ACCESS_DENIED</code> (<code>std::io::ErrorKind::PermissionDenied</code>) and a regular file in a parent path component as <code>ERROR_PATH_NOT_FOUND</code> (<code>NotFound</code>) or, from <code>create_dir_all</code>, <code>ERROR_ALREADY_EXISTS</code> (<code>AlreadyExists</code>), where Unix reports <code>EISDIR</code> (<code>ErrorKind::IsADirectory</code>) and <code>ENOTDIR</code> (<code>ErrorKind::NotADirectory</code>). In <code>backend.rs</code>, <code>CompfsBackend::copy</code> also checked <code>is_same_file</code> on an existing <code>to_meta</code> without first rejecting <code>to_meta.is_dir()</code>.</li>
+            <li><strong>Trailing-slash dispatch and <code>is_symlink_dir()</code> / <code>FILE_ATTRIBUTE_DIRECTORY</code> handling in <code>CompfsDeleter</code></strong>: Previously in <code>core/services/compfs/src/deleter.rs</code>, non-Windows builds (<code>#[cfg(not(windows))]</code>) inspected <code>symlink_metadata</code> and set <code>remove_as_dir = !target_is_dir</code> when <code>is_dir_path &amp;&amp; !is_dir</code> (using <code>remove_dir</code> to reject a file addressed as a directory), whereas Windows (<code>#[cfg(windows)]</code>) set <code>let remove_as_dir = is_dir_path;</code> directly from the trailing slash without inspecting <code>symlink_metadata</code> (and gated <code>op.delete("dir_no_slash")</code> out of Windows unit tests via <code>#[cfg(not(windows))]</code>). As documented in the new <code>deleter.rs</code> comment, <code>compio::fs::FileType::from(std::fs::FileType)</code> drops Windows' <code>is_symlink_dir()</code> bit, whereas directories, directory symlinks, and NTFS junctions/mount points carry <code>FILE_ATTRIBUTE_DIRECTORY</code> (<code>0x10</code>) and must be removed via <code>remove_dir</code> (<code>RemoveDirectoryW</code>) rather than <code>remove_file</code>.</li>
+          </ol>
+          <p>The patch adds <code>refine_path_error</code> and <code>has_file_ancestor</code> in <code>core.rs</code> to classify already-failed Windows calls via a post-failure read-only metadata probe, checks <code>to_meta.is_dir()</code> in <code>backend.rs</code>, and unifies <code>deleter.rs</code> across platforms while querying <code>std::fs::symlink_metadata</code> via <code>exec_blocking</code> on Windows. Selected production diff hunk from <code>core/services/compfs/src/core.rs</code>:</p>
+          <pre><code>@@ -94,6 +94,53 @@ impl CompfsCore {
+     }
+ }
+ 
++/// Classify an already-failed filesystem call on Windows.
++///
++/// The failed call is never retried. Windows reports a directory target as
++/// `ERROR_ACCESS_DENIED`, and a regular file in a parent component as
++/// `ERROR_PATH_NOT_FOUND` or, from `create_dir_all`, `ERROR_ALREADY_EXISTS`.
++/// Unix reports these as `EISDIR` and `ENOTDIR`. A read-only metadata probe
++/// after the failure tells us what the path is, so the error kind can be
++/// mapped. The original error is kept as the source.
++pub(crate) async fn refine_path_error(err: std::io::Error, path: &amp;Path) -&gt; std::io::Error {
++    #[cfg(windows)]
++    {
++        use std::io::ErrorKind as IoKind;
++
++        let kind = match err.kind() {
++            IoKind::PermissionDenied
++                if compio::fs::metadata(path)
++                    .await
++                    .is_ok_and(|meta| meta.is_dir()) =&gt;
++            {
++                Some(IoKind::IsADirectory)
++            }
++            IoKind::NotFound | IoKind::AlreadyExists if has_file_ancestor(path).await =&gt; {
++                Some(IoKind::NotADirectory)
++            }
++            _ =&gt; None,
++        };
++        if let Some(kind) = kind {
++            return std::io::Error::new(kind, err);
++        }
++    }
++
++    #[cfg(not(windows))]
++    let _ = path;
++    err
++}
++
++/// Returns whether the nearest existing ancestor of `path` is not a directory.
++#[cfg(windows)]
++async fn has_file_ancestor(path: &amp;Path) -&gt; bool {
++    for ancestor in path.ancestors().skip(1) {
++        if let Ok(meta) = compio::fs::metadata(ancestor).await {
++            return !meta.is_dir();
++        }
++    }
++    false
++}
++
+ #[cfg(test)]
+ mod tests {
+     use bytes::Bytes;</code></pre>
+          <p>In <code>core/services/compfs/src/deleter.rs</code>, <code>is_dir_entry</code> on Windows combines <code>is_dir || file_type.is_symlink_dir() || (meta.file_attributes() &amp; FILE_ATTRIBUTE_DIRECTORY) != 0</code>, and when <code>is_dir_path &amp;&amp; !is_dir</code> resolves <code>!target_is_dir</code>, <code>CompfsDeleter</code> returns <code>Err(Error::new(ErrorKind::NotADirectory, "delete path is a directory path, but the target is a file"))</code> directly instead of calling <code>remove_dir</code>. Tests added or updated in the PR assert <code>ErrorKind::IsADirectory</code> and <code>ErrorKind::NotADirectory</code> (plus <code>!err.is_temporary()</code>) across <code>copy</code> and <code>rename</code>, assert <code>ErrorKind::NotADirectory</code> on <code>op.delete("file.txt/")</code> followed by <code>assert!(op.stat("file.txt").await.is_ok())</code>, enable <code>op.delete("dir_no_slash")</code> on Windows as well as Unix, and test <code>mklink /J</code> junction deletion on Windows (verifying the junction is unlinked while <code>realdir/keep</code> remains intact).</p>
+
+          <h2>2. <code>apache/iceberg-go#2803</code> (<code>21c7dd1d</code>): required-column enforcement across non-primitive types and Iceberg v3 <code>VariantType</code></h2>
+          <p>Under Apache Iceberg's schema-evolution rules, adding a <code>required</code> column with no default value is an incompatible change unless <code>allowIncompatibleChanges</code> is explicitly set.</p>
+          <p>In <code>table/update_schema.go</code> of <code>apache/iceberg-go</code>, <code>(*UpdateSchema).addColumn</code> previously checked <code>if required &amp;&amp; defaultValue == nil &amp;&amp; !u.allowIncompatibleChanges</code> only inside <code>case iceberg.PrimitiveType:</code>. Adding a <code>required</code> <code>*iceberg.ListType</code>, <code>*iceberg.MapType</code>, or <code>*iceberg.StructType</code> with <code>defaultValue == nil</code> and <code>allowIncompatibleChanges == false</code> skipped that check. In addition, <code>iceberg.VariantType</code> (Iceberg Format Version 3) was omitted from the <code>switch</code> and hit <code>default: return fmt.Errorf("invalid field type: %T", t)</code> even for optional variant columns. Selected production diff hunk from <code>table/update_schema.go</code> (<code>+233 / -4</code> total across <code>3</code> files including <code>table/update_schema_test.go</code>):</p>
+          <pre><code>@@ -379,14 +379,11 @@ func (u *UpdateSchema) addColumn(path []string, fieldType iceberg.Type, doc stri
+ 	fullName := strings.Join(path, ".")
+ 
+ 	switch t := fieldType.(type) {
+-	case *iceberg.ListType, *iceberg.MapType, *iceberg.StructType:
++	case *iceberg.ListType, *iceberg.MapType, *iceberg.StructType, iceberg.VariantType:
+ 		if defaultValue != nil {
+ 			return fmt.Errorf("default values are not supported for %s", t.String())
+ 		}
+ 	case iceberg.PrimitiveType:
+-		if required &amp;&amp; defaultValue == nil &amp;&amp; !u.allowIncompatibleChanges {
+-			return fmt.Errorf("required field %s has no default value", fullName)
+-		}
+ 		if defaultValue != nil &amp;&amp; !defaultTypeMatches(defaultValue.Type(), t) {
+ 			return fmt.Errorf("default value type mismatch: %s != %s", defaultValue.Type(), t)
+ 		}
+@@ -394,6 +391,10 @@ func (u *UpdateSchema) addColumn(path []string, fieldType iceberg.Type, doc stri
+ 		return fmt.Errorf("invalid field type: %T", t)
+ 	}
+ 
++	if required &amp;&amp; defaultValue == nil &amp;&amp; !u.allowIncompatibleChanges {
++		return fmt.Errorf("required field %s has no default value", fullName)
++	}
++
+ 	parent := path[:len(path)-1]
+ 	parentID := TableRootID</code></pre>
+          <p><a href="https://github.com/apache/iceberg-go/pull/2803" target="_blank" rel="noopener noreferrer"><code>apache/iceberg-go#2803</code></a> moves the <code>required &amp;&amp; defaultValue == nil &amp;&amp; !u.allowIncompatibleChanges</code> check after the type switch so it applies across all field types, adds <code>iceberg.VariantType</code> to the non-defaultable branch, and adds v3 table tests covering required top-level list, map, struct, variant, and primitive control columns, required nested struct and list columns, and optional top-level and nested variant columns (including metadata and Parquet round-trip checks).</p>
+
+          <h2>3. <code>go-playground/validator#1720</code> (<code>adba5467</code>): RFC 5646 §2.2.6 singleton uniqueness for multi-extension BCP 47 tags</h2>
+          <p>In <code>baked_in.go</code> of <code>go-playground/validator</code>, <code>isBCP47StrictLanguageTag</code> validates strict BCP 47 language tags. As noted in the patch comment (<code>extension = singleton 1*("-" (2*8alphanum))</code>; RFC 5646 Section 2.2.6 requires each extension singleton to appear at most once per tag), regex group 6 (<code>extension</code>) excludes the <code>-x-...</code> private-use suffix and captures one or more extension sequences, such as <code>"de-DE-t-en-u-co-phonebk"</code> or <code>"en-a-bbb-b-ccc"</code>.</p>
+          <p>Previously, <code>isBCP47StrictLanguageTag</code> passed the lowercased <code>extension</code> capture as a single string to <code>golang.org/x/text/language.ParseExtension(extension)</code>, which parses only one extension at a time. Valid multi-extension tags were rejected, while splitting extensions also requires checking uniqueness across extension singletons case-insensitively (rejecting tags such as <code>"en-a-bbb-A-ccc"</code> or <code>"en-u-ca-gregory-u-nu-latn"</code>).</p>
+          <p>Because group 6 excludes <code>-x-...</code> private-use tails and matches only 1-character singletons followed by <code>2..8</code>-character alphanumeric subtags, <code>-&lt;char&gt;-</code> boundaries inside <code>extension</code> uniquely mark the next extension. Selected production diff hunk from <code>baked_in.go</code> in <a href="https://github.com/go-playground/validator/pull/1720" target="_blank" rel="noopener noreferrer"><code>go-playground/validator#1720</code></a> (<code>+96 / -3</code> across <code>3</code> files, alongside <code>TestBCP47StrictMultipleExtensions</code> and <code>BenchmarkBCP47Extensions</code>):</p>
+          <pre><code>@@ -3438,10 +3438,42 @@ func isBCP47StrictLanguageTag(fl FieldLevel) bool {
+ 		}
+ 	}
+ 
++	//  extension     = singleton 1*("-" (2*8alphanum))
++	//  RFC 5646 section 2.2.6: each singleton MUST appear at most once per tag.
++	//  Group 6 excludes private-use (-x-...) and only matches 1-char singletons
++	//  followed by 2..8-char subtags, so "-&lt;char&gt;-" uniquely marks the next extension.
+ 	if extension != "" {
+-		_, err := language.ParseExtension(extension)
+-		if err != nil {
+-			return false
++		var seen uint64
++		start := 0
++		for i := 1; i &lt;= len(extension); i++ {
++			if i &lt; len(extension) &amp;&amp; !(extension[i] == '-' &amp;&amp; i+2 &lt; len(extension) &amp;&amp; extension[i+2] == '-') {
++				continue
++			}
++
++			ext := extension[start:i]
++			singleton := ext[0]
++			var shift byte
++			switch {
++			case singleton &gt;= '0' &amp;&amp; singleton &lt;= '9':
++				shift = singleton - '0'
++			case singleton &gt;= 'a' &amp;&amp; singleton &lt;= 'z':
++				shift = 10 + singleton - 'a'
++			default:
++				// Unreachable for bcp47LanguageTagRe group 6; kept defensively.
++				return false
++			}
++			bit := uint64(1) &lt;&lt; shift
++			if seen&amp;bit != 0 {
++				return false
++			}
++			seen |= bit
++
++			// Validate extension-specific rules (e.g., RFC 6067 'u' / RFC 6497 't').
++			if _, err := language.ParseExtension(ext); err != nil {
++				return false
++			}
++
++			start = i + 1
+ 		}
+ 	}</code></pre>
+
+          <h2>4. <code>prometheus/client_golang#2271</code> (<code>77143b4d</code>): RFC 9110 <code>Content-Encoding</code> values/coding lists and <code>405 Allow</code> headers in Remote Write</h2>
+          <p>In <code>exp/api/remote/remote_api.go</code> of <code>prometheus/client_golang</code>, pull request <code>#2271</code> updates two HTTP request/response behaviors, citing RFC 9110 Sections 5.6.1.2, 8.4, and 15.5.6 as its basis:</p>
+          <ol>
+            <li>In Go's <code>net/http</code>, <code>Header.Get</code> returns the first value associated with a header key, whereas <code>Header.Values</code> returns all values associated with that key. Previously, <code>SnappyDecodeMiddleware</code> compared the single raw string returned by <code>r.Header.Get("Content-Encoding")</code> directly against <code>"snappy"</code> (<code>enc != string(SnappyBlockCompression)</code>), without splitting comma-separated list elements, trimming optional whitespace, folding case, or inspecting additional entries in <code>r.Header.Values("Content-Encoding")</code>. As noted in the patch comment on <code>parseContentEncodings</code> (referencing RFC 9110 Section 8.4 and Section 5.6.1.2) and verified in <code>TestSnappyDecodeMiddleware</code>, the updated middleware reads <code>r.Header.Values("Content-Encoding")</code>, splits comma-separated tokens, trims <code>" \t"</code>, ignores empty list elements, accepts case-insensitive <code>"snappy"</code> (such as <code>"SNAPPY"</code>, <code>" \tsnappy\t "</code>, <code>", snappy, "</code>, or <code>[]string{"", "snappy"}</code>), and rejects multi-coding or multi-line combinations such as <code>[]string{"snappy", "gzip"}</code>.</li>
+            <li>In <code>writeHandler.ServeHTTP</code>, non-<code>POST</code> requests previously returned <code>405 Method Not Allowed</code> without setting an <code>Allow</code> header; the patch sets <code>w.Header().Set("Allow", http.MethodPost)</code> before returning <code>405</code> (the PR title and test suite cite RFC 9110 Section 15.5.6).</li>
+          </ol>
+          <p>Abridged production diff excerpt from <code>exp/api/remote/remote_api.go</code> in <a href="https://github.com/prometheus/client_golang/pull/2271" target="_blank" rel="noopener noreferrer"><code>prometheus/client_golang#2271</code></a> (<code>+95 / -25</code> across <code>2</code> files; hunk-header coordinates omitted where one leading comment line is elided — run <code>gh pr diff 2271 -R prometheus/client_golang</code> for the complete unified diff):</p>
+          <pre><code> const maxDecodedSize = 32 * 1024 * 1024
+ 
++// parseContentEncodings parses RFC 9110 Section 8.4 Content-Encoding header
++// values into individual content-coding tokens, trimming optional whitespace
++// and ignoring empty list elements per RFC 9110 Section 5.6.1.2.
++func parseContentEncodings(values []string) []string {
++	var encodings []string
++	for _, v := range values {
++		for part := range strings.SplitSeq(v, ",") {
++			if enc := strings.Trim(part, " \t"); enc != "" {
++				encodings = append(encodings, enc)
++			}
++		}
++	}
++	return encodings
++}
++
+ // SnappyDecodeMiddleware returns a middleware that checks if the request body is snappy-encoded and decompresses it.
+ // If the request body is not snappy-encoded, it returns an error.
+ // Used by default in NewHandler.
+ func SnappyDecodeMiddleware(logger *slog.Logger) func(http.Handler) http.Handler {
+ 	return func(next http.Handler) http.Handler {
+ 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-			enc := r.Header.Get("Content-Encoding")
+-			if enc != "" &amp;&amp; enc != string(SnappyBlockCompression) {
+-				err := fmt.Errorf("%v encoding (compression) is not accepted by this server; only %v is acceptable", enc, SnappyBlockCompression)
++			encodings := parseContentEncodings(r.Header.Values("Content-Encoding"))
++			if len(encodings) &gt; 1 || (len(encodings) == 1 &amp;&amp; !strings.EqualFold(encodings[0], string(SnappyBlockCompression))) {
++				err := fmt.Errorf("%v encoding (compression) is not accepted by this server; only %v is acceptable", strings.Join(encodings, ", "), SnappyBlockCompression)
+ 				logger.Error("Error decoding remote write request", "err", err)
+ 				w.Header().Set("Accept-Encoding", string(SnappyBlockCompression))
+ 				http.Error(w, err.Error(), http.StatusUnsupportedMediaType)
+ 
+ func (h *writeHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+ 	if r.Method != http.MethodPost {
++		w.Header().Set("Allow", http.MethodPost)
+ 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+ 		return
+ 	}</code></pre>
+
+          <h2>5. Submitted public technical comments on NIST <code>SP 800-108 Rev. 2</code> (Pre-Draft Call for Comments)</h2>
+          <p><em>Status note: The summary below describes public commenter input submitted on <code>2026-12-09T04:46:38Z</code> to NIST's Pre-Draft Call for Comments on SP 800-108 Rev. 2 (call published November 4, 2026; comments due December 18, 2026, proposing to revise SP 800-108r1-upd1). It is not NIST guidance, an endorsement, or adopted standard text.</em></p>
+          <p>Using the notation defined in the submitted comment — <code>F(.) = PRF(K_IN, .)</code> with <code>h</code>-bit output, counter <code>[i]_2</code> of bit width <code>r</code>, output-length field <code>[L]_2</code> of bit width <code>l</code> (implementation-defined, commonly <code>32</code>), fixed input <code>X = Label || 0x00 || Context || [L]_2</code>, and <code>n = ceil(L / h)</code> — the submission answers the call's five Questions for Public Comment in order (explicitly noting that its input-collision relations are elementary properties of the published <code>SP 800-108r1</code> text that may coincide with special cases of Bhaumik et al., IACR ePrint <a href="https://eprint.iacr.org/2025/1586" target="_blank" rel="noopener noreferrer"><code>2025/1586</code></a>, and are not claimed as new cryptanalytic results):</p>
+          <ol>
+            <li><strong>Q1 — Feedback Mode (<code>CMAC-FB</code> / <code>HMAC-FB</code>) input-collision relations and candidate layouts</strong>: As described in the submitted comment's reading of <code>SP 800-108r1</code> Section 4.2, Feedback Mode computes <code>K(i) = F(K(i-1) {|| [i]_2} || X)</code> with <code>K(0) = IV</code>, where the counter is optional and <code>IV</code> is a caller-supplied string that may be empty. The comment sets out three input-collision relations: <strong>(R1)</strong> caller-chosen <code>IV' = K(1)</code> with no counter shifts output by one block even if IV bit length equals <code>h</code>; <strong>(R2)</strong> empty <code>IV</code> with no counter and <code>Label' = K(1) || Label</code> gives <code>K'(1) = K(2)</code>; and <strong>(R3)</strong> empty <code>IV</code> <em>with</em> counter present, where the event <code>K(1) = [1]_2 || R</code> has probability <code>1 / 2^r</code> per fresh request (e.g., <code>1/256</code> for <code>r = 8</code>), and conditioned on <code>K(1) = [1]_2 || R</code>, choosing <code>Label' = R || [2]_2 || Label</code> yields first-block PRF input <code>[1]_2 || R || [2]_2 || X = K(1) || [2]_2 || X</code> and forces <code>K'(1) = K(2)</code>. The submission also includes a Proposition claiming a birthday-type KDF bound (<code>Adv_KDF_FB &lt;= Adv_PRF_F(sigma) + sigma * (sigma - 1) / 2^(h + 1)</code> over <code>sigma</code> total PRF calls) when every FB PRF input has <strong>(a)</strong> <code>[i]_2</code> at a fixed bit offset, <strong>(b)</strong> an exact <code>h</code>-bit chaining field (including <code>K(0)</code>), and <strong>(c)</strong> an injective encoding <code>X = Enc(Label, Context, L)</code>. <em>Important review caveat:</em> that Proposition and proof sketch are unreviewed claims in the submitted comment, not peer-reviewed results — in particular, <strong>Option 1A</strong> (the submission's preferred new-design layout: counter-leading with reserved internal index <code>0</code>, <code>K(0) = F([0]_2 || X)</code> and <code>K(i) = F([i]_2 || K(i-1) || X)</code>, with no external caller-chosen <code>IV</code>) prevents caller control of <code>K(0)</code>, whereas <strong>Option 1B</strong> (r1 wire compatibility: <code>K(i) = F(K(i-1) || [i]_2 || X)</code> with <code>|IV| = h</code>, <code>IV = 0^h</code> when no IV is needed, and empty/variable-length IVs disallowed) still accepts an external <code>h</code>-bit <code>IV</code> if callers are allowed to choose <code>K(0)</code>, so any security bound under adaptive caller-chosen IVs requires independent formal verification rather than treating Option 1B as proven secure by the submission's sketch. Across its five recommendations, the submission proposes mandatory <code>[i]_2</code> with <code>r</code> in <code>{8, 16, 24, 32}</code> fixed per instance (<code>n &lt;= 2^r - 1</code>), Option 1A for new designs, Option 1B for r1 wire compatibility, combining any constant <code>h</code>-bit IV with the mandatory counter, and retaining Revision 1 CMAC key-control strengthening in both layouts.</li>
+            <li><strong>Q2 — Quantified Key-Control (KC) security table column and KEM-based key establishment</strong>: Citing Bhaumik et al. (ePrint <a href="https://eprint.iacr.org/2025/1123" target="_blank" rel="noopener noreferrer"><code>2025/1123</code></a>), the comment notes that HMAC- and KMAC-based constructions have random-oracle proofs supporting 128-bit KC margins, whereas block-cipher-based modes on 128-bit block ciphers such as AES — including CMAC modes with Revision 1 mitigations — reach at most approximately <code>72</code>-bit KC security. KC applies whenever the key-derivation key may be known to a party who can also influence <code>Label</code> or <code>Context</code>. As argued in the submission, this includes multi-party/group derivations and KEM-based key establishment where a single encapsulating party knows every secret input to the derivation key — specifically <strong>ML-KEM / FIPS 203</strong> (where the encapsulating party chooses its encapsulation randomness and knows the shared secret, computing the resulting key-derivation key under the two-step derivation of <strong>SP 800-56C Rev. 2</strong>) as well as hybrid shared secrets <code>Z' = Z || T</code> (<strong>SP 800-56C Rev. 2</strong>) and KEM combiners (<strong>SP 800-227</strong>) in settings where that same encapsulating party knows every combined component and can also contribute identifiers, nonces, or transcript data to <code>Context</code> (in which case, the submission notes, hybridization alone does not remove the KC capability). The proposed normative text has three parts: <strong>(i)</strong> add a normative KC-strength column to the approved-construction table; <strong>(ii)</strong> require that where the key-derivation key may be known to a party that can influence the fixed input data and KC security of at least <code>112</code> bits is required, an HMAC- or KMAC-based KDF <code>shall</code> be used, and CMAC-based KDFs <code>shall not</code> be claimed to provide KC security beyond the bound in the table; and <strong>(iii)</strong> state that KC is not required for single-trust-domain derivations where one honest module generates and holds <code>K_IN</code> and fixes <code>Label</code>/<code>Context</code>.</li>
+            <li><strong>Q3 — Moving Double-Pipeline (<code>DP</code>) and strengthened <code>CMAC-DP</code> to a legacy, verification-only annex</strong>: Recommend disallowing both <code>DP</code> constructions for new protocol designs and new module submissions, retaining them only in a legacy, verification-only annex to validate existing deployments during transition (retaining HMAC-instantiated <code>DP</code> and, for CMAC, only the strengthened <code>CMAC-DP</code> variant where a legacy profile requires <code>DP</code>). The comment gives three rationales: <em>interoperability</em> (<code>DP</code> was originally included partly for its relationship to the TLS 1.2 PRF, whereas TLS 1.3 RFC 8446 uses HMAC-based HKDF RFC 5869); <em>cost without a distinct guarantee</em> (<code>DP</code> needs two serial PRF calls per output block, NIST's current analysis indicates <code>DP</code> and strengthened <code>CMAC-DP</code> offer similar security, and strengthened <code>CMAC-DP</code> remains a block-cipher mode subject to the roughly <code>72</code>-bit KC ceiling); and <em>validation surface</em> (shrinking the ACVP/CMVP test matrix).</li>
+            <li><strong>Q4 — Versioned ACVP capability profiles, negative test vectors, and <code>SP 800-131A</code> transition schedule</strong>: Avoid silently changing existing algorithm identifiers; introduce explicit <code>SP800-108r1-Legacy</code> and <code>SP800-108r2-Strict</code> capability profiles mapping each disallowed Revision 2 option (FB without counter, FB with empty or variable-length IV, <code>DP</code>, and CMAC in KC-required contexts) to explicit ACVP capability values; test that <code>r2-Strict</code> implementations reject missing counters, IV bit length unequal to <code>h</code>, <code>L &gt; 2^l - 1</code> or <code>n &gt; 2^r - 1</code>, and <code>Label</code> containing <code>0x00</code> (if Option (b) of Q5 is adopted); and follow <code>SP 800-131A</code> terminology so disallowed options become <em>deprecated</em> for new designs and new module submissions upon Revision 2 publication, remain <em>acceptable</em> only within named legacy protocol profiles until a published sunset date (e.g., <code>2030</code>), and existing CMVP certificates remain valid for legacy use until that date.</li>
+            <li><strong>Q5 — Injective <code>Label</code>/<code>Context</code> encoding and <code>[L]_2</code> representability before byte-to-bit conversion</strong>: First, <code>SP 800-108r1</code> Section 4 uses a single optional <code>0x00</code> separator without forbidding <code>0x00</code> inside <code>Label</code> or requiring length framing on variable-length <code>Context</code> subfields, so <code>(Label = "A", Context = "B\x00C")</code> and <code>(Label = "A\x00B", Context = "C")</code> yield the identical fixed input <code>X</code> and identical derived key (violating condition (c) of Q1); the comment proposes either length-prefixed encoding <code>[len(Label)]_2 || Label || [len(Context)]_2 || Context || [L]_2</code> (mirroring <code>encode_string</code>/<code>TupleHash</code> in <strong>SP 800-185</strong>) or, for backward-compatible profiles, a normative <code>shall not</code> on <code>0x00</code> octets inside <code>Label</code> plus length-prefixed variable-length <code>Context</code> subfields. Second, <code>SP 800-108r1</code> requires <code>n &lt;= 2^r - 1</code> but imposes no explicit check that <code>L</code> is representable in the <code>l</code>-bit field <code>[L]_2</code>. APIs commonly take the output length in bytes and compute <code>L = 8 * out_bytes</code>. With <code>l = 32</code> and 32-bit arithmetic, <code>out_bytes = 2^29 + 1</code> gives <code>L</code> congruent to <code>8</code> modulo <code>2^32</code>. Every PRF input of that request then equals the corresponding input of a <code>1</code>-byte request with the same <code>Label</code>/<code>Context</code>, so the first output byte coincides, defeating the purpose of binding <code>L</code> into <code>X</code>. The comment proposes requiring implementations to verify <code>out_bytes &lt;= floor((2^l - 1) / 8)</code> (equivalently, <code>L &lt;= 2^l - 1</code>) <em>before</em> the byte-to-bit conversion, in addition to <code>n = ceil(L / h) &lt;= 2^r - 1</code>.</li>
+          </ol>
+
+          <h2>6. Submitted line-anchored comments on NIST <code>SP 2400-102e2026</code> Initial Public Draft (Agentic Systems Taxonomy)</h2>
+          <p><em>Status and scope note: The summary below describes public commenter recommendations submitted on <code>2026-12-09T04:46:38Z</code> on the Initial Public Draft of NIST SP 2400-102e2026 (November 2026, <em>Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations</em>, DOI <a href="https://doi.org/10.6028/NIST.SP.2400-102e2026.ipd" target="_blank" rel="noopener noreferrer"><code>10.6028/NIST.SP.2400-102e2026.ipd</code></a>), scoped specifically to Chapter 4 (<em>Agentic Systems Taxonomy</em>, Report pp. 58–71 / PDF pp. 73–86, margin lines <code>2273–2719</code>) and Section 5.1.3 (<em>Evaluation</em>, Report p. 74 / PDF p. 89, margin lines <code>2782–2801</code>). These are submitted public comments awaiting editorial review, not NIST findings or adopted terminology.</em></p>
+          <p>Under a threat model where foundation model weights are honest-but-fallible while external data, peer-agent messages, and wire-serialized tool arguments may be adversarially crafted, the submitted comment proposes four line-anchored items:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Draft Section &amp; Margin Lines</th><th>Proposed Term</th><th>Summary of Technical Gap &amp; Proposed Mitigation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Sec. 4.4 &amp; 4.7</strong> (Lines <code>2582–2596</code>, <code>2704–2719</code>)</td><td><strong>Context-Compaction Privilege Escalation</strong></td><td>Automated context compaction or cross-session handoff summarization compresses low-privilege tool/DOM observations alongside prior turns into a resumed session summary injected near system-prompt privilege; if provenance/integrity labels are stripped, untrusted observations cross a trust-elevation boundary without touching persistent RAG stores. Proposes <strong>Provenance-Preserving Compaction</strong>, operating over typed, schema-constrained state records where a summary's integrity label is bounded by the lattice meet of its inputs' labels (so a summary is never more trusted than any input <code>x</code> in <code>X</code> and untrusted observation summaries remain quarantined inside data-only slots).</td></tr>
+                <tr><td><strong>Sec. 4.5 <code>[NISTAML.063]</code></strong> (Lines <code>2618–2627</code>, <code>2638–2642</code>)</td><td><strong>Protocol-Schema Desynchronization</strong></td><td>Cryptographic signing of immutable MCP tool manifests does not prevent confused-deputy authorization bypasses when a policy guardrail / approval UI and a downstream MCP tool server parse the same serialized tool invocation differently — e.g., duplicate JSON object member precedence (IETF RFC 8259 §4 states only that member names <em>should</em> be unique and that behavior with duplicates is unpredictable, so left-wins vs. right-wins divergence persists even across individually standards-compliant components), JSON Schema <code>additionalProperties</code> / loose coercion / <code>NaN</code> &amp; <code>Infinity</code> rejection, or URI-template expansion (RFC 6570) and dot-segment removal (RFC 3986 §5.2.4). Proposes <strong>Canonicalized Policy-Point Serialization</strong> rejecting duplicate keys, non-finite numbers, and undeclared fields before re-serializing canonical arguments.</td></tr>
+                <tr><td><strong>Sec. 4.6 <code>[NISTAML.065]</code></strong> (Lines <code>2644–2682</code>)</td><td><strong>(a) Correlated Monoculture Verification Blindness; (b) Monotonic Capability Attenuation</strong></td><td>Two distinct multi-agent mitigation additions: <strong>(a)</strong> even without model poisoning, deploying orchestrator, worker subagent, and review judge from the same foundation model family creates correlated reasoning and prompt-injection blind spots, so Section 4.6 should distinguish homogeneous self-critique from <strong>heterogeneous cross-family verification paired with deterministic non-LLM oracles</strong> (static AST/type/policy verifiers and OS sandboxes); and <strong>(b)</strong> in dynamic swarms spawning ephemeral subagents, call-graph whitelisting (<code>ControlValve</code>) should be paired with <strong>monotonic capability attenuation</strong> on each delegation edge (child capabilities contained within parent capabilities over filesystem paths, network origins, credentials, and tool subsets, enforced by the host OS/runtime rather than prompt instructions).</td></tr>
+                <tr><td><strong>Sec. 5.1.3</strong> (Lines <code>2782–2801</code>)</td><td><strong>Joint Utility–Security–Overhead Pareto Frontier</strong></td><td>Operationalizes Fig. 9 Pareto plots for Chapter 4 system-level information-flow-control defenses (<code>CaMeL</code>, <code>FIDES</code>) by recommending a standardized four-tuple across adaptive attackers: (i) benign end-to-end task completion utility, (ii) adaptive attack success rate (action-level, distinguishing attempted injection / context contamination from unauthorized side-effect execution), (iii) benign false-positive refusal/interruption rate, and (iv) systems overhead (end-to-end latency and token amplification factor).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>On the local tooling side, <a href="https://github.com/xgbtxy/ap/releases/tag/v2.114.0" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a> (<code>v2.114.0</code>, MIT, <code>98</code> releases, <code>1,720</code> cumulative release asset downloads as of <code>2026-12-09T05:52Z</code>; subsequently updated in <code>v2.115.0</code> to <code>28</code> rules including Counter-BLA and indirect prompt-injection guards <code>AP-AGENT-POISON-001..003</code>) implements a single-file deterministic AST and lockfile subset of those non-LLM checks (measurements and scope limits documented in <a href="ap-v2114-eu-cra-pack-and-agent-guardrails.html">Essay #34</a> and <a href="x402-solana-jlp-tokenradar-and-ap-gates-field-report.html">Essay #35</a>).</p>
+
+          <h2>Honest limits</h2>
+          <ul>
+            <li><strong>Public comments are submissions, not standards adoption.</strong> Both NIST documents are open drafts under public consultation; whether any suggested terminology, table column, or encoding rule is incorporated rests entirely with the NIST editorial teams.</li>
+            <li><strong>Grant inquiry status.</strong> The OpenSSF / Linux Foundation Alpha-Omega Q1 2027 submission (<code>2026-12-09T04:14:13Z</code>) is an inquiry form awaiting review, not an approved grant.</li>
+            <li><strong>Patch and static-scanner scope.</strong> Each of the four merged pull requests addresses one bounded component (<code>services/compfs</code> directory/delete parity, <code>UpdateSchema.addColumn</code> required/variant checks, BCP 47 multi-extension singletons, and Remote Write <code>Content-Encoding</code> / <code>405 Allow</code> handling) rather than auditing the surrounding repository. Likewise, <code>ap scan</code> inspects single-file Tree-sitter ASTs and Cargo/npm/Go/Python manifests locally without inter-procedural taint analysis or Maven/Gradle/Poetry/pnpm lockfile parsing.</li>
+          </ul>
+
+          <h2>Reproduce and inspect</h2>
+          <p>The single-line Bash commands below (requiring an authenticated <code>gh</code> CLI and <code>jq</code>) verify the metadata and complete diffs for the four pull requests, separately verify the <code>24</code> GitHub-merged <code>apache/*</code> PRs and the <code>apache/spark#59732</code> <code>merge_spark_pr.py</code> committer merge summary (reconciling the <code>24 + 1 = 25</code> ASF accounting recorded at <code>2026-12-09T05:52Z</code>), and query live <code>xgbtxy/ap</code> release metadata:</p>
+          <pre><code># 1. Verify metadata and complete diffs for the four merged PRs (Bash, requires gh + jq):
+gh pr view 9723 -R apache/opendal --json number,title,state,mergedAt,mergeCommit,additions,deletions,changedFiles,url
+gh pr diff 9723 -R apache/opendal
+
+gh pr view 2803 -R apache/iceberg-go --json number,title,state,mergedAt,mergeCommit,additions,deletions,changedFiles,url
+gh pr diff 2803 -R apache/iceberg-go
+
+gh pr view 1720 -R go-playground/validator --json number,title,state,mergedAt,mergeCommit,additions,deletions,changedFiles,url
+gh pr diff 1720 -R go-playground/validator
+
+gh pr view 2271 -R prometheus/client_golang --json number,title,state,mergedAt,mergeCommit,additions,deletions,changedFiles,url
+gh pr diff 2271 -R prometheus/client_golang
+
+# 2a. Live recheck of GitHub-merged apache/* PRs:
+gh search prs --author xgbtxy --merged --owner apache --limit 50 --json repository,number | jq '{total_github_merged: length, by_repo: (group_by(.repository.nameWithOwner) | map({repo: .[0].repository.nameWithOwner, count: length, prs: ([.[].number] | sort)}))}'
+
+# 2b. Verify the 25th ASF merge separately: apache/spark#59732:
+gh pr view 59732 -R apache/spark --json number,title,state,closedAt,comments --jq '{number, state, closedAt, merge_summary: ([.comments[].body | select(contains("merge_spark_pr.py"))][0])}'
+gh api repos/apache/spark/commits/925d91b19cb5c01dbb57be85915efd60cf06c71a --jq '{sha: .sha[0:8], subject: (.commit.message | split("\n")[0])}'
+gh api repos/apache/spark/commits/8879d98836d01f721c37ae60503d5ac9ee3e5684 --jq '{sha: .sha[0:8], subject: (.commit.message | split("\n")[0])}'
+
+# 3. Query live xgbtxy/ap latest release tag and current cumulative release asset downloads:
+gh api repos/xgbtxy/ap/releases/latest --jq '{latest_tag: .tag_name, published_at: .published_at}'
+gh api repos/xgbtxy/ap/releases --paginate | jq -s 'add | {release_count: length, live_cumulative_downloads: ([.[].assets[].download_count] | add)}'</code></pre>
+          <ul>
+            <li>Product hub &amp; rule table: <a href="../ap/">xgbtxy.github.io/ap/</a> · <a href="../index.html">Track record &amp; live Workers</a></li>
+            <li>Previous essay: <a href="x402-solana-jlp-tokenradar-and-ap-gates-field-report.html">Essay #35 (<code>x402</code>, Solana L1 JLP, <code>TokenRadar</code> &amp; <code>ap</code> gates)</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="../ap/" data-i18n="nav_ap_product">ap Product</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=5.6" defer></script>
+</body>
+</html>
