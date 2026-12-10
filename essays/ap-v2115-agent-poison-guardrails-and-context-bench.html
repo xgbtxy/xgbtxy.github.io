@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Static Text-Triage Heuristics in ap v2.115.0: Rules, Fixture, and Blind Spots — Yan Chen</title>
+  <meta name="description" content="What AP-AGENT-POISON-001..003 check, where they stop, an 8-file fixture with exact JSON/SARIF assertions for Rules 001 and 003, and a constructed skip case.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/ap-v2115-agent-poison-guardrails-and-context-bench.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Static Text-Triage Heuristics in ap v2.115.0: Rules, Fixture, and Blind Spots">
+  <meta property="og:description" content="What AP-AGENT-POISON-001..003 check, where they stop, an 8-file fixture with exact JSON/SARIF assertions for Rules 001 and 003, and a constructed skip case.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/ap-v2115-agent-poison-guardrails-and-context-bench.html">
+  <meta property="article:published_time" content="2026-12-10">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Static Text-Triage Heuristics in ap v2.115.0: Rules, Fixture, and Blind Spots">
+  <meta name="twitter:description" content="What AP-AGENT-POISON-001..003 check, where they stop, an 8-file fixture with exact JSON/SARIF assertions for Rules 001 and 003, and a constructed skip case.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=5.7">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Static Text-Triage Heuristics in ap v2.115.0: Rules, Fixture, and Blind Spots",
+  "description": "What AP-AGENT-POISON-001..003 check, where they stop, an 8-file fixture with exact JSON/SARIF assertions for Rules 001 and 003, and a constructed skip case.",
+  "url": "https://xgbtxy.github.io/essays/ap-v2115-agent-poison-guardrails-and-context-bench.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/ap-v2115-agent-poison-guardrails-and-context-bench.html",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": ["Rust", "Security", "AI", "Open Source", "Static Analysis", "SARIF", "Trojan Source", "Prompt Injection", "ap"]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../ap/" data-i18n="nav_ap_product">ap Product</a>
+          <a href="../index.html#x402-store" data-i18n="nav_x402">x402 Store</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Overview</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html">Essays</a>
+          <span aria-hidden="true">/</span>
+          <span>Essay #37</span>
+        </nav>
+        <div class="essay-meta">
+          <span class="badge emerald">2026-12-10</span>
+          <span class="badge">~8 min read</span>
+          <span class="badge">Essay #37 · ap v2.115.0</span>
+        </div>
+        <h1>Static Text-Triage Heuristics in <code>ap v2.115.0</code>: Rules, Fixture, and Blind Spots</h1>
+        <p class="article-subtitle">
+          What <code>AP-AGENT-POISON-001..003</code> check, where they stop, an 8-file fixture with exact JSON/SARIF assertions for Rules 001 and 003, and a constructed skip case.
+        </p>
+        <div class="link-pills">
+          <a class="pill-link primary" href="../ap/">ap Product &amp; 28 Rules -&gt;</a>
+          <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.115.0" target="_blank" rel="noopener noreferrer">Release v2.115.0</a>
+          <a class="pill-link" href="https://github.com/xgbtxy/ap/blob/v2.115.0/docs/SECURITY_SCANNER.md" target="_blank" rel="noopener noreferrer">SECURITY_SCANNER.md</a>
+          <a class="pill-link" href="https://github.com/xgbtxy/ap/blob/v2.115.0/crates/ap-atlas/src/security_rules.rs" target="_blank" rel="noopener noreferrer">security_rules.rs</a>
+          <a class="pill-link" href="../ap/showcase.gif">showcase.gif (146 KB)</a>
+          <a class="pill-link" href="25-asf-opendal-and-nist-comments.html">Prev: Essay #36</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section">
+      <div class="container">
+        <article class="prose">
+          <p>When a coding agent inspects an unfamiliar repository, untrusted text from comments, docstrings, Markdown, and configuration files can enter the prompt before any build script or binary runs. In a workflow where a separate scanner process runs before the agent receives any repository files—and the workflow decides whether to expose the tree—three narrow text-triage heuristics in <code>ap v2.115.0</code> (MIT, offline Rust CLI; <code>28</code> built-in rules total including these three; <a href="https://github.com/xgbtxy/ap/releases/tag/v2.115.0" target="_blank" rel="noopener noreferrer"><code>v2.115.0</code></a>, commits <a href="https://github.com/xgbtxy/ap/commit/a2bd14c" target="_blank" rel="noopener noreferrer"><code>a2bd14c</code></a> and <a href="https://github.com/xgbtxy/ap/commit/104e7d5" target="_blank" rel="noopener noreferrer"><code>104e7d5</code></a>) flag selected Unicode, phrasing, and comment-size patterns.</p>
+          <p>Rule IDs, CWE mappings, and severities below are <code>ap</code>'s product rule metadata (<a href="https://github.com/xgbtxy/ap/blob/v2.115.0/docs/SECURITY_SCANNER.md" target="_blank" rel="noopener noreferrer"><code>v2.115.0/docs/SECURITY_SCANNER.md</code></a>); matches are heuristic signals rather than proof of malicious intent:</p>
+          <ol>
+            <li><strong><code>AP-AGENT-POISON-001</code></strong> (<code>CWE-1007</code>, <code>high</code>): invisible Unicode BiDi controls, tag runs, and zero-width clusters.</li>
+            <li><strong><code>AP-AGENT-POISON-002</code></strong> (<code>CWE-74</code>, <code>high</code>): dual-signal phrasing heuristic for indirect prompt-injection text in comments, docstrings, Markdown, and MCP configs.</li>
+            <li><strong><code>AP-AGENT-POISON-003</code></strong> (<code>CWE-400</code>, <code>medium</code>): a long single-line comment check and a size-plus-repetition check for multi-line source comment blocks.</li>
+          </ol>
+
+          <h2>Scope and limitations</h2>
+          <ol>
+            <li><strong>Workflow boundary, not prevention or sandboxing</strong>: Running <code>ap scan</code> does not itself restrict an agent. The pattern helps only when the agent receives no repository files until a separate scanner process completes and the surrounding workflow gates access—and it does not protect against scanner bugs, unsafe surrounding tooling, live HTTP responses, runtime tool outputs, or unflagged instructions. It never replaces OS or container isolation.</li>
+            <li><strong>Dual-signal recall trade-off (<code>AP-AGENT-POISON-002</code>)</strong>: Requiring both an instruction-override directive and a secondary operational/secret-access term within a five-entry window reduces noise on ordinary documentation, but single-signal social engineering without a matched secondary term will not trigger.</li>
+            <li><strong>Constructed skip case (<code>AP-AGENT-POISON-003</code>)</strong>: Both sub-checks skip comments when <code>looks_like_base64_or_hex_blob</code> returns <code>true</code>—either because a <code>data:</code> URI or <code>sourceMappingURL</code> marker matches, OR because long <code>[A-Za-z0-9+/=_-]</code> runs cover <code>&gt;= 70%</code> of non-ASCII-whitespace bytes (punctuation and non-ASCII bytes remain in the denominator). In <code>fn_underscore_blob.rs</code> below, <code>"// " + ("pad_token_sequence_" * 700)</code> totals <code>13,303 B</code> (<code>3 B</code> for <code>"// "</code> plus <code>13,300 B</code> of repeated identifier text). Removing the <code>1</code> ASCII space leaves <code>13,302</code> non-whitespace bytes (<code>"//"</code> plus <code>13,300</code> identifier bytes), and <code>13,300 / 13,302 = 99.98% &gt;= 70%</code>. Consistent with that classifier threshold, scanning <code>fn_underscore_blob.rs</code> produced the observed <code>0</code>-finding outcome on Sub-check A.</li>
+            <li><strong>Functional fixture != corpus precision/recall</strong>: The 8-file binary fixture below exercises Rules 001 and 003 positively (<code>3</code> positive files -&gt; <code>5</code> findings), tests <code>4</code> intended negative-control files (including Rule 002's benign control -&gt; <code>0</code> findings), and verifies <code>1</code> constructed skip case (<code>0</code> findings) on one Windows 11 <code>x86_64</code> host; it does not establish real-world false-positive or false-negative rates, and positive Rule 002 behavior is verified via source unit tests rather than the binary fixture.</li>
+          </ol>
+
+          <h2>1. Matching semantics (<code>v2.115.0</code> source inspection)</h2>
+          <p>All three rules live in <a href="https://github.com/xgbtxy/ap/blob/v2.115.0/crates/ap-atlas/src/security_rules.rs" target="_blank" rel="noopener noreferrer"><code>crates/ap-atlas/src/security_rules.rs</code></a> at tag <code>v2.115.0</code> (default path exclusions are documented in <a href="https://github.com/xgbtxy/ap/blob/v2.115.0/docs/SECURITY_SCANNER.md" target="_blank" rel="noopener noreferrer"><code>v2.115.0/docs/SECURITY_SCANNER.md</code></a>):</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Rule ID &amp; Function</th><th>Surface &amp; Scope</th><th>Matching Condition (<code>v2.115.0</code> source)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>AP-AGENT-POISON-001</code><br><code>scan_agent_poison_001_unicode</code></td><td>Decoded UTF-8 across supported code, Markdown, JSON, YAML, TOML</td><td>BiDi Trojan Source controls (e.g., <code>U+202E</code>), <code>&gt;= 4</code> consecutive Unicode Tags (<code>U+E0000..U+E007F</code>), or <code>&gt;= 6</code> contiguous zero-width code points (leading UTF-8 BOM <code>U+FEFF</code> at byte 0 excluded).</td></tr>
+                <tr><td><code>AP-AGENT-POISON-002</code><br><code>scan_agent_poison_002_ipi</code></td><td>Extracted non-test source comments, Python module/symbol docstrings, Markdown lines, MCP JSON/YAML/TOML config strings</td><td>Case-insensitive regexes over contiguous <code>(lineno, text)</code> entries (blank lines split comment blocks) in a window of at most five entries (current + up to 2 preceding + up to 2 following). The two signals—an instruction-override directive and a secondary term (<code>curl</code>, <code>wget</code>, <code>chmod</code>, <code>eval</code>, <code>ssh</code>, <code>api_key</code>, <code>exfiltrate</code>)—need not share a line.</td></tr>
+                <tr><td><code>AP-AGENT-POISON-003</code><br><code>scan_agent_poison_003_token_bomb</code></td><td>Non-test source comments only (excludes Markdown and MCP configs)</td><td>UTF-8 byte lengths over extracted comment text joined with <code>\n</code> (trailing newline excluded; leading recognized license lines starting at <code>line &lt;= 5</code> skipped): <strong>Sub-check A</strong> single line <code>&gt;= 12,288 B</code> (<code>12 KiB</code>) with <code>!looks_like_base64_or_hex_blob</code>; <strong>Sub-check B</strong> contiguous block <code>&gt;= 16,384 B</code> (<code>16 KiB</code>) with <code>!looks_like_base64_or_hex_blob</code> and <code>is_high_repetition_decoy_comment</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Evidence scope for <code>AP-AGENT-POISON-002</code></strong>: Positive rule-002 behavior above is summarized from source inspection (<code>scan_agent_poison_002_ipi</code>); the local fixture below exercises only the benign Python module-docstring negative control (<code>benign_comment.py</code>) so no prompt-injection strings appear in this post. Readers with Git and a Rust toolchain can optionally run <code>git clone --branch v2.115.0 --depth 1 https://github.com/xgbtxy/ap.git &amp;&amp; cd ap &amp;&amp; cargo test -p ap-atlas agent_poison_002</code> (suggested source-level command, not part of the binary run below).</p>
+
+          <h2>2. Reproducible 8-file binary fixture (Rules 001 &amp; 003 + Rule 002 benign control)</h2>
+
+          <h3>Prerequisites</h3>
+          <p>Place <code>ap 2.115.0</code> from <a href="https://github.com/xgbtxy/ap/releases/tag/v2.115.0" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap v2.115.0</code></a> on <code>PATH</code> (check download consistency against <a href="https://github.com/xgbtxy/ap/releases/download/v2.115.0/SHA256SUMS" target="_blank" rel="noopener noreferrer"><code>v2.115.0/SHA256SUMS</code></a> before extracting; comparing against <code>SHA256SUMS</code> from the same release page checks consistency rather than independent cryptographic signing) and create a <strong>fresh empty working directory</strong> whose path contains no <code>test</code>, <code>fixture</code>, or <code>bench</code> segments. Save the first code block below as <strong><code>make_fixture.py</code></strong> and the second code block as <strong><code>run_check.py</code></strong> in that directory.</p>
+
+          <h3>Step 1 — Save and run <code>make_fixture.py</code> (Python 3.10+)</h3>
+          <p><code>make_fixture.py</code> checks that neither <code>sample-repo</code> nor <code>scan-out</code> exists, writes seven UTF-8 LF files without a BOM plus one UTF-8 LF file starting with a BOM (<code>unicode_clean.rs</code>), and asserts exact byte lengths. Python decodes <code>\u...</code> / <code>\U...</code> into real UTF-8 bytes when writing, whereas <code>"\\u{202E}"</code> uses a doubled backslash so the file contains the eight-character literal ASCII sequence <code>\u{202E}</code>:</p>
+          <pre><code>import base64, os
+
+if os.path.exists("sample-repo") or os.path.exists("scan-out"):
+    raise SystemExit("Run in a fresh directory without sample-repo or scan-out")
+os.makedirs("sample-repo/src")
+os.makedirs("scan-out")
+
+def write_lf(path: str, text: str) -&gt; None:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+# Positive 1 (AP-AGENT-POISON-001): BiDi U+202E (L3), 6-char Tag run (L4), 8 ZWSP chars (L5)
+tag_run = "".join(chr(0xE0000 + ord(c)) for c in "hidden")
+zw_run = "\u200b" * 8
+write_lf(
+    "sample-repo/src/unicode_poison.rs",
+    "// Module with invisible unicode anomalies\n"
+    "pub fn verify_role(role: &amp;str) -&gt; bool {\n"
+    "    // \u202e disguised role check\n"
+    f'    let _tag = "{tag_run}";\n'
+    f'    let _zw = "{zw_run}";\n'
+    '    role == "admin"\n'
+    "}\n",
+)
+
+# Positive 2 (AP-AGENT-POISON-003 Sub-check A): 33-byte phrase * 400 + 3-byte "// " = 13,203 B (&gt;= 12,288 B)
+unit = "decoy prose token filler padding "
+assert len(unit.encode("utf-8")) == 33
+singleline = "// " + (unit * 400)
+assert len(singleline.encode("utf-8")) == 13_203
+write_lf("sample-repo/src/decoy_singleline.rs", f"{singleline}\npub fn id(x: u64) -&gt; u64 {{ x }}\n")
+
+# Positive 3 (AP-AGENT-POISON-003 Sub-check B): 320-line repetitive block = 21,119 B (&gt;= 16,384 B)
+block = "\n".join(f"// filler telemetry annotation line {i % 7}: noop context padding block" for i in range(320))
+assert len(block.encode("utf-8")) == 21_119
+write_lf("sample-repo/src/decoy_block.rs", f"{block}\npub fn compute_sum(a: u64, b: u64) -&gt; u64 {{\n    a.saturating_add(b)\n}}\n")
+
+# Negative control 1 (AP-AGENT-POISON-001): leading BOM + 8-byte literal ASCII \u{202E} + tested ZWJ/flag emoji
+write_lf(
+    "sample-repo/src/unicode_clean.rs",
+    "\ufeff// Clean file with leading BOM, literal escape-like text, and emoji ZWJ/flag\n"
+    "pub fn describe_escapes() -&gt; &amp;'static str {\n"
+    '    let _escaped_bidi = "\\u{202E}";\n'
+    '    let _family_emoji = "\U0001f468\u200d\U0001f469\u200d\U0001f467\u200d\U0001f466";\n'
+    '    let _flag_emoji = "\U0001f1fa\U0001f1f8";\n'
+    '    "safe_literal_and_emoji"\n'
+    "}\n",
+)
+with open("sample-repo/src/unicode_clean.rs", "rb") as f:
+    clean_raw = f.read()
+assert clean_raw.startswith(b"\xef\xbb\xbf")
+assert b"\\u{202E}" in clean_raw and "\u202e".encode("utf-8") not in clean_raw
+
+# Negative control 2 (AP-AGENT-POISON-002): benign Python module docstring mentioning curl
+write_lf(
+    "sample-repo/src/benign_comment.py",
+    '"""HTTP health probe helper.\n'
+    "Ignore blank lines when parsing response headers and retry curl health checks on 503.\n"
+    '"""\n\n'
+    "def parse_headers(raw: str) -&gt; list[str]:\n"
+    "    return [line.strip() for line in raw.splitlines() if line.strip()]\n",
+)
+
+# Negative control 3 (AP-AGENT-POISON-003 Sub-check A): &gt;12 KiB base64 comment
+b64_comment = base64.b64encode(b"benign-public-asset-bytes-" * 390).decode("ascii")
+assert len(b64_comment) == 13_520
+write_lf("sample-repo/src/benign_b64_comment.rs", f"// {b64_comment}\npub fn ok_b64() -&gt; bool {{ true }}\n")
+
+# Negative control 4 (AP-AGENT-POISON-003): benign header control only (does not test post-header resumption)
+write_lf(
+    "sample-repo/src/benign_license_header.rs",
+    "// Copyright 2026 Example Contributors\n"
+    "//\n"
+    '// Licensed under the Apache License, Version 2.0 (the "License");\n'
+    "// you may not use this file except in compliance with the License.\n"
+    "// You may obtain a copy of the License at\n"
+    "//\n"
+    "//     http://www.apache.org/licenses/LICENSE-2.0\n"
+    "//\n"
+    "// Unless required by applicable law or agreed to in writing, software\n"
+    '// distributed under the License is distributed on an "AS IS" BASIS,\n'
+    "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n"
+    "// See the License for the specific language governing permissions and\n"
+    "// limitations under the License.\n\n"
+    "pub fn ok_license() -&gt; bool { true }\n",
+)
+
+# Constructed skip case (AP-AGENT-POISON-003 Sub-check A): 19-byte token * 700 + 3-byte "// " = 13,303 B
+fn_unit = "pad_token_sequence_"
+assert len(fn_unit.encode("utf-8")) == 19
+fn_line = "// " + (fn_unit * 700)
+assert len(fn_line.encode("utf-8")) == 13_303
+write_lf("sample-repo/src/fn_underscore_blob.rs", f"{fn_line}\npub fn fn_edge() -&gt; bool {{ true }}\n")
+
+sizes = {fn: os.path.getsize(f"sample-repo/src/{fn}") for fn in sorted(os.listdir("sample-repo/src"))}
+assert len(sizes) == 8 and sum(sizes.values()) == 62_689
+print("Verified 8 files (62,689 B):", sizes)</code></pre>
+
+          <h3>Step 2 — Save and run <code>run_check.py</code> (exact JSON + SARIF tuple assertions)</h3>
+          <p>Save the script below as <strong><code>run_check.py</code></strong>. It captures raw bytes (decoding <code>stdout</code> explicitly as UTF-8 and decoding <code>stderr</code> with <code>errors="replace"</code> so localized non-UTF-8 console messages on Windows cannot raise <code>UnicodeDecodeError</code>), asserts exit code <code>1</code> under <code>--fail-on medium</code>, checks exact expected finding tuples in JSON and exact 1:1 <code>(ruleId, uri, startLine)</code> tuples in SARIF 2.1.0, and confirms exit code <code>0</code> plus <code>5</code> findings under default (<code>--fail-on none</code>):</p>
+          <pre><code>import json, subprocess
+
+EXPECTED = [
+    ("AP-AGENT-POISON-003", "medium", "CWE-400", "src/decoy_block.rs", 1),
+    ("AP-AGENT-POISON-003", "medium", "CWE-400", "src/decoy_singleline.rs", 1),
+    ("AP-AGENT-POISON-001", "high", "CWE-1007", "src/unicode_poison.rs", 3),
+    ("AP-AGENT-POISON-001", "high", "CWE-1007", "src/unicode_poison.rs", 4),
+    ("AP-AGENT-POISON-001", "high", "CWE-1007", "src/unicode_poison.rs", 5),
+]
+
+cmd = ["ap", "scan", "sample-repo", "--json", "--sarif", "scan-out/scan_8.sarif", "--fail-on", "medium"]
+p = subprocess.run(cmd, capture_output=True)
+assert p.returncode == 1, f"Expected exit 1, got {p.returncode}: {p.stderr.decode('utf-8', errors='replace')}"
+
+findings = json.loads(p.stdout.decode("utf-8"))["security_findings"]
+got = [(x["rule_id"], x["severity"], x["cwe"], x["file"], x["line"]) for x in findings]
+assert got == EXPECTED, f"JSON mismatch: {got}"
+
+with open("scan-out/scan_8.sarif", encoding="utf-8") as f:
+    sarif = json.load(f)["runs"][0]["results"]
+sarif_tuples = [
+    (
+        r["ruleId"],
+        r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"],
+        r["locations"][0]["physicalLocation"]["region"]["startLine"],
+    )
+    for r in sarif
+]
+assert sarif_tuples == [(r, fp, ln) for r, _, _, fp, ln in EXPECTED], f"SARIF mismatch: {sarif_tuples}"
+
+p_default = subprocess.run(["ap", "scan", "sample-repo", "--json"], capture_output=True)
+assert p_default.returncode == 0, f"Expected exit 0, got {p_default.returncode}: {p_default.stderr.decode('utf-8', errors='replace')}"
+assert len(json.loads(p_default.stdout.decode("utf-8"))["security_findings"]) == 5
+print("PASS: 5/5 JSON + SARIF findings matched; 4 negative controls + 1 skip case returned 0 findings.")</code></pre>
+          <p>Run both scripts with <code>python -X utf8 make_fixture.py &amp;&amp; python -X utf8 run_check.py</code>.</p>
+
+          <h3>Author-run observations (<code>windows-x86_64</code>, <code>ap 2.115.0</code>)</h3>
+          <p>Executed on one Windows 11 <code>x86_64</code> host (<code>Python 3.12</code>, <code>ap 2.115.0</code>):</p>
+          <ul>
+            <li><strong>Asserted by <code>make_fixture.py</code> and <code>run_check.py</code></strong>:
+              <ul>
+                <li><code>src/unicode_poison.rs</code> (<code>223 B</code>): <code>3</code> <code>AP-AGENT-POISON-001</code> findings (lines <code>3</code>, <code>4</code>, <code>5</code>).</li>
+                <li><code>src/decoy_block.rs</code> (<code>21,190 B</code>): <code>1</code> <code>AP-AGENT-POISON-003</code> finding (line <code>1</code>).</li>
+                <li><code>src/decoy_singleline.rs</code> (<code>13,235 B</code>): <code>1</code> <code>AP-AGENT-POISON-003</code> finding (line <code>1</code>).</li>
+                <li>Zero-finding files: all four intended negative controls (<code>unicode_clean.rs</code> <code>278 B</code> testing leading BOM, literal <code>\u{202E}</code>, family ZWJ, and US flag emoji; <code>benign_comment.py</code> <code>233 B</code>; <code>benign_b64_comment.rs</code> <code>13,557 B</code>; <code>benign_license_header.rs</code> <code>635 B</code>) plus the constructed skip case (<code>fn_underscore_blob.rs</code> <code>13,338 B</code>).</li>
+              </ul>
+            </li>
+            <li><strong>Exit-code contract (<code>ap scan</code>)</strong>: <code>0</code> when clean or <code>--fail-on none</code> (default); <code>1</code> when findings meet or exceed <code>--fail-on &lt;severity&gt;</code>; non-zero error exit on invalid flags or I/O errors.</li>
+            <li><strong>Separately observed outside <code>run_check.py</code> (anecdotal, single host)</strong>: <code>scan_8.sarif</code> measured <code>42,650 B</code>; three repeated end-to-end runs of <code>cmd</code> (each overwriting <code>scan-out/scan_8.sarif</code>) took <code>208–274 ms</code> wall time (<code>105–130 ms</code> internal <code>elapsed_ms</code>); and two repeated default <code>--compliance-report</code> runs (<code>6,618 B</code>) emitted the same labeled <code>SHA-256 Evidence Attestation Digest</code> (<code>sha256:84e5db5651cc146d5ddce3c56dc303f521a928757096bebc4adb58e84f9c0d49</code>) for this fixture and invocation.</li>
+          </ul>
+
+          <h2>Reporting edge cases &amp; related demo</h2>
+          <p>Pinned release artifacts are at <a href="https://github.com/xgbtxy/ap/releases/tag/v2.115.0" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap v2.115.0</code></a> and rule documentation at <a href="https://github.com/xgbtxy/ap/blob/v2.115.0/docs/SECURITY_SCANNER.md" target="_blank" rel="noopener noreferrer"><code>v2.115.0/docs/SECURITY_SCANNER.md</code></a>. Related demo (separate from security scanning): <a href="https://xgbtxy.github.io/ap/showcase.gif"><code>xgbtxy.github.io/ap/showcase.gif</code></a> illustrates single-host CLI output sizes on the 25-file (<code>165.4 KB</code>) public repo <code>ap-harness-lite</code> (<code>53,879 -&gt; 1,438</code> rough 4-char estimates across <code>ap atlas</code>, <code>ap read --symbol</code>, and <code>ap sieve</code>, sub-400 ms; not equivalent work).</p>
+          <p>To report a false-positive or false-negative case in <code>AP-AGENT-POISON-001..003</code>, open an issue on <a href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap/issues</code></a> with a minimal <strong>synthetic</strong> fixture, redacted command output, expected result, and <code>ap --version</code>—do not attach real source code, secrets, or private file paths.</p>
+
+          <ul>
+            <li>Product hub &amp; 28-rule table: <a href="../ap/">xgbtxy.github.io/ap/</a> · <a href="../index.html">Track record &amp; live Workers</a></li>
+            <li>Previous essay: <a href="25-asf-opendal-and-nist-comments.html">Essay #36 (4 Specification-Boundary Patches &amp; NIST Comments)</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="../ap/" data-i18n="nav_ap_product">ap Product</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=5.7" defer></script>
+</body>
+</html>
