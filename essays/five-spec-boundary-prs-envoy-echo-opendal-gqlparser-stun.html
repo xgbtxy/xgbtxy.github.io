@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five Specification-Boundary Patches Across Envoy, OpenDAL, Echo, gqlparser, and Pion STUN — Yan Chen</title>
+  <meta name="description" content="Essay #38: production diff hunks and specification-boundary analysis across envoyproxy/envoy#49961, apache/opendal#9742, vektah/gqlparser#546, labstack/echo#3251, and pion/stun#316.">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/five-spec-boundary-prs-envoy-echo-opendal-gqlparser-stun.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Five Specification-Boundary Patches Across Envoy, OpenDAL, Echo, gqlparser, and Pion STUN">
+  <meta property="og:description" content="Essay #38: production diff hunks and specification-boundary analysis across envoyproxy/envoy#49961, apache/opendal#9742, vektah/gqlparser#546, labstack/echo#3251, and pion/stun#316.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/five-spec-boundary-prs-envoy-echo-opendal-gqlparser-stun.html">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Five Specification-Boundary Patches Across Envoy, OpenDAL, Echo, gqlparser, and Pion STUN">
+  <meta name="twitter:description" content="Essay #38: envoyproxy/envoy#49961, apache/opendal#9742, vektah/gqlparser#546, labstack/echo#3251, and pion/stun#316.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=5.9">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Five Specification-Boundary Patches Across Envoy, OpenDAL, Echo, gqlparser, and Pion STUN",
+  "description": "Essay #38: production diff hunks and specification-boundary analysis across envoyproxy/envoy#49961, apache/opendal#9742, vektah/gqlparser#546, labstack/echo#3251, and pion/stun#316.",
+  "url": "https://xgbtxy.github.io/essays/five-spec-boundary-prs-envoy-echo-opendal-gqlparser-stun.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/five-spec-boundary-prs-envoy-echo-opendal-gqlparser-stun.html",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": ["Envoy", "Apache OpenDAL", "Echo", "GraphQL", "Pion STUN", "C++", "Rust", "Go", "Open Source"]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../ap/" data-i18n="nav_ap_product">ap Product</a>
+          <a href="../index.html#x402-store" data-i18n="nav_x402">x402 Store</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Overview</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html">Essays</a>
+          <span aria-hidden="true">/</span>
+          <span>Essay #38</span>
+        </nav>
+        <div class="essay-meta">
+          <span class="badge emerald">2026-12-11</span>
+          <span class="badge">~10 min read</span>
+          <span class="badge">Essay #38 · C++ · Rust · Go · Upstream</span>
+        </div>
+        <h1>Five Specification-Boundary Patches Across Envoy, OpenDAL, Echo, gqlparser, and Pion STUN</h1>
+        <p class="article-subtitle">
+          Production diff hunks and boundary analysis across <code>envoyproxy/envoy#49961</code> (<code>bc481b43</code>), <code>apache/opendal#9742</code> (<code>454b62d0</code>), <code>vektah/gqlparser#546</code> (<code>9b417e82</code>), <code>labstack/echo#3251</code> (<code>5648c2ac</code>), and <code>pion/stun#316</code> (<code>4df4452c</code>).
+        </p>
+        <div class="link-pills">
+          <a class="pill-link primary" href="https://github.com/envoyproxy/envoy/pull/49961" target="_blank" rel="noopener noreferrer">envoy#49961 -&gt;</a>
+          <a class="pill-link" href="https://github.com/apache/opendal/pull/9742" target="_blank" rel="noopener noreferrer">opendal#9742</a>
+          <a class="pill-link" href="https://github.com/vektah/gqlparser/pull/546" target="_blank" rel="noopener noreferrer">gqlparser#546</a>
+          <a class="pill-link" href="https://github.com/labstack/echo/pull/3251" target="_blank" rel="noopener noreferrer">echo#3251</a>
+          <a class="pill-link" href="https://github.com/pion/stun/pull/316" target="_blank" rel="noopener noreferrer">stun#316</a>
+          <a class="pill-link" href="../ap/">ap Product</a>
+          <a class="pill-link" href="ap-v2115-agent-poison-guardrails-and-context-bench.html">Prev: Essay #37</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section">
+      <div class="container">
+        <article class="prose">
+          <p>This engineering note documents five upstream pull requests merged between <code>2026-12-10T01:21:36Z</code> and <code>2026-12-11T03:30:31Z</code> across C++, Rust, and Go codebases: <a href="https://github.com/envoyproxy/envoy/pull/49961" target="_blank" rel="noopener noreferrer"><code>envoyproxy/envoy#49961</code></a>, <a href="https://github.com/apache/opendal/pull/9742" target="_blank" rel="noopener noreferrer"><code>apache/opendal#9742</code></a>, <a href="https://github.com/vektah/gqlparser/pull/546" target="_blank" rel="noopener noreferrer"><code>vektah/gqlparser#546</code></a>, <a href="https://github.com/labstack/echo/pull/3251" target="_blank" rel="noopener noreferrer"><code>labstack/echo#3251</code></a>, and <a href="https://github.com/pion/stun/pull/316" target="_blank" rel="noopener noreferrer"><code>pion/stun#316</code></a>.</p>
+
+          <p>Each patch addresses a concrete type-width or protocol-contract boundary where one code path enforced a constraint while an adjacent path omitted or narrowed it:</p>
+
+          <ul>
+            <li><strong>Signed 16-bit bounds and 64-bit peek offsets (<code>envoyproxy/envoy#49961</code>)</strong>: an upper-bound <code>INT16_MAX</code> check without a matching <code>INT16_MIN</code> lower-bound check before narrowing 32-bit Thrift THeader varints to <code>int16_t</code>, 16-bit narrowing on Compact Protocol short-form field-ID delta addition, and 32-bit unsigned addition (<code>name_len + 4</code>) after a 64-bit buffer-length check (<code>static_cast&lt;uint64_t&gt;(name_len) + 9</code>).</li>
+            <li><strong>OpenDAL&#x27;s conditional contract vs. HTTP <code>HEAD</code>/<code>GET</code> precondition precedence (<code>apache/opendal#9742</code>)</strong>: OpenDAL&#x27;s <code>conditional-operations.md</code> specification requires accepted condition combinations to satisfy every supplied condition (or return <code>Unsupported</code> when the conjunction cannot be preserved), whereas HTTP origin servers ignore <code>If-Unmodified-Since</code> when <code>If-Match</code> is present (RFC 9110 §13.1.4) and ignore <code>If-Modified-Since</code> when <code>If-None-Match</code> is present (RFC 9110 §13.1.2)—alongside directory synthesis on <code>/</code> and trailing-slash <code>404</code>/<code>403</code> paths and unsolicited <code>304</code>/<code>412</code> status classification.</li>
+            <li><strong>Negative lexical lookahead and ASCII byte-class scanning (<code>vektah/gqlparser#546</code>)</strong>: GraphQL Specification (October 2021) §2.9.1 (<code>IntValue</code>) and §2.9.2 (<code>FloatValue</code>) require <code>[lookahead ∉ {Digit, ., NameStart}]</code>, whereas <code>Lexer.readNumber</code> returned <code>Int</code> or <code>Float</code> without checking whether the next byte was <code>.</code> or <code>NameStart</code> (<code>[_A-Za-z]</code>).</li>
+            <li><strong>Dual-branch middleware error routing (<code>labstack/echo#3251</code>)</strong>: Echo&#x27;s CSRF middleware invoked <code>CSRFConfig.ErrorHandler</code> on legacy token-validation failures, but returned <code>checkSecFetchSiteRequest</code> errors directly without calling <code>ErrorHandler</code>.</li>
+            <li><strong>Reserved wire bits (<code>pion/stun#316</code>)</strong>: RFC 5389 §15.1–15.2 and RFC 8489 §14.1–14.2 require receivers to ignore the first 8 bits of <code>MAPPED-ADDRESS</code> and <code>XOR-MAPPED-ADDRESS</code>, whereas <code>bin.Uint16(value[0:2])</code> included <code>value[0]</code> in the 16-bit address-family check.</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Pull Request</th><th>Merged (UTC)</th><th>Merge Commit</th><th>Diff / Scope</th><th>Boundary Addressed</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><a href="https://github.com/pion/stun/pull/316" target="_blank" rel="noopener noreferrer"><code>pion/stun#316</code></a></td><td><code>2026-12-10T01:21:36Z</code></td><td><a href="https://github.com/pion/stun/commit/4df4452c60b6a1684c195ff1fe672e4ffe97e958" target="_blank" rel="noopener noreferrer"><code>4df4452c</code></a></td><td><code>+63 / -5</code> (<code>4</code> files)</td><td>RFC 5389 §15.1–15.2 / RFC 8489 §14.1–14.2 reserved first 8 bits in <code>MappedAddress</code> &amp; <code>XORMappedAddress</code></td></tr>
+                <tr><td><a href="https://github.com/apache/opendal/pull/9742" target="_blank" rel="noopener noreferrer"><code>apache/opendal#9742</code></a></td><td><code>2026-12-10T06:05:52Z</code></td><td><a href="https://github.com/apache/opendal/commit/454b62d066b763f6b3853e5a5214a771427d1df5" target="_blank" rel="noopener noreferrer"><code>454b62d0</code></a></td><td><code>+607 / -22</code> (<code>3</code> files)</td><td>Conditional <code>stat</code>/<code>read</code> post-checks on <code>200</code>/<code>206</code>, unsolicited <code>304</code>/<code>412</code>, and directory synthesis</td></tr>
+                <tr><td><a href="https://github.com/labstack/echo/pull/3251" target="_blank" rel="noopener noreferrer"><code>labstack/echo#3251</code></a></td><td><code>2026-12-10T23:07:49Z</code></td><td><a href="https://github.com/labstack/echo/commit/5648c2acfd0077a42f2776d62bcc0017f9b6b7d8" target="_blank" rel="noopener noreferrer"><code>5648c2ac</code></a></td><td><code>+62 / -14</code> (<code>2</code> files)</td><td><code>CSRFConfig.ErrorHandler</code> invocation on <code>checkSecFetchSiteRequest</code> rejections</td></tr>
+                <tr><td><a href="https://github.com/envoyproxy/envoy/pull/49961" target="_blank" rel="noopener noreferrer"><code>envoyproxy/envoy#49961</code></a></td><td><code>2026-12-10T23:57:44Z</code></td><td><a href="https://github.com/envoyproxy/envoy/commit/bc481b43c2a7d0dfdb1409e5fcccf741722bab2d" target="_blank" rel="noopener noreferrer"><code>bc481b43</code></a></td><td><code>+138 / -2</code> (<code>7</code> files)</td><td><code>int16_t</code> lower/upper bounds and 64-bit <code>peekInt</code> offset arithmetic in <code>thrift_proxy</code> decoders</td></tr>
+                <tr><td><a href="https://github.com/vektah/gqlparser/pull/546" target="_blank" rel="noopener noreferrer"><code>vektah/gqlparser#546</code></a></td><td><code>2026-12-11T03:30:31Z</code></td><td><a href="https://github.com/vektah/gqlparser/commit/9b417e82b91156c0d0389c68bc08e7f4d91e9dca" target="_blank" rel="noopener noreferrer"><code>9b417e82</code></a></td><td><code>+169 / -65</code> (<code>2</code> files)</td><td>GraphQL Oct 2021 §2.9.1/§2.9.2 numeric negative lookahead &amp; §2.1.9 ASCII byte predicates</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>1. <code>envoyproxy/envoy#49961</code> (<code>bc481b43</code>): <code>int16_t</code> bounds and 64-bit offset arithmetic in <code>thrift_proxy</code></h2>
+
+          <p>Envoy&#x27;s <code>thrift_proxy</code> network filter decodes Thrift THeader frames, Compact Protocol fields, and Binary Protocol message headers in C++. Pull request <a href="https://github.com/envoyproxy/envoy/pull/49961" target="_blank" rel="noopener noreferrer"><code>envoyproxy/envoy#49961</code></a> (<code>thrift_proxy: harden integer bounds and 64-bit offset arithmetic in decoders</code>, <code>+138 / -2</code> across <code>7</code> files: <code>3</code> C++ implementation files, <code>3</code> test files, and <code>1</code> release-note fragment) fixes three decoder edge cases in <code>source/extensions/filters/network/thrift_proxy/</code>:</p>
+
+          <ol>
+            <li><strong>Lower-bound <code>INT16_MIN</code> check in <code>HeaderTransportImpl::drainVarIntI16</code> (<code>header_transport_impl.cc</code>)</strong>: <code>drainVarIntI16</code> reads a 32-bit signed integer via <code>int32_t value = drainVarIntI32(buffer, header_size, desc);</code> and previously checked only the upper bound <code>value &gt; static_cast&lt;int32_t&gt;(std::numeric_limits&lt;int16_t&gt;::max())</code> (<code>32767</code>) on <code>int32_t value</code> before executing <code>return static_cast&lt;int16_t&gt;(value);</code>. Any negative <code>int32_t</code> below <code>-32768</code> (<code>INT16_MIN</code>) evaluated <code>value &gt; 32767</code> as <code>false</code> and was then narrowed via <code>static_cast&lt;int16_t&gt;(value)</code> instead of throwing an exception (before the fix, out-of-range signed narrowing—implementation-defined prior to C++20 and producing low-16-bit wraparound on Envoy&#x27;s supported two&#x27;s-complement targets—could turn values such as <code>-32769</code> / <code>0xFFFF7FFF</code> and <code>-65532</code> / <code>0xFFFF0004</code> into non-negative <code>int16_t</code> values and bypass downstream <code>&lt; 0</code> checks). As verified in <code>HeaderTransportTest.InvalidInfoBlock</code> (<code>header_transport_impl_test.cc</code>), varints <code>-32769</code> and <code>-65532</code> now throw <code>EnvoyException</code> (<code>&quot;header transport header key: value -32769 below min i16 (-32768)&quot;</code> and <code>&quot;header transport header key: value -65532 below min i16 (-32768)&quot;</code>), while exact <code>-32768</code> (<code>INT16_MIN</code>, <code>0xFFFF8000</code>) remains a valid <code>int16_t</code> and reaches the caller&#x27;s negative-length check (<code>&quot;unable to read header transport header key: invalid negative length -32768&quot;</code>).</li>
+            <li><strong>Short-form field-ID delta overflow check in <code>CompactProtocolImpl::readFieldBegin</code> (<code>compact_protocol_impl.cc</code>)</strong>: <code>readFieldBegin</code> peeks the 1-byte header into <code>uint8_t delta_and_type = buffer.peekInt&lt;int8_t&gt;();</code>. Because <code>delta_and_type</code> is <code>uint8_t</code>, its high nibble <code>(delta_and_type &gt;&gt; 4)</code> lies in <code>0..15</code>: a zero high nibble (<code>(delta_and_type &gt;&gt; 4) == 0</code>) selects the pre-existing long-form branch (which already checked the zig-zag <code>int32_t id</code> against both <code>std::numeric_limits&lt;int16_t&gt;::min()</code> and <code>max()</code>), whereas a nonzero high nibble selects the short-form <code>else</code> branch with a positive delta in <code>1..15</code>. Adding a positive <code>1..15</code> delta in <code>int32_t</code> to the decoder&#x27;s prior field-ID state <code>last_field_id_</code> cannot produce a value smaller than <code>last_field_id_</code> (and therefore cannot fall below <code>INT16_MIN</code>), so PR <code>#49961</code> adds the matching upper-bound check against <code>INT16_MAX</code> (<code>32767</code>) to the short-form branch. Previously, <code>compact_field_id = last_field_id_ + static_cast&lt;int16_t&gt;(delta_and_type &gt;&gt; 4);</code> narrowed the promoted <code>int</code> sum directly back to <code>int16_t</code>. Computing <code>int32_t id</code> and throwing <code>EnvoyException(absl::StrCat(&quot;invalid compact protocol field id &quot;, id))</code> when <code>id &gt; std::numeric_limits&lt;int16_t&gt;::max()</code> rejects <code>32767 + 1 = 32768</code> before <code>field_id</code>, <code>last_field_id_</code>, or <code>buffer.drain(id_size + 1)</code> execute (verified in <code>CompactProtocolTest.ReadFieldBegin</code>, where <code>name</code> remains <code>&quot;-&quot;</code>, <code>field_type</code> remains <code>FieldType::String</code>, <code>field_id</code> remains <code>32767</code>, and <code>buffer.length()</code> remains <code>1</code>).</li>
+            <li><strong>64-bit <code>peekInt</code> offset arithmetic in <code>LaxBinaryProtocolImpl::readMessageBegin</code> (<code>binary_protocol_impl.cc</code>)</strong>: <code>LaxBinaryProtocolImpl::readMessageBegin</code> reads <code>uint32_t name_len = buffer.peekBEInt&lt;uint32_t&gt;();</code> and checks <code>if (buffer.length() &lt; static_cast&lt;uint64_t&gt;(name_len) + 9) return false;</code>. Immediately afterward, <code>buffer.peekInt&lt;int8_t&gt;(name_len + 4)</code> combined <code>uint32_t name_len</code> with the <code>int</code> literal <code>4</code>. On targets with 32-bit <code>int</code> / <code>unsigned int</code> (such as standard LP64 and LLP64 platforms where <code>uint32_t</code> is <code>unsigned int</code>), C++ usual arithmetic conversions evaluate <code>name_len + 4</code> in 32-bit unsigned arithmetic modulo $2^{32}$ before converting the offset to <code>uint64_t</code>. For <code>name_len</code> in <code>[0xFFFFFFFC, 0xFFFFFFFF]</code> when <code>buffer.length() &gt;= static_cast&lt;uint64_t&gt;(name_len) + 9</code>, <code>name_len + 4</code> wrapped into offsets <code>0..3</code> (inside the 4-byte <code>name_len</code> prefix) rather than peeking at <code>static_cast&lt;uint64_t&gt;(name_len) + 4</code>. Reaching that statement requires a buffer whose logical length exceeds <code>4 GiB</code>; <code>LaxBinaryProtocolTest.ReadMessageBegin</code> tests <code>0xFFFFFFFC..0xFFFFFFFF</code> deterministically via a <code>LargeOffsetBuffer</code> test subclass overriding <code>length()</code> and <code>copyOut()</code> without allocating multi-gigabyte buffers.</li>
+          </ol>
+
+          <p>Complete production source file diffs from <code>gh pr diff 49961 -R envoyproxy/envoy</code> (excluding <code>changelogs/</code> and <code>test/</code>):</p>
+
+          <pre><code>diff --git a/source/extensions/filters/network/thrift_proxy/binary_protocol_impl.cc b/source/extensions/filters/network/thrift_proxy/binary_protocol_impl.cc
+index 301e59fc97ea4..c5d00c013cf2c 100644
+--- a/source/extensions/filters/network/thrift_proxy/binary_protocol_impl.cc
++++ b/source/extensions/filters/network/thrift_proxy/binary_protocol_impl.cc
+@@ -394,7 +394,8 @@ bool LaxBinaryProtocolImpl::readMessageBegin(Buffer::Instance&amp; buffer, MessageMe
+   }
+ 
+   // NOLINTNEXTLINE(clang-analyzer-optin.core.EnumCastOutOfRange)
+-  MessageType type = static_cast&lt;MessageType&gt;(buffer.peekInt&lt;int8_t&gt;(name_len + 4));
++  MessageType type =
++      static_cast&lt;MessageType&gt;(buffer.peekInt&lt;int8_t&gt;(static_cast&lt;uint64_t&gt;(name_len) + 4));
+   if (type &lt; MessageType::Call || type &gt; MessageType::LastMessageType) {
+     throw EnvoyException(
+         fmt::format(&quot;invalid (lax) binary protocol message type {}&quot;, static_cast&lt;int8_t&gt;(type)));
+diff --git a/source/extensions/filters/network/thrift_proxy/compact_protocol_impl.cc b/source/extensions/filters/network/thrift_proxy/compact_protocol_impl.cc
+index d13136f09c2c7..79ba070382f6d 100644
+--- a/source/extensions/filters/network/thrift_proxy/compact_protocol_impl.cc
++++ b/source/extensions/filters/network/thrift_proxy/compact_protocol_impl.cc
+@@ -187,8 +187,13 @@ bool CompactProtocolImpl::readFieldBegin(Buffer::Instance&amp; buffer, std::string&amp;
+     compact_field_id = static_cast&lt;int16_t&gt;(id);
+   } else {
+     // Short form field header: 4 bits of field id delta, 4 bits of field type.
++    int32_t id = static_cast&lt;int32_t&gt;(last_field_id_) + static_cast&lt;int32_t&gt;(delta_and_type &gt;&gt; 4);
++    if (id &gt; std::numeric_limits&lt;int16_t&gt;::max()) {
++      throw EnvoyException(absl::StrCat(&quot;invalid compact protocol field id &quot;, id));
++    }
++
+     compact_field_type = static_cast&lt;CompactFieldType&gt;(delta_and_type &amp; 0x0F);
+-    compact_field_id = last_field_id_ + static_cast&lt;int16_t&gt;(delta_and_type &gt;&gt; 4);
++    compact_field_id = static_cast&lt;int16_t&gt;(id);
+   }
+ 
+   field_type = convertCompactFieldType(compact_field_type);
+diff --git a/source/extensions/filters/network/thrift_proxy/header_transport_impl.cc b/source/extensions/filters/network/thrift_proxy/header_transport_impl.cc
+index 15ee27c4b44df..40f983f10c071 100644
+--- a/source/extensions/filters/network/thrift_proxy/header_transport_impl.cc
++++ b/source/extensions/filters/network/thrift_proxy/header_transport_impl.cc
+@@ -291,6 +291,10 @@ void HeaderTransportImpl::encodeFrame(Buffer::Instance&amp; buffer, const MessageMet
+ int16_t HeaderTransportImpl::drainVarIntI16(Buffer::Instance&amp; buffer, int32_t&amp; header_size,
+                                             const char* desc) {
+   int32_t value = drainVarIntI32(buffer, header_size, desc);
++  if (value &lt; static_cast&lt;int32_t&gt;(std::numeric_limits&lt;int16_t&gt;::min())) {
++    throw EnvoyException(fmt::format(&quot;header transport {}: value {} below min i16 ({})&quot;, desc,
++                                     value, std::numeric_limits&lt;int16_t&gt;::min()));
++  }
+   if (value &gt; static_cast&lt;int32_t&gt;(std::numeric_limits&lt;int16_t&gt;::max())) {
+     throw EnvoyException(fmt::format(&quot;header transport {}: value {} exceeds max i16 ({})&quot;, desc,
+                                      value, std::numeric_limits&lt;int16_t&gt;::max()));</code></pre>
+
+          <h2>2. <code>apache/opendal#9742</code> (<code>454b62d0</code>): conditional <code>stat</code> and <code>read</code> semantics in <code>services/http</code></h2>
+
+          <p>In Apache OpenDAL&#x27;s HTTP backend (<code>core/services/http/src/{backend.rs,core.rs,reader.rs}</code>), <code>HttpBackend::stat</code> sends HTTP <code>HEAD</code> requests and <code>HttpReader</code> sends HTTP <code>GET</code> requests. OpenDAL&#x27;s normative specification in <code>core/core/src/docs/specs/conditional-operations.md</code> defines three requirements relevant to HTTP observations:</p>
+
+          <ul>
+            <li><strong>Directory and synthesized-root <code>stat</code></strong>: <em>&quot;A conditional <code>stat</code> checks the stored marker at the exact directory path and returns <code>NotFound</code> if that marker is missing, even when the path has children. A conditional <code>stat</code> of a synthesized root without a version selector returns <code>Unsupported</code>.&quot;</em></li>
+            <li><strong>Conditional status mapping</strong>: <em>&quot;an HTTP <code>304 Not Modified</code> or <code>412 Precondition Failed</code> maps to <code>ConditionNotMatch</code> only when it is the service&#x27;s response to a condition explicitly supplied by OpenDAL.&quot;</em></li>
+            <li><strong>Condition combinations</strong>: <em>&quot;If an implementation accepts a combination, the file must satisfy every condition. If it cannot preserve the complete conjunction, it returns <code>Unsupported</code> instead of dropping a condition.&quot;</em></li>
+          </ul>
+
+          <p>Pull request <a href="https://github.com/apache/opendal/pull/9742" target="_blank" rel="noopener noreferrer"><code>apache/opendal#9742</code></a> (<code>fix(services/http): align conditional stat and read semantics with portable contract</code>, <code>+607 / -22</code> across <code>3</code> files) updates <code>opendal-service-http</code> across three paths:</p>
+
+          <ol>
+            <li><strong>Conditional <code>stat</code> on synthesized <code>&quot;/&quot;</code> and trailing-slash <code>404</code>/<code>403</code> paths (<code>backend.rs</code>)</strong>: For unconditional calls, <code>HttpBackend::stat</code> returns synthesized directory metadata (<code>MetadataBuilder::dir()</code>) immediately for <code>path == &quot;/&quot;</code> and continues to synthesize directory metadata on <code>404 Not Found</code> or <code>403 Forbidden</code> for trailing-slash paths (<code>path.ends_with(&#x27;/&#x27;)</code>, per the existing comment in <code>backend.rs</code> for servers such as Nginx when auto-index is disabled). Previously, neither branch checked <code>args.is_conditional()</code>, so calls such as <code>op_404.stat_with(&quot;/&quot;).if_match(&quot;\&quot;etag\&quot;&quot;).await</code> and <code>op_404.stat_with(&quot;missing_dir/&quot;).if_match(&quot;\&quot;etag\&quot;&quot;).await</code> returned <code>Ok(DIR)</code> and ignored the caller&#x27;s condition. While the portable specification phrases the root rule as <em>&quot;a synthesized root without a version selector&quot;</em>, <code>HttpBackend::stat</code> (which does not advertise version selectors) implements <code>if path == &quot;/&quot;</code> by rejecting any conditional root <code>stat</code> (<code>if args.is_conditional()</code>) with <code>ErrorKind::Unsupported</code>, and gates trailing-slash <code>404</code>/<code>403</code> directory synthesis on <code>!args.is_conditional()</code>.</li>
+            <li><strong>Unsolicited <code>304 Not Modified</code> and <code>412 Precondition Failed</code> status mapping (<code>core.rs</code>, <code>backend.rs</code>, <code>reader.rs</code>)</strong>: <code>parse_error</code> previously mapped <code>StatusCode::PRECONDITION_FAILED</code> and <code>StatusCode::NOT_MODIFIED</code> unconditionally to <code>ErrorKind::ConditionNotMatch</code>. Adding <code>caller_condition: bool</code> (<code>with_caller_condition(args.is_conditional())</code>) to <code>ErrorContext</code> ensures <code>304</code> and <code>412</code> map to <code>ErrorKind::ConditionNotMatch</code> only when <code>args.is_conditional()</code> is <code>true</code>, and to non-temporary <code>ErrorKind::Unexpected</code> on unconditional <code>stat</code> or <code>read</code> calls.</li>
+            <li><strong>Client-side post-checks on <code>200 OK</code> and <code>206 Partial Content</code> (<code>core.rs</code>, <code>backend.rs</code>, <code>reader.rs</code>)</strong>: As documented in <code>core.rs</code>&#x27;s <code>check_preconditions_on_success</code> doc comment, two RFC 9110 precondition interactions—along with Nginx&#x27;s default <code>if_modified_since exact;</code> setting—can produce <code>200 OK</code> or <code>206 Partial Content</code> responses when a co-supplied date precondition would fail OpenDAL&#x27;s conjunction contract:
+              <ul>
+                <li><strong>RFC 9110 §13.1.4</strong>: origin servers (such as Caddy) ignore <code>If-Unmodified-Since</code> when <code>If-Match</code> is present and matches, proceeding to <code>200 OK</code> / <code>206 Partial Content</code>.</li>
+                <li><strong>RFC 9110 §13.1.2</strong>: origin servers (such as Nginx and Caddy) ignore <code>If-Modified-Since</code> when <code>If-None-Match</code> is present, and Nginx&#x27;s default <code>if_modified_since exact;</code> returns <code>200</code>/<code>206</code> instead of <code>304</code> when <code>If-Modified-Since</code> is later than <code>Last-Modified</code> (and skips <code>If-None-Match</code> when <code>If-Modified-Since</code> evaluates to modified).</li>
+              </ul>
+            </li>
+          </ol>
+
+          <p>To layer OpenDAL&#x27;s conjunction contract onto <code>200 OK</code> (<code>HttpBackend::stat</code> and full-range <code>HttpReader</code>) and <code>206 Partial Content</code> (ranged <code>HttpReader</code>) responses without re-implementing a full origin evaluator, <code>check_preconditions_on_success</code> checks the response headers available on <code>200</code>/<code>206</code> with explicit metadata boundaries:</p>
+
+          <ul>
+            <li><strong><code>if_match</code></strong>: <code>check_preconditions_on_success</code> does not validate <code>If-Match</code> locally on <code>200</code>/<code>206</code> responses.</li>
+            <li><strong><code>if_none_match</code></strong>: for the <code>Option&lt;&amp;str&gt;</code> received by <code>check_preconditions_on_success</code>, a trimmed <code>&quot;*&quot;</code> value returns <code>ErrorKind::ConditionNotMatch</code>; for non-wildcard values, <code>if_none_match_matches(if_none_match, etag)</code> (RFC 9110 §8.8.3 / §8.8.3.2 weak comparison) runs only when <code>parse_etag(headers)?</code> yields <code>Some(etag)</code>. When <code>ETag</code> is absent on <code>200</code>/<code>206</code>, local verification is impossible and the helper accepts the response rather than returning <code>ErrorKind::Unsupported</code>.</li>
+            <li><strong><code>if_unmodified_since</code> and <code>if_modified_since</code></strong>: when <code>parse_last_modified(headers)?</code> yields <code>Some(last_modified)</code>, rejects <code>last_modified &gt; cutoff</code> (<code>if_unmodified_since</code>) and <code>last_modified &lt;= cutoff</code> (<code>if_modified_since</code>) with <code>ErrorKind::ConditionNotMatch</code>. When <code>Last-Modified</code> is omitted (<code>None</code>), returns <code>ErrorKind::Unsupported</code> only when the corresponding paired ETag condition is present (<code>if_match.is_some()</code> for <code>if_unmodified_since</code>, or <code>if_none_match.is_some()</code> for <code>if_modified_since</code>); otherwise the <code>None =&gt; {}</code> arm accepts the response without verifying the date (including standalone date conditions and <code>if_modified_since + if_unmodified_since</code> combinations without a paired ETag condition).</li>
+          </ul>
+
+          <p>Together, those three paths (no local <code>If-Match</code> check, absent <code>ETag</code> on non-wildcard <code>If-None-Match</code>, and <code>None =&gt; {}</code> on absent <code>Last-Modified</code> without its paired ETag condition) define the boundary of <code>check_preconditions_on_success</code>&#x27;s independent client-side verification: in each case, the helper relies on the origin server&#x27;s enforcement rather than independently re-verifying the condition on <code>200</code>/<code>206</code>.</p>
+
+          <p>On <code>HttpReader</code>, <code>accept_read_response</code> drops the unread <code>HttpBody</code> without polling it when <code>check_preconditions_on_success</code> returns an error (verified via <code>!polled.load(Ordering::Relaxed)</code> in <code>reader.rs</code> unit tests; the PR <code>#9742</code> description also records author verification against <code>nginx/1.27.4</code> and <code>caddy v2.11.9</code> fixtures and notes that presigned HTTP requests remain direct pass-through to the caller&#x27;s HTTP client).</p>
+
+          <p>Selected diff hunks from <code>gh pr diff 9742 -R apache/opendal</code> (<code>backend.rs</code> hunk 2 of 3, <code>core.rs</code> hunks 1–2 of 4, and <code>reader.rs</code> hunk 4 of 5):</p>
+
+          <pre><code>diff --git a/core/services/http/src/backend.rs b/core/services/http/src/backend.rs
+index 257cdb4d662e..861fec19ab36 100644
+--- a/core/services/http/src/backend.rs
++++ b/core/services/http/src/backend.rs
+@@ -223,24 +223,47 @@ impl Service for HttpBackend {
+     async fn stat(&amp;self, ctx: &amp;OperationContext, path: &amp;str, args: OpStat) -&gt; Result&lt;RpStat&gt; {
+         // Stat root always returns a DIR.
+         if path == &quot;/&quot; {
++            if args.is_conditional() {
++                return Err(Error::new(
++                    ErrorKind::Unsupported,
++                    &quot;stat conditions are not supported for a synthesized root&quot;,
++                ));
++            }
+             return Ok(RpStat::new(MetadataBuilder::dir().build()));
+         }
+ 
++        let error_ctx = ErrorContext::new(ServiceOperation(&quot;Head&quot;))
++            .with_caller_condition(args.is_conditional());
+         let resp = self.core.http_head(ctx, path, &amp;args).await?;
+ 
+         let status = resp.status();
+ 
+         match status {
+-            StatusCode::OK =&gt; parse_into_metadata(path, resp.headers()).map(RpStat::new),
++            StatusCode::OK =&gt; {
++                let metadata = parse_into_metadata(path, resp.headers())?;
++                if let Err(err) = check_preconditions_on_success(
++                    resp.headers(),
++                    args.if_match(),
++                    args.if_none_match(),
++                    args.if_modified_since(),
++                    args.if_unmodified_since(),
++                ) {
++                    let (parts, _) = resp.into_parts();
++                    return Err(with_error_response_context(
++                        err.with_context(&quot;service_operation&quot;, &quot;Head&quot;),
++                        parts,
++                    ));
++                }
++                Ok(RpStat::new(metadata))
++            }
+             // HTTP Server like nginx could return FORBIDDEN if auto-index
+             // is not enabled, we should ignore them.
+-            StatusCode::NOT_FOUND | StatusCode::FORBIDDEN if path.ends_with(&#x27;/&#x27;) =&gt; {
++            StatusCode::NOT_FOUND | StatusCode::FORBIDDEN
++                if path.ends_with(&#x27;/&#x27;) &amp;&amp; !args.is_conditional() =&gt;
++            {
+                 Ok(RpStat::new(MetadataBuilder::dir().build()))
+             }
+-            _ =&gt; Err(parse_error(
+-                ErrorContext::new(ServiceOperation(&quot;Head&quot;)),
+-                resp,
+-            )),
++            _ =&gt; Err(parse_error(error_ctx, resp)),
+         }
+     }
+     fn read(&amp;self, ctx: &amp;OperationContext, path: &amp;str, args: OpRead) -&gt; Result&lt;Self::Reader&gt; {
+diff --git a/core/services/http/src/core.rs b/core/services/http/src/core.rs
+index 80e81902f29e..bbd505863ed9 100644
+--- a/core/services/http/src/core.rs
++++ b/core/services/http/src/core.rs
+@@ -169,11 +169,20 @@ use http::StatusCode;
+ #[derive(Clone, Copy, Debug)]
+ pub(crate) struct ErrorContext {
+     service_operation: ServiceOperation,
++    caller_condition: bool,
+ }
+ 
+ impl ErrorContext {
+     pub(crate) const fn new(service_operation: ServiceOperation) -&gt; Self {
+-        Self { service_operation }
++        Self {
++            service_operation,
++            caller_condition: false,
++        }
++    }
++
++    pub(crate) const fn with_caller_condition(mut self, caller_condition: bool) -&gt; Self {
++        self.caller_condition = caller_condition;
++        self
+     }
+ }
+ 
+@@ -185,7 +194,7 @@ pub(crate) fn parse_error(ctx: ErrorContext, resp: Response&lt;Buffer&gt;) -&gt; Error {
+     let (kind, retryable) = match parts.status {
+         StatusCode::NOT_FOUND =&gt; (ErrorKind::NotFound, false),
+         StatusCode::FORBIDDEN =&gt; (ErrorKind::PermissionDenied, false),
+-        StatusCode::PRECONDITION_FAILED | StatusCode::NOT_MODIFIED =&gt; {
++        StatusCode::PRECONDITION_FAILED | StatusCode::NOT_MODIFIED if ctx.caller_condition =&gt; {
+             (ErrorKind::ConditionNotMatch, false)
+         }
+         StatusCode::RANGE_NOT_SATISFIABLE =&gt; (ErrorKind::RangeNotSatisfied, false),
+diff --git a/core/services/http/src/reader.rs b/core/services/http/src/reader.rs
+index aacf597a7963..08a5b07427fe 100644
+--- a/core/services/http/src/reader.rs
++++ b/core/services/http/src/reader.rs
+@@ -92,6 +85,33 @@ impl oio::StreamRead for HttpReader {
+     }
+ }
+ 
++fn accept_read_response(
++    path: &amp;str,
++    status: StatusCode,
++    resp: Response&lt;HttpBody&gt;,
++    args: &amp;OpRead,
++) -&gt; Result&lt;(RpRead, HttpBody)&gt; {
++    match read_metadata(path, status, resp.headers()).and_then(|rp| {
++        check_preconditions_on_success(
++            resp.headers(),
++            args.if_match(),
++            args.if_none_match(),
++            args.if_modified_since(),
++            args.if_unmodified_since(),
++        )?;
++        Ok(rp)
++    }) {
++        Ok(rp) =&gt; Ok((rp, resp.into_body())),
++        Err(err) =&gt; {
++            let (part, _body) = resp.into_parts();
++            Err(with_error_response_context(
++                err.with_context(&quot;service_operation&quot;, &quot;Get&quot;),
++                part,
++            ))
++        }
++    }
++}
++
+ /// Build the read reply from a successful response&#x27;s headers.
+ ///
+ /// `Content-Length` is optional in HTTP: an HTTP/1.1 response can be framed</code></pre>
+
+          <h2>3. <code>vektah/gqlparser#546</code> (<code>9b417e82</code>): GraphQL numeric negative lookahead and bytewise <code>Name</code> scanning in <code>lexer/lexer.go</code></h2>
+
+          <p>In the GraphQL Specification (October 2021), §2.9.1 (<code>IntValue</code>) and §2.9.2 (<code>FloatValue</code>) end numeric token rules with the negative lookahead constraint <code>[lookahead ∉ {Digit, ., NameStart}]</code>. In <code>Lexer.readNumber</code> (<code>lexer/lexer.go</code>), a digit immediately following a leading <code>0</code> (such as <code>00</code>) is already rejected earlier by the pre-existing leading-zero branch (<code>&quot;Invalid number, unexpected digit after 0: %s.&quot;</code>), while <code>acceptDigits()</code> consumes contiguous <code>[0-9]</code> runs for nonzero integer, fractional, and exponent parts. After those integer/fraction/exponent steps finished, <code>Lexer.readNumber</code> previously returned <code>Float</code> or <code>Int</code> without inspecting the next byte. Pull request <a href="https://github.com/vektah/gqlparser/pull/546" target="_blank" rel="noopener noreferrer"><code>vektah/gqlparser#546</code></a> (<code>lexer: reject numbers followed by &#x27;.&#x27; or NameStart</code>, <code>+169 / -65</code> across <code>2</code> files) makes two changes in <code>lexer/lexer.go</code>:</p>
+
+          <ol>
+            <li><strong>Numeric negative lookahead (<code>readNumber</code>)</strong>: checks <code>s.end &lt; len(s.Input) &amp;&amp; (s.Input[s.end] == &#x27;.&#x27; || isNameStart(s.Input[s.end]))</code> before emitting <code>Float</code> or <code>Int</code>, returning <code>s.makeError(&quot;Invalid number, expected digit but got: %s.&quot;, s.describeNext())</code> when violated.</li>
+            <li><strong>ASCII character-class helpers (<code>ReadToken</code>, <code>acceptDigits</code>, and <code>readName</code>)</strong>: defines <code>isDigit</code>, <code>isNameStart</code>, and <code>isNameContinue</code> on <code>byte</code> (<code>[_0-9A-Za-z]</code>, matching the ASCII GraphQL October 2021 §2.1.9 <code>Name</code> grammar), replaces the 53-case ASCII letter/underscore switch arm in <code>ReadToken</code> with a <code>default</code> branch calling <code>isNameStart(r)</code>, updates <code>acceptDigits</code> to use <code>isDigit</code>, and updates <code>readName</code> to scan ASCII continuation bytes via <code>for s.end &lt; len(s.Input) &amp;&amp; isNameContinue(s.Input[s.end])</code> (incrementing <code>s.end</code> and <code>s.endRunes</code> by <code>1</code> per matched ASCII byte in <code>[_0-9A-Za-z]</code>) rather than calling <code>s.peek()</code> inside <code>readName</code>.</li>
+          </ol>
+
+          <p>In <code>lexer/lexer_test.yml</code>, the patch adds error cases rejecting <code>123abc</code>, <code>1A</code>, <code>1Z</code>, <code>1z</code>, <code>123_4</code>, <code>0x123</code>, <code>1.23abc</code>, <code>1.23.4</code>, <code>1e2.3</code>, and <code>1.23e4f</code>, alongside valid tokenization cases for <code>_09AZaz</code>, <code>1-2</code>, <code>1@dir</code>, <code>[1]</code>, and <code>{1}</code>.</p>
+
+          <p>Complete production file diff for <code>lexer/lexer.go</code> from <code>gh pr diff 546 -R vektah/gqlparser</code> (excluding <code>lexer/lexer_test.yml</code>):</p>
+
+          <pre><code>diff --git a/lexer/lexer.go b/lexer/lexer.go
+index 99b2efa0..9c05005c 100644
+--- a/lexer/lexer.go
++++ b/lexer/lexer.go
+@@ -124,61 +124,6 @@ func (s *Lexer) ReadToken() (Token, error) {
+ 	case &#x27;#&#x27;:
+ 		return s.readComment()
+ 
+-	case &#x27;_&#x27;,
+-		&#x27;a&#x27;,
+-		&#x27;b&#x27;,
+-		&#x27;c&#x27;,
+-		&#x27;d&#x27;,
+-		&#x27;e&#x27;,
+-		&#x27;f&#x27;,
+-		&#x27;g&#x27;,
+-		&#x27;h&#x27;,
+-		&#x27;i&#x27;,
+-		&#x27;j&#x27;,
+-		&#x27;k&#x27;,
+-		&#x27;l&#x27;,
+-		&#x27;m&#x27;,
+-		&#x27;n&#x27;,
+-		&#x27;o&#x27;,
+-		&#x27;p&#x27;,
+-		&#x27;q&#x27;,
+-		&#x27;r&#x27;,
+-		&#x27;s&#x27;,
+-		&#x27;t&#x27;,
+-		&#x27;u&#x27;,
+-		&#x27;v&#x27;,
+-		&#x27;w&#x27;,
+-		&#x27;x&#x27;,
+-		&#x27;y&#x27;,
+-		&#x27;z&#x27;,
+-		&#x27;A&#x27;,
+-		&#x27;B&#x27;,
+-		&#x27;C&#x27;,
+-		&#x27;D&#x27;,
+-		&#x27;E&#x27;,
+-		&#x27;F&#x27;,
+-		&#x27;G&#x27;,
+-		&#x27;H&#x27;,
+-		&#x27;I&#x27;,
+-		&#x27;J&#x27;,
+-		&#x27;K&#x27;,
+-		&#x27;L&#x27;,
+-		&#x27;M&#x27;,
+-		&#x27;N&#x27;,
+-		&#x27;O&#x27;,
+-		&#x27;P&#x27;,
+-		&#x27;Q&#x27;,
+-		&#x27;R&#x27;,
+-		&#x27;S&#x27;,
+-		&#x27;T&#x27;,
+-		&#x27;U&#x27;,
+-		&#x27;V&#x27;,
+-		&#x27;W&#x27;,
+-		&#x27;X&#x27;,
+-		&#x27;Y&#x27;,
+-		&#x27;Z&#x27;:
+-		return s.readName()
+-
+ 	case &#x27;-&#x27;, &#x27;0&#x27;, &#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;4&#x27;, &#x27;5&#x27;, &#x27;6&#x27;, &#x27;7&#x27;, &#x27;8&#x27;, &#x27;9&#x27;:
+ 		return s.readNumber()
+ 
+@@ -188,6 +133,11 @@ func (s *Lexer) ReadToken() (Token, error) {
+ 		}
+ 
+ 		return s.readString()
++
++	default:
++		if isNameStart(r) {
++			return s.readName()
++		}
+ 	}
+ 
+ 	s.end--
+@@ -306,12 +256,32 @@ func (s *Lexer) readNumber() (Token, error) {
+ 		}
+ 	}
+ 
++	// Numbers cannot be followed by &#x27;.&#x27; or NameStart (GraphQL spec §2.9.1, §2.9.2).
++	if s.end &lt; len(s.Input) &amp;&amp; (s.Input[s.end] == &#x27;.&#x27; || isNameStart(s.Input[s.end])) {
++		return s.makeError(&quot;Invalid number, expected digit but got: %s.&quot;, s.describeNext())
++	}
++
+ 	if float {
+ 		return s.makeToken(Float)
+ 	}
+ 	return s.makeToken(Int)
+ }
+ 
++// isDigit reports whether c is a Digit: [0-9].
++func isDigit(c byte) bool {
++	return c &gt;= &#x27;0&#x27; &amp;&amp; c &lt;= &#x27;9&#x27;
++}
++
++// isNameStart reports whether c is a NameStart: [_A-Za-z].
++func isNameStart(c byte) bool {
++	return c == &#x27;_&#x27; || (c &gt;= &#x27;a&#x27; &amp;&amp; c &lt;= &#x27;z&#x27;) || (c &gt;= &#x27;A&#x27; &amp;&amp; c &lt;= &#x27;Z&#x27;)
++}
++
++// isNameContinue reports whether c is a NameContinue: [_0-9A-Za-z].
++func isNameContinue(c byte) bool {
++	return isNameStart(c) || isDigit(c)
++}
++
+ // acceptByte if it matches any of given bytes, returning true if it found anything.
+ func (s *Lexer) acceptByte(bytes ...uint8) bool {
+ 	if s.end &gt;= len(s.Input) {
+@@ -329,7 +299,7 @@ func (s *Lexer) acceptByte(bytes ...uint8) bool {
+ // acceptDigits from the input, returning the number of digits it found.
+ func (s *Lexer) acceptDigits() int {
+ 	consumed := 0
+-	for s.end &lt; len(s.Input) &amp;&amp; s.Input[s.end] &gt;= &#x27;0&#x27; &amp;&amp; s.Input[s.end] &lt;= &#x27;9&#x27; {
++	for s.end &lt; len(s.Input) &amp;&amp; isDigit(s.Input[s.end]) {
+ 		s.end++
+ 		s.endRunes++
+ 		consumed++
+@@ -638,15 +608,9 @@ func unhexBraced(b string) (v rune, n int, ok bool) {
+ //
+ // [_A-Za-z][_0-9A-Za-z]*.
+ func (s *Lexer) readName() (Token, error) {
+-	for s.end &lt; len(s.Input) {
+-		r, w := s.peek()
+-
+-		if (r &gt;= &#x27;0&#x27; &amp;&amp; r &lt;= &#x27;9&#x27;) || (r &gt;= &#x27;A&#x27; &amp;&amp; r &lt;= &#x27;Z&#x27;) || (r &gt;= &#x27;a&#x27; &amp;&amp; r &lt;= &#x27;z&#x27;) || r == &#x27;_&#x27; {
+-			s.end += w
+-			s.endRunes++
+-		} else {
+-			break
+-		}
++	for s.end &lt; len(s.Input) &amp;&amp; isNameContinue(s.Input[s.end]) {
++		s.end++
++		s.endRunes++
+ 	}
+ 
+ 	return s.makeToken(Name)</code></pre>
+
+          <h2>4. <code>labstack/echo#3251</code> (<code>5648c2ac</code>): invoking <code>CSRFConfig.ErrorHandler</code> on <code>Sec-Fetch-Site</code> rejections</h2>
+
+          <p>In <a href="https://github.com/labstack/echo" target="_blank" rel="noopener noreferrer"><code>labstack/echo</code></a>&#x27;s CSRF middleware (<code>middleware/csrf.go</code>), <code>CSRFConfig.ToMiddleware()</code> calls <code>allow, err := config.checkSecFetchSiteRequest(c)</code> before falling back to legacy CSRF token extraction and validation. While the legacy token branch routed non-nil <code>finalErr</code> values through <code>config.ErrorHandler(c, finalErr)</code> whenever <code>config.ErrorHandler != nil</code>, the <code>checkSecFetchSiteRequest</code> branch returned <code>err</code> directly.</p>
+
+          <p>Pull request <a href="https://github.com/labstack/echo/pull/3251" target="_blank" rel="noopener noreferrer"><code>labstack/echo#3251</code></a> (<code>fix(middleware): invoke CSRFConfig.ErrorHandler on Sec-Fetch-Site rejections</code>, <code>+62 / -14</code> across <code>2</code> files) routes non-nil errors from <code>checkSecFetchSiteRequest</code> through <code>config.ErrorHandler(c, err)</code> when <code>config.ErrorHandler != nil</code>. In <code>middleware/csrf_test.go</code>, <code>TestCSRFErrorHandling</code> is expanded into four subtests covering both the legacy <code>missing token</code> path and three <code>checkSecFetchSiteRequest</code> rejection paths (<code>Sec-Fetch-Site cross-site</code>, <code>Sec-Fetch-Site same-site</code>, and <code>AllowSecFetchSiteFunc custom error</code>), asserting that the custom handler receives the expected input error and returns HTTP <code>418</code> (<code>StatusTeapot</code>). The updated GoDoc comment on <code>CSRFConfig.ErrorHandler</code> also documents that returning <code>nil</code> without writing a response stops the request without invoking the next handler, resulting in an empty <code>200</code> response. Complete production file diff for <code>middleware/csrf.go</code> from <code>gh pr diff 3251 -R labstack/echo</code> (excluding <code>middleware/csrf_test.go</code>):</p>
+
+          <pre><code>diff --git a/middleware/csrf.go b/middleware/csrf.go
+index e6359ff4c..7a9a5da3a 100644
+--- a/middleware/csrf.go
++++ b/middleware/csrf.go
+@@ -94,7 +94,11 @@ type CSRFConfig struct {
+ 	// Optional. Default value SameSiteDefaultMode.
+ 	CookieSameSite http.SameSite
+ 
+-	// ErrorHandler defines a function which is executed for returning custom errors.
++	// ErrorHandler defines a function which is executed for returning custom errors
++	// when a CSRF check (Sec-Fetch-Site or token validation) fails.
++	// It is expected to return an error (or write a response directly). Returning nil
++	// without writing a response stops the request without invoking the next handler,
++	// resulting in an empty 200 response.
+ 	ErrorHandler func(c *echo.Context, err error) error
+ }
+ 
+@@ -174,6 +178,9 @@ func (config CSRFConfig) ToMiddleware() (echo.MiddlewareFunc, error) {
+ 			// use the `Sec-Fetch-Site` header as part of a modern approach to CSRF protection
+ 			allow, err := config.checkSecFetchSiteRequest(c)
+ 			if err != nil {
++				if config.ErrorHandler != nil {
++					return config.ErrorHandler(c, err)
++				}
+ 				return err
+ 			}
+ 			if allow {</code></pre>
+
+          <h2>5. <code>pion/stun#316</code> (<code>4df4452c</code>): ignoring reserved first-byte bits in STUN address-family decoding</h2>
+
+          <p>IETF RFC 5389 §15.1 and RFC 8489 §14.1 define the STUN <code>MAPPED-ADDRESS</code> attribute value as 8 reserved zero bits followed by an 8-bit address family (<code>0x01</code> IPv4, <code>0x02</code> IPv6) and a 16-bit port, requiring that <em>&quot;the first 8 bits of the MAPPED-ADDRESS MUST be set to 0 and MUST be ignored by receivers.&quot;</em> RFC 5389 §15.2 and RFC 8489 §14.2 apply the same first-8-bits processing rule to <code>XOR-MAPPED-ADDRESS</code>.</p>
+
+          <p>In <a href="https://github.com/pion/stun" target="_blank" rel="noopener noreferrer"><code>pion/stun</code></a>, <code>MappedAddress.GetFromAs</code> (<code>addr.go</code>) and <code>XORMappedAddress.GetFromAs</code> (<code>xoraddr.go</code>) decoded the family using 16-bit big-endian <code>bin.Uint16(value[0:2])</code>, so any non-zero bit in <code>value[0]</code> produced a value outside <code>{0x0001, 0x0002}</code> and failed <code>family != familyIPv6 &amp;&amp; family != familyIPv4</code> in <code>GetFromAs</code> (as well as wrapper types delegating to <code>GetFromAs</code>, such as <code>AlternateServer.GetFrom</code> in <code>addr.go</code>; note also that the pre-existing <code>&quot;Bad family&quot;</code> unit test in <code>addr_test.go</code> had mutated <code>v.Value[0] = 32</code> instead of <code>v.Value[1] = 32</code>). Pull request <a href="https://github.com/pion/stun/pull/316" target="_blank" rel="noopener noreferrer"><code>pion/stun#316</code></a> (<code>Ignore reserved bits when decoding address family</code>, <code>+63 / -5</code> across <code>4</code> files) reads <code>uint16(value[1])</code>, updates <code>&quot;Bad family&quot;</code> to mutate <code>v.Value[1] = 32</code>, and adds IPv4/IPv6 <code>NonZeroReservedBits</code> (<code>v.Value[0] = 0xab</code>) unit tests. Complete production file diffs for <code>addr.go</code> and <code>xoraddr.go</code> from <code>gh pr diff 316 -R pion/stun</code> (excluding <code>addr_test.go</code> and <code>xoraddr_test.go</code>):</p>
+
+          <pre><code>diff --git a/addr.go b/addr.go
+index 076b93e..b061376 100644
+--- a/addr.go
++++ b/addr.go
+@@ -72,7 +72,9 @@ func (a *MappedAddress) GetFromAs(m *Message, t AttrType) error {
+ 	if len(value) &lt;= 4 {
+ 		return io.ErrUnexpectedEOF
+ 	}
+-	family := bin.Uint16(value[0:2])
++	// RFC 5389 Section 15.1 / RFC 8489 Section 14.1: the first 8 bits MUST be
++	// ignored by receivers; the address family is encoded in the second byte.
++	family := uint16(value[1])
+ 	if family != familyIPv6 &amp;&amp; family != familyIPv4 {
+ 		return newDecodeErr(&quot;xor-mapped address&quot;, &quot;family&quot;,
+ 			fmt.Sprintf(&quot;bad value %d&quot;, family),
+diff --git a/xoraddr.go b/xoraddr.go
+index 69283cc..7bb18a6 100644
+--- a/xoraddr.go
++++ b/xoraddr.go
+@@ -94,7 +94,9 @@ func (a *XORMappedAddress) GetFromAs(msg *Message, attr AttrType) error {
+ 	if len(value) &lt;= 4 {
+ 		return io.ErrUnexpectedEOF
+ 	}
+-	family := bin.Uint16(value[0:2])
++	// RFC 5389 Section 15.2 / RFC 8489 Section 14.2: the first 8 bits MUST be
++	// ignored by receivers; the address family is encoded in the second byte.
++	family := uint16(value[1])
+ 	if family != familyIPv6 &amp;&amp; family != familyIPv4 {
+ 		return newDecodeErr(&quot;xor-mapped address&quot;, &quot;family&quot;,
+ 			fmt.Sprintf(&quot;bad value %d&quot;, family),</code></pre>
+
+          <h2>Scope, author-recorded ledger snapshot (<code>2026-12-11T05:42Z</code>), and local tooling</h2>
+
+          <ul>
+            <li><strong>Patch scope and independent verification limits</strong>: Each of the five pull requests above modifies one bounded decoder, lexer, middleware, or HTTP precondition path; none claims a full-repository audit of Envoy, OpenDAL, gqlparser, Echo, or Pion STUN. In <code>envoyproxy/envoy#49961</code>, reaching the 64-bit <code>LaxBinaryProtocolImpl::readMessageBegin</code> offset calculation requires <code>buffer.length() &gt;= static_cast&lt;uint64_t&gt;(name_len) + 9</code> (<code>&gt; 4 GiB</code> for <code>name_len &gt;= 0xFFFFFFFC</code>). In <code>apache/opendal#9742</code>, <code>check_preconditions_on_success</code> relies on origin-server enforcement rather than independent client-side verification for <code>If-Match</code> on <code>200</code>/<code>206</code>, for non-wildcard <code>If-None-Match</code> when <code>ETag</code> is absent, and via <code>None =&gt; {}</code> for date preconditions when <code>Last-Modified</code> is absent without the paired ETag condition (<code>if_match</code> or <code>if_none_match</code>).</li>
+            <li><strong>Independently checkable API counts vs. author-recorded portfolio classifications (<code>2026-12-11T05:42Z</code>, recorded after the <code>2026-12-11T03:30:31Z</code> merge of <code>gqlparser#546</code>)</strong>:
+              <ul>
+                <li><em>Independently checkable via GitHub API (at <code>2026-12-11T05:42Z</code>)</em>: <code>141</code> unfiltered public external merged PRs (<code>author:xgbtxy is:pr is:merged -user:xgbtxy is:public</code>, which includes catalog and directory list PRs); <code>26</code> GitHub-state <code>MERGED</code> PRs under <code>org:apache</code> across <code>7</code> <code>apache/*</code> repositories (<code>apache/opendal</code> <code>11</code>: <code>#9075</code>, <code>#9077</code>, <code>#9137</code>, <code>#9139</code>, <code>#9637</code>, <code>#9717</code>, <code>#9718</code>, <code>#9720</code>, <code>#9723</code>, <code>#9740</code>, <code>#9742</code>; <code>apache/arrow-go</code> <code>5</code>: <code>#1677</code>, <code>#1678</code>, <code>#1682</code>, <code>#1683</code>, <code>#1750</code>; <code>apache/datafusion-sqlparser-rs</code> <code>4</code>: <code>#3045</code>, <code>#3046</code>, <code>#3052</code>, <code>#3053</code>; <code>apache/iceberg-go</code> <code>2</code>: <code>#2793</code>, <code>#2803</code>; <code>apache/iceberg-python</code> <code>2</code>: <code>#4488</code>, <code>#4489</code>; <code>apache/beam</code> <code>1</code>: <code>#40798</code>; <code>apache/calcite</code> <code>1</code>: <code>#5361</code>); plus <code>1</code> <code>apache/spark</code> pull request (<a href="https://github.com/apache/spark/pull/59732" target="_blank" rel="noopener noreferrer"><code>apache/spark#59732</code></a>, <code>[SPARK-60486]</code>, landed on <code>master</code> as <a href="https://github.com/apache/spark/commit/925d91b19cb5c01dbb57be85915efd60cf06c71a" target="_blank" rel="noopener noreferrer"><code>925d91b1</code></a> with a <code>branch-4.x</code> backport <a href="https://github.com/apache/spark/commit/8879d98836d01f721c37ae60503d5ac9ee3e5684" target="_blank" rel="noopener noreferrer"><code>8879d988</code></a> not counted separately), giving <code>27</code> distinct ASF PRs across <code>8</code> Apache projects in the <code>2026-12-11T05:42Z</code> snapshot.</li>
+                <li><em>Author-recorded curated ledger classification (at <code>2026-12-11T05:42Z</code>)</em>: Excluding catalog and directory list PRs by author classification (not mechanically derivable from an unfiltered GitHub search counter alone), the author&#x27;s portfolio ledger records <code>115</code> mainline code and specification merges across <code>67</code> external repositories (inclusive of the five PRs above) plus <code>18</code> <code>Verified</code> IETF RFC technical errata (<code>0</code> Rejected, across <code>4</code> Area Directors; public RFC Editor records under submitter <code>Yan Chen</code>, including <a href="https://www.rfc-editor.org/errata/eid9311" target="_blank" rel="noopener noreferrer"><code>EID 9311</code></a>, <a href="https://www.rfc-editor.org/errata/eid9330" target="_blank" rel="noopener noreferrer"><code>EID 9330</code></a>, and <a href="https://www.rfc-editor.org/errata/eid9352" target="_blank" rel="noopener noreferrer"><code>EID 9352</code></a>), or <code>133</code> curated artifacts in total.</li>
+              </ul>
+            </li>
+            <li><strong>Related local tooling (<code>xgbtxy/ap v2.115.0</code>)</strong>: Repository at <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>github.com/xgbtxy/ap</code></a> (<code>v2.115.0</code>, published <code>2026-12-09T06:24:12Z</code>, MIT, pure-Rust CLI; <code>99</code> releases and <code>1,970</code> cumulative release asset downloads observed at <code>2026-12-11T05:42Z</code>; documentation at <a href="https://xgbtxy.github.io/ap/" target="_blank" rel="noopener noreferrer"><code>xgbtxy.github.io/ap/</code></a>).</li>
+          </ul>
+
+          <h2>Inspect and verify</h2>
+
+          <p>In both shell blocks below, <strong>Step 1</strong> asserts the current PR metadata record (<code>number</code>, <code>state</code>, <code>mergedAt</code>, <code>mergeCommit.oid</code>, <code>additions</code>, <code>deletions</code>, <code>changedFiles</code>) for all five pull requests against the summary table above and prints each unified diff to standard output for manual inspection (diff output is printed for human review and does not programmatically assert hunk equality to the excerpts above). <strong>Steps 2–4</strong> are live-state GitHub API inspection commands reporting fetched page totals (live search counts, release counts, and asset download totals are time-dependent and do not reproduce the historical <code>2026-12-11T05:42Z</code> snapshot values if new merges, releases, or downloads have occurred since).</p>
+
+          <h3>Option A — Bash (<code>macOS</code>, <code>Linux</code>, <code>WSL</code>, or <code>Git Bash</code>; requires authenticated <code>gh</code> and <code>jq</code>)</h3>
+
+          <pre><code>set -euo pipefail
+
+# 1. Assert PR metadata records + print full unified diffs for manual inspection:
+while IFS=&#x27;|&#x27; read -r repo num merged_at sha add del files; do
+  gh pr view &quot;$num&quot; -R &quot;$repo&quot; --json number,state,mergedAt,mergeCommit,additions,deletions,changedFiles |
+    jq -e --argjson n &quot;$num&quot; --arg ma &quot;$merged_at&quot; --arg sh &quot;$sha&quot; --argjson a &quot;$add&quot; --argjson d &quot;$del&quot; --argjson f &quot;$files&quot; \
+      &#x27;.number == $n and .state == &quot;MERGED&quot; and .mergedAt == $ma and .mergeCommit.oid == $sh and .additions == $a and .deletions == $d and .changedFiles == $f&#x27; &gt;/dev/null
+  echo &quot;=== VERIFIED: $repo#$num ($sha) ===&quot;
+  gh pr diff &quot;$num&quot; -R &quot;$repo&quot;
+done &lt;&lt;&#x27;EOF&#x27;
+envoyproxy/envoy|49961|2026-12-10T23:57:44Z|bc481b43c2a7d0dfdb1409e5fcccf741722bab2d|138|2|7
+apache/opendal|9742|2026-12-10T06:05:52Z|454b62d066b763f6b3853e5a5214a771427d1df5|607|22|3
+vektah/gqlparser|546|2026-12-11T03:30:31Z|9b417e82b91156c0d0389c68bc08e7f4d91e9dca|169|65|2
+labstack/echo|3251|2026-12-10T23:07:49Z|5648c2acfd0077a42f2776d62bcc0017f9b6b7d8|62|14|2
+pion/stun|316|2026-12-10T01:21:36Z|4df4452c60b6a1684c195ff1fe672e4ffe97e958|63|5|4
+EOF
+
+# 2. Live-state inspection of GitHub search total_count and per-repo PR list for org:apache + apache/spark#59732 (925d91b1):
+gh api -X GET search/issues -f q=&#x27;author:xgbtxy is:pr is:merged org:apache&#x27; -f per_page=100 | jq &#x27;{total_count, incomplete_results, fetched_items: (.items | length), all_fetched: ((.incomplete_results == false) and (.total_count == (.items | length))), by_repo: (.items | group_by(.repository_url) | map({repo: (.[0].repository_url | sub(&quot;^https://api.github.com/repos/&quot;; &quot;&quot;)), count: length, prs: ([.[].number] | sort)}))}&#x27;
+gh api repos/apache/spark/commits/925d91b19cb5c01dbb57be85915efd60cf06c71a --jq &#x27;{sha: .sha[0:8], subject: (.commit.message | split(&quot;\n&quot;)[0])}&#x27;
+
+# 3. Live-state inspection of unfiltered external merged PR search total_count:
+gh api -X GET search/issues -f q=&#x27;author:xgbtxy is:pr is:merged -user:xgbtxy is:public&#x27; -f per_page=1 --jq &#x27;{raw_external_merged_total_count: .total_count, incomplete_results}&#x27;
+
+# 4. Live-state paginated inspection of xgbtxy/ap latest release, release count, and asset download sum (--slurp emits one JSON array of pages):
+gh api repos/xgbtxy/ap/releases/latest --jq &#x27;{latest_tag: .tag_name, published_at: .published_at}&#x27;
+gh api repos/xgbtxy/ap/releases --paginate --slurp | jq &#x27;add // [] | {release_count: length, live_cumulative_downloads: ([.[].assets[]?.download_count] | add // 0)}&#x27;</code></pre>
+
+          <h3>Option B — Windows PowerShell (<code>pwsh</code> 7+; requires authenticated <code>gh</code>)</h3>
+
+          <pre><code>$ErrorActionPreference = &quot;Stop&quot;
+
+# 1. Fail-closed metadata assertions + full unified diff output for the 5 PRs:
+$expected = @(
+  @{ Repo=&quot;envoyproxy/envoy&quot;; Num=49961; MergedAt=&quot;2026-12-10T23:57:44Z&quot;; Sha=&quot;bc481b43c2a7d0dfdb1409e5fcccf741722bab2d&quot;; Add=138; Del=2;  Files=7 },
+  @{ Repo=&quot;apache/opendal&quot;;   Num=9742;  MergedAt=&quot;2026-12-10T06:05:52Z&quot;; Sha=&quot;454b62d066b763f6b3853e5a5214a771427d1df5&quot;; Add=607; Del=22; Files=3 },
+  @{ Repo=&quot;vektah/gqlparser&quot;; Num=546;   MergedAt=&quot;2026-12-11T03:30:31Z&quot;; Sha=&quot;9b417e82b91156c0d0389c68bc08e7f4d91e9dca&quot;; Add=169; Del=65; Files=2 },
+  @{ Repo=&quot;labstack/echo&quot;;    Num=3251;  MergedAt=&quot;2026-12-10T23:07:49Z&quot;; Sha=&quot;5648c2acfd0077a42f2776d62bcc0017f9b6b7d8&quot;; Add=62;  Del=14; Files=2 },
+  @{ Repo=&quot;pion/stun&quot;;        Num=316;   MergedAt=&quot;2026-12-10T01:21:36Z&quot;; Sha=&quot;4df4452c60b6a1684c195ff1fe672e4ffe97e958&quot;; Add=63;  Del=5;  Files=4 }
+)
+foreach ($e in $expected) {
+  $viewRaw = gh pr view $e.Num -R $e.Repo --json number,state,mergedAt,mergeCommit,additions,deletions,changedFiles
+  if ($LASTEXITCODE -ne 0) { throw &quot;gh pr view failed on $($e.Repo)#$($e.Num)&quot; }
+  $pr = ($viewRaw -join &quot;`n&quot;) | ConvertFrom-Json
+  $utc = ([datetimeoffset]$pr.mergedAt).ToUniversalTime().ToString(&quot;yyyy-MM-ddTHH:mm:ssZ&quot;)
+  if ($pr.number -ne $e.Num -or $pr.state -ne &quot;MERGED&quot; -or $utc -ne $e.MergedAt -or $pr.mergeCommit.oid -ne $e.Sha -or $pr.additions -ne $e.Add -or $pr.deletions -ne $e.Del -or $pr.changedFiles -ne $e.Files) {
+    throw &quot;Metadata mismatch on $($e.Repo)#$($e.Num)&quot;
+  }
+  Write-Output &quot;=== VERIFIED: $($e.Repo)#$($e.Num) ($($e.Sha)) ===&quot;
+  gh pr diff $e.Num -R $e.Repo
+  if ($LASTEXITCODE -ne 0) { throw &quot;gh pr diff failed on $($e.Repo)#$($e.Num)&quot; }
+}
+
+# 2. Live-state inspection of GitHub search total_count and per-repo PR list for org:apache + apache/spark#59732 (925d91b1):
+$searchRaw = gh api -X GET search/issues -f q=&quot;author:xgbtxy is:pr is:merged org:apache&quot; -f per_page=100
+if ($LASTEXITCODE -ne 0) { throw &quot;gh api search/issues (org:apache) failed&quot; }
+$res = ($searchRaw -join &quot;`n&quot;) | ConvertFrom-Json
+$items = @($res.items)
+[pscustomobject]@{
+  total_count        = $res.total_count
+  incomplete_results = $res.incomplete_results
+  fetched_items      = $items.Count
+  all_fetched        = ((-not $res.incomplete_results) -and ($res.total_count -eq $items.Count))
+}
+$items | Group-Object { $_.repository_url -replace &#x27;^https://api\.github\.com/repos/&#x27;, &#x27;&#x27; } | Sort-Object Name | ForEach-Object {
+  [pscustomobject]@{
+    repo  = $_.Name
+    count = $_.Count
+    prs   = ((@($_.Group | ForEach-Object { [int]$_.number }) | Sort-Object) -join &quot;, &quot;)
+  }
+}
+gh api repos/apache/spark/commits/925d91b19cb5c01dbb57be85915efd60cf06c71a --jq &#x27;{sha: .sha[0:8], subject: (.commit.message | split(&quot;\n&quot;)[0])}&#x27;
+if ($LASTEXITCODE -ne 0) { throw &quot;gh api spark commit check failed&quot; }
+
+# 3. Live-state inspection of unfiltered external merged PR search total_count:
+$extRaw = gh api -X GET search/issues -f q=&quot;author:xgbtxy is:pr is:merged -user:xgbtxy is:public&quot; -f per_page=1
+if ($LASTEXITCODE -ne 0) { throw &quot;gh api external PR count check failed&quot; }
+$ext = ($extRaw -join &quot;`n&quot;) | ConvertFrom-Json
+[pscustomobject]@{ raw_external_merged_total_count = $ext.total_count; incomplete_results = $ext.incomplete_results }
+
+# 4. Live-state paginated inspection of xgbtxy/ap releases (--slurp emits one JSON array of pages; -NoEnumerate avoids pipeline unwrapping):
+gh api repos/xgbtxy/ap/releases/latest --jq &#x27;{latest_tag: .tag_name, published_at: .published_at}&#x27;
+if ($LASTEXITCODE -ne 0) { throw &quot;gh api latest release check failed&quot; }
+$relOut = gh api repos/xgbtxy/ap/releases --paginate --slurp
+if ($LASTEXITCODE -ne 0) { throw &quot;gh api paginated releases check failed&quot; }
+$pages = ConvertFrom-Json -InputObject ($relOut -join &quot;`n&quot;) -NoEnumerate
+$rels = [System.Collections.Generic.List[object]]::new()
+foreach ($page in $pages) {
+  if ($null -ne $page) {
+    foreach ($r in $page) {
+      if ($null -ne $r) { $rels.Add($r) }
+    }
+  }
+}
+$dls = 0
+foreach ($r in $rels) {
+  foreach ($a in @($r.assets)) {
+    if ($null -ne $a -and $null -ne $a.download_count) { $dls += [int]$a.download_count }
+  }
+}
+[pscustomobject]@{ release_count = $rels.Count; live_cumulative_downloads = $dls }</code></pre>
+
+          <p>Links: <a href="https://xgbtxy.github.io/" target="_blank" rel="noopener noreferrer">xgbtxy.github.io</a> · <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code> (<code>v2.115.0</code>)</a> · <a href="https://xgbtxy.github.io/ap/" target="_blank" rel="noopener noreferrer"><code>xgbtxy.github.io/ap/</code></a> · <a href="https://xgbtxy.github.io/essays/ap-v2115-agent-poison-guardrails-and-context-bench.html" target="_blank" rel="noopener noreferrer">Essay #37</a> · <a href="https://xgbtxy.github.io/essays/25-asf-opendal-and-nist-comments.html" target="_blank" rel="noopener noreferrer">Essay #36</a>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="../ap/" data-i18n="nav_ap_product">ap Product</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=5.9" defer></script>
+</body>
+</html>

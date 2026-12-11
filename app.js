@@ -284,7 +284,7 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.115.0 (1,966+ dls · 99 rels · EU CRA Pack + PQC CBOM + 28 Rules + VSIX) · 13 MCP Registry · 133 PR/IETF (27 ASF) · 11 Demos · 37 Essays",
+      hero_status: "MIT · Pure Rust · ap v2.115.0 (1,966+ dls · 99 rels · EU CRA Pack + PQC CBOM + 28 Rules + VSIX) · 13 MCP Registry · 133 PR/IETF (27 ASF) · 12 Demos · 38 Essays",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
@@ -459,7 +459,7 @@
       research_note:
         "Public standards & governance filings (2026-12-09): submitted public technical comments to NIST SP 800-108 Rev. 2 (Pre-Draft Call) & NIST SP 2400-102e2026 (Initial Public Draft, DOI 10.6028/NIST.SP.2400-102e2026.ipd), signed individual Google CLA, and submitted an OpenSSF / LF Alpha-Omega Q1 2027 grant inquiry (under review). Additional independent systems manuscripts are under peer review — public identity indexed via ORCID 0009-0003-3963-6428.",
       demos_kicker: "YouTube · Isolated 1080p Terminal Captures",
-      demos_title: "11 Public Technical Demos",
+      demos_title: "12 Public Technical Demos",
       demos_desc:
         "Short, narrated terminal walkthroughs recorded strictly on public repositories with reproducible CLI output.",
       ep1_title: "xgbtxy/ap Pure-Rust Agent Primitives Overview",
@@ -590,7 +590,7 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.115.0 (1,966+ 下载 · 99 版本 · EU CRA 证据包 + 后量子 CBOM + 28 规则 + VSIX) · 13 官方 MCP · 133 上游 PR/IETF 实证 (27 ASF) · 11 期演示 · 37 篇长文",
+      hero_status: "MIT · 纯 Rust · ap v2.115.0 (1,966+ 下载 · 99 版本 · EU CRA 证据包 + 后量子 CBOM + 28 规则 + VSIX) · 13 官方 MCP · 133 上游 PR/IETF 实证 (27 ASF) · 12 期演示 · 38 篇长文",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
@@ -765,7 +765,7 @@
       research_note:
         "公开标准评议与社区治理（2026-12-09）：已向 NIST SP 800-108 Rev. 2（Pre-Draft 征求意见）与 NIST SP 2400-102e2026（Initial Public Draft，DOI 10.6028/NIST.SP.2400-102e2026.ipd）正式提交公开技术评议，完成个人 Google CLA 签署，并提交 OpenSSF / LF Alpha-Omega Q1 2027 资助问询（在审）。另有多篇独立系统研究手稿处于同行评审在审阶段，公开学术身份见 ORCID 0009-0003-3963-6428。",
       demos_kicker: "YouTube · 1080p 纯净终端演示",
-      demos_title: "11 期公开技术演示",
+      demos_title: "12 期公开技术演示",
       demos_desc:
         "基于公开代码库录制的短时长终端实操视频，命令与输出均可本地复现。",
       ep1_title: "xgbtxy/ap 纯 Rust 代理原语总览",
