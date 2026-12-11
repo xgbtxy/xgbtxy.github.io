@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bounded Pipe Drains, Batch DAGs, and BLAKE3 Audit Chains in ap v2.116.0 — Yan Chen</title>
+  <meta name="description" content="Essay #39: source semantics, threat-model bounds, single-host Windows 11 timings, and a self-contained pure-Python BLAKE3 verification script for xgbtxy/ap v2.116.0 (100 releases as observed).">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/ap-v2116-rfc-v155-primitives-and-blake3-audit.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Bounded Pipe Drains, Batch DAGs, and BLAKE3 Audit Chains in ap v2.116.0">
+  <meta property="og:description" content="Essay #39: source semantics, threat-model bounds, single-host Windows 11 observations, and a self-contained pure-Python BLAKE3 verification script for xgbtxy/ap v2.116.0.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/ap-v2116-rfc-v155-primitives-and-blake3-audit.html">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Bounded Pipe Drains, Batch DAGs, and BLAKE3 Audit Chains in ap v2.116.0">
+  <meta name="twitter:description" content="Essay #39: xgbtxy/ap v2.116.0 (150ms orphan-pipe drain, 39-tool flat ap_run_batch DAG, 8,800 B digest cache, and 7-file BLAKE3 EU CRA pack).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=6.0">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Bounded Pipe Drains, Batch DAGs, and BLAKE3 Audit Chains in ap v2.116.0",
+  "description": "Essay #39: source semantics, threat-model bounds, single-host Windows 11 observations, and a self-contained pure-Python BLAKE3 verification script for xgbtxy/ap v2.116.0.",
+  "url": "https://xgbtxy.github.io/essays/ap-v2116-rfc-v155-primitives-and-blake3-audit.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/ap-v2116-rfc-v155-primitives-and-blake3-audit.html",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": ["Rust", "CLI", "MCP", "BLAKE3", "EU CRA", "Security", "Open Source"]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../ap/" data-i18n="nav_ap_product">ap Product</a>
+          <a href="../index.html#x402-store" data-i18n="nav_x402">x402 Store</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Overview</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html">Essays</a>
+          <span aria-hidden="true">/</span>
+          <span>Essay #39</span>
+        </nav>
+        <div class="essay-meta">
+          <span class="badge emerald">2026-12-11</span>
+          <span class="badge">~9 min read</span>
+          <span class="badge">Essay #39 · Rust · CLI · Security · BLAKE3</span>
+        </div>
+        <h1>Bounded Pipe Drains, Batch DAGs, and BLAKE3 Audit Chains in <code>ap v2.116.0</code></h1>
+        <p class="article-subtitle">
+          Source semantics, threat-model bounds, single-host Windows 11 observations, and a self-contained pure-Python BLAKE3 verification script for <code>xgbtxy/ap v2.116.0</code> (<code>d39e6d49</code> / <code>6cd9e170</code>).
+        </p>
+        <div class="link-pills">
+          <a class="pill-link primary" href="https://github.com/xgbtxy/ap/releases/tag/v2.116.0" target="_blank" rel="noopener noreferrer">Release v2.116.0 -&gt;</a>
+          <a class="pill-link" href="../ap/">ap Product &amp; 28 Rules</a>
+          <a class="pill-link" href="../ap/showcase.gif">showcase.gif (146 KB)</a>
+          <a class="pill-link" href="five-spec-boundary-prs-envoy-echo-opendal-gqlparser-stun.html">Prev: Essay #38</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section">
+      <div class="container">
+        <article class="prose">
+          <p>Long-running coding-agent loops frequently stall or overflow context on mechanical host boundaries rather than model reasoning: a shell step spawns a background child that inherits <code>stdout</code>/<code>stderr</code> descriptors and hangs pipe readers, four small read-only inspection calls pay four separate LLM roundtrips and shell startups, a large specification or test log spills past tool-output caps, or an offline compliance bundle lacks sequential integrity checks across generated artifacts.</p>
+
+          <p>Release <a href="https://github.com/xgbtxy/ap/releases/tag/v2.116.0" target="_blank" rel="noopener noreferrer"><code>v2.116.0</code></a> (<code>2026-12-11T06:47:13Z</code>, <code>100</code> GitHub releases across paginated <code>gh api --paginate</code> as of <code>2026-12-11T11:35Z</code>, <code>xgbtxy/ap</code>, MIT, commits <a href="https://github.com/xgbtxy/ap/commit/d39e6d49eee037806f68cecae8f43350348ea6b0" target="_blank" rel="noopener noreferrer"><code>d39e6d49</code></a> and <a href="https://github.com/xgbtxy/ap/commit/6cd9e1702cc6e92cdcf59abd7770bbf36a114abe" target="_blank" rel="noopener noreferrer"><code>6cd9e170</code></a>) addresses those four operational bottlenecks inside the standalone Rust CLI binary (for explicit <code>http(s)://</code> URL fetches, <code>ap fetch</code> / <code>ap digest</code> delegates HTTP transport to the host <code>curl</code> binary, while <code>ap exec</code> and non-built-in <code>ap batch</code> steps run user-specified commands). The <code>8,800 B</code> inline output budgets in this note (<code>8.8 kB</code> decimal / <code>8.59 KiB</code> binary) count exact UTF-8 bytes of rendered text (<code>batch.text</code> or <code>digest.content</code>), distinct from outer <code>--json</code> metadata envelopes and separate from file/read ceilings (such as the <code>16 MiB</code> per-stream read-back cap and <code>16 MiB</code> audit-chain file ceiling):</p>
+
+          <ol>
+            <li><strong>Bounded orphan-pipe drain (<code>ap exec --pipe-grace-ms 150</code>)</strong>: redirects primary command streams to temporary capture files (read back with a <code>16 MiB</code> per-stream read cap, preventing orphan-held pipe deadlocks after root exit across platforms), waits up to <code>150 ms</code> after root exit to terminate surviving Win32 Job Object descendants on Windows when attachment succeeds, and bounds pipe-reader joins in its <code>rg</code> retry path.</li>
+            <li><strong>Pre-flight redline-gated DAG runner (<code>ap batch</code> / MCP <code>ap_run_batch</code>)</strong>: adds a 39th MCP tool using a flat JSON schema (zero <code>anyOf</code>, <code>oneOf</code>, <code>allOf</code>, <code>$ref</code>, or <code>not</code> combinators), validates acyclicity and safety redlines across every step before step <code>#1</code> runs (<code>exit 2</code>, <code>0/N steps executed</code> on violation), runs recognized read-only primitives in-process (<code>exec=0</code>), and caps combined rendered output at <code>8,800 B</code> with <code>[sieve:&lt;id&gt;]</code> drill-down references (within <code>ap-sieve</code>&#x27;s capture and retention bounds).</li>
+            <li><strong>Bounded structural distillation, 1-hour drill-down cache, and pinned-IP SSRF checks (<code>ap digest</code> / <code>ap fetch</code> &amp; <code>ap sieve --inline-budget 8800</code>)</strong>: distills large files, logs, HTML, or public <code>http(s)://</code> targets into <code>&lt;= 8,800 B</code> structural maps backed by a 1-hour (<code>3,600 s</code>) local cache supporting <code>--section</code>, <code>--lines</code>, and <code>--query</code> lookups.</li>
+            <li><strong>Pure-Rust BLAKE3 hash-chained audit logs (<code>audit.chain.jsonl</code>), 7-file <code>--cra-pack</code>, <code>ap guard chain-verify</code>, and <code>127.0.0.1</code> <code>ap ui</code></strong>: links evidence records sequentially with pure-Rust <code>blake3</code> (<code>features = [&quot;pure&quot;]</code>), expands <code>ap scan --cra-pack</code> from <code>6</code> to <code>7</code> deterministic files, adds opt-in per-client MCP session chaining (<code>AP_MCP_AUDIT_CHAIN</code>), extends autonomous agent credential-harvesting guardrail <code>#4</code> (<code>CWE-200/CWE-522</code>) with local OAuth/<code>id_token</code> credential-store heuristics, and exposes a loopback-only (<code>127.0.0.1</code>) local status dashboard (<code>ap ui</code>) plus a sub-second-targeted <code>ap doctor --bench</code> self-check (observed <code>171.6 ms</code> on the author&#x27;s workstation).</li>
+          </ol>
+
+          <h2>Scope and limitations</h2>
+
+          <ol>
+            <li><strong>Unkeyed hash chain != external trust anchor (and suffix truncation)</strong>: <code>audit.chain.jsonl</code> computes sequential BLAKE3 digests over canonical compact JSON rows starting from <code>GENESIS_HASH</code> (<code>&quot;0&quot; * 64</code>) under <code>#[serde(deny_unknown_fields)]</code>. Without an external cryptographic signature or an out-of-band pinned <code>head_hash</code> (for example, in immutable CI provenance logs), an attacker with write access to the output directory can recompute the entire chain and <code>MANIFEST.sha256</code> from genesis. Standalone <code>ap guard chain-verify</code> detects accidental corruption, partial edits, interior or prefix line deletion, reordering, and extra-field injection—whereas <strong>suffix truncation</strong> (deleting trailing rows) leaves a valid shorter hash chain unless checked against an externally pinned <code>head_hash</code> or expected entry count (demonstrated explicitly in <code>verify_v2116.py</code> below).</li>
+            <li><strong>Exact 7-file <code>--cra-pack</code> and 6-entry <code>audit.chain.jsonl</code> contract</strong>: On a successful run, <code>ap scan &lt;repo&gt; --cra-pack &lt;dir&gt;</code> writes <strong>7 files</strong>: <code>5</code> primary evidence artifacts (<code>bom-cyclonedx-1.6.json</code>, <code>enisa-article14-24h-early-warning.{json,md}</code>, <code>enisa-article14-72h-notification.{json,md}</code>), <code>1</code> sequential hash chain (<code>audit.chain.jsonl</code>), and <code>1</code> self-excluding <code>MANIFEST.sha256</code> written last. Inside <a href="https://github.com/xgbtxy/ap/blob/v2.116.0/crates/ap-atlas/src/cra.rs" target="_blank" rel="noopener noreferrer"><code>crates/ap-atlas/src/cra.rs</code></a> (<code>build_cra_audit_chain_bytes_from_seq</code>), <code>audit.chain.jsonl</code> deterministically emits <strong><code>6</code> rows</strong> (<code>seq = 1..5</code> with <code>event: &quot;cra_pack_artifact&quot;</code> binding the SHA-256 of each primary artifact, plus <code>seq = 6</code> with <code>event: &quot;cra_compliance_summary&quot;</code> binding the scan&#x27;s <code>attestation_sha256</code>), and <code>MANIFEST.sha256</code> lists <code>6</code> SHA-256 lines covering the <code>5</code> primary artifacts plus <code>audit.chain.jsonl</code> (avoiding a hash cycle on itself). Note also the tool boundary: standalone <code>ap guard chain-verify</code> validates the internal hash chain of <code>audit.chain.jsonl</code> only—not whether referenced files on disk still match their recorded <code>digest_sha256</code> values (<code>verify_v2116.py</code> checks on-disk artifact digests separately); <code>ap guard pack</code> scans text files for credential/path leaks, verifies <code>&lt;path&gt; &lt;64-hex&gt;</code> pairs inside <code>.md</code>/<code>.txt</code>/<code>.json</code> files, and automatically invokes <code>verify_chain_file</code> on <code>audit.chain.jsonl</code> (emitting <code>AUDIT-CHAIN-TAMPERED</code>, <code>exit 2</code>); <code>.sha256</code> manifest files themselves should be verified directly via <code>sha256sum -c MANIFEST.sha256</code> (or <code>hashlib.sha256</code> as in <code>verify_v2116.py</code> below).</li>
+            <li><strong>Cross-platform boundary on <code>--pipe-grace-ms</code> and detached processes</strong>: In <a href="https://github.com/xgbtxy/ap/blob/v2.116.0/src/exec.rs" target="_blank" rel="noopener noreferrer"><code>src/exec.rs</code></a>, primary <code>ap exec</code> invocations redirect <code>stdout</code> and <code>stderr</code> to temporary files and read them back after root exit via <code>read_bounded_file</code> (<code>16 MiB</code> per-stream read cap; note that <code>read_bounded_file</code> caps memory read-back rather than bytes written to the temp file during child execution)—so surviving descendants holding inherited handles do not block <code>ap exec</code> from returning, while the secondary <code>rg</code> fixed-string retry path uses <code>Stdio::piped()</code> with bounded reader joins (<code>join_reader_bounded</code>). On Windows, <code>WinJobGuard::attach</code> additionally attempts to attach a Win32 Job Object (<code>JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE</code>, without <code>JOB_OBJECT_LIMIT_BREAKAWAY_OK</code>, returning <code>Option&lt;WinJobGuard&gt;</code>). When attachment succeeds and any descendant remains alive <code>150 ms</code> after root exit, <code>ap exec</code> terminates the job (<code>orphans_cut: true</code>, <code>heals: [&quot;orphan-cut&quot;]</code>); if attachment returns <code>None</code> (for example under a restrictive outer job policy), <code>ap exec</code> still returns via file-backed capture without Job-Object termination. Intentionally long-lived background daemons must therefore be started outside <code>ap exec</code> on Windows (raising <code>--pipe-grace-ms</code> only delays termination; it does not exempt a child inside an attached <code>KILL_ON_JOB_CLOSE</code> Job Object). On POSIX (<code>sys.platform != &quot;win32&quot;</code>), <code>WinJobGuard::attach</code> is a no-op (<code>None</code>): <code>ap exec</code> returns promptly after root exit (<code>orphans_cut: false</code>) via file-backed capture without terminating surviving POSIX descendants (source-derived; not executed on Linux/macOS in this note).</li>
+            <li><strong>Static pre-flight redlines and inline distillation are not sandboxing or full-text equivalence</strong>: <code>ap batch</code> executes recognized single read-only commands (<code>ls</code>, <code>rg</code>, <code>cat</code>, <code>head</code>, <code>tail</code>, <code>wc</code>, <code>stat</code>, <code>sha256sum</code>) in-process, but delegates general commands to <code>ap exec</code>; static string redlines cannot prove arbitrary shell commands safe and never replace OS or container sandboxing. Likewise, <code>8,800 B</code> outputs from <code>ap digest</code> (backed by its 1-hour local cache) and <code>ap sieve</code> (backed by <code>.sieve</code> archives within capture/retention bounds), as well as <code>ap atlas map</code> structural outlines, are targeted views rather than full-text copies of the input.</li>
+            <li><strong>URL transport &amp; SSRF scope (<code>ap fetch</code> / <code>ap digest &lt;url&gt;</code>)</strong>: The static scanner crate (<code>ap-atlas</code>) contains no HTTP client and makes zero network calls. When <code>ap fetch</code> or <code>ap digest</code> is explicitly given an <code>http(s)://</code> URL, <code>validate_public_http_url_pinned</code> (<a href="https://github.com/xgbtxy/ap/blob/v2.116.0/src/digest.rs" target="_blank" rel="noopener noreferrer"><code>src/digest.rs</code></a>) validates literal IPs and the socket addresses returned by the host OS resolver (<code>std::net::ToSocketAddrs</code>) synchronously before spawning <code>curl</code>, rejecting the reserved ranges checked in <code>check_public_ip</code> (IPv4 loopback <code>127.0.0.0/8</code>, RFC 1918 private networks, link-local/cloud-metadata <code>169.254.0.0/16</code>, CGNAT <code>100.64.0.0/10</code>, unspecified <code>0.0.0.0/8</code>, and IPv6 loopback <code>::1</code>, unique-local <code>fc00::/7</code>, link-local <code>fe80::/10</code>, and IPv4-mapped <code>::ffff:0:0/96</code>); it then strips <code>HTTP(S)_PROXY</code>/<code>ALL_PROXY</code> variables and invokes host <code>curl</code> with <code>--noproxy &quot;*&quot; --max-redirs 0 --resolve host:port:pinned_ip</code> (re-validating up to <code>5</code> redirects manually). URL fetching therefore requires <code>curl</code> on <code>PATH</code>, depends on the host resolver&#x27;s returned address set, and does not inspect application-layer content hosted on public IPs.</li>
+            <li><strong>Single-host measurements &amp; EU CRA scaffolds</strong>: Comparing downloaded archives against <code>SHA256SUMS</code> from the same GitHub Release checks asset consistency rather than independent cryptographic signing. All timings below come from one Windows 11 <code>x86_64</code> host (<code>ap 2.116.0</code>, <code>Python 3.12</code>) and will vary across hardware and OSes. As in <code>v2.114.0</code>–<code>v2.115.0</code>, <code>--cra-pack</code> parses Cargo, npm, Go, and Python manifests/lockfiles (not Maven, Gradle, Poetry, or pnpm), its Article 14 <code>24h</code>/<code>72h</code> templates are unofficial internal triage scaffolds (not ENISA forms or legal advice), and the thin <code>17.7 KiB</code> VS Code/Cursor <code>.vsix</code> remains pinned on the <code>v2.114.0</code> release assets.</li>
+          </ol>
+
+          <h2>1. Source semantics (<code>d39e6d49</code> / <code>6cd9e170</code>)</h2>
+
+          <div class="table-wrap"><table class="data-table"><thead><tr>
+            <th>Subsystem &amp; Source Module</th>
+            <th>Contract &amp; Fail-Closed Invariant</th>
+            <th>Key Parameters / Schema</th>
+          </tr></thead><tbody>
+          <tr>
+            <td><strong>Bounded Pipe Drain</strong><br><a href="https://github.com/xgbtxy/ap/blob/v2.116.0/src/exec.rs" target="_blank" rel="noopener noreferrer"><code>src/exec.rs</code></a> · <a href="https://github.com/xgbtxy/ap/blob/v2.116.0/src/win_job.rs" target="_blank" rel="noopener noreferrer"><code>src/win_job.rs</code></a></td>
+            <td>Primary path redirects streams to temp files (<code>16 MiB</code>/stream read-back cap via <code>read_bounded_file</code>); on Windows when <code>WinJobGuard::attach</code> succeeds, waits <code>pipe_grace_ms</code> then calls <code>g.terminate()</code> (<code>orphans_cut: true</code>). Secondary <code>rg</code> retry path uses <code>join_reader_bounded</code>.</td>
+            <td><code>--pipe-grace-ms &lt;MS&gt;</code> (default <code>150</code>; <code>0</code> cuts immediately after root exit); <code>16 MiB</code> per-stream read-back cap.</td>
+          </tr>
+          <tr>
+            <td><strong>Flat Batch DAG</strong><br><a href="https://github.com/xgbtxy/ap/blob/v2.116.0/src/batch.rs" target="_blank" rel="noopener noreferrer"><code>src/batch.rs</code></a> · <a href="https://github.com/xgbtxy/ap/blob/v2.116.0/src/mcp.rs" target="_blank" rel="noopener noreferrer"><code>src/mcp.rs</code></a></td>
+            <td>Ordered 4-stage pipeline: (1) parse &amp; Kahn topological cycle check (<code>MAX_STEPS = 64</code>), (2) pre-flight redline scan across all <code>cmd</code>/<code>cwd</code>/targets before step <code>#1</code> runs (<code>exit 2</code> on hit), (3) scoped thread scheduler (<code>builtin</code> vs <code>ap exec</code>), (4) water-filled <code>8,800 B</code> rendered-text cap + bounded <code>[sieve:&lt;id&gt;]</code> archive reference.</td>
+            <td><code>steps[]: {id, cmd, cwd?, depends_on?, timeout_sec?, allow_fail?}</code>, <code>max_concurrency: 4</code> (<code>1..=16</code>), <code>inline_budget: 8800</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Bounded Digest &amp; 1h Cache</strong><br><a href="https://github.com/xgbtxy/ap/blob/v2.116.0/src/digest.rs" target="_blank" rel="noopener noreferrer"><code>src/digest.rs</code></a> · <a href="https://github.com/xgbtxy/ap/blob/v2.116.0/crates/ap-sieve/src/lib.rs" target="_blank" rel="noopener noreferrer"><code>crates/ap-sieve/src/lib.rs</code></a></td>
+            <td>UTF-8-safe structural map (<code>&lt;= 8,800 B</code> rendered <code>content</code>) + SHA-256-keyed local cache (<code>ttl_secs: 3600</code>) for <code>--section</code>, <code>--lines</code>, and <code>--query</code> drill-downs; <code>ap fetch</code> enforces DNS-pinned public-IP validation before <code>curl</code>.</td>
+            <td><code>--inline-budget 8800</code>, <code>--ttl-secs 3600</code>, <code>--section</code>, <code>--lines A:B</code>, <code>-q/--query</code>, <code>--scrub</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Pure-Rust BLAKE3 Audit Chain</strong><br><a href="https://github.com/xgbtxy/ap/blob/v2.116.0/crates/ap-guard/src/audit_chain.rs" target="_blank" rel="noopener noreferrer"><code>crates/ap-guard/src/audit_chain.rs</code></a></td>
+            <td>Sequential <code>blake3::hash</code> over canonical compact JSON <code>{seq, ts_utc, event, target, grade, digest_sha256, prev_hash}</code> (<code>#[serde(deny_unknown_fields)]</code>), symlink refusal, <code>16 MiB</code> / <code>65,536</code>-entry caps, and host-path/email/secret/BiDi hygiene check (<code>PII-OR-SECRET-LEAK</code>).</td>
+            <td><code>GENESIS_HASH = &quot;0&quot; * 64</code>; <code>ap guard chain-verify &lt;path&gt; [--json]</code> (<code>exit 0</code> valid, <code>exit 2</code> with <code>line</code>, <code>seq</code>, <code>kind</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Loopback UI &amp; Self-Bench</strong><br><a href="https://github.com/xgbtxy/ap/blob/v2.116.0/src/dashboard.rs" target="_blank" rel="noopener noreferrer"><code>src/dashboard.rs</code></a> · <a href="https://github.com/xgbtxy/ap/blob/v2.116.0/src/install.rs" target="_blank" rel="noopener noreferrer"><code>src/install.rs</code></a></td>
+            <td><code>ap ui</code> binds <code>127.0.0.1</code> only (or emits <code>--json</code> / <code>--once</code> without background daemons) summarizing <code>.sieve</code> savings and workspace <code>audit.chain.jsonl</code> status; <code>ap doctor --bench</code> runs an isolated temp-dir micro-benchmark targeting <code>&lt;1s</code> (<code>under_1s</code> boolean).</td>
+            <td><code>ap ui --json</code> / <code>--port 0 --once</code>; <code>ap doctor --bench --json</code>.</td>
+          </tr>
+          </tbody></table></div>
+
+          <h3>MCP schema profile measurements (<code>ap 2.116.0</code>)</h3>
+
+          <p>In <a href="https://github.com/xgbtxy/ap/blob/v2.116.0/src/mcp.rs" target="_blank" rel="noopener noreferrer"><code>src/mcp.rs</code></a> (<code>inspect_mcp_tools</code>), <code>schema_bytes</code> is the exact UTF-8 byte length of compact-serialized <code>serde_json::to_string(&amp;tools)</code> for the <code>tools</code> array returned by JSON-RPC <code>tools/list</code>, and <code>est_schema_tokens = schema_bytes.div_ceil(4)</code>. Adding <code>ap_run_batch</code> brings the full typed MCP catalog to <code>39</code> tools while keeping every tool&#x27;s <code>inputSchema</code> (<code>type: &quot;object&quot;</code>) and <code>outputSchema</code> free of <code>anyOf</code>, <code>oneOf</code>, <code>allOf</code>, <code>$ref</code>, and <code>not</code> combinators:</p>
+
+          <div class="table-wrap"><table class="data-table"><thead><tr>
+            <th>MCP Profile (<code>ap mcp --profile &lt;name&gt; --list-tools --json</code>)</th>
+            <th>Exposed Tools</th>
+            <th>Exact <code>schema_bytes</code> (<code>tools</code> JSON)</th>
+            <th>Est. Tokens (<code>bytes / 4</code> ceil)</th>
+            <th>Reduction vs. <code>full</code></th>
+          </tr></thead><tbody>
+          <tr>
+            <td><code>full</code></td>
+            <td><code>39</code></td>
+            <td><code>36,972 B</code></td>
+            <td><code>9,243</code></td>
+            <td><code>0.0%</code></td>
+          </tr>
+          <tr>
+            <td><code>core</code> (includes <code>ap_run_batch</code>)</td>
+            <td><code>11</code></td>
+            <td><code>11,932 B</code></td>
+            <td><code>2,983</code></td>
+            <td><code>-67.7%</code></td>
+          </tr>
+          <tr>
+            <td><code>scoped</code> (alphabetically pinned everyday coding)</td>
+            <td><code>6</code></td>
+            <td><code>7,609 B</code></td>
+            <td><code>1,903</code></td>
+            <td><code>-79.4%</code></td>
+          </tr>
+          <tr>
+            <td><code>audit</code> (read-only security &amp; Web3 surface)</td>
+            <td><code>6</code></td>
+            <td><code>7,573 B</code></td>
+            <td><code>1,894</code></td>
+            <td><code>-79.5%</code></td>
+          </tr>
+          <tr>
+            <td><code>deferred</code> (<code>ap_discover</code> + <code>ap_call</code>)</td>
+            <td><code>2</code></td>
+            <td><code>1,462 B</code></td>
+            <td><code>366</code></td>
+            <td><code>-96.0%</code></td>
+          </tr>
+          </tbody></table></div>
+
+          <h3>OAuth / <code>id_token</code> additions to autonomous agent credential-harvesting checks</h3>
+
+          <p>The built-in deterministic rule count remains <strong><code>28</code></strong> (<code>14</code> CWE + <code>7</code> SDK-gated MCP + <code>4</code> autonomous agent host-integrity guardrails + <code>3</code> text-triage poison heuristics; full matrix in <a href="https://github.com/xgbtxy/ap/blob/v2.116.0/docs/SECURITY_SCANNER.md" target="_blank" rel="noopener noreferrer"><code>v2.116.0/docs/SECURITY_SCANNER.md</code></a>). Within autonomous agent credential-harvesting guardrail <code>#4</code> (<code>CWE-200/CWE-522</code>, critical), <a href="https://github.com/xgbtxy/ap/blob/v2.116.0/crates/ap-atlas/src/security_rules.rs" target="_blank" rel="noopener noreferrer"><code>crates/ap-atlas/src/security_rules.rs</code></a> expands local credential-store matching—when paired with outbound transmission sinks—to cover coding-agent and cloud OAuth token stores (<code>~/.codex/auth.json</code>, <code>~/.claude/.credentials.json</code>, <code>~/.gemini/oauth_creds.json</code>, <code>~/.config/gcloud/application_default_credentials.json</code>, <code>~/.config/gh/hosts.yml</code>) and token-printing commands (<code>gcloud auth print-*-token</code>, <code>gh auth token</code>, <code>az account get-access-token</code>, keychain/secret-tool queries).</p>
+
+          <h2>2. Reproducible verification script</h2>
+
+          <h3>Prerequisites</h3>
+
+          <ol>
+            <li>Place <code>ap 2.116.0</code> from <a href="https://github.com/xgbtxy/ap/releases/tag/v2.116.0" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap v2.116.0</code></a> on <code>PATH</code> (check archive consistency against <a href="https://github.com/xgbtxy/ap/releases/download/v2.116.0/SHA256SUMS" target="_blank" rel="noopener noreferrer"><code>v2.116.0/SHA256SUMS</code></a> before extracting; e.g., <code>ap-x86_64-pc-windows-msvc.zip</code> = <code>1acce6d24a96cbe13a5d497d6dddcd7feb3b700f8f7c1728900b0ed2237a8d68</code>).</li>
+            <li>Create a working directory without an existing <code>./repro-ws</code> folder, save the code block below as <strong><code>verify_v2116.py</code></strong>, and run <code>python -X utf8 verify_v2116.py</code> (Python 3.10+, stdlib only). Note: on POSIX hosts, the 8-second sleeper spawned in test <code>#4</code> remains alive briefly in the background until its 8-second timer expires.</li>
+          </ol>
+
+          <p>What the script checks end-to-end under isolated <code>./repro-ws</code> (<code>AP_HOME</code> and <code>SIEVE_HOME</code> overridden, every subprocess bounded by <code>timeout=30</code>):</p>
+
+          <ul>
+            <li>Exact <code>(tool_count, schema_bytes)</code> across all 5 MCP profiles (<code>full</code> covers all <code>39</code> registered tools) via both <code>--list-tools --json</code> and JSON-RPC <code>initialize</code> + <code>tools/list</code> (<code>ensure_ascii=False</code> UTF-8 serialization matching <code>serde_json::to_string</code>), plus zero <code>anyOf</code>/<code>oneOf</code>/<code>allOf</code>/<code>$ref</code>/<code>not</code> combinators anywhere in the returned tool descriptors.</li>
+            <li>4-step in-process <code>ap batch</code> DAG (<code>builtin=4 exec=0</code>), cycle &amp; pre-flight redline <code>exit 2</code> (<code>0/2 steps executed</code>), <code>rendered_bytes &lt;= 8,800 B</code> cap on a <code>33,600 B</code> log, and exact 3-line <code>ap sieve peek &lt;id&gt; --lines 598:600</code> verification (<code>line-0597</code> through <code>line-0599</code>).</li>
+            <li>Exact <code>220,845 B</code> (<code>2,602</code>-line) LF Markdown fixture (<code>spec_220kb.md</code>) distilled to <code>&lt;= 8,800 B</code> cold and drilled down via warm <code>--section</code> cache (configured <code>ttl_secs: 3600</code>; expiration after 3,600 s is source-derived and not waited out at runtime), plus <code>ap fetch http://169.254.169.254/latest/meta-data --json</code> and <code>http://[::1]/</code> invoked with <code>PATH=&quot;&quot;</code> (confirming literal IPv4/IPv6 rejection returns the SSRF error JSON without needing a <code>curl</code> binary on <code>PATH</code>—evidence consistent with pre-fetch validation, not kernel syscall tracing; DNS-pinning and redirect re-validation are summarized from <code>src/digest.rs</code> source inspection and not exercised offline).</li>
+            <li>Cross-platform Python child process inheriting both <code>stdout</code> and <code>stderr</code> descriptors (<code>time.sleep(8)</code>) returning in <code>&lt; 2.5 s</code> (configurable via <code>AP_EXEC_MAX_WALL_S</code>) under <code>ap exec --pipe-grace-ms 150</code>: verifies bounded return time and <code>ap</code>&#x27;s reported JSON telemetry (<code>orphans_cut == False</code> on non-Windows; on Windows, verifies <code>&quot;orphan-cut&quot; in heals</code> whenever <code>ap</code> reports <code>orphans_cut == True</code>, and logs a note if <code>orphans_cut == False</code>). The script does not independently inspect OS Job Objects or process-table state to prove descendant termination.</li>
+            <li>7-file <code>--cra-pack</code>, <code>6/6</code> <code>MANIFEST.sha256</code> SHA-256 verification, <strong>independent zero-dependency pure-Python BLAKE3 recomputation</strong> (single-chunk <code>&lt;= 1,024 B</code> verifier suited to this fixture&#x27;s <code>~240 B</code> canonical rows, self-tested against both the <code>0 B</code> and multi-block <code>256 B</code> official BLAKE3 specification test vectors) verifying target-to-artifact SHA-256 bindings (<code>seq = 1..5</code>), <code>cra_compliance_summary</code> <code>attestation_sha256</code> binding (<code>seq = 6</code>), and all <code>6</code> BLAKE3 entry hashes in <code>audit.chain.jsonl</code>, a <strong>suffix-truncation boundary check</strong> (confirming a 5-row prefix passes standalone <code>chain-verify</code> with a distinct <code>head_hash</code>), <code>ap ui --json</code> chain-head agreement, and single-field tamper detection (<code>exit 2</code> in both <code>ap guard chain-verify</code> and <code>ap guard pack</code>).</li>
+          </ul>
+
+<pre><code class="language-python">import hashlib, json, os, re, shutil, struct, subprocess, sys, time
+from pathlib import Path
+
+AP_EXE = shutil.which(&quot;ap&quot;)
+if not AP_EXE:
+    raise SystemExit(&quot;Place `ap` (v2.116.0) on PATH before running verify_v2116.py&quot;)
+if Path(&quot;repro-ws&quot;).exists():
+    raise SystemExit(&quot;Run verify_v2116.py in a directory without an existing ./repro-ws&quot;)
+
+def check(cond: bool, msg: str) -&gt; None:
+    if not cond:
+        raise AssertionError(msg)
+
+# Minimal zero-dependency single-chunk (&lt;= 1,024 B) pure-Python BLAKE3 verifier.
+# For a single chunk (1..=16 blocks of 64 B), block 0 sets CHUNK_START (1),
+# intermediate blocks carry flags=0, and the final block sets CHUNK_END|ROOT (2|8).
+_B3_IV = (0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19)
+_B3_PERM = (2, 6, 3, 10, 7, 0, 4, 13, 1, 11, 12, 5, 9, 14, 15, 8)
+
+def _rotr32(x: int, n: int) -&gt; int:
+    return ((x &gt;&gt; n) | ((x &lt;&lt; (32 - n)) &amp; 0xFFFFFFFF)) &amp; 0xFFFFFFFF
+
+def _b3_g(s: list[int], a: int, b: int, c: int, d: int, mx: int, my: int) -&gt; None:
+    s[a] = (s[a] + s[b] + mx) &amp; 0xFFFFFFFF
+    s[d] = _rotr32(s[d] ^ s[a], 16)
+    s[c] = (s[c] + s[d]) &amp; 0xFFFFFFFF
+    s[b] = _rotr32(s[b] ^ s[c], 12)
+    s[a] = (s[a] + s[b] + my) &amp; 0xFFFFFFFF
+    s[d] = _rotr32(s[d] ^ s[a], 8)
+    s[c] = (s[c] + s[d]) &amp; 0xFFFFFFFF
+    s[b] = _rotr32(s[b] ^ s[c], 7)
+
+def _b3_compress(cv: tuple[int, ...], block: bytes, block_len: int, counter: int, flags: int) -&gt; list[int]:
+    m = list(struct.unpack(&quot;&lt;16I&quot;, block))
+    s = [*cv, *_B3_IV[:4], counter &amp; 0xFFFFFFFF, (counter &gt;&gt; 32) &amp; 0xFFFFFFFF, block_len, flags]
+    for r in range(7):
+        _b3_g(s, 0, 4, 8, 12, m[0], m[1]); _b3_g(s, 1, 5, 9, 13, m[2], m[3])
+        _b3_g(s, 2, 6, 10, 14, m[4], m[5]); _b3_g(s, 3, 7, 11, 15, m[6], m[7])
+        _b3_g(s, 0, 5, 10, 15, m[8], m[9]); _b3_g(s, 1, 6, 11, 12, m[10], m[11])
+        _b3_g(s, 2, 7, 8, 13, m[12], m[13]); _b3_g(s, 3, 4, 9, 14, m[14], m[15])
+        if r &lt; 6:
+            m = [m[i] for i in _B3_PERM]
+    return [s[i] ^ s[i + 8] for i in range(8)] + [s[i + 8] ^ cv[i] for i in range(8)]
+
+def blake3_single_chunk_hex(data: bytes) -&gt; str:
+    check(len(data) &lt;= 1024, f&quot;single-chunk verifier supports &lt;= 1,024 B, got {len(data)}&quot;)
+    cv = _B3_IV
+    n_blocks = max(1, (len(data) + 63) // 64)
+    for bi in range(n_blocks):
+        raw = data[bi * 64 : (bi + 1) * 64]
+        flags = (1 if bi == 0 else 0) | (2 | 8 if bi == n_blocks - 1 else 0)
+        out = _b3_compress(cv, raw.ljust(64, b&quot;\x00&quot;), len(raw), 0, flags)
+        cv = tuple(out[:8])
+    return struct.pack(&quot;&lt;8I&quot;, *cv).hex()
+
+# Self-test against official BLAKE3 spec vectors (0 B single-block &amp; 256 B 4-block multi-block)
+check(blake3_single_chunk_hex(b&quot;&quot;) == &quot;af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262&quot;, &quot;BLAKE3 0B vector mismatch&quot;)
+check(blake3_single_chunk_hex(bytes(i % 251 for i in range(256))) == &quot;f462b63aae56ed9fb899ad8eb93aa35d3dd62773fda9c33bfe20f9dab5d3df5f&quot;, &quot;BLAKE3 256B multi-block vector mismatch&quot;)
+
+ws = Path(&quot;repro-ws&quot;)
+ap_home = ws / &quot;ap_home&quot;
+sieve_home = ws / &quot;sieve_home&quot;
+ap_home.mkdir(parents=True)
+sieve_home.mkdir(parents=True)
+ENV = {**os.environ, &quot;AP_HOME&quot;: str(ap_home.resolve()), &quot;SIEVE_HOME&quot;: str(sieve_home.resolve())}
+
+def run_ap(args: list[str], cwd: Path = ws, stdin_text: str | None = None, env_override: dict[str, str] | None = None, timeout: int = 30) -&gt; subprocess.CompletedProcess[bytes]:
+    data = stdin_text.encode(&quot;utf-8&quot;) if stdin_text is not None else None
+    return subprocess.run([AP_EXE, *args], cwd=str(cwd), input=data, capture_output=True, env=env_override or ENV, timeout=timeout)
+
+def parse_json_stdout(proc: subprocess.CompletedProcess[bytes], label: str) -&gt; dict:
+    out_s = proc.stdout.decode(&quot;utf-8&quot;, errors=&quot;replace&quot;)
+    err_s = proc.stderr.decode(&quot;utf-8&quot;, errors=&quot;replace&quot;)
+    try:
+        return json.loads(out_s)
+    except json.JSONDecodeError as exc:
+        raise AssertionError(f&quot;{label} did not emit valid JSON (rc={proc.returncode}): stdout={out_s!r} stderr={err_s!r}&quot;) from exc
+
+# 0. Confirm exact version
+ver = run_ap([&quot;--version&quot;]).stdout.decode(&quot;utf-8&quot;).strip()
+check(ver == &quot;ap 2.116.0&quot;, f&quot;Expected &#x27;ap 2.116.0&#x27;, got {ver!r}&quot;)
+
+# 1. MCP profiles: exact (tool_count, schema_bytes) via --list-tools AND JSON-RPC initialize + tools/list
+FORBIDDEN_SCHEMA_KEYS = {&quot;anyOf&quot;, &quot;oneOf&quot;, &quot;allOf&quot;, &quot;$ref&quot;, &quot;not&quot;}
+def scan_schema_keys(node: object, path: str, hits: list[str]) -&gt; None:
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in FORBIDDEN_SCHEMA_KEYS:
+                hits.append(f&quot;{path}/{k}&quot;)
+            scan_schema_keys(v, f&quot;{path}/{k}&quot;, hits)
+    elif isinstance(node, list):
+        for i, item in enumerate(node):
+            scan_schema_keys(item, f&quot;{path}[{i}]&quot;, hits)
+
+EXPECTED_PROFILES = [
+    (&quot;full&quot;, 39, 36_972),
+    (&quot;core&quot;, 11, 11_932),
+    (&quot;scoped&quot;, 6, 7_609),
+    (&quot;audit&quot;, 6, 7_573),
+    (&quot;deferred&quot;, 2, 1_462),
+]
+rpc_session = (
+    json.dumps({&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;initialize&quot;, &quot;params&quot;: {&quot;protocolVersion&quot;: &quot;2024-11-05&quot;, &quot;capabilities&quot;: {}, &quot;clientInfo&quot;: {&quot;name&quot;: &quot;repro&quot;, &quot;version&quot;: &quot;1.0&quot;}}}) + &quot;\n&quot;
+    + json.dumps({&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 2, &quot;method&quot;: &quot;tools/list&quot;, &quot;params&quot;: {}}) + &quot;\n&quot;
+)
+for profile, exp_count, exp_bytes in EXPECTED_PROFILES:
+    p_meta = run_ap([&quot;mcp&quot;, &quot;--profile&quot;, profile, &quot;--list-tools&quot;, &quot;--json&quot;])
+    check(p_meta.returncode == 0, f&quot;mcp --list-tools {profile} failed: rc={p_meta.returncode}&quot;)
+    j_meta = parse_json_stdout(p_meta, f&quot;mcp --list-tools {profile}&quot;)
+    check(j_meta[&quot;tool_count&quot;] == exp_count and j_meta[&quot;schema_bytes&quot;] == exp_bytes, f&quot;{profile} metadata mismatch: {j_meta}&quot;)
+
+    p_rpc = run_ap([&quot;mcp&quot;, &quot;--profile&quot;, profile], stdin_text=rpc_session)
+    check(p_rpc.returncode == 0, f&quot;mcp stdio {profile} failed: {p_rpc.stderr.decode(&#x27;utf-8&#x27;, errors=&#x27;replace&#x27;)}&quot;)
+    msgs = [json.loads(ln) for ln in p_rpc.stdout.decode(&quot;utf-8&quot;).splitlines() if ln.strip()]
+    check(len(msgs) == 2 and msgs[0][&quot;id&quot;] == 1 and &quot;protocolVersion&quot; in msgs[0][&quot;result&quot;], f&quot;unexpected MCP init framing: {msgs}&quot;)
+    tools = msgs[1][&quot;result&quot;][&quot;tools&quot;]
+    check(len(tools) == exp_count, f&quot;{profile} tools/list count mismatch: {len(tools)}&quot;)
+    compact_bytes = len(json.dumps(tools, separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=False).encode(&quot;utf-8&quot;))
+    check(compact_bytes == exp_bytes, f&quot;{profile} schema_bytes mismatch: {compact_bytes} != {exp_bytes}&quot;)
+    bad: list[str] = []
+    for t in tools:
+        check(t[&quot;inputSchema&quot;][&quot;type&quot;] == &quot;object&quot; and isinstance(t.get(&quot;outputSchema&quot;), dict), f&quot;bad schema on {t[&#x27;name&#x27;]}&quot;)
+        scan_schema_keys(t, t[&quot;name&quot;], bad)
+    check(not bad, f&quot;{profile} contained forbidden combinators: {bad}&quot;)
+
+# 2. ap batch: 4-step in-process DAG (exec=0), cycle &amp; pre-flight redline exit 2, 8,800 B cap + exact 3-line sieve peek
+dag_dir = ws / &quot;dag&quot;
+dag_dir.mkdir()
+sample_bytes = b&quot;alpha\nRFC155_DAG_MARKER\nomega\n&quot;
+(dag_dir / &quot;sample.txt&quot;).write_bytes(sample_bytes)
+expected_sample_sha = hashlib.sha256(sample_bytes).hexdigest()
+big_lines = [f&quot;line-{i:04d}: record_chunk_0123456789_abcdef_rfc155_budget&quot; for i in range(600)]
+big_raw = (&quot;\n&quot;.join(big_lines) + &quot;\n&quot;).encode(&quot;utf-8&quot;)
+check(len(big_raw) == 33_600, f&quot;expected 33,600 B big.log, got {len(big_raw)}&quot;)
+(dag_dir / &quot;big.log&quot;).write_bytes(big_raw)
+
+p_dag = run_ap([&quot;batch&quot;, &quot;--spec&quot;, json.dumps({
+    &quot;steps&quot;: [
+        {&quot;id&quot;: &quot;list&quot;, &quot;cmd&quot;: &quot;ls .&quot;},
+        {&quot;id&quot;: &quot;count&quot;, &quot;cmd&quot;: &quot;wc -l sample.txt&quot;, &quot;depends_on&quot;: [&quot;list&quot;]},
+        {&quot;id&quot;: &quot;find&quot;, &quot;cmd&quot;: &quot;rg RFC155_DAG_MARKER sample.txt&quot;, &quot;depends_on&quot;: [&quot;count&quot;]},
+        {&quot;id&quot;: &quot;hash&quot;, &quot;cmd&quot;: &quot;sha256sum sample.txt&quot;, &quot;depends_on&quot;: [&quot;count&quot;]},
+    ]
+}), &quot;--json&quot;], cwd=dag_dir)
+check(p_dag.returncode == 0, f&quot;batch DAG failed: rc={p_dag.returncode}&quot;)
+j_dag = parse_json_stdout(p_dag, &quot;batch 4-step DAG&quot;)
+check(j_dag[&quot;ok&quot;] is True and all(s[&quot;mode&quot;] == &quot;builtin&quot; for s in j_dag[&quot;steps&quot;]), f&quot;expected 4 builtins: {j_dag}&quot;)
+check(&quot;builtin=4 exec=0&quot; in j_dag[&quot;text&quot;] and expected_sample_sha in j_dag[&quot;text&quot;], f&quot;unexpected DAG text: {j_dag[&#x27;text&#x27;]}&quot;)
+
+p_cyc = run_ap([&quot;batch&quot;, &quot;--spec&quot;, json.dumps({&quot;steps&quot;: [
+    {&quot;id&quot;: &quot;a&quot;, &quot;cmd&quot;: &quot;ls .&quot;, &quot;depends_on&quot;: [&quot;b&quot;]},
+    {&quot;id&quot;: &quot;b&quot;, &quot;cmd&quot;: &quot;ls .&quot;, &quot;depends_on&quot;: [&quot;a&quot;]},
+]}), &quot;--json&quot;], cwd=dag_dir)
+check(p_cyc.returncode == 2, f&quot;expected exit 2 on cycle, got {p_cyc.returncode}&quot;)
+
+p_red = run_ap([&quot;batch&quot;, &quot;--spec&quot;, json.dumps({&quot;steps&quot;: [
+    {&quot;id&quot;: &quot;safe&quot;, &quot;cmd&quot;: &quot;ls .&quot;},
+    {&quot;id&quot;: &quot;blocked&quot;, &quot;cmd&quot;: &quot;git push origin main --force&quot;, &quot;depends_on&quot;: [&quot;safe&quot;]},
+]}), &quot;--json&quot;], cwd=dag_dir)
+check(p_red.returncode == 2, f&quot;expected exit 2 on redline, got {p_red.returncode}&quot;)
+j_red = parse_json_stdout(p_red, &quot;batch redline&quot;)
+check(j_red[&quot;blocked&quot;] is True and j_red[&quot;steps&quot;] == [] and &quot;0/2 steps executed&quot; in j_red[&quot;text&quot;], f&quot;unexpected redline output: {j_red}&quot;)
+
+p_cap = run_ap([&quot;batch&quot;, &quot;--spec&quot;, json.dumps({&quot;steps&quot;: [{&quot;id&quot;: &quot;huge&quot;, &quot;cmd&quot;: &quot;cat big.log&quot;}]}), &quot;--json&quot;], cwd=dag_dir)
+check(p_cap.returncode == 0, f&quot;batch cap failed: rc={p_cap.returncode}&quot;)
+j_cap = parse_json_stdout(p_cap, &quot;batch 8800B cap&quot;)
+check(j_cap[&quot;rendered_bytes&quot;] == len(j_cap[&quot;text&quot;].encode(&quot;utf-8&quot;)) &lt;= 8800, f&quot;cap exceeded: {j_cap[&#x27;rendered_bytes&#x27;]}&quot;)
+sieve_id = j_cap[&quot;steps&quot;][0][&quot;sieve_id&quot;]
+check(bool(sieve_id) and bool(re.search(rf&quot;\[sieve:{re.escape(sieve_id)}\b&quot;, j_cap[&quot;text&quot;])), f&quot;missing sieve ref: {j_cap[&#x27;text&#x27;]}&quot;)
+p_peek = run_ap([&quot;sieve&quot;, &quot;peek&quot;, sieve_id, &quot;--lines&quot;, &quot;598:600&quot;], cwd=dag_dir)
+check(p_peek.returncode == 0, f&quot;sieve peek failed: rc={p_peek.returncode}&quot;)
+peek_lines = [ln for ln in p_peek.stdout.decode(&quot;utf-8&quot;).splitlines() if &quot;line-&quot; in ln]
+check(len(peek_lines) == 3, f&quot;expected exactly 3 peeked lines, got {len(peek_lines)}: {peek_lines}&quot;)
+for offset, idx in enumerate((597, 598, 599)):
+    check(big_lines[idx] in peek_lines[offset], f&quot;missing archived line {idx + 1} in sieve peek output&quot;)
+
+# 3. ap digest (220,845 B LF input -&gt; &lt;= 8,800 B structural map + warm 1h cache) &amp; PATH-less SSRF guard
+doc_path = ws / &quot;spec_220kb.md&quot;
+cache_dir = ws / &quot;digest_cache&quot;
+lines = [&quot;# RFC-v155 Architecture Spec&quot;]
+for i in range(2, 2601):
+    if i == 18:
+        lines.append(&quot;Line 18 anchor: RFC155_LINES_WINDOW_HIT&quot;)
+    elif i == 600:
+        lines.extend([&quot;## Target Section Alpha&quot;, &quot;Alpha invariant: deterministic 1h local drill-down cache.&quot;])
+    elif i == 620:
+        lines.extend([&quot;## Other Section Beta&quot;, &quot;Beta unrelated content.&quot;])
+    elif i == 1950:
+        lines.append(&quot;2026-12-11T06:47:13Z ERROR [kernel] DIGEST_BURIED_TOKEN_155 quorum fault&quot;)
+    else:
+        lines.append(f&quot;Paragraph {i:04d}: bounded distillation telemetry line padding_0123456789_abcdef_rfc155&quot;)
+doc_bytes = (&quot;\n&quot;.join(lines) + &quot;\n&quot;).encode(&quot;utf-8&quot;)
+check(len(doc_bytes) == 220_845, f&quot;Expected 220,845 B fixture, got {len(doc_bytes)}&quot;)
+doc_path.write_bytes(doc_bytes)
+
+p_cold = run_ap([&quot;digest&quot;, str(doc_path.resolve()), &quot;--cache-dir&quot;, str(cache_dir.resolve()), &quot;--json&quot;])
+check(p_cold.returncode == 0, f&quot;digest cold failed: rc={p_cold.returncode}&quot;)
+j_cold = parse_json_stdout(p_cold, &quot;digest cold&quot;)
+check(j_cold[&quot;raw_bytes&quot;] == 220_845 and j_cold[&quot;cache_hit&quot;] is False, f&quot;unexpected cold digest: {j_cold}&quot;)
+check(j_cold[&quot;emitted_bytes&quot;] == len(j_cold[&quot;content&quot;].encode(&quot;utf-8&quot;)) &lt;= 8800, f&quot;cold digest &gt; 8800B&quot;)
+
+p_warm = run_ap([
+    &quot;digest&quot;, str(doc_path.resolve()), &quot;--cache-dir&quot;, str(cache_dir.resolve()),
+    &quot;--section&quot;, &quot;Target Section Alpha&quot;, &quot;--json&quot;,
+])
+check(p_warm.returncode == 0, f&quot;digest warm failed: rc={p_warm.returncode}&quot;)
+j_warm = parse_json_stdout(p_warm, &quot;digest warm&quot;)
+check(j_warm[&quot;cache_hit&quot;] is True and j_warm[&quot;mode&quot;] == &quot;section&quot; and j_warm[&quot;emitted_bytes&quot;] &lt;= 8800, f&quot;unexpected warm digest: {j_warm}&quot;)
+check(&quot;Alpha invariant&quot; in j_warm[&quot;content&quot;] and &quot;Other Section Beta&quot; not in j_warm[&quot;content&quot;], &quot;section slice mismatch&quot;)
+
+# Clearing PATH proves literal IP validation rejects IPv4 metadata &amp; IPv6 loopback before locating/spawning curl
+no_curl_env = {**ENV, &quot;PATH&quot;: &quot;&quot;}
+p_ssrf = run_ap([&quot;fetch&quot;, &quot;http://169.254.169.254/latest/meta-data&quot;, &quot;--json&quot;], env_override=no_curl_env)
+check(p_ssrf.returncode == 1, f&quot;expected exit 1 on IPv4 SSRF block, got {p_ssrf.returncode}&quot;)
+j_ssrf = parse_json_stdout(p_ssrf, &quot;fetch IPv4 SSRF pre-curl guard&quot;)
+check(j_ssrf[&quot;ok&quot;] is False and &quot;169.254.0.0/16&quot; in j_ssrf.get(&quot;error&quot;, &quot;&quot;), f&quot;unexpected IPv4 SSRF output: {j_ssrf}&quot;)
+
+p_ssrf6 = run_ap([&quot;fetch&quot;, &quot;http://[::1]/&quot;, &quot;--json&quot;], env_override=no_curl_env)
+check(p_ssrf6.returncode == 1, f&quot;expected exit 1 on IPv6 loopback SSRF block, got {p_ssrf6.returncode}&quot;)
+j_ssrf6 = parse_json_stdout(p_ssrf6, &quot;fetch IPv6 SSRF pre-curl guard&quot;)
+check(j_ssrf6[&quot;ok&quot;] is False and &quot;SSRF&quot; in j_ssrf6.get(&quot;error&quot;, &quot;&quot;), f&quot;unexpected IPv6 SSRF output: {j_ssrf6}&quot;)
+
+# 4. ap exec --pipe-grace-ms 150: Python child inherits stdout+stderr handles without job breakaway
+child_code = (
+    &quot;import subprocess, sys; &quot;
+    &quot;subprocess.Popen([sys.executable, &#x27;-c&#x27;, &#x27;import time; time.sleep(8)&#x27;]); &quot;
+    &quot;sys.stdout.write(&#x27;RFC155_STDOUT_OK\\n&#x27;); sys.stdout.flush(); &quot;
+    &quot;sys.stderr.write(&#x27;RFC155_STDERR_OK\\n&#x27;); sys.stderr.flush()&quot;
+)
+max_exec_wall = float(os.environ.get(&quot;AP_EXEC_MAX_WALL_S&quot;, &quot;2.5&quot;))
+t0 = time.perf_counter()
+p_exec = run_ap([&quot;exec&quot;, &quot;--pipe-grace-ms&quot;, &quot;150&quot;, &quot;--timeout&quot;, &quot;15&quot;, &quot;--raw&quot;, &quot;--json&quot;, &quot;--&quot;, sys.executable, &quot;-c&quot;, child_code])
+wall_s = time.perf_counter() - t0
+check(p_exec.returncode == 0 and wall_s &lt; max_exec_wall, f&quot;exec exceeded {max_exec_wall}s (may be host load if near bound): wall={wall_s:.2f}s rc={p_exec.returncode}&quot;)
+j_exec = parse_json_stdout(p_exec, &quot;exec --pipe-grace-ms&quot;)
+check(j_exec[&quot;ok&quot;] is True and j_exec[&quot;timed_out&quot;] is False and j_exec[&quot;pipe_grace_ms&quot;] == 150, f&quot;unexpected exec json: {j_exec}&quot;)
+check(&quot;RFC155_STDOUT_OK&quot; in j_exec[&quot;output&quot;] and &quot;RFC155_STDERR_OK&quot; in j_exec[&quot;output&quot;], f&quot;missing captured streams: {j_exec[&#x27;output&#x27;]!r}&quot;)
+if sys.platform == &quot;win32&quot;:
+    # Checks reported application telemetry only; does not independently inspect OS Job Objects or process table
+    if j_exec[&quot;orphans_cut&quot;]:
+        check(&quot;orphan-cut&quot; in j_exec[&quot;heals&quot;], f&quot;expected orphan-cut heal when orphans_cut=True: {j_exec[&#x27;heals&#x27;]}&quot;)
+    else:
+        print(&quot;NOTE: Windows reported orphans_cut=False (telemetry only; OS job/process state not inspected); bounded return still passed.&quot;)
+else:
+    check(j_exec[&quot;orphans_cut&quot;] is False, f&quot;expected orphans_cut=False on POSIX, got {j_exec[&#x27;orphans_cut&#x27;]}&quot;)
+
+# 5. 7-file --cra-pack + independent pure-Python BLAKE3 recomputation + chain-verify + guard pack + ap ui
+mini_repo = ws / &quot;mini-pkg&quot;
+(mini_repo / &quot;src&quot;).mkdir(parents=True)
+(mini_repo / &quot;Cargo.toml&quot;).write_bytes(b&#x27;[package]\nname = &quot;mini-pkg&quot;\nversion = &quot;0.1.0&quot;\nedition = &quot;2021&quot;\n&#x27;)
+(mini_repo / &quot;src&quot; / &quot;lib.rs&quot;).write_bytes(b&quot;pub fn add(a: u64, b: u64) -&gt; u64 { a.saturating_add(b) }\n&quot;)
+
+cra_dir = ws / &quot;cra-out&quot;
+p_cra = run_ap([&quot;scan&quot;, str(mini_repo.resolve()), &quot;--cra-pack&quot;, str(cra_dir.resolve()), &quot;--org&quot;, &quot;ExampleOrg&quot;, &quot;--repo-label&quot;, &quot;mini-pkg&quot;])
+check(p_cra.returncode == 0, f&quot;scan --cra-pack failed: {p_cra.stderr.decode(&#x27;utf-8&#x27;, errors=&#x27;replace&#x27;)}&quot;)
+
+PRIMARY_CRA_ARTIFACTS = (
+    &quot;bom-cyclonedx-1.6.json&quot;,
+    &quot;enisa-article14-24h-early-warning.json&quot;,
+    &quot;enisa-article14-24h-early-warning.md&quot;,
+    &quot;enisa-article14-72h-notification.json&quot;,
+    &quot;enisa-article14-72h-notification.md&quot;,
+)
+EXPECTED_CRA_FILES = {*PRIMARY_CRA_ARTIFACTS, &quot;audit.chain.jsonl&quot;, &quot;MANIFEST.sha256&quot;}
+check({p.name for p in cra_dir.iterdir() if p.is_file()} == EXPECTED_CRA_FILES, &quot;CRA pack file set mismatch&quot;)
+
+manifest_pairs = [ln.strip().split(&quot;  &quot;, 1) for ln in (cra_dir / &quot;MANIFEST.sha256&quot;).read_text(encoding=&quot;utf-8&quot;).splitlines() if ln.strip()]
+check(len(manifest_pairs) == 6 and {fn for _, fn in manifest_pairs} == {*PRIMARY_CRA_ARTIFACTS, &quot;audit.chain.jsonl&quot;}, &quot;MANIFEST.sha256 entries mismatch&quot;)
+for digest_hex, fname in manifest_pairs:
+    check(hashlib.sha256((cra_dir / fname).read_bytes()).hexdigest() == digest_hex, f&quot;SHA-256 mismatch on {fname}&quot;)
+
+chain_path = cra_dir / &quot;audit.chain.jsonl&quot;
+p_cv = run_ap([&quot;guard&quot;, &quot;chain-verify&quot;, str(chain_path.resolve()), &quot;--json&quot;])
+check(p_cv.returncode == 0, f&quot;chain-verify failed: rc={p_cv.returncode}&quot;)
+j_cv = parse_json_stdout(p_cv, &quot;guard chain-verify valid&quot;)
+check(j_cv[&quot;valid&quot;] is True and j_cv[&quot;algorithm&quot;] == &quot;BLAKE3-pure&quot; and j_cv[&quot;entry_count&quot;] == 6, f&quot;unexpected chain-verify: {j_cv}&quot;)
+
+# Independently verify canonical JSON ordering, artifact/summary SHA-256 bindings, AND pure-Python BLAKE3 digests
+chain_rows = [json.loads(ln) for ln in chain_path.read_text(encoding=&quot;utf-8&quot;).splitlines() if ln.strip()]
+check(len(chain_rows) == 6, f&quot;expected 6 audit rows, got {len(chain_rows)}&quot;)
+check([r[&quot;event&quot;] for r in chain_rows] == [&quot;cra_pack_artifact&quot;] * 5 + [&quot;cra_compliance_summary&quot;], &quot;unexpected event sequence&quot;)
+check({r[&quot;target&quot;] for r in chain_rows[:5]} == set(PRIMARY_CRA_ARTIFACTS), &quot;artifact row targets mismatch&quot;)
+for row in chain_rows[:5]:
+    actual_sha = hashlib.sha256((cra_dir / row[&quot;target&quot;]).read_bytes()).hexdigest()
+    check(row[&quot;digest_sha256&quot;] == actual_sha, f&quot;artifact digest binding mismatch on {row[&#x27;target&#x27;]}&quot;)
+ew_json = json.loads((cra_dir / &quot;enisa-article14-24h-early-warning.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+expected_attest = ew_json[&quot;attestation_sha256&quot;].removeprefix(&quot;sha256:&quot;)
+check(chain_rows[5][&quot;target&quot;] == &quot;mini-pkg&quot; and chain_rows[5][&quot;digest_sha256&quot;] == expected_attest, &quot;summary attestation binding mismatch&quot;)
+prev = &quot;0&quot; * 64
+for idx, row in enumerate(chain_rows, start=1):
+    check(row[&quot;seq&quot;] == idx and row[&quot;prev_hash&quot;] == prev, f&quot;chain link mismatch at seq={idx}&quot;)
+    canonical = json.dumps({
+        &quot;seq&quot;: row[&quot;seq&quot;],
+        &quot;ts_utc&quot;: row[&quot;ts_utc&quot;],
+        &quot;event&quot;: row[&quot;event&quot;],
+        &quot;target&quot;: row[&quot;target&quot;],
+        &quot;grade&quot;: row[&quot;grade&quot;],
+        &quot;digest_sha256&quot;: row[&quot;digest_sha256&quot;],
+        &quot;prev_hash&quot;: row[&quot;prev_hash&quot;],
+    }, separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=False).encode(&quot;utf-8&quot;)
+    check(blake3_single_chunk_hex(canonical) == row[&quot;entry_hash&quot;], f&quot;BLAKE3 mismatch at seq={idx}&quot;)
+    prev = row[&quot;entry_hash&quot;]
+check(prev == j_cv[&quot;head_hash&quot;], &quot;head_hash mismatch between chain tail and CLI summary&quot;)
+
+# Suffix-truncation boundary test: dropping row 6 leaves a valid 5-row chain with a different head_hash
+trunc_chain = ws / &quot;truncated.audit.chain.jsonl&quot;
+trunc_chain.write_bytes((&quot;\n&quot;.join(json.dumps(r, separators=(&quot;,&quot;, &quot;:&quot;)) for r in chain_rows[:5]) + &quot;\n&quot;).encode(&quot;utf-8&quot;))
+p_trunc = run_ap([&quot;guard&quot;, &quot;chain-verify&quot;, str(trunc_chain.resolve()), &quot;--json&quot;])
+check(p_trunc.returncode == 0, f&quot;expected suffix-truncated chain to verify standalone, got rc={p_trunc.returncode}&quot;)
+j_trunc = parse_json_stdout(p_trunc, &quot;guard chain-verify suffix-truncated&quot;)
+check(j_trunc[&quot;valid&quot;] is True and j_trunc[&quot;entry_count&quot;] == 5 and j_trunc[&quot;head_hash&quot;] != j_cv[&quot;head_hash&quot;], &quot;suffix-truncation check mismatch&quot;)
+
+p_ui = run_ap([&quot;ui&quot;, &quot;--cwd&quot;, str(cra_dir.resolve()), &quot;--home&quot;, str(ap_home.resolve()), &quot;--json&quot;])
+check(p_ui.returncode == 0, f&quot;ap ui --json failed: rc={p_ui.returncode}&quot;)
+j_ui = parse_json_stdout(p_ui, &quot;ui --json&quot;)
+check(j_ui[&quot;audit_chain&quot;][&quot;valid&quot;] is True and j_ui[&quot;audit_chain&quot;][&quot;head_hash&quot;] == j_cv[&quot;head_hash&quot;], f&quot;ui chain mismatch: {j_ui}&quot;)
+
+# Negative tamper checks: single-field edit -&gt; chain-verify exit 2 &amp; guard pack exit 2
+tampered_dir = ws / &quot;cra-tampered&quot;
+shutil.copytree(cra_dir, tampered_dir)
+bad_rows = [json.loads(ln) for ln in (tampered_dir / &quot;audit.chain.jsonl&quot;).read_text(encoding=&quot;utf-8&quot;).splitlines()]
+bad_rows[0][&quot;grade&quot;] = &quot;TAMPERED&quot;
+(tampered_dir / &quot;audit.chain.jsonl&quot;).write_bytes(
+    (&quot;\n&quot;.join(json.dumps(r, separators=(&quot;,&quot;, &quot;:&quot;)) for r in bad_rows) + &quot;\n&quot;).encode(&quot;utf-8&quot;)
+)
+
+p_bad_cv = run_ap([&quot;guard&quot;, &quot;chain-verify&quot;, str((tampered_dir / &quot;audit.chain.jsonl&quot;).resolve()), &quot;--json&quot;])
+check(p_bad_cv.returncode == 2, f&quot;expected exit 2 on tampered chain, got {p_bad_cv.returncode}&quot;)
+j_bad_cv = parse_json_stdout(p_bad_cv, &quot;guard chain-verify tampered&quot;)
+check(j_bad_cv[&quot;valid&quot;] is False and j_bad_cv[&quot;kind&quot;] == &quot;HASH-MISMATCH&quot; and j_bad_cv[&quot;line&quot;] == 1 and j_bad_cv[&quot;seq&quot;] == 1, f&quot;unexpected tamper json: {j_bad_cv}&quot;)
+
+p_bad_pack = run_ap([&quot;guard&quot;, &quot;pack&quot;, str(tampered_dir.resolve()), &quot;--json&quot;])
+check(p_bad_pack.returncode == 2, f&quot;expected exit 2 on tampered pack, got {p_bad_pack.returncode}&quot;)
+j_bad_pack = parse_json_stdout(p_bad_pack, &quot;guard pack tampered&quot;)
+check(any(issue[&quot;kind&quot;] == &quot;AUDIT-CHAIN-TAMPERED&quot; for issue in j_bad_pack[&quot;issues&quot;]), f&quot;missing AUDIT-CHAIN-TAMPERED: {j_bad_pack}&quot;)
+
+print(&quot;PASS: ap 2.116.0 CLI/MCP contracts, reported exec telemetry, and independent pure-Python BLAKE3 digests verified.&quot;)</code></pre>
+
+          <h2>3. Author-run observations (<code>windows-x86_64</code>, <code>ap 2.116.0</code>)</h2>
+
+          <p><strong>Evidence scope</strong>:</p>
+
+          <ol>
+            <li><strong>Verified by <code>verify_v2116.py</code> above</strong>: Executed on Windows 11 <code>x86_64</code> (<code>Python 3.12.0</code>, official <code>ap-x86_64-pc-windows-msvc.zip</code> archive SHA-256 <code>1acce6d24a96cbe13a5d497d6dddcd7feb3b700f8f7c1728900b0ed2237a8d68</code>, extracted <code>ap.exe</code> <code>28,406,784 B</code> SHA-256 <code>e90183d863b94f6f1499e11870c88f13c0f030fd1522521e7fbe935f347f93ce</code>) -&gt; <code>exit 0</code> (<code>PASS</code>). Non-Windows POSIX behavior (<code>orphans_cut: false</code>) is source-derived (<code>src/exec.rs</code>, <code>src/win_job.rs</code>) and was not executed on Linux/macOS for this note.</li>
+            <li><strong>Anecdotal single-host timing observations (not reproducible from <code>verify_v2116.py</code> alone)</strong>: The table below records informal single-host timings collected on the same Windows 11 workstation via a separate local timing script against <a href="https://github.com/xgbtxy/ap-harness-lite/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap-harness-lite v1.1.0</code></a> and a synthetic 597-line <code>cargo test</code> log; because that separate timing harness and 597-line log are not bundled in this article, treat the latencies below as illustrative single-host observations rather than independently reproducible benchmarks. All token estimates below are rough <code>UTF-8 bytes / 4</code> figures:</li>
+          </ol>
+
+          <div class="table-wrap"><table class="data-table"><thead><tr>
+            <th>Workload (<code>ap 2.116.0</code>, isolated <code>AP_HOME</code> / <code>SIEVE_HOME</code>)</th>
+            <th>Raw / Baseline Input</th>
+            <th>Observed Single-Host Result (Anecdotal 5-Run Median Wall Unless Noted)</th>
+          </tr></thead><tbody>
+          <tr>
+            <td><strong><code>ap-harness-lite</code> Step 1</strong> (<code>ap atlas map .</code>)</td>
+            <td><code>25</code> files, <code>164,561 B</code> (<code>41,140</code> <code>bytes/4</code> est. tok)</td>
+            <td><strong><code>2,946 B</code> (<code>736</code> est. tok, <code>-98.2%</code>)</strong> in <strong><code>210.8 ms</code></strong> (structural outline, not full-text equivalence)</td>
+          </tr>
+          <tr>
+            <td><strong><code>ap-harness-lite</code> Step 2</strong> (<code>ap read 02-task-dag-kit/validate_dag.py --symbol validate_dag_file</code>, single file inside Step 1 repo)</td>
+            <td><code>525</code> lines, <code>19,168 B</code> (<code>4,792</code> <code>bytes/4</code> est. tok)</td>
+            <td><strong><code>1,457 B</code> (<code>364</code> est. tok, <code>-92.4%</code>)</strong> in <strong><code>44.0 ms</code></strong> (targeted function slice; not summed with Step 1 to avoid double-counting source bytes)</td>
+          </tr>
+          <tr>
+            <td><strong><code>ap-harness-lite</code> Step 3</strong> (<code>ap sieve pipe --inline-budget 8800</code> on synthetic <code>597</code>-line <code>cargo test</code> log)</td>
+            <td><code>597</code> lines, <code>30,316 B</code> (<code>7,579</code> <code>bytes/4</code> est. tok; <code>580</code> pass, <code>2</code> fail)</td>
+            <td><strong><code>879 B</code> (<code>220</code> est. tok, <code>-97.1%</code>)</strong> in <strong><code>62.6 ms</code></strong> (<code>2/2</code> failed tests &amp; panic locations retained)</td>
+          </tr>
+          <tr>
+            <td><strong><code>ap-harness-lite</code> Step 4</strong> (<code>ap scan . --cra-pack ./cra-evidence</code>)</td>
+            <td><code>25</code> files (<code>28</code> built-in rules + PQC CBOM + lockfiles)</td>
+            <td>Default CLI: <strong><code>323.2 ms</code></strong> (<code>5</code>-run median, <code>7</code> files written). Separate <code>--json --org DemoOrg --repo-label ap-harness-lite</code> run: <strong><code>437.0 ms</code></strong> (<code>5</code>-run median, <code>0</code> findings, local label <code>PQC A</code>, <code>2,204 B</code> <code>6</code>-entry <code>audit.chain.jsonl</code> + <code>MANIFEST.sha256</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Orphan-pipe drain</strong> (<code>ap exec --pipe-grace-ms 150</code> with background child holding <code>stdout</code>/<code>stderr</code>)</td>
+            <td>Unbounded pipe reader waits for child exit (or <code>15 s</code> timeout)</td>
+            <td><strong><code>313.1 ms</code></strong> wall (<code>3</code>-run median; <code>207.1 ms</code> internal <code>elapsed_ms</code>), <code>exit 0</code>; <code>ap</code> JSON telemetry reported <code>orphans_cut: true</code> on Windows (OS process table not independently polled)</td>
+          </tr>
+          <tr>
+            <td><strong>4-step <code>ap batch</code> DAG</strong> (<code>ls</code> -&gt; <code>wc</code> -&gt; <code>rg</code> + <code>sha256sum</code>)</td>
+            <td>Conceptual comparison: <code>4</code> separate shell/tool calls (no baseline run timed)</td>
+            <td><strong><code>120.9 ms</code></strong> wall (<code>70 ms</code> internal <code>elapsed_ms</code>), <code>builtin=4 exec=0</code>, <code>414 B</code> rendered; pre-flight redline block exits <strong><code>2</code></strong> (<code>0/2</code> steps executed) in <code>100.9 ms</code></td>
+          </tr>
+          <tr>
+            <td><strong><code>ap digest</code> cold &amp; warm cache</strong> (<code>2,602</code>-line Markdown spec, <code>220,845 B</code> LF / <code>223,447 B</code> CRLF)</td>
+            <td><code>~221 kB</code> raw document</td>
+            <td>Cold structural map: <strong><code>1,981 B</code></strong> (<code>20.46 ms</code> internal / <code>61.6 ms</code> wall, <code>cache_hit: false</code>); warm <code>--section</code> lookup: <strong><code>2,122 B</code></strong> (<code>4.62 ms</code> internal / <code>45.7 ms</code> wall, <code>cache_hit: true</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>BLAKE3 chain verification &amp; tamper check</strong> (<code>ap guard chain-verify</code>)</td>
+            <td><code>6</code>-entry <code>audit.chain.jsonl</code> (<code>2,204 B</code>)</td>
+            <td>Valid chain: <code>exit 0</code> (<code>60.1 ms</code> wall); single-field <code>&quot;grade&quot;:&quot;TAMPERED&quot;</code> edit: <strong><code>exit 2</code></strong> (<code>58.6 ms</code> wall, <code>line 1, seq 1 [HASH-MISMATCH]</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Built-in self-benchmark</strong> (<code>ap doctor --bench --json</code>)</td>
+            <td><code>12</code> synthetic temp files (<code>24</code> AST symbols) + <code>39,748 B</code> log</td>
+            <td><strong><code>171.6 ms</code></strong> internal <code>self_bench.total_ms</code> (<code>under_1s: true</code>; full <code>ap doctor</code> command wall time <strong><code>3,758.0 ms</code></strong> including host shell/CDP/tool probes): <code>29.22 ms</code> shell spawn vs. <code>6.77 ms</code> built-in <code>ls+read</code> (<code>4.3x</code> ratio between distinct operations), <code>1,739</code> sym/s AST scan, <code>39,748 B -&gt; 655 B</code> (<code>-98.4%</code>) sieve</td>
+          </tr>
+          </tbody></table></div>
+
+          <h2>References &amp; reporting edge cases</h2>
+
+          <ul>
+            <li><strong>Release &amp; checksums (<code>100</code> releases / <code>2,067</code> cumulative binary downloads as of <code>2026-12-11T11:35Z</code>)</strong>: <a href="https://github.com/xgbtxy/ap/releases/tag/v2.116.0" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap v2.116.0</code></a> · <a href="https://github.com/xgbtxy/ap/releases/download/v2.116.0/SHA256SUMS" target="_blank" rel="noopener noreferrer"><code>v2.116.0/SHA256SUMS</code></a></li>
+            <li><strong>Product reference, 28-rule matrix &amp; 10s visual showcase</strong>: <a href="https://xgbtxy.github.io/ap/" target="_blank" rel="noopener noreferrer"><code>xgbtxy.github.io/ap/</code></a> · <a href="https://xgbtxy.github.io/ap/showcase.gif" target="_blank" rel="noopener noreferrer"><code>xgbtxy.github.io/ap/showcase.gif</code></a> · <a href="https://github.com/xgbtxy/ap/blob/v2.116.0/docs/SECURITY_SCANNER.md" target="_blank" rel="noopener noreferrer"><code>v2.116.0/docs/SECURITY_SCANNER.md</code></a></li>
+            <li><strong>Prior engineering notes</strong>: <a href="https://xgbtxy.github.io/essays/five-spec-boundary-prs-envoy-echo-opendal-gqlparser-stun.html" target="_blank" rel="noopener noreferrer">Essay #38 (Envoy <code>#49961</code>, OpenDAL <code>#9742</code>, Echo <code>#3251</code>, gqlparser <code>#546</code> &amp; Pion STUN <code>#316</code>)</a> · <a href="https://xgbtxy.github.io/essays/ap-v2115-agent-poison-guardrails-and-context-bench.html" target="_blank" rel="noopener noreferrer">Essay #37 (<code>AP-AGENT-POISON-001..003</code> 8-file fixture &amp; skip blind spots)</a></li>
+          </ul>
+
+          <p>To report a false positive, redline-gate edge case, SSRF bypass, or cross-platform pipe-drain regression, open an issue on <a href="https://github.com/xgbtxy/ap/issues" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap/issues</code></a> with a minimal <strong>synthetic</strong> reproduction script, <code>ap --version</code>, and host OS—do not attach proprietary source code, credentials, or private file paths.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="../ap/" data-i18n="nav_ap_product">ap Product</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=6.0" defer></script>
+</body>
+</html>
