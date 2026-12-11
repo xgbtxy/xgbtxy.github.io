@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>xgbtxy/ap v2.117.0 — Offline Rust EU CRA Pack, PQC CBOM, 28 CWE/MCP/Agent/Poison Rules, AST Edits &amp; VSIX</title>
-  <meta name="version" content="6.0">
+  <meta name="version" content="6.1">
   <meta name="description" content="xgbtxy/ap v2.117.0: single pure-Rust binary (MIT Core, 101 releases) uniting -97.5% token savings (53,511 -&gt; 1,320 tok in 317.4 ms), 64 MB sharded workspace_cache + search --related 4-in-1, Head-Tail spill &amp; zero-shell pipelines, 150 ms orphan-pipe drain, 39-tool flat ap_run_batch DAG, 10-language Tree-sitter AST/Hashline edits, offline 7-file EU CRA evidence packs (--cra-pack CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl &amp; unofficial Art. 14 24h/72h scaffolds), Post-Quantum CycloneDX 1.6 CBOM (--pqc/--cbom), 28 context-guarded CWE, MCP, Agent-Exploit &amp; Counter-BLA/IPI Poison rules, offline SOC 2 / CISA CNSA 2.0 / OWASP MCP compliance evidence report (--compliance-report), antigravity-sdk, dual 5-platform .mcpb, 17.7 KiB VS Code/Cursor VSIX, OASIS SARIF 2.1.0, SHA-256 GitHub Action, and offline Pro/B2B Compliance Rulepacks with AWS Bedrock AgentCore / x402 HTTP 402 gate compatibility. 100% local, zero telemetry.">
   <link rel="canonical" href="https://xgbtxy.github.io/ap/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
@@ -99,7 +99,7 @@
           <a href="#rules">28 Rules + PQC CBOM</a>
           <a href="#action">CLI, VSIX &amp; Action</a>
           <a href="#pricing">Pricing &amp; B2B</a>
-          <a href="#demo">Demos (Ep 13 &amp; 12)</a>
+          <a href="#demo">Demos (Ep 14 &amp; 13)</a>
           <a href="../privacy/">Privacy</a>
           <a href="../terms/">Terms &amp; Refunds</a>
         </nav>
@@ -133,10 +133,11 @@
         <div class="link-pills">
           <a class="pill-link primary" href="#pricing">Compare MIT, Pro &amp; B2B Sentinel -&gt;</a>
           <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.117.0" target="_blank" rel="noopener noreferrer">Download MIT Core v2.117.0</a>
-          <a class="pill-link" href="../essays/ap-v2116-rfc-v155-primitives-and-blake3-audit.html">Essay #39 (v2.116.0 Verifier · NEW)</a>
+          <a class="pill-link" href="../essays/ap-v2116-rfc-v155-primitives-and-blake3-audit.html">Essay #39 (v2.116.0 Verifier)</a>
           <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix" target="_blank" rel="noopener noreferrer">VS Code / Cursor VSIX (17.7 KiB)</a>
           <a class="pill-link" href="https://github.com/xgbtxy/ap/blob/main/action.yml" target="_blank" rel="noopener noreferrer">GitHub Action (action.yml)</a>
-          <a class="pill-link" href="https://www.youtube.com/watch?v=DBJFalraHbA" target="_blank" rel="noopener noreferrer">Watch Ep 13 (1080p · NEW)</a>
+          <a class="pill-link" href="https://www.youtube.com/watch?v=gDi2ItMTBoA" target="_blank" rel="noopener noreferrer">Watch Ep 14 (1080p · NEW)</a>
+          <a class="pill-link" href="https://www.youtube.com/watch?v=DBJFalraHbA" target="_blank" rel="noopener noreferrer">Watch Ep 13 (1080p)</a>
           <a class="pill-link" href="https://www.youtube.com/watch?v=5J9EF4ByerQ" target="_blank" rel="noopener noreferrer">Watch Ep 12 (Fail-Closed Gates)</a>
           <a class="pill-link" href="../essays/ap-v2115-agent-poison-guardrails-and-context-bench.html">Essay #37 (Poison Guardrails)</a>
           <a class="pill-link" href="../essays/25-asf-opendal-and-nist-comments.html">Essay #36 (25 ASF &amp; NIST)</a>
@@ -521,8 +522,8 @@ jobs:
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Isolated 1080p Terminal Walkthroughs · 12 Public Episodes · Zero Trackers</span>
-            <h2>Watch <code>ap v2.115.0</code> Poison Heuristics &amp; Fail-Closed Gates in Action (YouTube Ep 13 &amp; Ep 12)</h2>
+            <span class="section-kicker">Isolated 1080p Terminal Walkthroughs · 13 Public Episodes · Zero Trackers</span>
+            <h2>Watch <code>ap v2.117.0</code> Self-Bench, <code>search --related</code> &amp; BLAKE3 Chain in Action (YouTube Ep 14 &amp; Ep 13)</h2>
             <p class="section-desc">
               Recorded strictly on sanitized fixtures and public repositories with reproducible real-binary CLI output — no third-party video embeds or tracking cookies loaded on this page.
             </p>
@@ -532,21 +533,23 @@ jobs:
         <div class="panel demo-spotlight">
           <div class="demo-spotlight-body">
             <div class="essay-meta">
-              <span class="badge emerald">EP 13 · 1080p HD · NEW</span>
-              <span class="badge">2:48 Runtime</span>
+              <span class="badge emerald">EP 14 · 1080p HD · NEW</span>
+              <span class="badge">2:52 Runtime</span>
+              <span class="badge">EP 13 · 2:48 Poison Heuristics</span>
               <span class="badge">EP 12 · 3:41 Fail-Closed Gates</span>
             </div>
-            <h3><code>ap v2.115.0</code> Targeted <code>-97.3%</code> Cut &amp; <code>AP-AGENT-POISON-001..003</code> 8-File Fixture &amp; Fail-Closed Verification Gates</h3>
+            <h3><code>ap v2.117.0</code> 96.8ms Self-Bench, <code>search --related</code>, Batch DAG &amp; BLAKE3 Chain + <code>v2.115.0</code> Poison Heuristics</h3>
             <p>
-              <strong>Ep 13 (2:48, 1080p)</strong> walks through <code>ap v2.115.0</code> on the 25-file <code>ap-harness-lite</code> repo (<code>376.6 ms</code>, <code>53,879 -&gt; 1,438</code> rough token estimates, <code>-97.3%</code> across targeted AST/sieve views), the 8-file (<code>62,689 B</code>) <code>AP-AGENT-POISON-001..003</code> fixture (<code>5/5</code> JSON+SARIF findings), and the documented <code>fn_underscore_blob.rs</code> skip blind spot. <strong>Ep 12 (3:41, 1080p)</strong> verifies HTTP <code>402</code> MCP endpoint auditing, Solana L1 Jupiter JLP binary decoding, TokenRadar hybrid routing, and local <code>ap</code> CI gates.
+              <strong>Ep 14 (2:52, 1080p)</strong> walks through <code>ap v2.117.0</code> real-binary execution: <code>96.8 ms</code> <code>ap doctor --bench</code> (<code>7.5x</code> builtin vs. shell spawn, <code>98.4%</code> sieve cut), <code>ap search --related</code> 4-in-1 lookup (<code>229 B</code> in <code>119.1 ms</code> on <code>ap-harness-lite</code>), in-process <code>ap batch</code> DAG (<code>74.3 ms</code>), and 7-file BLAKE3 EU CRA pack + <code>ap guard chain-verify</code> (<code>44.1 ms</code>, <code>6</code> entries). <strong>Ep 13 (2:48, 1080p)</strong> walks through <code>ap v2.115.0</code> on <code>ap-harness-lite</code> and the 8-file <code>AP-AGENT-POISON-001..003</code> fixture.
             </p>
             <div class="link-pills" style="margin-bottom: 0;">
-              <a class="pill-link primary" href="https://www.youtube.com/watch?v=DBJFalraHbA" target="_blank" rel="noopener noreferrer">Watch Ep 13 on YouTube (1080p · NEW) -&gt;</a>
+              <a class="pill-link primary" href="https://www.youtube.com/watch?v=gDi2ItMTBoA" target="_blank" rel="noopener noreferrer">Watch Ep 14 on YouTube (1080p · NEW) -&gt;</a>
+              <a class="pill-link" href="https://www.youtube.com/watch?v=DBJFalraHbA" target="_blank" rel="noopener noreferrer">Watch Ep 13 (Poison Heuristics) -&gt;</a>
               <a class="pill-link" href="https://www.youtube.com/watch?v=5J9EF4ByerQ" target="_blank" rel="noopener noreferrer">Watch Ep 12 (Fail-Closed Gates) -&gt;</a>
+              <a class="pill-link" href="../essays/ap-v2116-rfc-v155-primitives-and-blake3-audit.html">Read Essay #39 (BLAKE3 Verifier) -&gt;</a>
               <a class="pill-link" href="../essays/ap-v2115-agent-poison-guardrails-and-context-bench.html">Read Essay #37 (Poison Heuristics) -&gt;</a>
-              <a class="pill-link" href="../essays/x402-solana-jlp-tokenradar-and-ap-gates-field-report.html">Read Essay #35 (Fail-Closed Field Report) -&gt;</a>
               <a class="pill-link" href="https://www.youtube.com/watch?v=--OttbkmLFE" target="_blank" rel="noopener noreferrer">Watch Ep 11 (EU CRA Pack &amp; VSIX) -&gt;</a>
-              <a class="pill-link" href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer">All 12 Technical Demos -&gt;</a>
+              <a class="pill-link" href="https://www.youtube.com/playlist?list=PLBVbhUxEeai4" target="_blank" rel="noopener noreferrer">All 13 Technical Demos -&gt;</a>
             </div>
           </div>
         </div>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Essays &amp; Engineering Notes | Yan Chen (xgbtxy)</title>
-  <meta name="description" content="Long-form engineering essays by Yan Chen (xgbtxy) on deterministic Rust tooling (xgbtxy/ap v2.116.0, 2,067+ downloads across 100 releases, 150ms orphan-pipe drain, 39-tool flat ap_run_batch DAG, 8,800 B ap digest 1h cache, offline 7-file EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl &amp; Art. 14 scaffolds + 10-language PQC CBOM + 28 CWE/MCP/Agent-Exploit/Agent-Poison guardrail rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + antigravity-sdk + 17.7 KiB VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 ap usage ledger, 39 stdio MCP tools), 39 technical essays, 12 public 1080p demos (incl. Ep 13), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, 2 live public Apify Store Standby MCP Actors, TokenRadar MIT LLM cost calculator, Gensyn x Delphi evidence mining, 133 verified upstream PR/IETF artifacts (115 mainline merges across 67 repos incl. envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 &amp; 27 ASF / 11 OpenDAL + 18 Verified IETF RFC errata), and submitted public comments on NIST SP 800-108r2 &amp; SP 2400-102e2026.">
+  <meta name="description" content="Long-form engineering essays by Yan Chen (xgbtxy) on deterministic Rust tooling (xgbtxy/ap v2.117.0, 2,067+ downloads across 101 releases, 64 MB sharded workspace_cache + search --related 4-in-1 + 96.8 ms doctor --bench, 150ms orphan-pipe drain, 39-tool flat ap_run_batch DAG, 8,800 B ap digest 1h cache, offline 7-file EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl &amp; Art. 14 scaffolds + 10-language PQC CBOM + 28 CWE/MCP/Agent-Exploit/Agent-Poison guardrail rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + antigravity-sdk + 17.7 KiB VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 ap usage ledger, 39 stdio MCP tools), 39 technical essays, 13 public 1080p demos (incl. Ep 14 &amp; Ep 13), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, 2 live public Apify Store Standby MCP Actors, TokenRadar MIT LLM cost calculator, Gensyn x Delphi evidence mining, 134 verified upstream PR/IETF artifacts (116 mainline merges across 68 repos incl. mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 &amp; 27 ASF / 11 OpenDAL + 18 Verified IETF RFC errata), and submitted public comments on NIST SP 800-108r2 &amp; SP 2400-102e2026.">
   <link rel="canonical" href="https://xgbtxy.github.io/essays/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
     <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yan Chen (xgbtxy) — Deterministic Rust &amp; MCP Primitives for Coding Agents (ap v2.116.0)">
+  <meta property="og:image:alt" content="Yan Chen (xgbtxy) — Deterministic Rust &amp; MCP Primitives for Coding Agents (ap v2.117.0)">
   <meta property="og:url" content="https://xgbtxy.github.io/essays/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
@@ -94,6 +94,8 @@
             <p class="essay-feature-desc">Source semantics, threat-model bounds, single-host Windows 11 observations, and a self-contained pure-Python BLAKE3 verification script for <code>xgbtxy/ap v2.116.0</code> (100th release: <code>150 ms</code> orphan-pipe drain, 39-tool flat <code>ap_run_batch</code> DAG, <code>8,800 B</code> <code>ap digest</code> 1h cache, and 7-file BLAKE3 EU CRA pack).</p>
             <div class="link-pills" style="margin-bottom: 0;">
               <a class="pill-link primary" href="ap-v2116-rfc-v155-primitives-and-blake3-audit.html">Read Essay #39 -&gt;</a>
+              <a class="pill-link" href="https://dev.to/xgbtxy/bounded-pipe-drains-batch-dags-and-blake3-audit-chains-in-ap-v21160-3ml6" target="_blank" rel="noopener noreferrer">Dev.to</a>
+              <a class="pill-link" href="https://xgbtxy-ap.hashnode.dev/bounded-pipe-drains-batch-dags-and-blake3-audit-chains-in-ap-v2-116-0" target="_blank" rel="noopener noreferrer">Hashnode</a>
               <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.116.0" target="_blank" rel="noopener noreferrer">Release v2.116.0</a>
               <a class="pill-link" href="../ap/">ap Product &amp; GIF</a>
             </div>
@@ -223,7 +225,7 @@
               <a class="pill-link primary" href="ap-v2112-pqc-cbom-mcp-guardrails-vsix.html">Read Essay #32 -&gt;</a>
               <a class="pill-link" href="https://www.youtube.com/watch?v=jzx-Wy14MZ8" target="_blank" rel="noopener noreferrer">1080p Video (Ep 10)</a>
               <a class="pill-link" href="../ap/">ap Product &amp; Rules</a>
-              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.116.0" target="_blank" rel="noopener noreferrer">Latest ap v2.116.0</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.117.0" target="_blank" rel="noopener noreferrer">Latest ap v2.117.0</a>
               <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix" target="_blank" rel="noopener noreferrer">VS Code VSIX (17.7 KiB)</a>
             </div></div>
           </article>
