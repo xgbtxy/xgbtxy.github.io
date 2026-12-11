@@ -171,6 +171,40 @@
             </figcaption>
           </figure>
         </div>
+
+        <div class="table-wrap" style="margin-top: 20px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Recurring Agent Task (25-file <code>165.4 KB</code> <code>ap-harness-lite</code>, Win11 x64)</th>
+                <th>Before: Raw Shell Dumps (4-char est.)</th>
+                <th>After: 1 <code>ap v2.115.0</code> Command (Targeted AST / Digest View)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Map unfamiliar repository</strong></td>
+                <td><code>find . / cat</code> &mdash; <code>41,022</code> est. tok</td>
+                <td><code>ap atlas map .</code> &mdash; <strong><code>740</code> est. tok</strong> (<code>205.7 ms</code>, <code>-98.2%</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>2. Inspect target function</strong></td>
+                <td>Full 525-line file &mdash; <code>4,792</code> est. tok</td>
+                <td><code>ap read validate_dag.py --symbol validate_dag_file</code> &mdash; <strong><code>371</code> est. tok</strong> (<code>55.8 ms</code>, <code>-92.3%</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>3. Triage failing test log</strong></td>
+                <td>Raw <code>cargo test</code> &mdash; <code>8,065</code> est. tok</td>
+                <td><code>ap sieve run -- cargo test</code> &mdash; <strong><code>327</code> est. tok</strong> (<code>115.1 ms</code>, <code>-95.9%</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Combined 3 views + token-bill doctor</strong></td>
+                <td><strong><code>53,879</code> est. tok (<code>216.8 KB</code>)</strong></td>
+                <td><strong><code>1,438</code> est. tok (<code>5.7 KB</code>, <code>-97.3%</code> / <code>37.5x</code> in <code>376.6 ms</code>)</strong> &middot; Run <code>brew install xgbtxy/ap/ap &amp;&amp; ap usage</code> to audit local 8-agent <code>&lt;5m</code> prompt-cache cliffs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 

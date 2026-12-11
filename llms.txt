@@ -56,7 +56,7 @@
 
 - [xgbtxy/tokenradar](https://github.com/xgbtxy/tokenradar): MIT zero-login LLM API cost & official free-credits calculator comparing 12 official APIs + 5 official free/off-peak programs with an 80/20 hybrid routing estimator (`https://xgbtxy.github.io/tokenradar/`)
 - [xgbtxy/ap-harness-lite](https://github.com/xgbtxy/ap-harness-lite): Companion deterministic harness templates, FTS5 sieve recipes, and offline token-waste auditor
-- [xgbtxy/cf-x402-mcp](https://github.com/xgbtxy/cf-x402-mcp): Stateless Cloudflare Workers MCP suite with Base-USDC x402 v2 micropayments (v0.4.2, Glama Grade A)
+- [xgbtxy/cf-x402-mcp](https://github.com/xgbtxy/cf-x402-mcp): Stateless Cloudflare Workers MCP suite with Base-USDC x402 v2 micropayments (v0.4.2, Glama Grade A, listed in Open Agentic Web via cognizant-ai-labs/agentic-web#178)
 - [xgbtxy/base-stock-sentinel-mcp](https://github.com/xgbtxy/base-stock-sentinel-mcp): Base B20 tokenized equities due-diligence & DEX slippage MCP Worker (v0.3.0, 478 equities)
 - [xgbtxy/coingecko-longtail-agent](https://github.com/xgbtxy/coingecko-longtail-agent): Solana long-tail due-diligence, CoinGecko Pro `megafilter`, CoinGecko-vs-Jupiter `/price-check` swap gate, `/why-moved` wash-bot forensics, keyless Solana Actions/Blinks v2 (`X-Action-Version: 2.1.3`), and 5-tool MCP Worker (v0.5.0, Data by CoinGecko API)
 - [xgbtxy/solana-perps-pred-sentinel](https://github.com/xgbtxy/solana-perps-pred-sentinel): Read-only Solana Mainnet-Beta L1 JLP/Drift Anchor binary verifier, pre-trade leverage risk guard & Polymarket CLOB divergence Worker (v0.2.0, 50/50 tests)
