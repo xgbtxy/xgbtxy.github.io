@@ -284,16 +284,16 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.117.0 (2,124 dls · 101 rels · 64 MB Cache + BLAKE3 EU CRA + Batch DAG + 28 Rules + VSIX) · 13 MCP Registry · 137 PR/IETF (27 ASF) · 13 Demos · 40 Essays",
+      hero_status: "MIT · Pure Rust · ap v2.117.0 (2,131 dls · 101 rels · 64 MB Cache + BLAKE3 EU CRA + Batch DAG + 28 Rules + VSIX) · 13 MCP Registry · 139 PR/IETF (27 ASF) · 53 Lean 4 · 13 Demos · 40 Essays",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
-      proof_1_label: "xgbtxy/ap · 2,124 dls (101 rels) · 64 MB Cache + BLAKE3 EU CRA + 28 Rules + winget#498893",
-      proof_2_label: "119 mainline merges across 71 repos (fastmcp#7101, otel-spec#5429, otel-genai#746, mcp-go#1454 & 27 ASF) + 18 IETF errata",
-      proof_3_label: "13 Official MCP Registry · 4 x402 Workers · 2 Public Apify Store Actors",
+      proof_1_label: "xgbtxy/ap · 2,131 dls (101 rels) · 64 MB Cache + BLAKE3 EU CRA + 28 Rules + winget#498893",
+      proof_2_label: "121 mainline merges across 72 repos (lz4#2259, echo#3250, fastmcp#7101, otel-spec#5429, otel-genai#746, mcp-go#1454 & 27 ASF) + 18 IETF errata",
+      proof_3_label: "13 Official MCP Registry · 5 x402 Workers · 2 Public Apify Store Actors",
       proof_4_label: "Technical essays · 13 isolated 1080p demos (incl. Ep 14 & Ep 13)",
       est_kicker: "Interactive Benchmark Calculator",
       est_title: "ap Context-Waste & Token-Savings Estimator",
@@ -382,7 +382,7 @@
       flagship_desc:
         "Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) & Move (.move) analyzers, depth-4 inter-procedural Solidity/Vyper CEI tracing (C3 super dispatch + typed using-for), embedded SQLite FTS5 sieve + co-read recall graph, 39 stdio MCP tools, 438 Rust tests, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.",
       x402_stack_desc:
-        "Four stateless Streamable HTTP MCP Workers on Cloudflare: cf-x402-mcp v0.4.2 (Base USDC, 97/97 tests, 4.8 KB secret compaction, submitted to PayAPI Market pending_review), coingecko-longtail-agent v0.5.1 (Solana USDC, 77/77 tests + live 3/3, CoinGecko Pro megafilter, /price-check swap gate, /why-moved wash forensics & Solana Actions v2 Blinks), base-stock-sentinel-mcp v0.3.0 (478 Base B20 equities, 62/62 tests, submitted to PayAPI Market pending_review), and solana-perps-pred-sentinel v0.2.0 (Solana L1 Anchor JLP/Drift verifier + pre-trade guard, 50/50 tests) — alongside 2 live public Apify Store Standby /mcp PPE Actors, io.github.xgbtxy/ap, delphi-evidence-miner (50/3 markets, 52/10 judged, 0/10 strikes), and 4 zero-dep .mcpb bundles.",
+        "Five stateless Streamable HTTP MCP Workers on Cloudflare: cf-x402-mcp v0.4.2 (Base USDC, 97/97 tests, 4.8 KB secret compaction, submitted to PayAPI Market pending_review), coingecko-longtail-agent v0.5.1 (Solana USDC, 77/77 tests + live 3/3, CoinGecko Pro megafilter, /price-check swap gate, /why-moved wash forensics & Solana Actions v2 Blinks), base-stock-sentinel-mcp v0.3.1 (478 Base B20 equities, 62/62 tests, AgentCore/Bazaar v2, submitted to PayAPI Market pending_review), solana-perps-pred-sentinel v0.2.0 (Solana L1 Anchor JLP/Drift verifier + Base secondary rail, 55/55 tests), and solana-lp-backtester-mcp v0.1.0 (Solana LP planner & DEX backtester) — alongside 2 live public Apify Store Standby /mcp PPE Actors, io.github.xgbtxy/ap, delphi-evidence-miner (50/3 markets, 52/10 judged, 0/10 strikes), and 4 zero-dep .mcpb bundles.",
       oag_desc:
         "Guardrail and deterministic verification layer for open agentic web workflows, with live interactive demo and upstream integration PR.",
       fcg_desc:
@@ -398,9 +398,9 @@
       oac_desc:
         "Zero-dep Open Agentic Website (OAW MVP 0.3, W3C WebMCP, NANDA, replay-guarded MessageChannel bridge & Streamable HTTP MCP) with 1-click Railway deployment (railway.toml + Dockerfile), 7/7 check_partner.mjs, and 12-model CostGuard & x402 vs. Stripe engine.",
       bss_desc:
-        "Stateless Cloudflare Worker MCP server (5 tools + free GET /api/catalog, 62/62 Vitest, submitted to PayAPI Market pending_review) across 478 paginated Coinbase Base B20 tokenized US equities: corporate-action multiplier != 1 drift radar (incl. SNDKc 8x), GeckoTerminal + DexScreener fallback, Base USDC x402 v2 settlement, and KKT/TWAP routing.",
+        "Stateless Cloudflare Worker MCP server (v0.3.1, 5 tools + free GET /api/catalog, 62/62 Vitest, AgentCore/Bazaar v2, submitted to PayAPI Market pending_review) across 478 paginated Coinbase Base B20 tokenized US equities: corporate-action multiplier != 1 drift radar (incl. SNDKc 8x), GeckoTerminal + DexScreener fallback, Base USDC x402 v2 settlement, and KKT/TWAP routing.",
       spps_desc:
-        "Stateless Cloudflare Worker MCP server (6 paid tools + free catalog, 50/50 Vitest) decoding Jupiter JLP Pool & 6 Custody accounts on Solana Mainnet-Beta L1, pre-trade leverage risk guard, Polymarket CLOB orderbook audit, Solana USDC x402 v2 settlement, and unsigned Memo v2 digests.",
+        "Stateless Cloudflare Worker MCP server (6 paid tools + free catalog, 55/55 Vitest) decoding Jupiter JLP Pool & 6 Custody accounts on Solana Mainnet-Beta L1, pre-trade leverage risk guard, Base secondary rail, Polymarket CLOB orderbook audit, Solana USDC x402 v2 settlement, and unsigned Memo v2 digests.",
       dem_desc:
         "Zero-private-key verifiable evidence-mining agent for Gensyn x Delphi prediction markets (50/3 markets, 52/10 judged, 0/10 strikes, positive standing yield) with atomic opposing-direction locks, deterministic SHA-256 idempotency, and primary-source URL reachability checks.",
       aar_desc:
@@ -415,8 +415,10 @@
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
       chip_shield: "content-hashed anchors + TTL file leases",
-      sub_prs: "137 Verified Upstream PR & IETF Artifacts Across 72 Organizations (119 Mainline Merges Across 71 Repos incl. PrefectHQ/fastmcp#7101, open-telemetry/opentelemetry-specification#5429, open-telemetry/semantic-conventions-genai#746, mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 & 27 ASF / 11 OpenDAL + 18 Verified IETF Errata)",
+      sub_prs: "139 Verified Upstream PR & IETF Artifacts Across 73 Organizations (121 Mainline Merges Across 72 Repos incl. lz4/lz4#2259, labstack/echo#3250, PrefectHQ/fastmcp#7101, open-telemetry/opentelemetry-specification#5429, open-telemetry/semantic-conventions-genai#746, mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, vektah/gqlparser#546 & 27 ASF / 11 OpenDAL + 18 Verified IETF Errata)",
       recent_prs_label: "Fresh Verified Merges · 2026-12-09 / 12-12",
+      pr_lz4_2259_desc: "Guard --list contentSize overflow and legacy progress division in lz4io",
+      pr_echo_3250_desc: "Clone TLSConfig in StartTLS instead of mutating caller config",
       pr_fastmcp_7101_desc: "Convert OpenAPI subschemas under Draft 2020-12 applicator keywords",
       pr_otel_genai_746_desc: "Scope gen_ai.client.operation.duration to explicitly listed operations",
       pr_otel_spec_5429_desc: "Specify Boolean Values -> AnyValue.bool_value mapping in AnyValue conversion rules",
@@ -461,7 +463,7 @@
       rfc_2_note: "Verified technical erratum on RFC 10041 Section 4.2.5.",
       rfc_3_note: "Verified CDDL syntax erratum on RFC 8995 Section 5.7 (OPS Area).",
       research_note:
-        "Public standards & governance filings (2026-12-09): submitted public technical comments to NIST SP 800-108 Rev. 2 (Pre-Draft Call) & NIST SP 2400-102e2026 (Initial Public Draft, DOI 10.6028/NIST.SP.2400-102e2026.ipd), signed individual Google CLA, and submitted an OpenSSF / LF Alpha-Omega Q1 2027 grant inquiry (under review). Additional independent systems manuscripts are under peer review — public identity indexed via ORCID 0009-0003-3963-6428.",
+        "Formal verification & standards filings: Lean 4 JSP-000404 (53 theorems verified with 0 errors/0 sorry on GitHub Actions Run 48907363955 in xgbtxy/formal-papers); public technical comments submitted (2026-12-09) to NIST SP 800-108 Rev. 2 (Pre-Draft Call) & NIST SP 2400-102e2026 (Initial Public Draft, DOI 10.6028/NIST.SP.2400-102e2026.ipd), signed individual Google CLA, and submitted an OpenSSF / LF Alpha-Omega Q1 2027 grant inquiry (under review). Additional independent systems manuscripts are under peer review — public identity indexed via ORCID 0009-0003-3963-6428.",
       demos_kicker: "YouTube · Isolated 1080p Terminal Captures",
       demos_title: "13 Public Technical Demos",
       demos_desc:
@@ -596,16 +598,16 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.117.0 (2,124 下载 · 101 版本 · 64 MB 缓存 + BLAKE3 EU CRA + Batch DAG + 28 规则 + VSIX) · 13 官方 MCP · 137 上游 PR/IETF 实证 (27 ASF) · 13 期演示 · 40 篇长文",
+      hero_status: "MIT · 纯 Rust · ap v2.117.0 (2,131 下载 · 101 版本 · 64 MB 缓存 + BLAKE3 EU CRA + Batch DAG + 28 规则 + VSIX) · 13 官方 MCP · 139 上游 PR/IETF 实证 (27 ASF) · 53 Lean 4 定理 · 13 期演示 · 40 篇长文",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
-      proof_1_label: "xgbtxy/ap · 2,124 累计下载 (101 版本) · 64 MB 缓存 + BLAKE3 EU CRA + 28 规则 + winget#498893",
-      proof_2_label: "119 主干合并跨 71 仓（含 fastmcp#7101、otel-spec#5429、otel-genai#746、mcp-go#1454 与 27 ASF）+ 18 IETF 勘误",
-      proof_3_label: "13 官方 MCP Registry · 4 在线 x402 Worker · 2 公开 Apify Store Actor",
+      proof_1_label: "xgbtxy/ap · 2,131 累计下载 (101 版本) · 64 MB 缓存 + BLAKE3 EU CRA + 28 规则 + winget#498893",
+      proof_2_label: "121 主干合并跨 72 仓（含 lz4#2259、echo#3250、fastmcp#7101、otel-spec#5429、otel-genai#746、mcp-go#1454 与 27 ASF）+ 18 IETF 勘误",
+      proof_3_label: "13 官方 MCP Registry · 5 在线 x402 Worker · 2 公开 Apify Store Actor",
       proof_4_label: "深度工程长文 · 13 期 1080p 纯净演示（含 Ep 14 与 Ep 13）",
       est_kicker: "交互式基准估算器",
       est_title: "ap 上下文浪费与 Token 节省估算器",
@@ -694,7 +696,7 @@
       flagship_desc:
         "纯 Rust 单二进制工具箱，集成 7 个核心 crate（atlas、splice、probe、sieve、guard、recall、baton）、8 套内置 Tree-sitter 语法解析器（C/C++20/Go/JS/Py/Rust/Solidity/TS）+ 原生 Vyper（.vy/.vyi）与 Move（.move）分析器、深度 4 跨过程 Solidity/Vyper CEI 追踪（C3 super 分发与类型化 using-for）、嵌入式 SQLite FTS5 压薄与共读关联记忆图、39 个 stdio MCP 工具、438 个 Rust 测试、5 平台 .mcpb + 多架构 GHCR OCI 双分发，并借 xgbtxy/.github 达成 100% 社区健康度。",
       x402_stack_desc:
-        "4 个在线 Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.2（Base USDC，97/97 测试，已提交 PayAPI Market 审核）、coingecko-longtail-agent v0.5.1（Solana USDC，77/77 测试 + 线上 3/3，已接 CoinGecko Pro megafilter、/price-check 价差门禁、对倒取证与无私钥 Blinks v2）、base-stock-sentinel-mcp v0.3.0（478 只 Base B20 美股，62/62 测试，已提交 PayAPI Market 审核）与 solana-perps-pred-sentinel v0.2.0（Solana L1 Anchor JLP/Drift 解码与杠杆风控，50/50 测试），联动 2 个已公开上架 Apify Store 的常驻 Standby /mcp Actor、delphi-evidence-miner（50/3 市场、52/10 获评、0/10 罚分）与 13 个官方 MCP Registry 服务。",
+        "5 个在线 Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.2（Base USDC，97/97 测试，已提交 PayAPI Market 审核）、coingecko-longtail-agent v0.5.1（Solana USDC，77/77 测试 + 线上 3/3，已接 CoinGecko Pro megafilter、/price-check 价差门禁、对倒取证与无私钥 Blinks v2）、base-stock-sentinel-mcp v0.3.1（478 只 Base B20 美股，62/62 测试，AgentCore/Bazaar v2，已提交 PayAPI Market 审核）、solana-perps-pred-sentinel v0.2.0（Solana L1 Anchor JLP/Drift 解码与杠杆风控，含 Base 次级轨，55/55 测试）与 solana-lp-backtester-mcp v0.1.0（Solana LP 仓位规划与 DEX 回测），联动 2 个已公开上架 Apify Store 的常驻 Standby /mcp Actor、delphi-evidence-miner（50/3 市场、52/10 获评、0/10 罚分）与 13 个官方 MCP Registry 服务。",
       oag_desc:
         "面向开放 Agentic Web 工作流的护栏与确定性验证层，提供在线交互演示及主线集成 PR。",
       fcg_desc:
@@ -710,9 +712,9 @@
       oac_desc:
         "零依赖开放 Agentic 网站（OAW MVP 0.3、W3C WebMCP、NANDA、防重放 MessageChannel 桥接与 Streamable HTTP MCP），支持 Railway 一键云部署（railway.toml + Dockerfile），7/7 通过 check_partner.mjs，内置 12 模型 CostGuard 与 x402/Stripe 引擎。",
       bss_desc:
-        "无状态 Cloudflare Workers MCP 服务（5 个工具 + 免费 GET /api/catalog，62/62 Vitest，已提交 PayAPI Market 审核），分页覆盖 478 只 Coinbase Base B20 代币化美股：公司行为 multiplier != 1 漂移雷达（含 SNDKc 8x）、GeckoTerminal + DexScreener 回退、Base USDC x402 v2 结算及 KKT/TWAP 路由。",
+        "无状态 Cloudflare Workers MCP 服务（v0.3.1，5 个工具 + 免费 GET /api/catalog，62/62 Vitest，AgentCore/Bazaar v2，已提交 PayAPI Market 审核），分页覆盖 478 只 Coinbase Base B20 代币化美股：公司行为 multiplier != 1 漂移雷达（含 SNDKc 8x）、GeckoTerminal + DexScreener 回退、Base USDC x402 v2 结算及 KKT/TWAP 路由。",
       spps_desc:
-        "无状态 Cloudflare Workers MCP 服务（6 个付费工具 + 免费目录，50/50 Vitest），直连 Solana 主网解码 Jupiter JLP 金库与 6 托管账户，内置开仓前杠杆风控守卫、Polymarket 盘口审计、Solana USDC x402 v2 结算及无签名 Memo v2 摘要。",
+        "无状态 Cloudflare Workers MCP 服务（6 个付费工具 + 免费目录，55/55 Vitest），直连 Solana 主网解码 Jupiter JLP 金库与 6 托管账户，内置开仓前杠杆风控守卫、Base 次级轨、Polymarket 盘口审计、Solana USDC x402 v2 结算及无签名 Memo v2 摘要。",
       dem_desc:
         "零私钥 Gensyn × Delphi 预测市场可验证证据挖掘代理（50/3 市场、52/10 获评、0/10 罚分、正收益 standing），内置原子级反双投锁、确定性 SHA-256 幂等键与一手权威信源探活校验。",
       aar_desc:
@@ -727,8 +729,10 @@
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
       chip_shield: "内容哈希锚点 + TTL 文件租约",
-      sub_prs: "137 项上游开源合并与标准勘误实证跨 72 个组织（119 个主干合并跨 71 仓，含 PrefectHQ/fastmcp#7101、open-telemetry/opentelemetry-specification#5429、open-telemetry/semantic-conventions-genai#746、mark3labs/mcp-go#1454、envoyproxy/envoy#49961、apache/opendal#9742、labstack/echo#3251、vektah/gqlparser#546 与 27 ASF / 11 OpenDAL + 18 条 IETF Verified 勘误）",
+      sub_prs: "139 项上游开源合并与标准勘误实证跨 73 个组织（121 个主干合并跨 72 仓，含 lz4/lz4#2259、labstack/echo#3250、PrefectHQ/fastmcp#7101、open-telemetry/opentelemetry-specification#5429、open-telemetry/semantic-conventions-genai#746、mark3labs/mcp-go#1454、envoyproxy/envoy#49961、apache/opendal#9742、vektah/gqlparser#546 与 27 ASF / 11 OpenDAL + 18 条 IETF Verified 勘误）",
       recent_prs_label: "最新核验合并 · 2026-12-09 / 12-12",
+      pr_lz4_2259_desc: "修复 lz4io 中 --list 的 contentSize 溢出与旧版进度除法边界",
+      pr_echo_3250_desc: "在 StartTLS 中克隆 TLSConfig 而非直接修改调用方配置",
       pr_fastmcp_7101_desc: "修复 Draft 2020-12 组合关键字下的 OpenAPI 子 Schema 转换",
       pr_otel_genai_746_desc: "将 gen_ai.client.operation.duration 指标范围收敛至显式列出的操作集合",
       pr_otel_spec_5429_desc: "补齐 AnyValue 转换规范中 Boolean Values 到 AnyValue.bool_value 的映射定义",
