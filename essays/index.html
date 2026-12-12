@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Essays &amp; Engineering Notes | Yan Chen (xgbtxy)</title>
-  <meta name="description" content="Long-form engineering essays by Yan Chen (xgbtxy) on deterministic Rust tooling (xgbtxy/ap v2.117.0, 2,067+ downloads across 101 releases, 64 MB sharded workspace_cache + search --related 4-in-1 + 96.8 ms doctor --bench, 150ms orphan-pipe drain, 39-tool flat ap_run_batch DAG, 8,800 B ap digest 1h cache, offline 7-file EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl &amp; Art. 14 scaffolds + 10-language PQC CBOM + 28 CWE/MCP/Agent-Exploit/Agent-Poison guardrail rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + antigravity-sdk + 17.7 KiB VS Code VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 ap usage ledger, 39 stdio MCP tools), 39 technical essays, 13 public 1080p demos (incl. Ep 14 &amp; Ep 13), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, 2 live public Apify Store Standby MCP Actors, TokenRadar MIT LLM cost calculator, Gensyn x Delphi evidence mining, 134 verified upstream PR/IETF artifacts (116 mainline merges across 68 repos incl. mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 &amp; 27 ASF / 11 OpenDAL + 18 Verified IETF RFC errata), and submitted public comments on NIST SP 800-108r2 &amp; SP 2400-102e2026.">
+  <meta name="description" content="Long-form engineering essays by Yan Chen (xgbtxy) on deterministic Rust tooling (xgbtxy/ap v2.117.0, 2,124 downloads across 101 releases, 64 MB sharded workspace_cache + search --related 4-in-1 + error-hydrate + Head-Tail spill + 96.8 ms doctor --bench, 150ms orphan-pipe drain, 39-tool flat ap_run_batch DAG, 8,800 B ap digest 1h cache, offline 7-file EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl &amp; Art. 14 scaffolds + 10-language PQC CBOM + 28 CWE/MCP/Agent-Exploit/Agent-Poison guardrail rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + antigravity-sdk + 17.7 KiB VS Code VSIX + OASIS SARIF 2.1.0 + 116-char SHA-256 GitHub Action + TensorBlock/awesome-mcp-servers#8132 merged + microsoft/winget-pkgs#498893 open + 8/8 ap usage ledger, 39 stdio MCP tools), 40 technical essays, 13 public 1080p demos (incl. Ep 14 &amp; Ep 13), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers (incl. coingecko-longtail-agent v0.5.1 77/77, cf-x402-mcp v0.4.2 97/97, base-stock-sentinel-mcp v0.3.0 62/62, PayAPI Market 2/2 pending_review), 2 live public Apify Store Standby MCP Actors, TokenRadar MIT LLM cost calculator, Gensyn x Delphi evidence mining (50/3 markets, 52/10 judged, 0/10 strikes), 137 verified upstream PR/IETF artifacts across 72 organizations (119 mainline merges across 71 repos incl. PrefectHQ/fastmcp#7101, open-telemetry/opentelemetry-specification#5429, open-telemetry/semantic-conventions-genai#746, mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 &amp; 27 ASF / 11 OpenDAL + 18 Verified IETF RFC errata), and submitted public comments on NIST SP 800-108r2 &amp; SP 2400-102e2026.">
   <link rel="canonical" href="https://xgbtxy.github.io/essays/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
@@ -85,9 +85,26 @@
         <div class="essay-stack">
           <article class="essay-feature-card">
             <div class="essay-meta">
+              <span class="badge emerald">2026-12-12</span>
+              <span class="badge">~9 min read</span>
+              <span class="badge">Essay #40 · New</span>
+              <span class="badge">Rust · CLI · MCP · Workspace Cache · ap v2.117.0</span>
+            </div>
+            <h2 class="essay-feature-title"><a href="ap-v2117-workspace-cache-related-hydrate-spill.html">Sharded Workspace Caching, Related-File Discovery, and Budgeted Error Hydration in ap v2.117.0</a></h2>
+            <p class="essay-feature-desc">Source-inspected contracts, fixture-scoped Windows 11 CLI/MCP assertions, single-host exploratory timings, and a reproducible verification script (<code>verify_v2117.py</code>) for <code>xgbtxy/ap v2.117.0</code> (101st release: <code>64 MiB</code> sharded <code>WorkspaceCache</code>, 4-section <code>ap search --related</code>, cwd-fenced <code>error-hydrate</code>, and head/middle/tail MCP spill fold).</p>
+            <div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="ap-v2117-workspace-cache-related-hydrate-spill.html">Read Essay #40 -&gt;</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.117.0" target="_blank" rel="noopener noreferrer">Release v2.117.0</a>
+              <a class="pill-link" href="https://www.youtube.com/watch?v=gDi2ItMTBoA" target="_blank" rel="noopener noreferrer">Watch YT Ep 14 (1080p)</a>
+              <a class="pill-link" href="../ap/">ap Product &amp; GIF</a>
+            </div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
               <span class="badge emerald">2026-12-11</span>
               <span class="badge">~9 min read</span>
-              <span class="badge">Essay #39 · New</span>
+              <span class="badge">Essay #39</span>
               <span class="badge">Rust · CLI · Security · BLAKE3 · ap v2.116.0</span>
             </div>
             <h2 class="essay-feature-title"><a href="ap-v2116-rfc-v155-primitives-and-blake3-audit.html">Bounded Pipe Drains, Batch DAGs, and BLAKE3 Audit Chains in ap v2.116.0</a></h2>

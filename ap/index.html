@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>xgbtxy/ap v2.117.0 — Offline Rust EU CRA Pack, PQC CBOM, 28 CWE/MCP/Agent/Poison Rules, AST Edits &amp; VSIX</title>
-  <meta name="version" content="6.1">
-  <meta name="description" content="xgbtxy/ap v2.117.0: single pure-Rust binary (MIT Core, 101 releases) uniting -97.5% token savings (53,511 -&gt; 1,320 tok in 317.4 ms), 64 MB sharded workspace_cache + search --related 4-in-1, Head-Tail spill &amp; zero-shell pipelines, 150 ms orphan-pipe drain, 39-tool flat ap_run_batch DAG, 10-language Tree-sitter AST/Hashline edits, offline 7-file EU CRA evidence packs (--cra-pack CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl &amp; unofficial Art. 14 24h/72h scaffolds), Post-Quantum CycloneDX 1.6 CBOM (--pqc/--cbom), 28 context-guarded CWE, MCP, Agent-Exploit &amp; Counter-BLA/IPI Poison rules, offline SOC 2 / CISA CNSA 2.0 / OWASP MCP compliance evidence report (--compliance-report), antigravity-sdk, dual 5-platform .mcpb, 17.7 KiB VS Code/Cursor VSIX, OASIS SARIF 2.1.0, SHA-256 GitHub Action, and offline Pro/B2B Compliance Rulepacks with AWS Bedrock AgentCore / x402 HTTP 402 gate compatibility. 100% local, zero telemetry.">
+  <meta name="version" content="6.2">
+  <meta name="description" content="xgbtxy/ap v2.117.0: single pure-Rust binary (MIT Core, 2,124 downloads across 101 releases) uniting -97.5% token savings (53,511 -&gt; 1,320 tok in 317.4 ms), 64 MB sharded workspace_cache + search --related 4-in-1, error-hydrate + Head-Tail spill &amp; zero-shell pipelines, 150 ms orphan-pipe drain, 39-tool flat ap_run_batch DAG, 10-language Tree-sitter AST/Hashline edits, offline 7-file EU CRA evidence packs (--cra-pack CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl &amp; unofficial Art. 14 24h/72h scaffolds), Post-Quantum CycloneDX 1.6 CBOM (--pqc/--cbom), 28 context-guarded CWE, MCP, Agent-Exploit &amp; Counter-BLA/IPI Poison rules, offline SOC 2 / CISA CNSA 2.0 / OWASP MCP compliance evidence report (--compliance-report), antigravity-sdk, dual 5-platform .mcpb, 17.7 KiB VS Code/Cursor VSIX, OASIS SARIF 2.1.0, 116-char SHA-256 GitHub Action (&lt;125 Marketplace cap), TensorBlock/awesome-mcp-servers#8132 merged, microsoft/winget-pkgs#498893 open, and offline Pro/B2B Compliance Rulepacks with AWS Bedrock AgentCore / x402 HTTP 402 gate compatibility. 100% local, zero telemetry.">
   <link rel="canonical" href="https://xgbtxy.github.io/ap/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
@@ -133,6 +133,7 @@
         <div class="link-pills">
           <a class="pill-link primary" href="#pricing">Compare MIT, Pro &amp; B2B Sentinel -&gt;</a>
           <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.117.0" target="_blank" rel="noopener noreferrer">Download MIT Core v2.117.0</a>
+          <a class="pill-link" href="../essays/ap-v2117-workspace-cache-related-hydrate-spill.html">Essay #40 (v2.117.0 Verifier · NEW)</a>
           <a class="pill-link" href="../essays/ap-v2116-rfc-v155-primitives-and-blake3-audit.html">Essay #39 (v2.116.0 Verifier)</a>
           <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix" target="_blank" rel="noopener noreferrer">VS Code / Cursor VSIX (17.7 KiB)</a>
           <a class="pill-link" href="https://github.com/xgbtxy/ap/blob/main/action.yml" target="_blank" rel="noopener noreferrer">GitHub Action (action.yml)</a>
@@ -159,8 +160,8 @@
             <div class="proof-label">Offline --cra-pack (SBOM+CBOM + BLAKE3 + Art. 14) &amp; --compliance-report + SARIF Action (v2.117.0) + 17.7 KiB VSIX</div>
           </div>
           <div class="proof-cell">
-            <div class="proof-value tabular">2,067+ dls</div>
-            <div class="proof-label">101 verified releases · 5 OS binaries, dual .mcpb &amp; antigravity-sdk · 39 flat MCP tools · 0 telemetry</div>
+            <div class="proof-value tabular">2,124 dls</div>
+            <div class="proof-label">101 verified releases · 5 OS binaries, winget#498893 open, awesome-mcp-servers#8132 merged · 39 flat MCP tools · 0 telemetry</div>
           </div>
         </div>
 
@@ -245,8 +246,8 @@
           </div>
           <div class="kit-card kit-card-wide">
             <div class="kit-num">05 · SINGLE-BINARY RUST TOOLKIT (MIT CORE)</div>
-            <h3><code>ap usage</code> (8/8 Agents) + <code>ap sieve</code> (80–99% Log Compression) + 10-Lang AST &amp; 38 MCP Tools</h3>
-            <p>Audits 8/8 coding agents offline (read-only Cursor <code>state.vscdb</code> SQLite, SHA-256 <code>--merge</code>, <code>&lt;5m</code> cache-cliff alerts), alongside <code>atlas</code> (10-language AST &amp; depth-4 CEI), <code>splice</code>, <code>sieve</code> (SQLite FTS5 compression up to 98.8% log noise / 36.7%–83.3% token-waste reduction), <code>recall</code>, <code>guard</code>, <code>baton</code>, and fail-closed MCP profiles (<code>scoped</code> -78.8%, <code>audit</code> -78.9%, <code>deferred</code> -95.9%).</p>
+            <h3><code>ap usage</code> (8/8 Agents) + <code>ap sieve</code> (80–99% Log Compression) + 10-Lang AST &amp; 39 MCP Tools</h3>
+            <p>Audits 8/8 coding agents offline (read-only Cursor <code>state.vscdb</code> SQLite, SHA-256 <code>--merge</code>, <code>&lt;5m</code> cache-cliff alerts), alongside <code>atlas</code> (10-language AST &amp; depth-4 CEI), <code>splice</code>, <code>sieve</code> (SQLite FTS5 compression up to 98.8% log noise / 36.7%–83.3% token-waste reduction), <code>recall</code>, <code>guard</code>, <code>baton</code>, and fail-closed MCP profiles (<code>scoped</code> -78.4%, <code>audit</code> -78.7%, <code>core</code> -66.7%, <code>deferred</code> -96.0%).</p>
           </div>
         </div>
       </div>
@@ -546,6 +547,7 @@ jobs:
               <a class="pill-link primary" href="https://www.youtube.com/watch?v=gDi2ItMTBoA" target="_blank" rel="noopener noreferrer">Watch Ep 14 on YouTube (1080p · NEW) -&gt;</a>
               <a class="pill-link" href="https://www.youtube.com/watch?v=DBJFalraHbA" target="_blank" rel="noopener noreferrer">Watch Ep 13 (Poison Heuristics) -&gt;</a>
               <a class="pill-link" href="https://www.youtube.com/watch?v=5J9EF4ByerQ" target="_blank" rel="noopener noreferrer">Watch Ep 12 (Fail-Closed Gates) -&gt;</a>
+              <a class="pill-link" href="../essays/ap-v2117-workspace-cache-related-hydrate-spill.html">Read Essay #40 (v2.117.0 Verifier · NEW) -&gt;</a>
               <a class="pill-link" href="../essays/ap-v2116-rfc-v155-primitives-and-blake3-audit.html">Read Essay #39 (BLAKE3 Verifier) -&gt;</a>
               <a class="pill-link" href="../essays/ap-v2115-agent-poison-guardrails-and-context-bench.html">Read Essay #37 (Poison Heuristics) -&gt;</a>
               <a class="pill-link" href="https://www.youtube.com/watch?v=--OttbkmLFE" target="_blank" rel="noopener noreferrer">Watch Ep 11 (EU CRA Pack &amp; VSIX) -&gt;</a>

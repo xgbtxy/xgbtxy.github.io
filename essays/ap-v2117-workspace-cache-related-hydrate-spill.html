@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="version" content="6.2">
+  <title>Sharded Workspace Caching, Related-File Discovery, and Budgeted Error Hydration in ap v2.117.0 — Yan Chen</title>
+  <meta name="description" content="Essay #40: source-inspected contracts, fixture-scoped Windows 11 CLI/MCP assertions, single-host exploratory timings, and a reproducible verification script for xgbtxy/ap v2.117.0 (101st release).">
+  <link rel="canonical" href="https://xgbtxy.github.io/essays/ap-v2117-workspace-cache-related-hydrate-spill.html">
+  <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yan Chen (xgbtxy)">
+  <meta property="og:title" content="Sharded Workspace Caching, Related-File Discovery, and Budgeted Error Hydration in ap v2.117.0">
+  <meta property="og:description" content="Essay #40: source-inspected contracts, fixture-scoped Windows 11 CLI/MCP assertions, single-host exploratory timings, and a reproducible verification script for xgbtxy/ap v2.117.0.">
+  <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://xgbtxy.github.io/essays/ap-v2117-workspace-cache-related-hydrate-spill.html">
+  <meta property="article:published_time" content="2026-12-12">
+  <meta property="article:author" content="Yan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
+  <meta name="twitter:creator" content="@yan179539549809">
+  <meta name="twitter:title" content="Sharded Workspace Caching, Related-File Discovery, and Budgeted Error Hydration in ap v2.117.0">
+  <meta name="twitter:description" content="Essay #40: xgbtxy/ap v2.117.0 (64 MiB sharded WorkspaceCache, 4-section ap search --related, cwd-fenced error-hydrate, and head/middle/tail MCP spill fold).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=6.2">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Sharded Workspace Caching, Related-File Discovery, and Budgeted Error Hydration in ap v2.117.0",
+  "description": "Essay #40: source-inspected contracts, fixture-scoped Windows 11 CLI/MCP assertions, single-host exploratory timings, and a reproducible verification script for xgbtxy/ap v2.117.0.",
+  "url": "https://xgbtxy.github.io/essays/ap-v2117-workspace-cache-related-hydrate-spill.html",
+  "mainEntityOfPage": "https://xgbtxy.github.io/essays/ap-v2117-workspace-cache-related-hydrate-spill.html",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yan Chen",
+    "alternateName": "xgbtxy",
+    "url": "https://xgbtxy.github.io/",
+    "sameAs": [
+      "https://github.com/xgbtxy",
+      "https://x.com/yan179539549809",
+      "https://orcid.org/0009-0003-3963-6428"
+    ]
+  },
+  "keywords": ["Rust", "CLI", "MCP", "Workspace Cache", "Static Analysis", "Open Source"]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">xgbtxy</span>
+          <span>Yan Chen</span>
+        </a>
+        <div class="lang-toggle lang-mobile" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../index.html" data-i18n="nav_home">Overview</a>
+          <a href="../ap/" data-i18n="nav_ap_product">ap Product</a>
+          <a href="../index.html#x402-store" data-i18n="nav_x402">x402 Store</a>
+          <a href="index.html" data-i18n="nav_essays">Essays</a>
+          <a class="nav-tip" href="../tip.html" data-i18n="nav_tip">Support / Tip</a>
+        </nav>
+        <div class="lang-toggle lang-desktop" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Overview</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html">Essays</a>
+          <span aria-hidden="true">/</span>
+          <span>Essay #40</span>
+        </nav>
+        <div class="essay-meta">
+          <span class="badge emerald">2026-12-12</span>
+          <span class="badge">~9 min read</span>
+          <span class="badge">Essay #40 · Rust · CLI · MCP · Workspace Cache</span>
+        </div>
+        <h1>Sharded Workspace Caching, Related-File Discovery, and Budgeted Error Hydration in <code>ap v2.117.0</code></h1>
+        <p class="article-subtitle">
+          Source-inspected contracts, fixture-scoped Windows 11 CLI/MCP assertions, single-host exploratory timings, and a reproducible verification script for <code>xgbtxy/ap v2.117.0</code> (commits <code>44ed2e3d</code>..<code>7b9788e2</code>).
+        </p>
+        <div class="link-pills">
+          <a class="pill-link primary" href="https://github.com/xgbtxy/ap/releases/tag/v2.117.0" target="_blank" rel="noopener noreferrer">Release v2.117.0 -&gt;</a>
+          <a class="pill-link" href="../ap/">ap Product &amp; 28 Rules</a>
+          <a class="pill-link" href="https://www.youtube.com/watch?v=gDi2ItMTBoA" target="_blank" rel="noopener noreferrer">Watch YT Ep 14 (1080p)</a>
+          <a class="pill-link" href="ap-v2116-rfc-v155-primitives-and-blake3-audit.html">Prev: Essay #39</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section">
+      <div class="container">
+        <article class="prose">
+          <p>Release <a href="https://github.com/xgbtxy/ap/releases/tag/v2.117.0" target="_blank" rel="noopener noreferrer"><code>v2.117.0</code></a> (<code>101</code>st release, <code>2026-12-11T16:30:06Z</code>, <code>xgbtxy/ap</code>, MIT; metadata from the linked GitHub Release and repository) introduces four workspace subsystems inside the standalone Rust CLI and MCP server: a sharded RAM file cache (<code>WorkspaceCache</code>), four-section related-file discovery (<code>ap search --related</code>, emitting <code>Imports</code>, <code>Importers</code>, <code>Tests</code>, and git <code>Co-change</code>), <code>±2</code>-line error hydration (<code>error-hydrate</code>), and a head/middle/tail spill fold backed by a 1-hour file for oversized MCP tool responses. Source commits in this release also add Windows OEM console code-page decoding and shorten <code>action.yml</code>&#x27;s <code>description</code> to <code>116</code> characters (below GitHub Marketplace&#x27;s <code>125</code>-character limit).</p>
+
+          <h2>Scope and limitations</h2>
+
+          <ol>
+
+            <li><strong>Author-inspected repository documentation vs. fixture-scoped black-box script checks</strong>: Release metadata (release count, timestamp, commit SHAs, MIT license, <code>action.yml</code> character length) and Section 1&#x27;s internal Rust module descriptions are author-inspected summaries of the public <a href="https://github.com/xgbtxy/ap/tree/v2.117.0" target="_blank" rel="noopener noreferrer"><code>v2.117.0</code> source tree on GitHub</a>. An offline reader or reviewer without the <code>v2.117.0</code> repository checked out cannot independently prove those source-only claims from this article alone and should treat unexercised branches (such as <code>WorkspaceCache</code> shard/LRU/watcher internals, the full <code>21</code>-extension <code>SRC_EXTS</code> list, git <code>Co-change</code> <code>git log -n 60</code> / <code>250 ms</code> timeout, internal <code>fence_path</code> / symlink / <code>FILE_ATTRIBUTE_REPARSE_POINT</code> / multi-dot normalization branches, binary NUL / <code>1 MiB</code>–<code>2 MiB</code> size caps, spill behavior on tools other than <code>ap_read</code>, <code>3,600 s</code> spill TTL/GC, <code>128 MiB</code> directory cap, atomic failure recovery, Windows OEM code-page decoding, and POSIX <code>0o700</code>/<code>0o600</code> permissions) as source-documentation summaries rather than script-proven invariants. Section 2&#x27;s <code>verify_v2117.py</code> proves <strong>only</strong> black-box input/output outcomes on its specific synthetic fixtures against one supplied <code>ap 2.117.0</code> Windows 11 <code>x86_64</code> binary (<code>Python 3.12</code>); POSIX execution was not tested here.</li>
+
+            <li><strong>Synchronous metadata + <code>epoch</code> validation on every cache hit, supplemented asynchronously on Windows (source-inspected)</strong>: In <a href="https://github.com/xgbtxy/ap/blob/v2.117.0/src/workspace_cache.rs" target="_blank" rel="noopener noreferrer"><code>src/workspace_cache.rs</code></a>, <code>WorkspaceCache</code> maintains per-entry <code>(mtime_ns, size_bytes)</code> alongside two atomics (<code>epoch</code> and <code>mutations</code>). Every <code>get_or_load</code> lookup re-stats disk metadata via <code>symlink_metadata</code> synchronously and serves a cached hit only if <code>entry.file.mtime_ns == mt &amp;&amp; entry.file.size_bytes == size &amp;&amp; entry.file.epoch == cur_epoch</code> (in-process writers such as <code>ap_edit</code>, <code>ap_rename</code>, and <code>ap_batch</code> also call <code>invalidate_path</code>/<code>invalidate_paths</code>/<code>invalidate_root</code> synchronously). On Windows, <code>watcher::Watcher</code> attaches an overlapped <code>ReadDirectoryChangesW</code> loop per watched root that <strong>supplements</strong>—rather than replaces—that synchronous read check by asynchronously evicting changed keys (or bumping <code>epoch</code> via <code>purge_all</code> on watcher overflow/error). On POSIX targets the watcher is a no-op, so freshness relies solely on synchronous <code>stat</code> metadata + write-through invalidation (not content hashing). Files larger than <code>MAX_FILE_BYTES = 1 MiB</code> bypass the <code>64 MiB</code> cache.</li>
+
+            <li><strong>Prefix scan and file caps on <code>error-hydrate</code> (source-inspected)</strong>: <a href="https://github.com/xgbtxy/ap/blob/v2.117.0/crates/ap-sieve/src/error_hydrate.rs" target="_blank" rel="noopener noreferrer"><code>crates/ap-sieve/src/error_hydrate.rs</code></a> (<code>extract_loci</code>) scans only the first <code>MAX_SCAN_BYTES = 1 MiB</code> of ANSI-stripped output, skips lines longer than <code>MAX_SCAN_LINE_BYTES = 4,096</code>, caps extraction at <code>MAX_CANDIDATES = 64</code> <code>(path, line)</code> pairs and <code>MAX_LOCI = 6</code> hydrated blocks, refuses source files over <code>MAX_SOURCE_BYTES = 2 MiB</code> or containing NUL bytes in the first <code>BINARY_SNIFF_BYTES = 4,096</code> (<code>read_source</code>), and rejects candidates failing <code>fence_path</code>.</li>
+
+            <li><strong>Head/middle/tail spill is a lossy inline fold backed by a <code>{epoch}_{sha8}.txt</code> file</strong>: <a href="https://github.com/xgbtxy/ap/blob/v2.117.0/crates/ap-sieve/src/spill.rs" target="_blank" rel="noopener noreferrer"><code>crates/ap-sieve/src/spill.rs</code></a> (<code>fold_or_inline</code> / <code>render_fold</code>) drops non-matching middle lines in the inline response while retaining <code>HEAD_BYTES = 2,800</code>, up to <code>MAX_ANCHORS = 12</code> deduplicated lines matching <code>signal_re()</code> (<code>(?i)error|fail|panic|warning|match</code>, bounded by <code>MIDDLE_BYTES = 1,600</code>), and <code>TAIL_BYTES = 2,800</code>. <code>persist</code> writes the full ANSI-stripped tool output to <code>{epoch}_{sha8}.txt</code> (in source: <code>.tmp</code> + <code>rename</code>, <code>SPILL_TTL_SECS = 3,600</code>, <code>SPILL_CAP_BYTES = 128 MiB</code>) and emits <code>[ap spill: ... saved to &lt;path&gt; | ...]</code>.</li>
+
+            <li><strong>Narrowed environment &amp; single-run exploratory timings</strong>: <code>verify_v2117.py</code> resolves <code>ap</code> from the caller&#x27;s <code>PATH</code> (checksum provenance must be verified out-of-band against release <code>SHA256SUMS</code>) and runs subprocesses with a narrowed allowlisted OS environment (<code>PATH</code>, <code>SYSTEMROOT</code>, <code>SYSTEMDRIVE</code>, <code>WINDIR</code>, <code>COMSPEC</code>, <code>PATHEXT</code>, <code>TEMP</code>, <code>TMP</code>, <code>PYTHONUTF8=1</code>, <code>PYTHONIOENCODING=utf-8</code>), stripping inherited <code>AP_*</code>/<code>SIEVE_*</code> variables and setting <code>AP_HOME</code>, <code>SIEVE_HOME</code>, and <code>AP_SPILL_DIR</code> under <code>./repro-ws</code>. All timings in Section 1 are single-iteration (<code>N=1</code>) exploratory figures from one Windows 11 <code>x86_64</code> host rather than statistical benchmarks.</li>
+
+          </ol>
+
+          <h2>1. Source semantics (commits <code>44ed2e3d</code>, <code>99c539d2</code>, <code>8be34bdf</code>, <code>8d020c0a</code>, <code>7b9788e2</code>)</h2>
+
+          <p>Author-inspected source contracts at tag <a href="https://github.com/xgbtxy/ap/tree/v2.117.0" target="_blank" rel="noopener noreferrer"><code>v2.117.0</code></a> (for the fixture-scoped black-box subset verified at runtime, see Section 2):</p>
+
+          <div class="table-wrap"><table class="data-table"><thead><tr>
+            <th>Subsystem &amp; Module</th>
+            <th>Source-Inspected Contract &amp; Functions (<code>v2.117.0</code>)</th>
+            <th>Declared Constants / Limits</th>
+          </tr></thead><tbody>
+          <tr>
+            <td><strong>Sharded <code>WorkspaceCache</code></strong><br><a href="https://github.com/xgbtxy/ap/blob/v2.117.0/src/workspace_cache.rs" target="_blank" rel="noopener noreferrer"><code>src/workspace_cache.rs</code></a></td>
+            <td><code>norm_key</code> + <code>shard_of</code> route paths into <code>16</code> <code>RwLock&lt;HashMap&lt;PathBuf, Entry&gt;&gt;</code> shards with LRU eviction under <code>DEFAULT_MAX_BYTES</code>. <code>CachedFile</code> lazily caches line offsets and symbol summaries; every <code>get_or_load</code> hit synchronously re-stats <code>(mtime_ns, size_bytes)</code> + <code>epoch</code>, supplemented on Windows by asynchronous <code>ReadDirectoryChangesW</code> key eviction (<code>epoch</code> bumps on watcher overflow/error).</td>
+            <td><code>SHARDS = 16</code>, <code>DEFAULT_MAX_BYTES = 64 MiB</code>, <code>MAX_FILE_BYTES = 1 MiB</code></td>
+          </tr>
+          <tr>
+            <td><strong>Four-section <code>ap search --related</code></strong><br><a href="https://github.com/xgbtxy/ap/blob/v2.117.0/src/related.rs" target="_blank" rel="noopener noreferrer"><code>src/related.rs</code></a></td>
+            <td><code>run_related</code> walks <code>21</code> <code>SRC_EXTS</code> via <code>ignore::WalkBuilder</code> (<code>follow_links(false)</code>), reads via <code>workspace_cache</code>, and resolves <code>target</code> via <code>resolve_target</code> (file paths derive <code>term</code> from <code>stem_term</code>; bare symbols match <code>def_line</code> and use the symbol name as <code>term</code>). Emits four sections: <code>Imports</code> (<code>resolve_imports</code>), <code>Importers</code> scored per matching file by highest line hit on <code>term</code> (<code>3</code> = <code>is_import_line</code>; when <code>term.len() &gt;= 3</code>, non-import lines score <code>2</code> = qualified via <code>::</code>/<code>.</code> or trailing <code>(</code> and <code>1</code> = bare whole-word <code>word_hits</code>), <code>Tests</code>, and git <code>Co-change</code> (<code>git log -n 60</code>).</td>
+            <td><code>RELATED_MAX_BYTES = 8,800</code>, <code>21</code> <code>SRC_EXTS</code>, <code>250 ms</code> git co-change timeout</td>
+          </tr>
+          <tr>
+            <td><strong>Cwd-fenced <code>error-hydrate</code></strong><br><a href="https://github.com/xgbtxy/ap/blob/v2.117.0/crates/ap-sieve/src/error_hydrate.rs" target="_blank" rel="noopener noreferrer"><code>crates/ap-sieve/src/error_hydrate.rs</code></a></td>
+            <td><code>extract_loci</code> matches <code>6</code> linear-time <code>regex</code> families (Rust <code>--&gt;</code>, Python <code>File &quot;...&quot;</code>, <code>tsc</code> classic <code>path(line,col)</code>, <code>tsc</code> pretty <code>path:line:col - error</code>, Vitest/Jest/Node <code>at ... (path:line:col)</code>, Go/GCC/Clang/Pytest <code>path:line:col:</code>) and emits <code>[ap hydrate]</code> with <code>±2</code> context lines for up to <code>MAX_LOCI = 6</code> loci. In source, <code>fence_path</code> + <code>normalize_relative</code> + <code>is_link_like</code> (<code>FILE_ATTRIBUTE_REPARSE_POINT = 0x0400</code>) reject <code>..</code> escapes, outside absolute paths, and symlink/junction hops.</td>
+            <td><code>HYDRATE_BUDGET_BYTES = 1,800</code>, <code>STEP_HYDRATE_BUDGET = 1,200</code>, <code>MAX_LOCI = 6</code>, <code>CONTEXT_LINES = 2</code>, <code>MAX_SOURCE_BYTES = 2 MiB</code>, <code>BINARY_SNIFF_BYTES = 4,096</code>, <code>MAX_SCAN_BYTES = 1 MiB</code>, <code>MAX_SCAN_LINE_BYTES = 4,096</code>, <code>MAX_CANDIDATES = 64</code></td>
+          </tr>
+          <tr>
+            <td><strong>Head/middle/tail spill fold</strong><br><a href="https://github.com/xgbtxy/ap/blob/v2.117.0/crates/ap-sieve/src/spill.rs" target="_blank" rel="noopener noreferrer"><code>crates/ap-sieve/src/spill.rs</code></a></td>
+            <td><code>fold_or_inline</code> strips ANSI, runs <code>persist</code> (<code>.tmp</code> + <code>rename</code> to <code>{epoch}_{sha8}.txt</code>, <code>0o700</code> dir / <code>0o600</code> file on Unix) + <code>gc_spill_dir</code>, and calls <code>render_fold</code> to emit head + deduplicated <code>signal_re()</code> anchors + tail + <code>[ap spill: ... saved to &lt;path&gt; | ...]</code> hint within <code>budget_bytes</code>.</td>
+            <td><code>HEAD_BYTES = 2,800</code>, <code>MIDDLE_BYTES = 1,600</code>, <code>TAIL_BYTES = 2,800</code>, <code>MAX_ANCHORS = 12</code>, <code>SPILL_TTL_SECS = 3,600</code>, <code>SPILL_CAP_BYTES = 128 MiB</code></td>
+          </tr>
+          <tr>
+            <td><strong>In-process <code>ap batch</code> &amp; OEM decode</strong><br><a href="https://github.com/xgbtxy/ap/blob/v2.117.0/src/batch.rs" target="_blank" rel="noopener noreferrer"><code>src/batch.rs</code></a> · <a href="https://github.com/xgbtxy/ap/blob/v2.117.0/src/exec.rs" target="_blank" rel="noopener noreferrer"><code>src/exec.rs</code></a></td>
+            <td>Builtin dispatch runs <code>ap ls</code>, <code>ap files</code>, <code>ap search</code>, and <code>ap read</code> in-process (<code>exec=0</code>, wired to <code>workspace_cache</code>) and hydrates failing step outputs (<code>STEP_HYDRATE_BUDGET = 1,200</code>). <code>decode_child_output</code> checks UTF-8/UTF-16 BOMs then <code>legacy_console_encoding()</code> / <code>encoding_for_codepage()</code> (<code>936/54936 -&gt; GB18030</code>, <code>950 -&gt; BIG5</code>, <code>932 -&gt; SHIFT_JIS</code>, <code>949 -&gt; EUC_KR</code>, <code>1252/437/850 -&gt; WINDOWS_1252</code>).</td>
+            <td><code>STEP_HYDRATE_BUDGET = 1,200</code>; <code>action.yml</code> description = <code>116</code> chars (<code>&lt; 125</code> Marketplace cap)</td>
+          </tr>
+          </tbody></table></div>
+
+          <h3>MCP schema profile measurements (<code>ap 2.117.0</code>)</h3>
+
+          <p>In <a href="https://github.com/xgbtxy/ap/blob/v2.117.0/src/mcp.rs" target="_blank" rel="noopener noreferrer"><code>src/mcp.rs</code></a>, <code>--list-tools --json</code> defines <code>schema_bytes</code> as <code>serde_json::to_string(&amp;tools).len()</code>—the exact UTF-8 byte length of compact-serialized JSON for the <code>tools</code> descriptor array alone (excluding any JSON-RPC response envelope)—and <code>est_schema_tokens = schema_bytes.div_ceil(4)</code>. <code>verify_v2117.py</code> checks those <code>--list-tools --json</code> fields and independently cross-checks that compact-serializing <code>result[&quot;tools&quot;]</code> from JSON-RPC <code>tools/list</code> (<code>id = 2</code>) produces the exact same UTF-8 byte length with zero <code>anyOf</code>, <code>oneOf</code>, <code>allOf</code>, <code>$ref</code>, or <code>not</code> combinators:</p>
+
+          <div class="table-wrap"><table class="data-table"><thead><tr>
+            <th>Profile</th>
+            <th>Exposed Tools</th>
+            <th>Exact <code>schema_bytes</code></th>
+            <th>Est. Tokens (<code>bytes / 4</code> ceil)</th>
+            <th>Byte Change vs. <code>full</code></th>
+          </tr></thead><tbody>
+          <tr>
+            <td><code>full</code></td>
+            <td><code>39</code></td>
+            <td><code>36,887 B</code></td>
+            <td><code>9,222</code></td>
+            <td><code>0.0%</code></td>
+          </tr>
+          <tr>
+            <td><code>core</code></td>
+            <td><code>11</code></td>
+            <td><code>12,275 B</code></td>
+            <td><code>3,069</code></td>
+            <td><code>-66.7%</code></td>
+          </tr>
+          <tr>
+            <td><code>scoped</code></td>
+            <td><code>6</code></td>
+            <td><code>7,974 B</code></td>
+            <td><code>1,994</code></td>
+            <td><code>-78.4%</code></td>
+          </tr>
+          <tr>
+            <td><code>audit</code></td>
+            <td><code>6</code></td>
+            <td><code>7,875 B</code></td>
+            <td><code>1,969</code></td>
+            <td><code>-78.7%</code></td>
+          </tr>
+          <tr>
+            <td><code>deferred</code></td>
+            <td><code>2</code></td>
+            <td><code>1,462 B</code></td>
+            <td><code>366</code></td>
+            <td><code>-96.0%</code></td>
+          </tr>
+          </tbody></table></div>
+
+          <h3>Single-host Windows 11 exploratory probe (<code>ap 2.117.0</code>, <code>N=1</code>)</h3>
+
+          <p>Recorded on Windows 11 <code>x86_64</code> using the <code>ap 2.117.0</code> release binary (<code>N=1</code> per command). For <code>ap doctor --bench --json</code>, the <code>6.4x</code> ratio and <code>98.4%</code> reduction are <strong>tool-reported <code>N=1</code> figures</strong> computed by the binary on its own isolated synthetic temp fixtures: <code>shell_vs_builtin</code> compares in-process listing of <code>12</code> files + reading <code>7</code> lines (<code>builtin_ls_read_ms</code>) against spawning <code>cmd /C echo ok</code> (<code>shell_spawn_ms</code>, measuring shell-spawn overhead rather than an equivalent shell directory/file-read workload), and <code>sieve</code> compresses a <code>39,748 B</code> built-in log fixture to <code>655 B</code>. The remaining six probes ran against a separate <code>25</code>-file / <code>165,413 B</code> workspace fixture (distinct from <code>verify_v2117.py</code>&#x27;s minimal <code>rel_repo</code> fixture):</p>
+
+          <div class="table-wrap"><table class="data-table"><thead><tr>
+            <th>Probe</th>
+            <th>Measured Output (<code>N=1</code>)</th>
+          </tr></thead><tbody>
+          <tr>
+            <td><code>ap doctor --bench --json</code></td>
+            <td><code>total_ms: 108.5 ms</code> (<code>under_1s: true</code>); tool-reported <code>shell_vs_builtin</code>: <code>3.28 ms</code> (12 files listed + 7 lines read) vs. <code>21.11 ms</code> (<code>cmd /C echo ok</code> spawn overhead, non-equivalent workload) = <code>6.4x</code>; tool-reported <code>sieve</code>: <code>39,748 B -&gt; 655 B</code> (<code>98.4%</code>, <code>30.31 ms</code>, <code>signal_preserved: true</code>)</td>
+          </tr>
+          <tr>
+            <td><code>ap search --related</code> (<code>validate_dag.py</code>)</td>
+            <td><code>119.1 ms</code>, <code>229 B</code> output (<code>Imports</code> / <code>Importers</code> / <code>Tests</code> / <code>Co-change</code>)</td>
+          </tr>
+          <tr>
+            <td><code>ap batch</code> (3-step builtin DAG)</td>
+            <td><code>74.3 ms</code>, <code>697 B</code> rendered (<code>list</code>/<code>find</code>/<code>hash</code> all <code>builtin</code>)</td>
+          </tr>
+          <tr>
+            <td><code>ap scan --cra-pack</code></td>
+            <td><code>297.6 ms</code>, <code>7</code> files (<code>audit.chain.jsonl</code> <code>2,204 B</code>, <code>0</code> findings)</td>
+          </tr>
+          <tr>
+            <td><code>ap guard chain-verify</code></td>
+            <td><code>44.1 ms</code> (<code>valid: true</code>, <code>BLAKE3-pure</code>, <code>6</code> entries)</td>
+          </tr>
+          <tr>
+            <td><code>ap ui --json</code></td>
+            <td><code>41.1 ms</code> (<code>valid: true</code>)</td>
+          </tr>
+          <tr>
+            <td><code>ap exec</code> orphan-pipe cut</td>
+            <td><code>302.4 ms</code> (<code>orphans_cut: true</code>, <code>heals: [&quot;utf8-env&quot;, &quot;orphan-cut&quot;]</code>)</td>
+          </tr>
+          </tbody></table></div>
+
+          <h2>2. Reproducible verification script (<code>verify_v2117.py</code>, Windows 11 <code>x86_64</code>)</h2>
+
+          <p>Place the official <code>ap v2.117.0</code> Windows <code>x86_64</code> binary on <code>PATH</code> (if binary provenance matters, download the <code>x86_64-pc-windows-msvc</code> artifact from the <a href="https://github.com/xgbtxy/ap/releases/tag/v2.117.0" target="_blank" rel="noopener noreferrer"><code>v2.117.0</code> GitHub Release</a> and verify its <code>SHA256SUMS</code> entry out-of-band—the script checks <code>ap --version == &quot;ap 2.117.0&quot;</code> only). Save the script below as <code>verify_v2117.py</code> in an empty directory (no existing <code>./repro-ws</code>), and run <code>python -X utf8 verify_v2117.py</code> (Python 3.10+, stdlib only; validated on Windows 11 <code>x86_64</code> only).</p>
+
+          <p>The script writes all fixture files with explicit LF line endings (<code>newline=&quot;\n&quot;</code>), matches JSON-RPC responses explicitly by <code>id</code>, and checks the following fixture-scoped outcomes (Section 1&#x27;s <code>N=1</code> timings, release metadata, and unexercised source branches are not tested by this script):</p>
+
+          <ul>
+
+            <li><strong>MCP profiles (<code>5/5</code>)</strong>: Verifies <code>tool_count</code>, <code>schema_bytes</code>, <code>est_schema_tokens == ceil(schema_bytes / 4)</code>, and <code>round((schema_bytes - 36,887) / 36,887 * 100, 1)</code> from <code>--list-tools --json</code>, and verifies that compact-serializing <code>by_id[2][&quot;tools&quot;]</code> from JSON-RPC <code>tools/list</code> yields the exact same <code>cnt</code> and <code>schema_bytes</code> with zero forbidden JSON Schema combinators (<code>anyOf</code>, <code>oneOf</code>, <code>allOf</code>, <code>$ref</code>, <code>not</code>).</li>
+
+            <li><strong><code>ap search --related</code> fixtures (<code>3</code> non-git queries)</strong>: Asserts exact LF Markdown and byte lengths on three synthetic fixtures—file query <code>src/core.rs</code> (<code>254 B</code>), symbol query <code>compute_score</code> (<code>283 B</code>), and <code>2</code>-character stem query <code>src/ab.rs</code> (<code>144 B</code>)—observing scores <code>3</code>/<code>2</code>/<code>1</code> on the constructed caller files, omission of <code>sub_noise.rs</code> (<code>hardcore</code>, <code>recompute_score_v2</code>), omission of <code>2</code>-character non-import callers (<code>ab()</code>, <code>let _ = ab;</code>) alongside <code>src/c_imp.rs (score 3)</code>, and <code>Co-change (0)</code>. (These checks confirm output on these examples rather than proving all internal scoring branches.)</li>
+
+            <li><strong><code>error-hydrate</code> fixtures</strong>:
+
+              <ul>
+
+                <li>In both <code>ap exec --json</code> and <code>ap batch --json</code>, emits <strong>4 <code>--&gt;</code> diagnostic lines</strong> (<code>src/broken.rs:4:5</code>, <code>src/inside_one.rs:1:1</code>, <code>../outside_secret.rs:1:1</code>, and one runtime-resolved outside absolute <code>:1:1</code> path); asserts all 4 <code>--&gt;</code> targets appear in order before <code>[ap hydrate]</code>, <code>[ap hydrate]</code> renders exact context windows <code>2..=6</code> (<code>5</code> lines, <code>&gt;</code> on <code>4</code>) for <code>src/broken.rs:4</code> and <code>1..=1</code> (<code>1</code> line, <code>&gt;</code> on <code>1</code>) for <code>src/inside_one.rs:1</code>, and neither tested outside target nor lines <code>1</code>/<code>7</code> appear in <code>[ap hydrate]</code> (a two-input black-box check that does not isolate internal rejection reasons or untested symlink/traversal cases).</li>
+
+                <li>In a separate <code>7</code>-diagnostic fixture (<code>hyd6_ws</code>) containing one example each of Rust <code>--&gt;</code>, Python <code>File &quot;...&quot;, line</code>, <code>tsc</code> <code>path(line,col)</code>, <code>tsc</code> <code>path:line:col - error</code>, Node <code>at fn (path:line:col)</code>, and Go <code>path:line:col:</code> plus a 7th Go diagnostic, asserts all <code>7</code> diagnostic lines appear before <code>[ap hydrate]</code> while <code>[ap hydrate]</code> renders headers <code>f1.rs:1</code>..<code>f6.go:1</code> in order and omits <code>f7.go</code>.</li>
+
+              </ul>
+
+            </li>
+
+            <li><strong>In-process <code>ap batch</code></strong>: Runs a 2-step DAG (<code>ap search</code> + <code>ap read</code>) and asserts <code>mode == &quot;builtin&quot;</code> on both steps (<code>builtin=2 exec=0</code>).</li>
+
+            <li><strong>MCP <code>tools/call</code> <code>ap_read</code> spill fixtures</strong>:
+
+              <ul>
+
+                <li>Fixture A (<code>huge_output.log</code>): <code>400</code> LF lines, every line padded via <code>.ljust(40, ...)</code> to <strong>exact <code>40</code> ASCII characters</strong> (<code>41 B</code>/line with LF -&gt; <code>400 * 41 = 16,400 B</code> exact: <code>1</code> head + <code>180</code> pre-noise + <code>15</code> unique <code>ERROR</code> anchors + <code>1</code> duplicate <code>ERROR</code> anchor + <code>202</code> post-noise + <code>1</code> tail). Asserts inline output <code>&lt;= 8,800 B</code>, head and tail zones are each <code>&lt;= 2,800 B</code> while adding one more <code>48 B</code> numbered line (<code>7 B</code> <code>&quot;%5d: &quot;</code> prefix + <code>40 B</code> body + <code>1 B</code> LF) would exceed <code>2,800 B</code>, middle zone retains <code>12</code> deduplicated anchors (<code>01..12</code>, omitting <code>13..15</code>), and the saved <code>{epoch}_{sha8}.txt</code> file inside <code>spill_dir</code> matches all <code>401</code> expected lines (<code>1</code> <code># READ</code> header + <code>400</code> numbered lines).</li>
+
+                <li>Fixture B (<code>huge_wide.log</code>): <code>400</code> LF lines with <code>12</code> wide <code>160</code>-character <code>ERROR</code> anchors (<code>.ljust(160, &quot;w&quot;)</code>); asserts inline output <code>&lt;= 8,800 B</code> and that the middle anchor zone stops below <code>12</code> anchors at <code>&lt;= 1,600 B</code>, where adding one more rendered wide anchor line would exceed <code>1,600 B</code>.</li>
+
+              </ul>
+
+            </li>
+
+          </ul>
+
+<pre><code class="language-python">from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+if os.name != &quot;nt&quot;:
+    raise SystemExit(&quot;verify_v2117.py is validated only on Windows 11 x86_64 (nt); POSIX execution is untested here.&quot;)
+
+AP_EXE = shutil.which(&quot;ap&quot;)
+if not AP_EXE:
+    raise SystemExit(&quot;Place `ap` (v2.117.0) on PATH before running verify_v2117.py&quot;)
+if Path(&quot;repro-ws&quot;).exists():
+    raise SystemExit(&quot;Run verify_v2117.py in a directory without an existing ./repro-ws&quot;)
+
+ALLOWED_OS_ENV_KEYS = (
+    &quot;PATH&quot;,
+    &quot;SYSTEMROOT&quot;,
+    &quot;SYSTEMDRIVE&quot;,
+    &quot;WINDIR&quot;,
+    &quot;COMSPEC&quot;,
+    &quot;PATHEXT&quot;,
+    &quot;TEMP&quot;,
+    &quot;TMP&quot;,
+)
+
+
+def check(cond: bool, msg: str) -&gt; None:
+    if not cond:
+        raise AssertionError(msg)
+
+
+def write_lf(path: Path, text: str) -&gt; None:
+    path.write_text(text, encoding=&quot;utf-8&quot;, newline=&quot;\n&quot;)
+
+
+def decode_utf8(raw: bytes, label: str) -&gt; str:
+    try:
+        return raw.decode(&quot;utf-8&quot;)
+    except UnicodeDecodeError as exc:
+        raise AssertionError(f&quot;{label} emitted non-UTF-8 bytes: {exc}&quot;) from exc
+
+
+def has_forbidden_combinator(obj: object) -&gt; bool:
+    if isinstance(obj, dict):
+        if any(k in obj for k in (&quot;anyOf&quot;, &quot;oneOf&quot;, &quot;allOf&quot;, &quot;$ref&quot;, &quot;not&quot;)):
+            return True
+        return any(has_forbidden_combinator(v) for v in obj.values())
+    if isinstance(obj, list):
+        return any(has_forbidden_combinator(v) for v in obj)
+    return False
+
+
+def build_isolated_env(ap_home: Path, sieve_home: Path, spill_dir: Path) -&gt; dict[str, str]:
+    env: dict[str, str] = {}
+    for key in ALLOWED_OS_ENV_KEYS:
+        val = os.environ.get(key)
+        if val is not None:
+            env[key] = val
+    for key in list(env):
+        upper = key.upper()
+        if upper.startswith((&quot;AP_&quot;, &quot;SIEVE_&quot;)):
+            env.pop(key, None)
+    env[&quot;PYTHONUTF8&quot;] = &quot;1&quot;
+    env[&quot;PYTHONIOENCODING&quot;] = &quot;utf-8&quot;
+    env[&quot;AP_HOME&quot;] = str(ap_home.resolve())
+    env[&quot;SIEVE_HOME&quot;] = str(sieve_home.resolve())
+    env[&quot;AP_SPILL_DIR&quot;] = str(spill_dir.resolve())
+    return env
+
+
+def parse_rpc_by_id(stdout_text: str) -&gt; dict[int, dict]:
+    by_id: dict[int, dict] = {}
+    for ln in stdout_text.splitlines():
+        if ln.strip():
+            msg = json.loads(ln)
+            if &quot;id&quot; in msg and &quot;result&quot; in msg:
+                by_id[int(msg[&quot;id&quot;])] = msg[&quot;result&quot;]
+    return by_id
+
+
+def main() -&gt; None:
+    ws = Path(&quot;repro-ws&quot;)
+    ap_home = ws / &quot;ap_home&quot;
+    sieve_home = ws / &quot;sieve_home&quot;
+    spill_dir = ws / &quot;spill_dir&quot;
+    ap_home.mkdir(parents=True)
+    sieve_home.mkdir(parents=True)
+    spill_dir.mkdir(parents=True)
+    env = build_isolated_env(ap_home, sieve_home, spill_dir)
+
+    def run_ap(
+        args: list[str],
+        cwd: Path = ws,
+        stdin_text: str | None = None,
+        timeout: int = 30,
+    ) -&gt; subprocess.CompletedProcess:
+        data = stdin_text.encode(&quot;utf-8&quot;) if stdin_text is not None else None
+        return subprocess.run(
+            [AP_EXE, *args],
+            cwd=str(cwd),
+            input=data,
+            capture_output=True,
+            env=env,
+            timeout=timeout,
+        )
+
+    # 0. Version (binary checksum/provenance must be checked out-of-band by the reader)
+    ver = decode_utf8(run_ap([&quot;--version&quot;]).stdout, &quot;ap --version&quot;).strip()
+    check(ver == &quot;ap 2.117.0&quot;, f&quot;Expected &#x27;ap 2.117.0&#x27;, got {ver!r}&quot;)
+
+    # 1. MCP profiles: --list-tools summary + independent compact JSON-RPC tools-array byte measurement
+    full_bytes = 36_887
+    expected_profiles = [
+        (&quot;full&quot;, 39, 36_887, 9_222, 0.0),
+        (&quot;core&quot;, 11, 12_275, 3_069, -66.7),
+        (&quot;scoped&quot;, 6, 7_974, 1_994, -78.4),
+        (&quot;audit&quot;, 6, 7_875, 1_969, -78.7),
+        (&quot;deferred&quot;, 2, 1_462, 366, -96.0),
+    ]
+    for prof, cnt, sbytes, est_tok, pct_vs_full in expected_profiles:
+        p = run_ap([&quot;mcp&quot;, &quot;--profile&quot;, prof, &quot;--list-tools&quot;, &quot;--json&quot;])
+        check(p.returncode == 0, f&quot;mcp {prof} --list-tools failed&quot;)
+        j = json.loads(decode_utf8(p.stdout, f&quot;mcp {prof} --list-tools&quot;))
+        check(
+            j[&quot;tool_count&quot;] == cnt
+            and j[&quot;schema_bytes&quot;] == sbytes
+            and j[&quot;est_schema_tokens&quot;] == est_tok
+            and (sbytes + 3) // 4 == est_tok
+            and round((sbytes - full_bytes) / full_bytes * 100.0, 1) == pct_vs_full,
+            f&quot;{prof} summary/math mismatch: {j}&quot;,
+        )
+        rpc_list = (
+            json.dumps(
+                {
+                    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+                    &quot;id&quot;: 1,
+                    &quot;method&quot;: &quot;initialize&quot;,
+                    &quot;params&quot;: {
+                        &quot;protocolVersion&quot;: &quot;2024-11-05&quot;,
+                        &quot;capabilities&quot;: {},
+                        &quot;clientInfo&quot;: {&quot;name&quot;: &quot;repro&quot;, &quot;version&quot;: &quot;1.0&quot;},
+                    },
+                }
+            )
+            + &quot;\n&quot;
+            + json.dumps({&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 2, &quot;method&quot;: &quot;tools/list&quot;, &quot;params&quot;: {}})
+            + &quot;\n&quot;
+        )
+        p_rpc = run_ap([&quot;mcp&quot;, &quot;--profile&quot;, prof], stdin_text=rpc_list)
+        check(p_rpc.returncode == 0, f&quot;mcp {prof} tools/list failed&quot;)
+        by_id = parse_rpc_by_id(decode_utf8(p_rpc.stdout, f&quot;mcp {prof} tools/list&quot;))
+        check(1 in by_id and 2 in by_id, f&quot;missing JSON-RPC response ids in {prof}&quot;)
+        tools = by_id[2][&quot;tools&quot;]
+        measured_bytes = len(
+            json.dumps(tools, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)
+        )
+        check(
+            len(tools) == cnt and measured_bytes == sbytes,
+            f&quot;{prof} JSON-RPC mismatch: count={len(tools)} measured={measured_bytes} expected={sbytes}&quot;,
+        )
+        check(not has_forbidden_combinator(tools), f&quot;{prof} contains forbidden schema combinator&quot;)
+    print(
+        &quot;MCP profiles: 5/5 exact &quot;
+        &quot;(full=39/36887B/9222tok, core=11/12275B/-66.7%, scoped=6/7974B/-78.4%, audit=6/7875B/-78.7%, deferred=2/1462B/-96.0%)&quot;
+    )
+
+    # 2. ap search --related (fixture-scoped LF outputs across file, symbol, and 2-char stem queries)
+    rel_repo = ws / &quot;rel_repo&quot;
+    (rel_repo / &quot;src&quot;).mkdir(parents=True)
+    (rel_repo / &quot;tests&quot;).mkdir(parents=True)
+    write_lf(rel_repo / &quot;src&quot; / &quot;helper.rs&quot;, &quot;pub fn helper_fn() -&gt; u32 { 42 }\n&quot;)
+    write_lf(
+        rel_repo / &quot;src&quot; / &quot;core.rs&quot;,
+        &quot;use crate::helper::helper_fn;\npub fn compute_score() -&gt; u32 { helper_fn() }\n&quot;,
+    )
+    write_lf(rel_repo / &quot;src&quot; / &quot;imp_only.rs&quot;, &quot;use crate::core::compute_score;\n&quot;)
+    write_lf(rel_repo / &quot;src&quot; / &quot;qual_core_only.rs&quot;, &quot;pub fn qp() { let _ = core::OTHER; }\n&quot;)
+    write_lf(rel_repo / &quot;src&quot; / &quot;qual_sym_only.rs&quot;, &quot;pub fn qc() -&gt; u32 { compute_score() }\n&quot;)
+    write_lf(rel_repo / &quot;src&quot; / &quot;bare_core_only.rs&quot;, &quot;pub fn bc() { let _ = core; }\n&quot;)
+    write_lf(rel_repo / &quot;src&quot; / &quot;bare_sym_only.rs&quot;, &quot;pub fn bs() { let _ = compute_score; }\n&quot;)
+    write_lf(
+        rel_repo / &quot;src&quot; / &quot;sub_noise.rs&quot;,
+        &quot;pub fn noise() { let hardcore = recompute_score_v2; }\n&quot;,
+    )
+    write_lf(
+        rel_repo / &quot;tests&quot; / &quot;test_core.rs&quot;,
+        &quot;#[test]\nfn verifies_core() { assert_eq!(compute_score(), 42); }\n&quot;,
+    )
+
+    expected_rel_file = (
+        &quot;# RELATED `src/core.rs`\n\n&quot;
+        &quot;## Imports (1)\n&quot;
+        &quot;- src/helper.rs\n\n&quot;
+        &quot;## Importers (3) [3=import 2=qualified 1=ident]\n&quot;
+        &quot;- src/imp_only.rs (score 3)\n&quot;
+        &quot;- src/qual_core_only.rs (score 2)\n&quot;
+        &quot;- src/bare_core_only.rs (score 1)\n\n&quot;
+        &quot;## Tests (1)\n&quot;
+        &quot;- tests/test_core.rs\n\n&quot;
+        &quot;## Co-change (0)\n&quot;
+    )
+    p_rel_file = run_ap([&quot;search&quot;, &quot;--related&quot;, &quot;src/core.rs&quot;, &quot;.&quot;], cwd=rel_repo)
+    rel_file_txt = decode_utf8(p_rel_file.stdout, &quot;search --related file&quot;)
+    check(
+        p_rel_file.returncode == 0 and rel_file_txt == expected_rel_file and len(p_rel_file.stdout) == 254,
+        f&quot;file-mode output mismatch:\n{rel_file_txt!r}&quot;,
+    )
+
+    expected_rel_sym = (
+        &quot;# RELATED `src/core.rs`\n\n&quot;
+        &quot;## Imports (1)\n&quot;
+        &quot;- src/helper.rs\n\n&quot;
+        &quot;## Importers (4) [3=import 2=qualified 1=ident]\n&quot;
+        &quot;- src/imp_only.rs (score 3)\n&quot;
+        &quot;- src/qual_sym_only.rs (score 2)\n&quot;
+        &quot;- tests/test_core.rs (score 2)\n&quot;
+        &quot;- src/bare_sym_only.rs (score 1)\n\n&quot;
+        &quot;## Tests (1)\n&quot;
+        &quot;- tests/test_core.rs\n\n&quot;
+        &quot;## Co-change (0)\n&quot;
+    )
+    p_rel_sym = run_ap([&quot;search&quot;, &quot;--related&quot;, &quot;compute_score&quot;, &quot;.&quot;], cwd=rel_repo)
+    rel_sym_txt = decode_utf8(p_rel_sym.stdout, &quot;search --related symbol&quot;)
+    check(
+        p_rel_sym.returncode == 0 and rel_sym_txt == expected_rel_sym and len(p_rel_sym.stdout) == 283,
+        f&quot;symbol-mode output mismatch:\n{rel_sym_txt!r}&quot;,
+    )
+
+    rel_short = ws / &quot;rel_short&quot;
+    (rel_short / &quot;src&quot;).mkdir(parents=True)
+    write_lf(rel_short / &quot;src&quot; / &quot;ab.rs&quot;, &quot;pub fn ab() -&gt; u32 { 1 }\n&quot;)
+    write_lf(rel_short / &quot;src&quot; / &quot;c_imp.rs&quot;, &quot;use crate::ab::ab;\n&quot;)
+    write_lf(rel_short / &quot;src&quot; / &quot;c_qual.rs&quot;, &quot;pub fn g() -&gt; u32 { ab() }\n&quot;)
+    write_lf(rel_short / &quot;src&quot; / &quot;c_bare.rs&quot;, &quot;pub fn f() { let _ = ab; }\n&quot;)
+    expected_rel_short = (
+        &quot;# RELATED `src/ab.rs`\n\n&quot;
+        &quot;## Imports (0)\n\n&quot;
+        &quot;## Importers (1) [3=import 2=qualified 1=ident]\n&quot;
+        &quot;- src/c_imp.rs (score 3)\n\n&quot;
+        &quot;## Tests (0)\n\n&quot;
+        &quot;## Co-change (0)\n&quot;
+    )
+    p_rel_short = run_ap([&quot;search&quot;, &quot;--related&quot;, &quot;src/ab.rs&quot;, &quot;.&quot;], cwd=rel_short)
+    rel_short_txt = decode_utf8(p_rel_short.stdout, &quot;search --related 2-char&quot;)
+    check(
+        p_rel_short.returncode == 0 and rel_short_txt == expected_rel_short and len(p_rel_short.stdout) == 144,
+        f&quot;2-char stem output mismatch:\n{rel_short_txt!r}&quot;,
+    )
+    print(
+        &quot;search --related fixtures: PASS &quot;
+        &quot;(file=254 B, symbol=283 B, short_2char=144 B; observed 3/2/1 scores, sub_noise &amp; 2-char non-imports omitted, Co-change=0)&quot;
+    )
+
+    # 3a. error-hydrate: two-path outside-cwd fixture + exact +/-2 window in ap exec AND ap batch
+    hyd_ws = ws / &quot;hyd_ws&quot;
+    (hyd_ws / &quot;src&quot;).mkdir(parents=True)
+    outside = ws / &quot;outside_secret.rs&quot;
+    write_lf(outside, &quot;fn secret_outside() { /* OUTSIDE_SENTINEL */ }\n&quot;)
+    outside_abs_diag = f&quot;{outside.resolve().as_posix()}:1:1&quot;
+    write_lf(hyd_ws / &quot;src&quot; / &quot;inside_one.rs&quot;, &quot;fn inside_line_one() { /* INSIDE_L1_OK */ }\n&quot;)
+    write_lf(
+        hyd_ws / &quot;src&quot; / &quot;broken.rs&quot;,
+        &quot;\n&quot;.join(
+            [
+                &quot;fn line_one_out_of_window() {}&quot;,
+                &quot;fn line_two_in_window() {}&quot;,
+                &quot;fn line_three_in_window() {}&quot;,
+                &quot;fn broken_line() { let x = 1; }&quot;,
+                &quot;fn line_five_in_window() {}&quot;,
+                &quot;fn line_six_in_window() {}&quot;,
+                &quot;fn line_seven_out_of_window() {}&quot;,
+            ]
+        )
+        + &quot;\n&quot;,
+    )
+    emit_err = hyd_ws / &quot;emit_err.py&quot;
+    write_lf(
+        emit_err,
+        &quot;import sys\n&quot;
+        &quot;print(&#x27;  --&gt; src/broken.rs:4:5&#x27;)\n&quot;
+        &quot;print(&#x27;  --&gt; src/inside_one.rs:1:1&#x27;)\n&quot;
+        &quot;print(&#x27;  --&gt; ../outside_secret.rs:1:1&#x27;)\n&quot;
+        f&quot;print(&#x27;  --&gt; {outside_abs_diag}&#x27;)\n&quot;
+        &quot;sys.exit(1)\n&quot;,
+    )
+
+    def assert_hydrated(text: str, label: str) -&gt; None:
+        check(&quot;[ap hydrate]&quot; in text, f&quot;missing [ap hydrate] in {label}: {text!r}&quot;)
+        pre_hyd, hyd_block = text.split(&quot;[ap hydrate]&quot;, 1)
+        emitted_diags = [
+            m.strip() for m in re.findall(r&quot;^\s*--&gt;\s+(.+)$&quot;, pre_hyd, flags=re.MULTILINE)
+        ]
+        check(
+            emitted_diags
+            == [&quot;src/broken.rs:4:5&quot;, &quot;src/inside_one.rs:1:1&quot;, &quot;../outside_secret.rs:1:1&quot;, outside_abs_diag],
+            f&quot;{label} unexpected pre-hydrate diagnostics: {emitted_diags!r}&quot;,
+        )
+        check(
+            hyd_block.startswith(&quot; source context for 2 error locus(es) (±2):\n&quot;),
+            f&quot;{label} unexpected hydrate summary header: {hyd_block!r}&quot;,
+        )
+        headers = re.findall(r&quot;^── ([^─]+?) ──$&quot;, hyd_block, flags=re.MULTILINE)
+        check(headers == [&quot;src/broken.rs:4&quot;, &quot;src/inside_one.rs:1&quot;], f&quot;{label} headers: {headers!r}&quot;)
+        broken_sec, inside_one_sec = hyd_block.split(&quot;── src/broken.rs:4 ──\n&quot;, 1)[1].split(
+            &quot;── src/inside_one.rs:1 ──\n&quot;, 1
+        )
+        broken_lines = re.findall(r&quot;^([&gt; ])\s*(\d+) \| (.*)$&quot;, broken_sec, flags=re.MULTILINE)
+        check(
+            broken_lines
+            == [
+                (&quot; &quot;, &quot;2&quot;, &quot;fn line_two_in_window() {}&quot;),
+                (&quot; &quot;, &quot;3&quot;, &quot;fn line_three_in_window() {}&quot;),
+                (&quot;&gt;&quot;, &quot;4&quot;, &quot;fn broken_line() { let x = 1; }&quot;),
+                (&quot; &quot;, &quot;5&quot;, &quot;fn line_five_in_window() {}&quot;),
+                (&quot; &quot;, &quot;6&quot;, &quot;fn line_six_in_window() {}&quot;),
+            ],
+            f&quot;{label} broken.rs window mismatch: {broken_lines!r}&quot;,
+        )
+        inside_one_lines = re.findall(r&quot;^([&gt; ])\s*(\d+) \| (.*)$&quot;, inside_one_sec, flags=re.MULTILINE)
+        check(
+            inside_one_lines == [(&quot;&gt;&quot;, &quot;1&quot;, &quot;fn inside_line_one() { /* INSIDE_L1_OK */ }&quot;)],
+            f&quot;{label} inside_one.rs window mismatch: {inside_one_lines!r}&quot;,
+        )
+        for excluded in (&quot;line_one_out_of_window&quot;, &quot;line_seven_out_of_window&quot;, &quot;OUTSIDE_SENTINEL&quot;, &quot;outside_secret&quot;):
+            check(excluded not in hyd_block, f&quot;{label} hydrate block leaked {excluded}: {hyd_block!r}&quot;)
+
+    p_hyd = run_ap([&quot;exec&quot;, &quot;--json&quot;, &quot;--&quot;, sys.executable, str(emit_err.resolve())], cwd=hyd_ws)
+    assert_hydrated(json.loads(decode_utf8(p_hyd.stdout, &quot;exec error-hydrate&quot;)).get(&quot;output&quot;, &quot;&quot;), &quot;exec&quot;)
+
+    batch_cmd = subprocess.list2cmdline([sys.executable, str(emit_err.resolve())])
+    spec_hyd = json.dumps({&quot;steps&quot;: [{&quot;id&quot;: &quot;fail_step&quot;, &quot;cmd&quot;: batch_cmd}]})
+    p_bhyd = run_ap([&quot;batch&quot;, &quot;--spec&quot;, spec_hyd, &quot;--json&quot;], cwd=hyd_ws)
+    assert_hydrated(json.loads(decode_utf8(p_bhyd.stdout, &quot;batch error-hydrate&quot;)).get(&quot;text&quot;, &quot;&quot;), &quot;batch&quot;)
+
+    # 3b. error-hydrate: 6 diagnostic format examples + 7th diagnostic omitted at 6-locus cap
+    hyd6_ws = ws / &quot;hyd6_ws&quot;
+    (hyd6_ws / &quot;src&quot;).mkdir(parents=True)
+    for fn in (&quot;f1.rs&quot;, &quot;f2.py&quot;, &quot;f3.ts&quot;, &quot;f4.ts&quot;, &quot;f5.js&quot;, &quot;f6.go&quot;, &quot;f7.go&quot;):
+        write_lf(hyd6_ws / &quot;src&quot; / fn, f&quot;// marker_{fn}\n&quot;)
+    emit6 = hyd6_ws / &quot;emit6.py&quot;
+    expected_6_lines = [
+        &#x27;  --&gt; src/f1.rs:1:1&#x27;,
+        &#x27;  File &quot;src/f2.py&quot;, line 1&#x27;,
+        &#x27;src/f3.ts(1,1): error TS2322: bad&#x27;,
+        &#x27;src/f4.ts:1:1 - error TS2322: bad&#x27;,
+        &#x27;    at run (src/f5.js:1:1)&#x27;,
+        &#x27;src/f6.go:1:1: undefined: x&#x27;,
+        &#x27;src/f7.go:1:1: seventh_locus_capped&#x27;,
+    ]
+    write_lf(emit6, &quot;import sys\n&quot; + &quot;\n&quot;.join(f&quot;print({s!r})&quot; for s in expected_6_lines) + &quot;\nsys.exit(1)\n&quot;)
+    p_hyd6 = run_ap([&quot;exec&quot;, &quot;--json&quot;, &quot;--&quot;, sys.executable, str(emit6.resolve())], cwd=hyd6_ws)
+    out6 = json.loads(decode_utf8(p_hyd6.stdout, &quot;exec 6-format hydrate&quot;)).get(&quot;output&quot;, &quot;&quot;)
+    pre6, hyd6_block = out6.split(&quot;[ap hydrate]&quot;, 1)
+    check(all(diag in pre6 for diag in expected_6_lines), &quot;missing expected diagnostic line in pre6&quot;)
+    headers6 = re.findall(r&quot;^── ([^─]+?) ──$&quot;, hyd6_block, flags=re.MULTILINE)
+    check(
+        headers6 == [&quot;src/f1.rs:1&quot;, &quot;src/f2.py:1&quot;, &quot;src/f3.ts:1&quot;, &quot;src/f4.ts:1&quot;, &quot;src/f5.js:1&quot;, &quot;src/f6.go:1&quot;]
+        and &quot;marker_f7.go&quot; not in hyd6_block,
+        f&quot;6-format / 6-locus cap mismatch: {headers6!r}&quot;,
+    )
+    print(
+        &quot;error-hydrate fixtures: PASS &quot;
+        &quot;(exec &amp; batch 2..=6/1..=1 windows, 2 outside paths omitted from hydrate block, 6 format examples hydrated, 7th omitted)&quot;
+    )
+
+    # 4. In-process batch with `ap search` + `ap read` (exec=0)
+    spec_in = json.dumps(
+        {
+            &quot;steps&quot;: [
+                {&quot;id&quot;: &quot;s1&quot;, &quot;cmd&quot;: &quot;ap search helper_fn src&quot;},
+                {&quot;id&quot;: &quot;r1&quot;, &quot;cmd&quot;: &quot;ap read src/core.rs --lines 1:2&quot;, &quot;depends_on&quot;: [&quot;s1&quot;]},
+            ]
+        }
+    )
+    p_bin = run_ap([&quot;batch&quot;, &quot;--spec&quot;, spec_in, &quot;--json&quot;], cwd=rel_repo)
+    j_bin = json.loads(decode_utf8(p_bin.stdout, &quot;batch builtin&quot;))
+    check(
+        j_bin[&quot;ok&quot;] is True
+        and all(s[&quot;mode&quot;] == &quot;builtin&quot; for s in j_bin[&quot;steps&quot;])
+        and &quot;builtin=2 exec=0&quot; in j_bin[&quot;text&quot;]
+        and &quot;compute_score&quot; in j_bin[&quot;text&quot;],
+        f&quot;unexpected batch builtin output: {j_bin}&quot;,
+    )
+    print(&quot;in-process ap batch: PASS (builtin=2 exec=0)&quot;)
+
+    # 5. MCP tools/call ap_read spill on two 400-line LF fixtures:
+    # Fixture A: 400 lines, every line padded via .ljust(40, ...) to exact 40 ASCII chars (+ 1 LF = 41 B/line -&gt; 400 * 41 = 16,400 B).
+    #   1 head + 180 pre-noise + 15 unique ERROR anchors + 1 duplicate ERROR anchor + 202 post-noise + 1 tail = 400 lines.
+    huge_file = hyd_ws / &quot;huge_output.log&quot;
+    lines = (
+        [&quot;HEAD_MARKER_ALPHA_&quot;.ljust(40, &quot;a&quot;)]
+        + [f&quot;noise_{i:04d}_&quot;.ljust(40, &quot;x&quot;) for i in range(180)]
+        + [f&quot;ERROR: anchor_{k:02d}_&quot;.ljust(40, &quot;y&quot;) for k in range(1, 16)]
+        + [&quot;ERROR: anchor_01_&quot;.ljust(40, &quot;y&quot;)]
+        + [f&quot;noise_{i:04d}_&quot;.ljust(40, &quot;x&quot;) for i in range(196, 398)]
+        + [&quot;TAIL_MARKER_OMEGA_&quot;.ljust(40, &quot;z&quot;)]
+    )
+    check(len(lines) == 400 and all(len(ln) == 40 for ln in lines), &quot;Fixture A must be 400 x 40-char lines&quot;)
+    raw_content = &quot;\n&quot;.join(lines) + &quot;\n&quot;
+    write_lf(huge_file, raw_content)
+    raw_sz = huge_file.stat().st_size
+    check(raw_sz == 16_400, f&quot;expected 400 * 41 = 16,400 B, got {raw_sz}&quot;)
+
+    # Fixture B: 400 lines with 12 wide 160-char ERROR anchors (.ljust(160, &quot;w&quot;)) to exercise the 1,600 B middle budget
+    wide_lines = (
+        [&quot;HEAD_MARKER_ALPHA_&quot;.ljust(40, &quot;a&quot;)]
+        + [f&quot;noise_{i:04d}_&quot;.ljust(40, &quot;x&quot;) for i in range(180)]
+        + [f&quot;ERROR: wide_{k:02d}_&quot;.ljust(160, &quot;w&quot;) for k in range(1, 13)]
+        + [f&quot;noise_{i:04d}_&quot;.ljust(40, &quot;x&quot;) for i in range(192, 398)]
+        + [&quot;TAIL_MARKER_OMEGA_&quot;.ljust(40, &quot;z&quot;)]
+    )
+    check(len(wide_lines) == 400, &quot;Fixture B must be 400 lines&quot;)
+    write_lf(hyd_ws / &quot;huge_wide.log&quot;, &quot;\n&quot;.join(wide_lines) + &quot;\n&quot;)
+
+    rpc = (
+        json.dumps(
+            {
+                &quot;jsonrpc&quot;: &quot;2.0&quot;,
+                &quot;id&quot;: 1,
+                &quot;method&quot;: &quot;initialize&quot;,
+                &quot;params&quot;: {
+                    &quot;protocolVersion&quot;: &quot;2024-11-05&quot;,
+                    &quot;capabilities&quot;: {},
+                    &quot;clientInfo&quot;: {&quot;name&quot;: &quot;repro&quot;, &quot;version&quot;: &quot;1.0&quot;},
+                },
+            }
+        )
+        + &quot;\n&quot;
+        + json.dumps(
+            {
+                &quot;jsonrpc&quot;: &quot;2.0&quot;,
+                &quot;id&quot;: 2,
+                &quot;method&quot;: &quot;tools/call&quot;,
+                &quot;params&quot;: {&quot;name&quot;: &quot;ap_read&quot;, &quot;arguments&quot;: {&quot;target&quot;: &quot;huge_output.log&quot;, &quot;lines&quot;: &quot;1:405&quot;}},
+            }
+        )
+        + &quot;\n&quot;
+        + json.dumps(
+            {
+                &quot;jsonrpc&quot;: &quot;2.0&quot;,
+                &quot;id&quot;: 3,
+                &quot;method&quot;: &quot;tools/call&quot;,
+                &quot;params&quot;: {&quot;name&quot;: &quot;ap_read&quot;, &quot;arguments&quot;: {&quot;target&quot;: &quot;huge_wide.log&quot;, &quot;lines&quot;: &quot;1:405&quot;}},
+            }
+        )
+        + &quot;\n&quot;
+    )
+    p_mcp = run_ap([&quot;mcp&quot;, &quot;--profile&quot;, &quot;core&quot;], cwd=hyd_ws, stdin_text=rpc)
+    check(p_mcp.returncode == 0, f&quot;mcp call failed: {p_mcp.stderr.decode(&#x27;utf-8&#x27;, errors=&#x27;replace&#x27;)}&quot;)
+    rpc_res = parse_rpc_by_id(decode_utf8(p_mcp.stdout, &quot;mcp tools/call&quot;))
+    check(1 in rpc_res and 2 in rpc_res and 3 in rpc_res, &quot;missing JSON-RPC ids 1/2/3&quot;)
+
+    full_call_txt = &quot;\n&quot;.join(c[&quot;text&quot;] for c in rpc_res[2].get(&quot;content&quot;, []) if c.get(&quot;type&quot;) == &quot;text&quot;)
+    call_bytes = len(full_call_txt.encode(&quot;utf-8&quot;))
+    check(call_bytes &lt;= 8_800, f&quot;Fixture A inline exceeded 8800B: {call_bytes}&quot;)
+    check(
+        &quot;HEAD_MARKER_ALPHA_&quot; in full_call_txt
+        and &quot;TAIL_MARKER_OMEGA_&quot; in full_call_txt
+        and (&quot;noise_0150_&quot;.ljust(40, &quot;x&quot;)) not in full_call_txt,
+        &quot;missing head/tail marker or failed to fold middle noise&quot;,
+    )
+    out_lines = full_call_txt.splitlines()
+    fold_idx = next(i for i, ln in enumerate(out_lines) if &quot;folded,&quot; in ln)
+    anchors_end = next(i for i in range(fold_idx + 1, len(out_lines)) if not out_lines[i].startswith(&quot;L&quot;))
+    head_zone_b = len(&quot;\n&quot;.join(out_lines[:fold_idx]).encode(&quot;utf-8&quot;))
+    anchor_zone_lines = out_lines[fold_idx + 1 : anchors_end]
+    tail_zone_b = len(&quot;\n&quot;.join(out_lines[anchors_end:-1]).encode(&quot;utf-8&quot;))
+    # Each numbered 40-char line (&quot;   57: &quot; = 7 B + 40 B body + 1 B LF) adds 48 B; adding one more exceeds 2,800 B.
+    check(head_zone_b &lt;= 2_800 &lt; head_zone_b + 48, f&quot;HEAD_BYTES bound mismatch: {head_zone_b}&quot;)
+    check(tail_zone_b &lt;= 2_800 &lt; tail_zone_b + 48, f&quot;TAIL_BYTES bound mismatch: {tail_zone_b}&quot;)
+    check(
+        len(anchor_zone_lines) == 12
+        and all(f&quot;ERROR: anchor_{k:02d}_&quot; in anchor_zone_lines[k - 1] for k in range(1, 13))
+        and all(f&quot;ERROR: anchor_{k:02d}_&quot; not in full_call_txt for k in range(13, 16)),
+        f&quot;MAX_ANCHORS=12 / dedup mismatch: {anchor_zone_lines!r}&quot;,
+    )
+
+    m = re.search(r&quot;\[ap spill:[^\n]*?saved to ([^\s|\]]+)&quot;, full_call_txt)
+    check(m is not None, f&quot;missing [ap spill: ... saved to &lt;path&gt;] hint in:\n{full_call_txt}&quot;)
+    spilled_path = Path(m.group(1))
+    check(
+        spilled_path.is_file()
+        and spilled_path.resolve().parent == spill_dir.resolve()
+        and re.fullmatch(r&quot;\d{10}_[0-9a-f]{8}\.txt&quot;, spilled_path.name) is not None,
+        f&quot;invalid spill file location/name: {spilled_path}&quot;,
+    )
+    expected_numbered = [
+        &quot;# READ `huge_output.log` [L1-L400 of 400 | utf-8]&quot;,
+        *[f&quot;{idx:5d}: {ln}&quot; for idx, ln in enumerate(lines, start=1)],
+    ]
+    spilled_lines = decode_utf8(spilled_path.read_bytes(), &quot;spilled file&quot;).splitlines()
+    check(len(spilled_lines) == 401 and spilled_lines == expected_numbered, &quot;spilled file line mismatch&quot;)
+
+    wide_txt = &quot;\n&quot;.join(c[&quot;text&quot;] for c in rpc_res[3].get(&quot;content&quot;, []) if c.get(&quot;type&quot;) == &quot;text&quot;)
+    check(len(wide_txt.encode(&quot;utf-8&quot;)) &lt;= 8_800, &quot;Fixture B inline exceeded 8800B&quot;)
+    w_lines = wide_txt.splitlines()
+    w_fold = next(i for i, ln in enumerate(w_lines) if &quot;folded,&quot; in ln)
+    w_end = next(i for i in range(w_fold + 1, len(w_lines)) if not w_lines[i].startswith(&quot;L&quot;))
+    w_anchors = w_lines[w_fold + 1 : w_end]
+    w_anchor_b = len(&quot;\n&quot;.join(w_anchors).encode(&quot;utf-8&quot;))
+    next_wide_b = len(w_anchors[0].encode(&quot;utf-8&quot;)) + 1
+    check(
+        0 &lt; len(w_anchors) &lt; 12 and w_anchor_b &lt;= 1_600 &lt; w_anchor_b + next_wide_b,
+        f&quot;MIDDLE_BYTES=1600 cap mismatch: count={len(w_anchors)} bytes={w_anchor_b}&quot;,
+    )
+    print(
+        &quot;MCP ap_read spill fixtures: PASS &quot;
+        &quot;(raw_lf=16400 B [400x41B], spilled_lines=401 exact, head/tail&lt;=2800B tight, anchors=12/15 deduped, wide_middle&lt;=1600B tight, inline&lt;=8800B)&quot;
+    )
+    print(&quot;PASS: verify_v2117.py all checks passed!&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+
+          <p>Captured stdout from a passing Windows 11 <code>x86_64</code> execution (<code>exit 0</code> on <code>ap 2.117.0</code>):</p>
+
+<pre><code class="language-text">MCP profiles: 5/5 exact (full=39/36887B/9222tok, core=11/12275B/-66.7%, scoped=6/7974B/-78.4%, audit=6/7875B/-78.7%, deferred=2/1462B/-96.0%)
+search --related fixtures: PASS (file=254 B, symbol=283 B, short_2char=144 B; observed 3/2/1 scores, sub_noise &amp; 2-char non-imports omitted, Co-change=0)
+error-hydrate fixtures: PASS (exec &amp; batch 2..=6/1..=1 windows, 2 outside paths omitted from hydrate block, 6 format examples hydrated, 7th omitted)
+in-process ap batch: PASS (builtin=2 exec=0)
+MCP ap_read spill fixtures: PASS (raw_lf=16400 B [400x41B], spilled_lines=401 exact, head/tail&lt;=2800B tight, anchors=12/15 deduped, wide_middle&lt;=1600B tight, inline&lt;=8800B)
+PASS: verify_v2117.py all checks passed!</code></pre>
+
+          <h2>Links</h2>
+
+          <ul>
+
+            <li>Release: <a href="https://github.com/xgbtxy/ap/releases/tag/v2.117.0" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap v2.117.0</code></a></li>
+
+            <li>Source tree: <a href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer"><code>xgbtxy/ap</code></a></li>
+
+            <li>Prior note (<code>v2.116.0</code>): <a href="https://xgbtxy.github.io/essays/ap-v2116-rfc-v155-primitives-and-blake3-audit.html" target="_blank" rel="noopener noreferrer"><code>ap-v2116-rfc-v155-primitives-and-blake3-audit</code></a></li>
+
+            <li>External minimal-repro PRs (<a href="https://github.com/search?q=author%3Axgbtxy+is%3Apr+is%3Amerged+-user%3Axgbtxy+is%3Apublic&amp;type=pullrequests" target="_blank" rel="noopener noreferrer">live GitHub PR search</a> &amp; <a href="https://xgbtxy.github.io/#proof" target="_blank" rel="noopener noreferrer">verified index</a>): <a href="https://github.com/PrefectHQ/fastmcp/pull/7101" target="_blank" rel="noopener noreferrer"><code>PrefectHQ/fastmcp#7101</code></a>, <a href="https://github.com/open-telemetry/opentelemetry-specification/pull/5429" target="_blank" rel="noopener noreferrer"><code>open-telemetry/opentelemetry-specification#5429</code></a>, <a href="https://github.com/open-telemetry/semantic-conventions-genai/pull/746" target="_blank" rel="noopener noreferrer"><code>open-telemetry/semantic-conventions-genai#746</code></a>, <a href="https://github.com/mark3labs/mcp-go/pull/1454" target="_blank" rel="noopener noreferrer"><code>mark3labs/mcp-go#1454</code></a></li>
+
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Yan Chen (xgbtxy) · <a href="../index.html" data-i18n="nav_home">Overview</a> · <a href="../ap/" data-i18n="nav_ap_product">ap Product</a> · <a href="index.html" data-i18n="nav_essays">Essays</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../feed.xml">RSS</a></span>
+        <span data-i18n="footer_meta">MIT Licensed · Zero trackers · Zero external CDNs · Pure static HTML/CSS/JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=6.2" defer></script>
+</body>
+</html>

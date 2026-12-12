@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling</title>
-  <meta name="version" content="6.1">
-  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.117.0 (MIT, 2,067+ downloads across 101 releases, 64 MB sharded workspace_cache + search --related 4-in-1 + 96.8 ms doctor --bench + -97.5% context cut + 150 ms orphan-pipe drain + 39-tool flat ap_run_batch DAG + 8,800 B ap digest 1h cache + 10-language Tree-sitter AST edits + offline 7-file EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl &amp; Art. 14 scaffolds + Post-Quantum CBOM + 28 CWE/MCP/Agent-Exploit/Agent-Poison guardrail rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + antigravity-sdk + dual .mcpb + 17.7 KiB VS Code/Cursor VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 coding-agent ap usage ledger, 39 stdio MCP tools, OpenSSF hardening), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, 2 live public Apify Store Standby MCP Actors, TokenRadar MIT LLM API cost calculator, 134 verified upstream PR/IETF artifacts (116 mainline merges across 68 repos incl. mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 &amp; 27 ASF / 11 OpenDAL + 18 Verified IETF errata), public technical comments submitted to NIST SP 800-108r2 &amp; SP 2400-102e2026, 13 public 1080p demos (incl. Ep 14 &amp; Ep 13), and 39 technical essays.">
+  <meta name="version" content="6.2">
+  <meta name="description" content="Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.117.0 (MIT, 2,124 downloads across 101 releases, 64 MB sharded workspace_cache + search --related 4-in-1 + error-hydrate + Head-Tail spill + 96.8 ms doctor --bench + -97.5% context cut + 150 ms orphan-pipe drain + 39-tool flat ap_run_batch DAG + 8,800 B ap digest 1h cache + 10-language Tree-sitter AST edits + offline 7-file EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl &amp; Art. 14 scaffolds + Post-Quantum CBOM + 28 CWE/MCP/Agent-Exploit/Agent-Poison guardrail rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + antigravity-sdk + dual .mcpb + 17.7 KiB VS Code/Cursor VSIX + OASIS SARIF 2.1.0 + 116-char SHA-256 GitHub Action + TensorBlock/awesome-mcp-servers#8132 merged + microsoft/winget-pkgs#498893 open + 8/8 coding-agent ap usage ledger, 39 stdio MCP tools, OpenSSF hardening), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers (incl. coingecko-longtail-agent v0.5.1 77/77, cf-x402-mcp v0.4.2 97/97, base-stock-sentinel-mcp v0.3.0 62/62, PayAPI Market 2/2 pending_review), 2 live public Apify Store Standby MCP Actors, TokenRadar MIT LLM API cost calculator, Gensyn x Delphi evidence mining (50/3 markets, 52/10 judged, 0/10 strikes), 137 verified upstream PR/IETF artifacts across 72 organizations (119 mainline merges across 71 repos incl. PrefectHQ/fastmcp#7101, open-telemetry/opentelemetry-specification#5429, open-telemetry/semantic-conventions-genai#746, mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 &amp; 27 ASF / 11 OpenDAL + 18 Verified IETF errata), public technical comments submitted to NIST SP 800-108r2 &amp; SP 2400-102e2026, 13 public 1080p demos (incl. Ep 14 &amp; Ep 13), and 40 technical essays.">
   <link rel="canonical" href="https://xgbtxy.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Yan Chen (xgbtxy) — Engineering Notes" href="https://xgbtxy.github.io/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yan Chen (xgbtxy)">
   <meta property="og:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta property="og:description" content="Maintainer of xgbtxy/ap v2.117.0 (MIT pure-Rust, 2,067+ downloads across 101 releases, 64 MB workspace_cache + search --related + 96.8 ms doctor --bench + -97.5% context cut + 150ms pipe drain + 39-tool run_batch DAG + offline 7-file BLAKE3 EU CRA --cra-pack SBOM+CBOM + 10-lang PQC CBOM + 28 CWE/MCP/Agent/Poison rules + offline SOC 2/CISA/MCP report + antigravity-sdk + 17.7 KiB VS Code VSIX + SARIF 2.1.0 + GitHub Action), 13 Official MCP Registry servers, 4 live Cloudflare x402 v2 Workers, 2 public Apify Store Actors, TokenRadar MIT LLM cost calculator, 134 verified upstream PR/IETF artifacts (incl. mcp-go#1454, Envoy#49961, OpenDAL#9742, Echo#3251 &amp; 27 ASF), 13 public 1080p demos, and 39 technical essays.">
+  <meta property="og:description" content="Maintainer of xgbtxy/ap v2.117.0 (MIT pure-Rust, 2,124 downloads across 101 releases, 64 MB workspace_cache + search --related + error-hydrate + Head-Tail spill + 96.8 ms doctor --bench + -97.5% context cut + 150ms pipe drain + 39-tool run_batch DAG + offline 7-file BLAKE3 EU CRA --cra-pack SBOM+CBOM + 10-lang PQC CBOM + 28 CWE/MCP/Agent/Poison rules + offline SOC 2/CISA/MCP report + antigravity-sdk + 17.7 KiB VS Code VSIX + SARIF 2.1.0 + 116-char GitHub Action + winget#498893), 13 Official MCP Registry servers, 4 live Cloudflare x402 v2 Workers, 2 public Apify Store Actors, TokenRadar MIT LLM cost calculator, 137 verified upstream PR/IETF artifacts across 72 orgs (119 merges across 71 repos incl. fastmcp#7101, otel-spec#5429, otel-genai#746, mcp-go#1454, Envoy#49961, OpenDAL#9742 &amp; 27 ASF + 18 IETF errata), 13 public 1080p demos, and 40 technical essays.">
     <meta property="og:image" content="https://xgbtxy.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://xgbtxy.github.io/og-card.png">
   <meta name="twitter:creator" content="@yan179539549809">
   <meta name="twitter:title" content="Yan Chen (xgbtxy) — Rust &amp; Deterministic Coding-Agent Tooling">
-  <meta name="twitter:description" content="xgbtxy/ap v2.117.0 (MIT · 2,067+ dls / 101 rels · 64 MB workspace_cache + search --related + 96.8 ms bench + -97.5% tokens + 7-file BLAKE3 EU CRA --cra-pack + 10-lang PQC CBOM + 28 Rules + SOC 2 report + 17.7 KiB VSIX · 39 MCP tools), 13 Official MCP Registry servers, 4 live x402 v2 Workers, 2 public Apify Store Actors, TokenRadar, 134 verified PR/IETF artifacts (mcp-go#1454, Envoy#49961, OpenDAL#9742, Echo#3251 &amp; 27 ASF), 13 demos, and 39 essays.">
+  <meta name="twitter:description" content="xgbtxy/ap v2.117.0 (MIT · 2,124 dls / 101 rels · 64 MB workspace_cache + search --related + error-hydrate + spill + 96.8 ms bench + -97.5% tokens + 7-file BLAKE3 EU CRA --cra-pack + 10-lang PQC CBOM + 28 Rules + 17.7 KiB VSIX · 39 MCP tools), 13 Official MCP Registry servers, 4 live x402 v2 Workers, 2 public Apify Store Actors, TokenRadar, 137 verified PR/IETF artifacts across 72 orgs (fastmcp#7101, otel-spec#5429, otel-genai#746, mcp-go#1454, Envoy#49961 &amp; 27 ASF), 13 demos, and 40 essays.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2334d399' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2334d399'%3Eap%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=5.7">
   <script type="application/ld+json">
@@ -34,7 +34,7 @@
         "name": "Yan Chen",
         "alternateName": "xgbtxy",
         "url": "https://xgbtxy.github.io/",
-        "description": "Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.117.0 (MIT, 2,067+ downloads across 101 releases, 64 MB sharded workspace_cache + search --related 4-in-1 + 96.8 ms doctor --bench, 150ms orphan-pipe drain, 39-tool flat ap_run_batch DAG, 8,800 B ap digest 1h cache, offline 7-file EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl & Art. 14 scaffolds + 10-language Post-Quantum CBOM + 28 context-guarded CWE/MCP/Agent-Exploit/Agent-Poison rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + antigravity-sdk + dual .mcpb + 17.7 KiB VS Code/Cursor VSIX + OASIS SARIF 2.1.0 + SHA-256 GitHub Action + 8/8 agent ap usage ledger, OpenSSF cargo-audit/cargo-fuzz, 39 stdio MCP tools), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers, 2 live public Apify Store Standby MCP Actors, TokenRadar MIT LLM API cost calculator, Gensyn x Delphi evidence mining, docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 134 verified upstream PR/IETF artifacts (116 mainline merges across 68 repos incl. mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 & 27 ASF / 11 OpenDAL + 18 Verified IETF errata), public technical comments submitted to NIST SP 800-108r2 & SP 2400-102e2026, signed Google Individual CLA, 13 public 1080p demos (incl. Ep 14 & Ep 13), and 39 technical essays.",
+        "description": "Independent Rust and AI tooling builder. Maintainer of xgbtxy/ap v2.117.0 (MIT, 2,124 downloads across 101 releases, 64 MB sharded workspace_cache + search --related 4-in-1 + error-hydrate + Head-Tail spill + 96.8 ms doctor --bench, 150ms orphan-pipe drain, 39-tool flat ap_run_batch DAG, 8,800 B ap digest 1h cache, offline 7-file EU CRA --cra-pack CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl & Art. 14 scaffolds + 10-language Post-Quantum CBOM + 28 context-guarded CWE/MCP/Agent-Exploit/Agent-Poison rules + offline SOC 2/CISA/OWASP MCP compliance evidence report + antigravity-sdk + dual .mcpb + 17.7 KiB VS Code/Cursor VSIX + OASIS SARIF 2.1.0 + 116-char SHA-256 GitHub Action + TensorBlock/awesome-mcp-servers#8132 merged + microsoft/winget-pkgs#498893 open + 8/8 agent ap usage ledger, OpenSSF cargo-audit/cargo-fuzz, 39 stdio MCP tools), 13 Official MCP Registry servers (io.github.xgbtxy/*), 4 live Cloudflare x402 v2 Workers (coingecko-longtail-agent v0.5.1 77/77, cf-x402-mcp v0.4.2 97/97, base-stock-sentinel-mcp v0.3.0 62/62, solana-perps-pred-sentinel v0.2.0, PayAPI Market 2/2 pending_review), 2 live public Apify Store Standby MCP Actors, TokenRadar MIT LLM API cost calculator, Gensyn x Delphi evidence mining (50/3 markets, 52/10 judged, 0/10 strikes), docker/mcp-registry#8343, 10/10 zero-warning x402scan endpoints, 137 verified upstream PR/IETF artifacts across 72 organizations (119 mainline merges across 71 repos incl. PrefectHQ/fastmcp#7101, open-telemetry/opentelemetry-specification#5429, open-telemetry/semantic-conventions-genai#746, mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 & 27 ASF / 11 OpenDAL + 18 Verified IETF errata), public technical comments submitted to NIST SP 800-108r2 & SP 2400-102e2026, signed Google Individual CLA, 13 public 1080p demos (incl. Ep 14 & Ep 13), and 40 technical essays.",
         "sameAs": [
           "https://github.com/xgbtxy",
           "https://x.com/yan179539549809",
@@ -51,7 +51,7 @@
         "programmingLanguage": "Rust",
         "license": "https://opensource.org/licenses/MIT",
         "version": "2.117.0",
-        "description": "Single pure-Rust deterministic CLI, 7-file BLAKE3 EU CRA CycloneDX 1.6 SBOM+CBOM & Post-Quantum static security scanner uniting 7 core crates, 64 MB sharded workspace_cache + file watcher, ap search --related 4-in-1 lookup, error-hydrate + 3-zone Head-Tail spill, 96.8 ms ap doctor --bench, 150ms orphan-pipe drain, pre-flight redline-gated ap batch / ap_run_batch DAG, 8,800 B 1h cached ap digest, 127.0.0.1 ap ui, offline 7-file EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl + unofficial Art. 14 24h/72h scaffolds + MANIFEST.sha256), 10-language PQC CBOM (--pqc/--cbom), 28 context-guarded rules (14 CWE + 7 SDK-gated MCP + 4 Agent-Exploit w/ OAuth/id_token + 3 Counter-BLA/IPI Poison + OASIS SARIF 2.1.0 + offline SOC 2/CISA/OWASP MCP --compliance-report + --rulepack + SHA-256 GitHub Action), antigravity-sdk, 17.7 KiB zero-dep Workspace-Trust VS Code/Cursor VSIX, 8/8 coding-agent offline usage ledger, OpenSSF cargo-audit/cargo-fuzz hardening, 10 AST languages, depth-4 inter-procedural Solidity/Vyper CEI tracer, bundled SQLite FTS5 sieve + 1-shot synaptic co-read recall memory graph, 39 flat stdio MCP tools (scoped -79.4% / deferred 366 tok -96.0%), Hashline edits, TTL file leases, and dual mcpb + multi-arch GHCR OCI MCP distribution.",
+        "description": "Single pure-Rust deterministic CLI, 7-file BLAKE3 EU CRA CycloneDX 1.6 SBOM+CBOM & Post-Quantum static security scanner uniting 7 core crates, 64 MB sharded workspace_cache + file watcher, ap search --related 4-in-1 lookup, error-hydrate + 3-zone Head-Tail spill, 96.8 ms ap doctor --bench, 150ms orphan-pipe drain, pre-flight redline-gated ap batch / ap_run_batch DAG, 8,800 B 1h cached ap digest, 127.0.0.1 ap ui, offline 7-file EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM, pure-Rust BLAKE3 audit.chain.jsonl + unofficial Art. 14 24h/72h scaffolds + MANIFEST.sha256), 10-language PQC CBOM (--pqc/--cbom), 28 context-guarded rules (14 CWE + 7 SDK-gated MCP + 4 Agent-Exploit w/ OAuth/id_token + 3 Counter-BLA/IPI Poison + OASIS SARIF 2.1.0 + offline SOC 2/CISA/OWASP MCP --compliance-report + --rulepack + 116-char SHA-256 GitHub Action), antigravity-sdk, 17.7 KiB zero-dep Workspace-Trust VS Code/Cursor VSIX, 8/8 coding-agent offline usage ledger, OpenSSF cargo-audit/cargo-fuzz hardening, 10 AST languages, depth-4 inter-procedural Solidity/Vyper CEI tracer, bundled SQLite FTS5 sieve + 1-shot synaptic co-read recall memory graph, 39 flat stdio MCP tools (scoped -78.4% / deferred 366 tok -96.0%), Hashline edits, TTL file leases, and dual mcpb + multi-arch GHCR OCI MCP distribution.",
         "author": { "@id": "https://xgbtxy.github.io/#person" }
       },
       {
@@ -111,7 +111,7 @@
       <div class="container">
         <div class="status-pill">
           <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="hero_status">MIT · Pure Rust · ap v2.117.0 (2,067+ dls · 101 rels · 64 MB Cache + BLAKE3 EU CRA + Batch DAG + 28 Rules + VSIX) · 13 MCP Registry · 134 PR/IETF (27 ASF) · 13 Demos · 39 Essays</span>
+          <span data-i18n="hero_status">MIT · Pure Rust · ap v2.117.0 (2,124 dls · 101 rels · 64 MB Cache + BLAKE3 EU CRA + Batch DAG + 28 Rules + VSIX) · 13 MCP Registry · 137 PR/IETF (27 ASF) · 13 Demos · 40 Essays</span>
         </div>
 
         <h1 data-i18n="hero_title">Yan Chen (xgbtxy)</h1>
@@ -156,21 +156,21 @@
           </a>
         </div>
 
-        <div class="proof-strip">
+        <div class="proof-strip" id="proof">
           <div class="proof-cell">
             <div class="proof-value emerald tabular">v2.117.0</div>
-            <div class="proof-label" data-i18n="proof_1_label">xgbtxy/ap · 2,067+ dls (101 rels) · 64 MB Cache + BLAKE3 EU CRA + 28 Rules + SOC 2</div>
+            <div class="proof-label" data-i18n="proof_1_label">xgbtxy/ap · 2,124 dls (101 rels) · 64 MB Cache + BLAKE3 EU CRA + 28 Rules + winget#498893</div>
           </div>
           <div class="proof-cell">
-            <div class="proof-value tabular">134 Verified</div>
-            <div class="proof-label" data-i18n="proof_2_label">116 mainline merges (mcp-go#1454, Envoy#49961, OpenDAL#9742, Echo#3251 &amp; 27 ASF) + 18 IETF errata</div>
+            <div class="proof-value tabular">137 Verified</div>
+            <div class="proof-label" data-i18n="proof_2_label">119 mainline merges across 71 repos (fastmcp#7101, otel-spec#5429, otel-genai#746, mcp-go#1454 &amp; 27 ASF) + 18 IETF errata</div>
           </div>
           <div class="proof-cell">
             <div class="proof-value tabular">13 MCP · 4 x402</div>
             <div class="proof-label" data-i18n="proof_3_label">13 Official MCP Registry · 4 x402 Workers · 2 Public Apify Store Actors</div>
           </div>
           <div class="proof-cell">
-            <div class="proof-value tabular">39 Essays</div>
+            <div class="proof-value tabular">40 Essays</div>
             <div class="proof-label" data-i18n="proof_4_label">Technical essays · 13 isolated 1080p demos (incl. Ep 14 &amp; Ep 13)</div>
           </div>
         </div>
@@ -188,7 +188,7 @@
             </p>
           </div>
           <div class="link-pills" style="margin-bottom: 0;">
-            <a class="pill-link primary" href="essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html">v0.5.0 Blinks &amp; Standby MCP Guide -&gt;</a>
+            <a class="pill-link primary" href="essays/solana-blinks-coingecko-megafilter-and-apify-standby-mcp.html">v0.5.1 Blinks &amp; Standby MCP Guide -&gt;</a>
             <a class="pill-link" href="essays/try-x402-mcp-and-apify-actors-in-60s.html" data-i18n="store_cta_guide">60-Second Quickstart Guide -&gt;</a>
           </div>
         </div>
@@ -200,7 +200,7 @@
               <div class="store-item">
                 <div class="store-item-head">
                   <strong>cf-x402-mcp v0.4.2</strong>
-                  <span class="store-price">Base USDC · $0.01–$0.02 · ?sample=true $0</span>
+                  <span class="store-price">Base USDC · $0.01–$0.02 · 97/97 Tests · PayAPI Submitted</span>
                 </div>
                 <p>6 developer &amp; ops tools: <code>ci_log_sieve</code>, <code>web_md_distill</code>, <code>x402_endpoint_audit</code>, <code>repo_sec_triage</code>, <code>llm_cost_router</code>, <code>market_edge_feed</code>.</p>
                 <div class="store-links">
@@ -213,8 +213,8 @@
 
               <div class="store-item">
                 <div class="store-item-head">
-                  <strong>coingecko-longtail-agent v0.5.0</strong>
-                  <span class="store-price">Solana USDC · Free /price-check + $0.02 /premium</span>
+                  <strong>coingecko-longtail-agent v0.5.1</strong>
+                  <span class="store-price">Solana USDC · Free /price-check + $0.02 /premium · 77/77 + 3/3 Live</span>
                 </div>
                 <p>8 CoinGecko Pro Onchain feeds incl. <code>megafilter</code>, Jupiter <code>/price-check</code> swap gate (<code>SAFE/WARN/BLOCK</code>), <code>/why-moved</code> 300-trade wash forensics, keyless Solana Actions v2 Blinks (<code>2.1.3</code>) &amp; 5-tool <code>/mcp</code> (<em>Data by CoinGecko API</em>).</p>
                 <div class="store-links">
@@ -228,7 +228,7 @@
               <div class="store-item">
                 <div class="store-item-head">
                   <strong>base-stock-sentinel-mcp v0.3.0</strong>
-                  <span class="store-price">Base USDC · $0.01–$0.02 · Free /api/catalog</span>
+                  <span class="store-price">Base USDC · $0.01–$0.02 · 62/62 Tests · PayAPI Submitted</span>
                 </div>
                 <p>478 Coinbase Base B20 tokenized stocks: multiplier drift radar (incl. SNDKc 8x), KKT multi-pool DEX split &amp; TWAP planner.</p>
                 <div class="store-links">
@@ -343,27 +343,27 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
             <div class="qs-tabs" role="group" aria-label="MCP Profiles">
               <button type="button" class="qs-tab" data-qs-profile="scoped" aria-pressed="true">scoped (6)</button>
               <button type="button" class="qs-tab" data-qs-profile="audit" aria-pressed="false">audit (6 · RO)</button>
-              <button type="button" class="qs-tab" data-qs-profile="core" aria-pressed="false">core (10)</button>
+              <button type="button" class="qs-tab" data-qs-profile="core" aria-pressed="false">core (11)</button>
               <button type="button" class="qs-tab" data-qs-profile="deferred" aria-pressed="false">deferred (2)</button>
-              <button type="button" class="qs-tab" data-qs-profile="full" aria-pressed="false">full (38)</button>
+              <button type="button" class="qs-tab" data-qs-profile="full" aria-pressed="false">full (39)</button>
             </div>
             <div class="qs-metrics">
               <div class="qs-stat">
-                <div class="qs-stat-val tabular" id="qs-prof-bytes">7,609 B</div>
+                <div class="qs-stat-val tabular" id="qs-prof-bytes">7,974 B</div>
                 <div class="qs-stat-lbl" data-i18n="qs_stat_bytes">Schema Bytes</div>
               </div>
               <div class="qs-stat">
-                <div class="qs-stat-val tabular" id="qs-prof-save">-78.8%</div>
-                <div class="qs-stat-lbl" data-i18n="qs_stat_save">vs. full (35,877 B)</div>
+                <div class="qs-stat-val tabular" id="qs-prof-save">-78.4%</div>
+                <div class="qs-stat-lbl" data-i18n="qs_stat_save">vs. full (36,887 B)</div>
               </div>
               <div class="qs-stat">
-                <div class="qs-stat-val tabular" id="qs-prof-tok">~1,903 tok</div>
+                <div class="qs-stat-val tabular" id="qs-prof-tok">~1,994 tok</div>
                 <div class="qs-stat-lbl" data-i18n="qs_stat_tok">Est. Prefix (ceil B/4)</div>
               </div>
             </div>
-            <div class="qs-bar-track" aria-hidden="true"><div class="qs-bar-fill" id="qs-prof-bar" style="width: 21.2%;"></div></div>
+            <div class="qs-bar-track" aria-hidden="true"><div class="qs-bar-fill" id="qs-prof-bar" style="width: 21.6%;"></div></div>
             <div class="qs-note">
-              <strong class="mono">prefix_sha256:</strong> <code id="qs-prof-sha">28e5e98290162193…</code>
+              <strong class="mono">prefix_sha256:</strong> <code id="qs-prof-sha">e79d441c333bae67…</code>
               &nbsp;·&nbsp; <code id="qs-prof-cmd">ap mcp --profile scoped</code>
             </div>
             <div class="qs-chips" id="qs-prof-tools">
@@ -751,9 +751,27 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
         <div class="essay-stack">
           <article class="essay-feature-card">
             <div class="essay-meta">
+              <span class="badge emerald">2026-12-12</span>
+              <span class="badge">~9 min read</span>
+              <span class="badge">Essay #40 · New</span>
+              <span class="badge">Rust · CLI · MCP · Workspace Cache · ap v2.117.0</span>
+            </div>
+            <h3 class="essay-feature-title"><a href="essays/ap-v2117-workspace-cache-related-hydrate-spill.html">Sharded Workspace Caching, Related-File Discovery, and Budgeted Error Hydration in ap v2.117.0</a></h3>
+            <p class="essay-feature-sub">Source-inspected contracts, fixture-scoped Windows 11 CLI/MCP assertions, single-host exploratory timings, and a reproducible verification script (verify_v2117.py) for xgbtxy/ap v2.117.0 (101st release: 64 MiB sharded WorkspaceCache, 4-section ap search --related, cwd-fenced error-hydrate, and head/middle/tail MCP spill fold).</p>
+            <div class="essay-actions"><div class="link-pills" style="margin-bottom: 0;">
+              <a class="pill-link primary" href="essays/ap-v2117-workspace-cache-related-hydrate-spill.html">Read Essay #40 -&gt;</a>
+              <a class="pill-link" href="https://github.com/xgbtxy/ap/releases/tag/v2.117.0" target="_blank" rel="noopener noreferrer">Release v2.117.0</a>
+              <a class="pill-link" href="https://www.youtube.com/watch?v=gDi2ItMTBoA" target="_blank" rel="noopener noreferrer">Watch YT Ep 14 (1080p)</a>
+              <a class="pill-link" href="ap/">ap Product &amp; 28 Rules</a>
+              <a class="pill-link" href="ap/showcase.gif">showcase.gif (146 KB)</a>
+            </div></div>
+          </article>
+
+          <article class="essay-feature-card">
+            <div class="essay-meta">
               <span class="badge emerald">2026-12-11</span>
               <span class="badge">~9 min read</span>
-              <span class="badge">Essay #39 · New</span>
+              <span class="badge">Essay #39</span>
               <span class="badge">Rust · CLI · Security · BLAKE3 · ap v2.116.0</span>
             </div>
             <h3 class="essay-feature-title"><a href="essays/ap-v2116-rfc-v155-primitives-and-blake3-audit.html">Bounded Pipe Drains, Batch DAGs, and BLAKE3 Audit Chains in ap v2.116.0</a></h3>
@@ -1529,8 +1547,8 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
               <h3 class="flagship-title">xgbtxy/ap <span class="mono">v2.117.0</span></h3>
               <div class="badge-row">
                 <span class="badge emerald">MIT License</span>
-                <span class="badge emerald">2,067+ Release Downloads (101 Releases)</span>
-                <span class="badge emerald">64 MB Workspace Cache + search --related + 96.8 ms doctor --bench</span>
+                <span class="badge emerald">2,124 Release Downloads (101 Releases)</span>
+                <span class="badge emerald">64 MB Workspace Cache + search --related + error-hydrate + Spill + 96.8 ms doctor --bench</span>
                 <span class="badge emerald">-97.5% Context Cut (53,511 -&gt; 1,320 tok in 317.4 ms)</span>
                 <span class="badge emerald">Offline EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM &amp; Art. 14 24h/72h)</span>
                 <span class="badge emerald">10-Lang PQC CycloneDX 1.6 CBOM (--pqc / --cbom)</span>
@@ -1541,18 +1559,22 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
                 <span class="badge emerald">OpenSSF Hardening (cargo-audit 0-vuln · cargo-fuzz · SECURITY.md)</span>
                 <span class="badge emerald">13x Official MCP Registry · io.github.xgbtxy/*</span>
                 <span class="badge emerald">4 Live Cloudflare x402 v2 Workers &amp; 2 Public Apify Store Actors</span>
-                <span class="badge">Pure Rust · 38 MCP Tools (scoped -78.8% / deferred -95.9%)</span>
+                <span class="badge">Pure Rust · 39 MCP Tools (scoped -78.4% / deferred -96.0%)</span>
                 <span class="badge">10 AST Languages + Guard-Regression + Depth-4 CEI</span>
                 <span class="badge">Offline --rulepack + SQLite FTS5 + 1-Shot Synaptic Recall</span>
-                <span class="badge">Dual .mcpb + antigravity-sdk + Multi-Arch GHCR OCI + Homebrew/Scoop</span>
+                <span class="badge">Dual .mcpb + antigravity-sdk + Multi-Arch GHCR OCI + Homebrew/Scoop + winget#498893</span>
               </div>
             </div>
             <div class="action-links">
               <a class="action-pill" href="ap/">Product, 10s Showcase &amp; B2B Plans -&gt;</a>
               <a class="action-pill" href="https://github.com/xgbtxy/ap" target="_blank" rel="noopener noreferrer">Repository -&gt;</a>
               <a class="action-pill" href="https://github.com/xgbtxy/ap/releases/tag/v2.117.0" target="_blank" rel="noopener noreferrer">v2.117.0 Release -&gt;</a>
+              <a class="action-pill" href="essays/ap-v2117-workspace-cache-related-hydrate-spill.html">Essay #40 v2.117.0 Verifier -&gt;</a>
+              <a class="action-pill" href="essays/ap-v2116-rfc-v155-primitives-and-blake3-audit.html">Essay #39 BLAKE3 Verifier -&gt;</a>
               <a class="action-pill" href="https://github.com/xgbtxy/ap/releases/download/v2.114.0/ap-security-pqc-2.114.0.vsix" target="_blank" rel="noopener noreferrer">VS Code VSIX (17.7 KiB) -&gt;</a>
-              <a class="action-pill" href="https://github.com/xgbtxy/ap/blob/main/action.yml" target="_blank" rel="noopener noreferrer">GitHub Action (CRA+CBOM+SOC2+SARIF) -&gt;</a>
+              <a class="action-pill" href="https://github.com/xgbtxy/ap/blob/main/action.yml" target="_blank" rel="noopener noreferrer">GitHub Action (116c Marketplace) -&gt;</a>
+              <a class="action-pill" href="https://github.com/TensorBlock/awesome-mcp-servers/pull/8132" target="_blank" rel="noopener noreferrer">awesome-mcp-servers#8132 (Merged) -&gt;</a>
+              <a class="action-pill" href="https://github.com/microsoft/winget-pkgs/pull/498893" target="_blank" rel="noopener noreferrer">winget-pkgs#498893 (Open) -&gt;</a>
               <a class="action-pill" href="https://www.youtube.com/watch?v=gDi2ItMTBoA" target="_blank" rel="noopener noreferrer">YT Ep 14 (ap v2.117.0 Self-Bench &amp; BLAKE3) -&gt;</a>
               <a class="action-pill" href="https://www.youtube.com/watch?v=DBJFalraHbA" target="_blank" rel="noopener noreferrer">YT Ep 13 (ap v2.115.0 &amp; Poison Heuristics) -&gt;</a>
               <a class="action-pill" href="https://www.youtube.com/watch?v=5J9EF4ByerQ" target="_blank" rel="noopener noreferrer">YT Ep 12 (Fail-Closed Gates) -&gt;</a>
@@ -1577,7 +1599,7 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
           </div>
 
           <p class="section-desc" style="max-width: none; margin-top: 0;" data-i18n="flagship_desc">
-            Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) &amp; Move (.move) analyzers, depth-4 inter-procedural Solidity/Vyper CEI tracing (C3 super dispatch + typed using-for), embedded SQLite FTS5 sieve + co-read recall graph, 38 stdio MCP tools, 438 Rust tests, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.
+            Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) &amp; Move (.move) analyzers, depth-4 inter-procedural Solidity/Vyper CEI tracing (C3 super dispatch + typed using-for), embedded SQLite FTS5 sieve + co-read recall graph, 39 stdio MCP tools, 438 Rust tests, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.
           </p>
 
           <div class="metric-chips">
@@ -1604,10 +1626,10 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
           <article class="card">
             <div class="card-head">
               <h3>4 Live Cloudflare x402 v2 MCP Workers</h3>
-              <span class="badge emerald">13x MCP Registry · 205 Vitest · 10/10 x402scan</span>
+              <span class="badge emerald">13x MCP Registry · PayAPI 2/2 Submitted · 10/10 x402scan</span>
             </div>
             <p class="section-desc" style="margin: 0 0 12px; font-size: 14px;" data-i18n="x402_stack_desc">
-              Four stateless Streamable HTTP MCP Workers on Cloudflare: cf-x402-mcp v0.4.2 (Base USDC, 69 tests, 4.8 KB secret compaction), coingecko-longtail-agent v0.5.0 (Solana USDC, CoinGecko Pro megafilter, /price-check swap gate, /why-moved wash forensics &amp; Solana Actions v2 Blinks), base-stock-sentinel-mcp v0.3.0 (478 Base B20 equities, 37 tests), and solana-perps-pred-sentinel v0.2.0 (Solana L1 Anchor JLP/Drift verifier + pre-trade guard, 50 tests) — alongside 2 live public Apify Store Standby /mcp PPE Actors, io.github.xgbtxy/ap, delphi-evidence-miner, and 4 zero-dep .mcpb bundles.
+              Four stateless Streamable HTTP MCP Workers on Cloudflare: cf-x402-mcp v0.4.2 (Base USDC, 97/97 tests, 4.8 KB secret compaction, submitted to PayAPI Market pending_review), coingecko-longtail-agent v0.5.1 (Solana USDC, 77/77 tests + live 3/3, CoinGecko Pro megafilter, /price-check swap gate, /why-moved wash forensics &amp; Solana Actions v2 Blinks), base-stock-sentinel-mcp v0.3.0 (478 Base B20 equities, 62/62 tests, submitted to PayAPI Market pending_review), and solana-perps-pred-sentinel v0.2.0 (Solana L1 Anchor JLP/Drift verifier + pre-trade guard, 50/50 tests) — alongside 2 live public Apify Store Standby /mcp PPE Actors, io.github.xgbtxy/ap, delphi-evidence-miner (50/3 markets, 52/10 judged, 0/10 strikes), and 4 zero-dep .mcpb bundles.
             </p>
             <div class="action-links">
               <a class="action-pill" href="https://apify.com/xgbtxy/agent-docs-distiller" target="_blank" rel="noopener noreferrer">Apify: agent-docs-distiller -&gt;</a>
@@ -1617,7 +1639,7 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
               <a class="action-pill" href="essays/four-x402-mcp-workers-cloudflare-edge.html">Essay #21 Teardown -&gt;</a>
               <a class="action-pill" href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.xgbtxy" target="_blank" rel="noopener noreferrer">Official MCP Registry (13x) -&gt;</a>
               <a class="action-pill" href="https://github.com/xgbtxy/cf-x402-mcp" target="_blank" rel="noopener noreferrer">cf-x402-mcp v0.4.2 -&gt;</a>
-              <a class="action-pill" href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer">coingecko-longtail-agent v0.5.0 -&gt;</a>
+              <a class="action-pill" href="https://github.com/xgbtxy/coingecko-longtail-agent" target="_blank" rel="noopener noreferrer">coingecko-longtail-agent v0.5.1 -&gt;</a>
               <a class="action-pill" href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer">base-stock-sentinel-mcp v0.3.0 -&gt;</a>
               <a class="action-pill" href="https://github.com/xgbtxy/solana-perps-pred-sentinel" target="_blank" rel="noopener noreferrer">solana-perps-pred-sentinel v0.2.0 -&gt;</a>
               <a class="action-pill" href="https://github.com/xgbtxy/delphi-evidence-miner" target="_blank" rel="noopener noreferrer">delphi-evidence-miner -&gt;</a>
@@ -1732,10 +1754,10 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
           <article class="card">
             <div class="card-head">
               <h3>xgbtxy/base-stock-sentinel-mcp</h3>
-              <span class="badge emerald">v0.3.0 · MCP Registry · 478 Base B20 Equities</span>
+              <span class="badge emerald">v0.3.0 · 62/62 Tests · 478 Base B20 Equities · PayAPI Submitted</span>
             </div>
             <p class="section-desc" style="margin: 0 0 12px; font-size: 14px;" data-i18n="bss_desc">
-              Stateless Cloudflare Worker MCP server (5 tools + free GET /api/catalog, 37/37 Vitest) across 478 paginated Coinbase Base B20 tokenized US equities: corporate-action multiplier != 1 drift radar (incl. SNDKc 8x), GeckoTerminal + DexScreener fallback, Base USDC x402 v2 settlement, and KKT/TWAP routing.
+              Stateless Cloudflare Worker MCP server (5 tools + free GET /api/catalog, 62/62 Vitest, submitted to PayAPI Market pending_review) across 478 paginated Coinbase Base B20 tokenized US equities: corporate-action multiplier != 1 drift radar (incl. SNDKc 8x), GeckoTerminal + DexScreener fallback, Base USDC x402 v2 settlement, and KKT/TWAP routing.
             </p>
             <div class="action-links">
               <a class="action-pill" href="https://github.com/xgbtxy/base-stock-sentinel-mcp" target="_blank" rel="noopener noreferrer">Repository -&gt;</a>
@@ -1764,10 +1786,10 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
           <article class="card">
             <div class="card-head">
               <h3>xgbtxy/delphi-evidence-miner</h3>
-              <span class="badge emerald">MIT · @gensyn-ai/gensyn-delphi-sdk v2.6.2</span>
+              <span class="badge emerald">MIT · @gensyn-ai/gensyn-delphi-sdk v2.6.2 · 50/3 Markets · 0/10 Strikes</span>
             </div>
             <p class="section-desc" style="margin: 0 0 12px; font-size: 14px;" data-i18n="dem_desc">
-              Zero-private-key verifiable evidence-mining agent for Gensyn x Delphi prediction markets (15 markets, 13 judged, positive standing yield) with atomic opposing-direction locks, deterministic SHA-256 idempotency, and primary-source URL reachability checks.
+              Zero-private-key verifiable evidence-mining agent for Gensyn x Delphi prediction markets (50/3 markets, 52/10 judged, 0/10 strikes, positive standing yield) with atomic opposing-direction locks, deterministic SHA-256 idempotency, and primary-source URL reachability checks.
             </p>
             <div class="action-links">
               <a class="action-pill" href="https://github.com/xgbtxy/delphi-evidence-miner" target="_blank" rel="noopener noreferrer">Repository -&gt;</a>
@@ -1842,11 +1864,47 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
         </div>
 
         <h3 class="subsection-title">
-          <span data-i18n="sub_prs">134 Verified Upstream PR &amp; IETF Artifacts (116 Mainline Merges Across 68 Repos incl. mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 &amp; 27 ASF / 11 OpenDAL + 18 Verified IETF Errata)</span>
+          <span data-i18n="sub_prs">137 Verified Upstream PR &amp; IETF Artifacts Across 72 Organizations (119 Mainline Merges Across 71 Repos incl. PrefectHQ/fastmcp#7101, open-telemetry/opentelemetry-specification#5429, open-telemetry/semantic-conventions-genai#746, mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 &amp; 27 ASF / 11 OpenDAL + 18 Verified IETF Errata)</span>
           <span class="badge emerald" data-i18n="recent_prs_label">Fresh Verified Merges · 2026-12-09 / 12-12</span>
         </h3>
 
         <div class="recent-pr-grid">
+          <a class="recent-pr-card" href="https://github.com/PrefectHQ/fastmcp/pull/7101" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="recent-pr-top">
+                <span>PYTHON · FASTMCP · MERGED</span>
+                <span class="tabular">2026-12-12</span>
+              </div>
+              <div class="recent-pr-id">PrefectHQ/fastmcp#7101</div>
+              <p class="recent-pr-desc" data-i18n="pr_fastmcp_7101_desc">Convert OpenAPI subschemas under Draft 2020-12 applicator keywords</p>
+            </div>
+            <span class="demo-cta">github.com/PrefectHQ/fastmcp/pull/7101 -&gt;</span>
+          </a>
+
+          <a class="recent-pr-card" href="https://github.com/open-telemetry/semantic-conventions-genai/pull/746" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="recent-pr-top">
+                <span>CNCF · OTEL GENAI · MERGED</span>
+                <span class="tabular">2026-12-12</span>
+              </div>
+              <div class="recent-pr-id">open-telemetry/semantic-conventions-genai#746</div>
+              <p class="recent-pr-desc" data-i18n="pr_otel_genai_746_desc">Scope gen_ai.client.operation.duration to explicitly listed operations</p>
+            </div>
+            <span class="demo-cta">github.com/open-telemetry/semantic-conventions-genai/pull/746 -&gt;</span>
+          </a>
+
+          <a class="recent-pr-card" href="https://github.com/open-telemetry/opentelemetry-specification/pull/5429" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="recent-pr-top">
+                <span>CNCF · OTEL SPEC · MERGED</span>
+                <span class="tabular">2026-12-12</span>
+              </div>
+              <div class="recent-pr-id">open-telemetry/opentelemetry-specification#5429</div>
+              <p class="recent-pr-desc" data-i18n="pr_otel_spec_5429_desc">Specify Boolean Values -&gt; AnyValue.bool_value mapping in AnyValue conversion rules</p>
+            </div>
+            <span class="demo-cta">github.com/open-telemetry/opentelemetry-specification/pull/5429 -&gt;</span>
+          </a>
+
           <a class="recent-pr-card" href="https://github.com/mark3labs/mcp-go/pull/1454" target="_blank" rel="noopener noreferrer">
             <div>
               <div class="recent-pr-top">
@@ -2217,6 +2275,9 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
               <span class="badge">Storage · Runtime · Mesh</span>
             </div>
             <div class="repo-tags">
+              <a class="repo-tag" href="https://github.com/envoyproxy/envoy" target="_blank" rel="noopener noreferrer">envoyproxy/envoy</a>
+              <a class="repo-tag" href="https://github.com/open-telemetry/opentelemetry-specification" target="_blank" rel="noopener noreferrer">opentelemetry-specification</a>
+              <a class="repo-tag" href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener noreferrer">semantic-conventions-genai</a>
               <a class="repo-tag" href="https://github.com/open-telemetry/opentelemetry-go" target="_blank" rel="noopener noreferrer">opentelemetry-go</a>
               <a class="repo-tag" href="https://github.com/cloudevents/spec" target="_blank" rel="noopener noreferrer">cloudevents/spec</a>
               <a class="repo-tag" href="https://github.com/etcd-io/bbolt" target="_blank" rel="noopener noreferrer">etcd-io/bbolt</a>
@@ -2238,6 +2299,8 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
               <span class="badge">Inference · MCP · A2A</span>
             </div>
             <div class="repo-tags">
+              <a class="repo-tag" href="https://github.com/PrefectHQ/fastmcp" target="_blank" rel="noopener noreferrer">PrefectHQ/fastmcp</a>
+              <a class="repo-tag" href="https://github.com/mark3labs/mcp-go" target="_blank" rel="noopener noreferrer">mark3labs/mcp-go</a>
               <a class="repo-tag" href="https://github.com/PrefectHQ/prefect" target="_blank" rel="noopener noreferrer">PrefectHQ/prefect</a>
               <a class="repo-tag" href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener noreferrer">microsoft/onnxruntime</a>
               <a class="repo-tag" href="https://github.com/huggingface/transformers" target="_blank" rel="noopener noreferrer">huggingface/transformers</a>
@@ -2590,6 +2653,6 @@ curl -s "https://solana-perps-pred-sentinel.yan8925298.workers.dev/api/pretrade-
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=5.7" defer></script>
+  <script src="app.js?v=6.2" defer></script>
 </body>
 </html>

@@ -268,13 +268,13 @@
       nav_quickstart: "Quickstart",
       qs_kicker: "30-Second Setup · ap v2.117.0",
       qs_title: "One-Command Install, EU CRA + PQC CBOM Scan & Scoped MCP Explorer",
-      qs_desc: "Install via Homebrew Tap, Scoop Bucket, Docker OCI, antigravity-sdk, or the 17.7 KiB VS Code/Cursor VSIX; run offline EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM & Art. 14 scaffolds) + 10-language PQC CBOM + 28 CWE/MCP/Agent-Exploit/Poison rules + offline SOC 2/CISA/OWASP MCP compliance reports or 8/8 coding-agent ap usage audits; or pick a fail-closed MCP profile cutting turn-1 schema bytes by up to 95.9%.",
+      qs_desc: "Install via Homebrew Tap, Scoop Bucket, Docker OCI, antigravity-sdk, or the 17.7 KiB VS Code/Cursor VSIX; run offline EU CRA --cra-pack (CycloneDX 1.6 SBOM+CBOM & Art. 14 scaffolds) + 10-language PQC CBOM + 28 CWE/MCP/Agent-Exploit/Poison rules + offline SOC 2/CISA/OWASP MCP compliance reports or 8/8 coding-agent ap usage audits; or pick a fail-closed MCP profile cutting turn-1 schema bytes by up to 96.0%.",
       qs_read_essay: "Explore v2.117.0 Release ->",
       qs_install_title: "1. Install or Wire MCP",
       qs_profile_title: "2. Pick Fail-Closed MCP Profile (Live v2.117.0)",
       qs_copy: "Copy",
       qs_stat_bytes: "Schema Bytes",
-      qs_stat_save: "vs. full (35,877 B)",
+      qs_stat_save: "vs. full (36,887 B)",
       qs_stat_tok: "Est. Prefix (ceil B/4)",
       nav_estimator: "Estimator",
       nav_sieve: "Sieve Demo",
@@ -284,15 +284,15 @@
       nav_kit: "Lite Kit",
       nav_tip: "Support / Tip",
       nav_home: "Overview",
-      hero_status: "MIT · Pure Rust · ap v2.117.0 (2,067+ dls · 101 rels · 64 MB Cache + BLAKE3 EU CRA + Batch DAG + 28 Rules + VSIX) · 13 MCP Registry · 134 PR/IETF (27 ASF) · 13 Demos · 39 Essays",
+      hero_status: "MIT · Pure Rust · ap v2.117.0 (2,124 dls · 101 rels · 64 MB Cache + BLAKE3 EU CRA + Batch DAG + 28 Rules + VSIX) · 13 MCP Registry · 137 PR/IETF (27 ASF) · 13 Demos · 40 Essays",
       hero_title: "Yan Chen (xgbtxy)",
       hero_sub:
         "Independent Rust & AI tooling builder focused on deterministic coding-agent primitives, upstream open-source fixes, and formal internet standards verification.",
       hero_quote:
         "\"I don't think technology has walls anymore—we're in the best era to learn quickly, pick up useful information, and build the right thing at the right time, hhh.\"",
       hero_pill_essay: "Flagship Essay",
-      proof_1_label: "xgbtxy/ap · 2,067+ dls (101 rels) · 64 MB Cache + BLAKE3 EU CRA + 28 Rules + SOC 2",
-      proof_2_label: "116 mainline merges (mcp-go#1454, Envoy#49961, OpenDAL#9742, Echo#3251 & 27 ASF) + 18 IETF errata",
+      proof_1_label: "xgbtxy/ap · 2,124 dls (101 rels) · 64 MB Cache + BLAKE3 EU CRA + 28 Rules + winget#498893",
+      proof_2_label: "119 mainline merges across 71 repos (fastmcp#7101, otel-spec#5429, otel-genai#746, mcp-go#1454 & 27 ASF) + 18 IETF errata",
       proof_3_label: "13 Official MCP Registry · 4 x402 Workers · 2 Public Apify Store Actors",
       proof_4_label: "Technical essays · 13 isolated 1080p demos (incl. Ep 14 & Ep 13)",
       est_kicker: "Interactive Benchmark Calculator",
@@ -380,9 +380,9 @@
       rec_desc:
         "Every item below maps to a public repository, merged upstream pull request, or authoritative standards record.",
       flagship_desc:
-        "Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) & Move (.move) analyzers, depth-4 inter-procedural Solidity/Vyper CEI tracing (C3 super dispatch + typed using-for), embedded SQLite FTS5 sieve + co-read recall graph, 38 stdio MCP tools, 438 Rust tests, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.",
+        "Single pure-Rust binary uniting 7 core crates (atlas, splice, probe, sieve, guard, recall, baton), 8 compiled Tree-sitter grammars (C/C++20/Go/JS/Py/Rust/Solidity/TS) + native Vyper (.vy/.vyi) & Move (.move) analyzers, depth-4 inter-procedural Solidity/Vyper CEI tracing (C3 super dispatch + typed using-for), embedded SQLite FTS5 sieve + co-read recall graph, 39 stdio MCP tools, 438 Rust tests, dual 5-platform .mcpb + multi-arch GHCR OCI distribution, and 100% community profile health via xgbtxy/.github.",
       x402_stack_desc:
-        "Four stateless Streamable HTTP MCP Workers on Cloudflare: cf-x402-mcp v0.4.2 (Base USDC, 69 tests, 4.8 KB secret compaction), coingecko-longtail-agent v0.5.0 (Solana USDC, CoinGecko Pro megafilter, /price-check swap gate, /why-moved wash forensics & Solana Actions v2 Blinks), base-stock-sentinel-mcp v0.3.0 (478 Base B20 equities, 37 tests), and solana-perps-pred-sentinel v0.2.0 (Solana L1 Anchor JLP/Drift verifier + pre-trade guard, 50 tests) — alongside 2 live public Apify Store Standby /mcp PPE Actors, io.github.xgbtxy/ap, delphi-evidence-miner, and 4 zero-dep .mcpb bundles.",
+        "Four stateless Streamable HTTP MCP Workers on Cloudflare: cf-x402-mcp v0.4.2 (Base USDC, 97/97 tests, 4.8 KB secret compaction, submitted to PayAPI Market pending_review), coingecko-longtail-agent v0.5.1 (Solana USDC, 77/77 tests + live 3/3, CoinGecko Pro megafilter, /price-check swap gate, /why-moved wash forensics & Solana Actions v2 Blinks), base-stock-sentinel-mcp v0.3.0 (478 Base B20 equities, 62/62 tests, submitted to PayAPI Market pending_review), and solana-perps-pred-sentinel v0.2.0 (Solana L1 Anchor JLP/Drift verifier + pre-trade guard, 50/50 tests) — alongside 2 live public Apify Store Standby /mcp PPE Actors, io.github.xgbtxy/ap, delphi-evidence-miner (50/3 markets, 52/10 judged, 0/10 strikes), and 4 zero-dep .mcpb bundles.",
       oag_desc:
         "Guardrail and deterministic verification layer for open agentic web workflows, with live interactive demo and upstream integration PR.",
       fcg_desc:
@@ -398,11 +398,11 @@
       oac_desc:
         "Zero-dep Open Agentic Website (OAW MVP 0.3, W3C WebMCP, NANDA, replay-guarded MessageChannel bridge & Streamable HTTP MCP) with 1-click Railway deployment (railway.toml + Dockerfile), 7/7 check_partner.mjs, and 12-model CostGuard & x402 vs. Stripe engine.",
       bss_desc:
-        "Stateless Cloudflare Worker MCP server (5 tools + free GET /api/catalog, 37/37 Vitest) across 478 paginated Coinbase Base B20 tokenized US equities: corporate-action multiplier != 1 drift radar (incl. SNDKc 8x), GeckoTerminal + DexScreener fallback, Base USDC x402 v2 settlement, and KKT/TWAP routing.",
+        "Stateless Cloudflare Worker MCP server (5 tools + free GET /api/catalog, 62/62 Vitest, submitted to PayAPI Market pending_review) across 478 paginated Coinbase Base B20 tokenized US equities: corporate-action multiplier != 1 drift radar (incl. SNDKc 8x), GeckoTerminal + DexScreener fallback, Base USDC x402 v2 settlement, and KKT/TWAP routing.",
       spps_desc:
         "Stateless Cloudflare Worker MCP server (6 paid tools + free catalog, 50/50 Vitest) decoding Jupiter JLP Pool & 6 Custody accounts on Solana Mainnet-Beta L1, pre-trade leverage risk guard, Polymarket CLOB orderbook audit, Solana USDC x402 v2 settlement, and unsigned Memo v2 digests.",
       dem_desc:
-        "Zero-private-key verifiable evidence-mining agent for Gensyn x Delphi prediction markets (15 markets, 13 judged, positive standing yield) with atomic opposing-direction locks, deterministic SHA-256 idempotency, and primary-source URL reachability checks.",
+        "Zero-private-key verifiable evidence-mining agent for Gensyn x Delphi prediction markets (50/3 markets, 52/10 judged, 0/10 strikes, positive standing yield) with atomic opposing-direction locks, deterministic SHA-256 idempotency, and primary-source URL reachability checks.",
       aar_desc:
         "Zero-dependency Node 20 MCP bundle (4 stdio tools, 0 network calls) for 5-class AI agent behavioral attribution, exact closed-form linear SHAP forensics, and prefix-by-prefix rogue early warning (io.github.xgbtxy/agent-attribution-radar).",
       fam_desc:
@@ -415,8 +415,11 @@
       chip_recall: "10k-rule FTS5 ap recall (20.57ms -> 0.33ms)",
       chip_mut: "mutation-kill improvement",
       chip_shield: "content-hashed anchors + TTL file leases",
-      sub_prs: "134 Verified Upstream PR & IETF Artifacts (116 Mainline Merges Across 68 Repos incl. mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 & 27 ASF / 11 OpenDAL + 18 Verified IETF Errata)",
+      sub_prs: "137 Verified Upstream PR & IETF Artifacts Across 72 Organizations (119 Mainline Merges Across 71 Repos incl. PrefectHQ/fastmcp#7101, open-telemetry/opentelemetry-specification#5429, open-telemetry/semantic-conventions-genai#746, mark3labs/mcp-go#1454, envoyproxy/envoy#49961, apache/opendal#9742, labstack/echo#3251, vektah/gqlparser#546 & 27 ASF / 11 OpenDAL + 18 Verified IETF Errata)",
       recent_prs_label: "Fresh Verified Merges · 2026-12-09 / 12-12",
+      pr_fastmcp_7101_desc: "Convert OpenAPI subschemas under Draft 2020-12 applicator keywords",
+      pr_otel_genai_746_desc: "Scope gen_ai.client.operation.duration to explicitly listed operations",
+      pr_otel_spec_5429_desc: "Specify Boolean Values -> AnyValue.bool_value mapping in AnyValue conversion rules",
       pr_mcp_go_1454_desc: "Fix SSE event field whitespace handling and preserve leading empty data lines",
       pr_envoy_49961_desc: "Harden integer bounds and 64-bit offset arithmetic in thrift_proxy decoders",
       pr_gqlparser_546_desc: "Lexer rejects numbers followed by '.' or a NameStart character",
@@ -577,13 +580,13 @@
       nav_quickstart: "一键安装",
       qs_kicker: "30 秒上手 · ap v2.117.0",
       qs_title: "一键安装、EU CRA 证据包 / 后量子 CBOM 扫描与精简 MCP 档位",
-      qs_desc: "支持 Homebrew Tap、Scoop Bucket、多架构 Docker OCI、antigravity-sdk 与 17.7 KiB VS Code/Cursor VSIX 插件；支持离线 EU CRA --cra-pack 证据包 + 10 语言 CycloneDX 1.6 后量子 CBOM + 28 条 CWE/MCP/自主代理/反投毒护栏 + 离线 SOC 2/CISA/OWASP MCP 合规证据报告 + 8/8 代理用量账本，以及最高缩减 95.9% 的 MCP 档位。",
+      qs_desc: "支持 Homebrew Tap、Scoop Bucket、多架构 Docker OCI、antigravity-sdk 与 17.7 KiB VS Code/Cursor VSIX 插件；支持离线 EU CRA --cra-pack 证据包 + 10 语言 CycloneDX 1.6 后量子 CBOM + 28 条 CWE/MCP/自主代理/反投毒护栏 + 离线 SOC 2/CISA/OWASP MCP 合规证据报告 + 8/8 代理用量账本，以及最高缩减 96.0% 的 MCP 档位。",
       qs_read_essay: "查看 v2.117.0 正式发版 ->",
       qs_install_title: "1. 一行安装或接入 MCP",
       qs_profile_title: "2. 切换失败关闭 MCP 档位（v2.117.0 实测）",
       qs_copy: "复制",
       qs_stat_bytes: "Schema 字节",
-      qs_stat_save: "相比全量 (35,877 B)",
+      qs_stat_save: "相比全量 (36,887 B)",
       qs_stat_tok: "估算前缀 Token",
       nav_estimator: "Token 估算器",
       nav_sieve: "日志压缩体验",
@@ -593,15 +596,15 @@
       nav_kit: "开源套件",
       nav_tip: "请喝咖啡 / 打赏",
       nav_home: "主页",
-      hero_status: "MIT · 纯 Rust · ap v2.117.0 (2,067+ 下载 · 101 版本 · 64 MB 缓存 + BLAKE3 EU CRA + Batch DAG + 28 规则 + VSIX) · 13 官方 MCP · 134 上游 PR/IETF 实证 (27 ASF) · 13 期演示 · 39 篇长文",
+      hero_status: "MIT · 纯 Rust · ap v2.117.0 (2,124 下载 · 101 版本 · 64 MB 缓存 + BLAKE3 EU CRA + Batch DAG + 28 规则 + VSIX) · 13 官方 MCP · 137 上游 PR/IETF 实证 (27 ASF) · 13 期演示 · 40 篇长文",
       hero_title: "阿言 / Yan Chen (xgbtxy)",
       hero_sub:
         "独立 Rust 与 AI 编程工具开发者，专注于确定性代理底层原语（xgbtxy/ap）、主流开源社区上游修复与 IETF 互联网标准勘误。",
       hero_quote:
         "“我觉得技术没有壁垒，如今我们在最好的时代，可以轻而易举地获取很多有价值的信息，让我们在合适的时间做到合适的事情，hhh”",
       hero_pill_essay: "精选工程长文",
-      proof_1_label: "xgbtxy/ap · 2,067+ 累计下载 (101 版本) · 64 MB 缓存 + BLAKE3 EU CRA + 后量子 CBOM + 28 规则 + SOC 2",
-      proof_2_label: "116 主干合并（含 mcp-go#1454、Envoy#49961、OpenDAL#9742、Echo#3251 与 27 ASF）+ 18 IETF 勘误",
+      proof_1_label: "xgbtxy/ap · 2,124 累计下载 (101 版本) · 64 MB 缓存 + BLAKE3 EU CRA + 28 规则 + winget#498893",
+      proof_2_label: "119 主干合并跨 71 仓（含 fastmcp#7101、otel-spec#5429、otel-genai#746、mcp-go#1454 与 27 ASF）+ 18 IETF 勘误",
       proof_3_label: "13 官方 MCP Registry · 4 在线 x402 Worker · 2 公开 Apify Store Actor",
       proof_4_label: "深度工程长文 · 13 期 1080p 纯净演示（含 Ep 14 与 Ep 13）",
       est_kicker: "交互式基准估算器",
@@ -689,9 +692,9 @@
       rec_desc:
         "以下每项记录均对应公开代码仓库、主线合并 PR 或权威标准组织官方条目。",
       flagship_desc:
-        "纯 Rust 单二进制工具箱，集成 7 个核心 crate（atlas、splice、probe、sieve、guard、recall、baton）、8 套内置 Tree-sitter 语法解析器（C/C++20/Go/JS/Py/Rust/Solidity/TS）+ 原生 Vyper（.vy/.vyi）与 Move（.move）分析器、深度 4 跨过程 Solidity/Vyper CEI 追踪（C3 super 分发与类型化 using-for）、嵌入式 SQLite FTS5 压薄与共读关联记忆图、38 个 stdio MCP 工具、438 个 Rust 测试、5 平台 .mcpb + 多架构 GHCR OCI 双分发，并借 xgbtxy/.github 达成 100% 社区健康度。",
+        "纯 Rust 单二进制工具箱，集成 7 个核心 crate（atlas、splice、probe、sieve、guard、recall、baton）、8 套内置 Tree-sitter 语法解析器（C/C++20/Go/JS/Py/Rust/Solidity/TS）+ 原生 Vyper（.vy/.vyi）与 Move（.move）分析器、深度 4 跨过程 Solidity/Vyper CEI 追踪（C3 super 分发与类型化 using-for）、嵌入式 SQLite FTS5 压薄与共读关联记忆图、39 个 stdio MCP 工具、438 个 Rust 测试、5 平台 .mcpb + 多架构 GHCR OCI 双分发，并借 xgbtxy/.github 达成 100% 社区健康度。",
       x402_stack_desc:
-        "4 个在线 Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.2（Base USDC，69 测试）、coingecko-longtail-agent v0.5.0（Solana USDC，已接 CoinGecko Pro megafilter、/price-check 价差门禁、对倒取证与无私钥 Blinks v2）、base-stock-sentinel-mcp v0.3.0（478 只 Base B20 美股）与 solana-perps-pred-sentinel v0.2.0（Solana L1 Anchor JLP/Drift 解码与杠杆风控，50 测试），联动 2 个已公开上架 Apify Store 的常驻 Standby /mcp Actor、delphi-evidence-miner 与 13 个官方 MCP Registry 服务。",
+        "4 个在线 Cloudflare Workers 无状态 Streamable HTTP MCP 服务：cf-x402-mcp v0.4.2（Base USDC，97/97 测试，已提交 PayAPI Market 审核）、coingecko-longtail-agent v0.5.1（Solana USDC，77/77 测试 + 线上 3/3，已接 CoinGecko Pro megafilter、/price-check 价差门禁、对倒取证与无私钥 Blinks v2）、base-stock-sentinel-mcp v0.3.0（478 只 Base B20 美股，62/62 测试，已提交 PayAPI Market 审核）与 solana-perps-pred-sentinel v0.2.0（Solana L1 Anchor JLP/Drift 解码与杠杆风控，50/50 测试），联动 2 个已公开上架 Apify Store 的常驻 Standby /mcp Actor、delphi-evidence-miner（50/3 市场、52/10 获评、0/10 罚分）与 13 个官方 MCP Registry 服务。",
       oag_desc:
         "面向开放 Agentic Web 工作流的护栏与确定性验证层，提供在线交互演示及主线集成 PR。",
       fcg_desc:
@@ -707,11 +710,11 @@
       oac_desc:
         "零依赖开放 Agentic 网站（OAW MVP 0.3、W3C WebMCP、NANDA、防重放 MessageChannel 桥接与 Streamable HTTP MCP），支持 Railway 一键云部署（railway.toml + Dockerfile），7/7 通过 check_partner.mjs，内置 12 模型 CostGuard 与 x402/Stripe 引擎。",
       bss_desc:
-        "无状态 Cloudflare Workers MCP 服务（5 个工具 + 免费 GET /api/catalog，37/37 Vitest），分页覆盖 478 只 Coinbase Base B20 代币化美股：公司行为 multiplier != 1 漂移雷达（含 SNDKc 8x）、GeckoTerminal + DexScreener 回退、Base USDC x402 v2 结算及 KKT/TWAP 路由。",
+        "无状态 Cloudflare Workers MCP 服务（5 个工具 + 免费 GET /api/catalog，62/62 Vitest，已提交 PayAPI Market 审核），分页覆盖 478 只 Coinbase Base B20 代币化美股：公司行为 multiplier != 1 漂移雷达（含 SNDKc 8x）、GeckoTerminal + DexScreener 回退、Base USDC x402 v2 结算及 KKT/TWAP 路由。",
       spps_desc:
         "无状态 Cloudflare Workers MCP 服务（6 个付费工具 + 免费目录，50/50 Vitest），直连 Solana 主网解码 Jupiter JLP 金库与 6 托管账户，内置开仓前杠杆风控守卫、Polymarket 盘口审计、Solana USDC x402 v2 结算及无签名 Memo v2 摘要。",
       dem_desc:
-        "零私钥 Gensyn × Delphi 预测市场可验证证据挖掘代理（15 市场/13 获评、正收益 standing），内置原子级反双投锁、确定性 SHA-256 幂等键与一手权威信源探活校验。",
+        "零私钥 Gensyn × Delphi 预测市场可验证证据挖掘代理（50/3 市场、52/10 获评、0/10 罚分、正收益 standing），内置原子级反双投锁、确定性 SHA-256 幂等键与一手权威信源探活校验。",
       aar_desc:
         "零依赖 Node 20 MCP 桌面包（17.1 KiB，4 个 stdio 工具，0 网络请求），提供 5 类 AI 代理行为归因、闭式线性 SHAP 取证与前缀级越权早期预警（io.github.xgbtxy/agent-attribution-radar）。",
       fam_desc:
@@ -724,8 +727,11 @@
       chip_recall: "万条规则 FTS5 召回（20.57ms -> 0.33ms）",
       chip_mut: "变异测试击杀率提升",
       chip_shield: "内容哈希锚点 + TTL 文件租约",
-      sub_prs: "134 项上游开源合并与标准勘误实证（116 个主干合并跨 68 仓，含 mark3labs/mcp-go#1454、envoyproxy/envoy#49961、apache/opendal#9742、labstack/echo#3251、vektah/gqlparser#546 与 27 ASF / 11 OpenDAL + 18 条 IETF Verified 勘误）",
+      sub_prs: "137 项上游开源合并与标准勘误实证跨 72 个组织（119 个主干合并跨 71 仓，含 PrefectHQ/fastmcp#7101、open-telemetry/opentelemetry-specification#5429、open-telemetry/semantic-conventions-genai#746、mark3labs/mcp-go#1454、envoyproxy/envoy#49961、apache/opendal#9742、labstack/echo#3251、vektah/gqlparser#546 与 27 ASF / 11 OpenDAL + 18 条 IETF Verified 勘误）",
       recent_prs_label: "最新核验合并 · 2026-12-09 / 12-12",
+      pr_fastmcp_7101_desc: "修复 Draft 2020-12 组合关键字下的 OpenAPI 子 Schema 转换",
+      pr_otel_genai_746_desc: "将 gen_ai.client.operation.duration 指标范围收敛至显式列出的操作集合",
+      pr_otel_spec_5429_desc: "补齐 AnyValue 转换规范中 Boolean Values 到 AnyValue.bool_value 的映射定义",
       pr_mcp_go_1454_desc: "修复 SSE 事件字段空白处理并保留前导空 data 行",
       pr_envoy_49961_desc: "加固 thrift_proxy 解码器中的整数边界与 64 位偏移运算",
       pr_gqlparser_546_desc: "词法分析器拒绝后接 '.' 或 NameStart 字符的数字",
@@ -1404,39 +1410,39 @@
 
   var QS_PROFILES = {
     scoped: {
-      bytes: "7,609 B", save: "-78.8%", tok: "~1,903 tok", pct: 21.2,
-      sha: "28e5e98290162193…", cmd: "ap mcp --profile scoped",
+      bytes: "7,974 B", save: "-78.4%", tok: "~1,994 tok", pct: 21.6,
+      sha: "e79d441c333bae67…", cmd: "ap mcp --profile scoped",
       tools: ["ap_orient", "ap_search", "ap_read", "ap_edit", "ap_exec", "ap_verify"],
       en: "Bounded implementation workers: direct navigation, edit, exec, and verify with fail-closed tools/call enforcement.",
       zh: "日常编码主力档（6 工具）：直接覆盖定位、检索、符号读取、编辑、执行与校验，tools/call 严格按白名单拦截。"
     },
     audit: {
-      bytes: "7,573 B", save: "-78.9%", tok: "~1,894 tok", pct: 21.1,
-      sha: "676b63300a8cc17e…", cmd: "ap mcp --profile audit",
+      bytes: "7,875 B", save: "-78.7%", tok: "~1,969 tok", pct: 21.3,
+      sha: "d2185dcc5b271905…", cmd: "ap mcp --profile audit",
       tools: ["ap_orient", "ap_search", "ap_read", "ap_trace", "ap_audit", "ap_sieve"],
       en: "Source-read-only security/code review: mutating tools (ap_edit, ap_exec, ap_rename, ap_undo) are rejected at dispatch.",
       zh: "只读安全审计档（6 工具）：代码修改与命令执行类工具（ap_edit/ap_exec/ap_rename/ap_undo）在分发层失败关闭拦截。"
     },
     core: {
-      bytes: "10,907 B", save: "-69.6%", tok: "~2,727 tok", pct: 30.4,
-      sha: "fc3340f1c2f3df86…", cmd: "ap mcp --profile core",
-      tools: ["ap_read", "ap_search", "ap_orient", "ap_edit", "ap_smoke", "ap_verify", "ap_exec", "ap_sieve", "ap_discover", "ap_call"],
-      en: "General coding plus lazy ap_discover / ap_call escape hatch to reach all 38 tools on demand.",
-      zh: "通用开发档（10 工具）：常用原语直调，配合 ap_discover / ap_call 按需懒加载其余全部 38 个工具。"
+      bytes: "12,275 B", save: "-66.7%", tok: "~3,069 tok", pct: 33.3,
+      sha: "21f5def7a5aae2c8…", cmd: "ap mcp --profile core",
+      tools: ["ap_read", "ap_search", "ap_orient", "ap_edit", "ap_smoke", "ap_verify", "ap_exec", "ap_sieve", "ap_run_batch", "ap_discover", "ap_call"],
+      en: "General coding (incl. ap_run_batch) plus lazy ap_discover / ap_call escape hatch to reach all 39 tools on demand.",
+      zh: "通用开发档（11 工具，含 ap_run_batch）：常用原语直调，配合 ap_discover / ap_call 按需懒加载其余全部 39 个工具。"
     },
     deferred: {
-      bytes: "1,462 B", save: "-95.9%", tok: "~366 tok", pct: 4.1,
-      sha: "3a2b58783167ee92…", cmd: "ap mcp --profile deferred",
+      bytes: "1,462 B", save: "-96.0%", tok: "~366 tok", pct: 4.0,
+      sha: "1b73f778eb7fd6ff…", cmd: "ap mcp --profile deferred",
       tools: ["ap_discover", "ap_call"],
       en: "Smallest prefix footprint for thin meta-coordinators willing to pay one discovery round-trip before calling specialized tools.",
-      zh: "极致省流档（2 工具，-95.9%）：适合轻量协调员，以多一次 ap_discover 往返换取极小首轮上下文开销。"
+      zh: "极致省流档（2 工具，-96.0%）：适合轻量协调员，以多一次 ap_discover 往返换取极小首轮上下文开销。"
     },
     full: {
-      bytes: "35,877 B", save: "baseline", tok: "~8,969 tok", pct: 100.0,
-      sha: "670d7f2cf04e1f12…", cmd: "ap mcp --profile full",
-      tools: ["38 tools: AST", "Splice", "Sieve", "Audit", "Recall", "Baton", "CDP/HTTP/TLS/WS/UI"],
-      en: "All 38 stdio MCP tools registered up front for interactive workstation, network, CDP, and Windows UI probing.",
-      zh: "全量档（38 工具基线）：一次性暴露全部 AST、日志压缩、安全审计、记忆库及网络/CDP/UI 探测能力。"
+      bytes: "36,887 B", save: "baseline", tok: "~9,222 tok", pct: 100.0,
+      sha: "f7c09a24fefbe682…", cmd: "ap mcp --profile full",
+      tools: ["39 tools: AST", "Splice", "Sieve", "Batch DAG", "Audit", "Recall", "Baton", "CDP/HTTP/TLS/WS/UI"],
+      en: "All 39 stdio MCP tools registered up front for interactive workstation, batch DAG, network, CDP, and Windows UI probing.",
+      zh: "全量档（39 工具基线）：一次性暴露全部 AST、批处理 DAG、日志压缩、安全审计、记忆库及网络/CDP/UI 探测能力。"
     }
   };
 
